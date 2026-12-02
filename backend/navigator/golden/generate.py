@@ -126,13 +126,18 @@ def generate(
     return items
 
 
-def litellm_complete(model: str, prompt: str) -> str:
-    """Call a local model through LiteLLM (e.g. `ollama_chat/gemma4:26b`). No paid APIs."""
+def litellm_complete(model: str, prompt: str, think: bool | None = False) -> str:
+    """Call a local model through LiteLLM (e.g. `ollama_chat/gemma4:26b`). No paid APIs.
+
+    Thinking is off by default: with it, gemma4 spends ~1500 tokens reasoning, is ~4x slower
+    and sometimes returns an empty answer. `think=None` leaves the model's default."""
     import litellm
 
+    extra = {} if think is None else {"think": think}
     response = litellm.completion(
         model=model,
         messages=[{"role": "user", "content": prompt}],
         temperature=0.3,
+        **extra,
     )
     return response.choices[0].message.content or ""

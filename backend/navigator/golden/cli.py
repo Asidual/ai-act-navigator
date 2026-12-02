@@ -19,8 +19,11 @@ def generate(
     writer: str = typer.Option("ollama_chat/gemma4:26b", help="LiteLLM model id of the writer."),
     judge: str = typer.Option("ollama_chat/qwen3:30b", help="LiteLLM model id of the judge."),
     seed: int = typer.Option(7),
+    think: bool = typer.Option(False, help="Let thinking models reason first (slower)."),
 ):
     """Generate draft items with a local writer model and a blind judge; append them."""
+    from functools import partial
+
     from navigator.corpus.build import load_provisions
     from navigator.golden.generate import generate as run
     from navigator.golden.generate import litellm_complete
@@ -30,7 +33,8 @@ def generate(
     existing = load_golden(path)
     start = max((int(i.id.split("-")[1]) for i in existing), default=0) + 1
     provisions = load_provisions(get_settings().corpus_dir)
-    new = run(provisions, n, litellm_complete, writer, judge, seed, start_id=start)
+    complete = partial(litellm_complete, think=think)
+    new = run(provisions, n, complete, writer, judge, seed, start_id=start)
     save_golden(path, existing + new)
     typer.echo(f"{len(new)} drafts kept out of {n} attempts -> {path}")
 
