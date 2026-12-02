@@ -218,8 +218,11 @@ Interfaces
 
 Phase 1 (now, zero cost)
 
-- Local: one `docker compose up` starts API, UI, Postgres + pgvector, self-hosted Langfuse,
-  and the local model server. Works offline once models and corpus are downloaded.
+- Local: runs without Docker. Postgres 17 + pgvector is embedded through the `pgembed` wheel
+  (no system install); API, UI, local model server (Ollama) and tracing start natively. A
+  `docker compose` file is provided as an alternative where Docker is available, but the
+  author's reference machine does not use it. Works offline once models and corpus are
+  downloaded.
 - CI on GitHub Actions (free standard runners for public repositories; to be confirmed on
   GitHub's pages before relying on it).
 - Showcase on GitHub Pages: a static page built from the repository with the evaluation
