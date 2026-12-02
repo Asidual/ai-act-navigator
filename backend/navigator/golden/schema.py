@@ -7,6 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+AUTO_NOTE = "auto-approved by the judge; not reviewed by a person"
+
 
 def split_for(item_id: str) -> Literal["dev", "test"]:
     """Deterministic 30/70 dev/test split from the item id."""
@@ -44,6 +46,18 @@ def save_golden(path: Path, items: list[GoldenItem]) -> None:
     os.replace(tmp, path)
 
 
+def mark_fast(items: list[GoldenItem], n: int = 40) -> list[GoldenItem]:
+    """Mark the CI fast subset: `n` approved answerable `test` items, chosen by id hash."""
+
+    def eligible(i: GoldenItem) -> bool:
+        return i.status == "approved" and i.type != "unanswerable" and i.split == "test"
+
+    ids = [i.id for i in items if eligible(i)]
+    ranked = sorted(ids, key=lambda x: hashlib.sha256(x.encode()).hexdigest())
+    chosen = set(ranked[:n])
+    return [i.model_copy(update={"fast": i.id in chosen}) for i in items]
+
+
 def golden_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
@@ -62,6 +76,8 @@ def validate_golden(items: list[GoldenItem], provision_ids: set[str]) -> list[st
             errors.append(f"{item.id}: unanswerable item lists expected provisions")
         if item.type != "unanswerable" and not item.expected_provisions:
             errors.append(f"{item.id}: answerable item has no expected provisions")
+        if item.status == "approved" and not (item.reference_answer or "").strip():
+            errors.append(f"{item.id}: approved item has no reference answer")
         for pid in item.expected_provisions:
             if pid not in provision_ids:
                 errors.append(f"{item.id}: unknown provision {pid}")

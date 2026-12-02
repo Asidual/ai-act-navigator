@@ -1,4 +1,4 @@
-from navigator.eval.report import render_report, write_report
+from navigator.eval.report import SYNTHETIC_NOTE, render_report, write_report
 from navigator.eval.retrieval import EvalRun
 
 
@@ -49,3 +49,15 @@ def test_report_marks_runs_on_unfrozen_golden_set():
     assert "| dev-draft (not final) |" in text
     assert "| dev-final |" in text
     assert "(not final): the golden set was not frozen" in text
+
+
+def test_report_says_synthetic():
+    assert SYNTHETIC_NOTE in render_report({}, "", synthetic=True)
+    assert SYNTHETIC_NOTE not in render_report({}, "")
+
+
+def test_write_report_reads_frozen_flag(tmp_path):
+    (tmp_path / "golden").mkdir()
+    (tmp_path / "golden" / "FROZEN.json").write_text('{"human_reviewed": false}')
+    out = write_report(tmp_path / "results")
+    assert SYNTHETIC_NOTE in out.read_text(encoding="utf-8")

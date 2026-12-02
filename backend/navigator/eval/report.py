@@ -4,9 +4,15 @@ Every number in the report comes from a JSON file next to it. Hand-written comme
 (model choice and its reason) lives in `notes.md` and is copied in verbatim.
 """
 
+import json
 from pathlib import Path
 
 from navigator.eval.retrieval import EvalRun
+
+SYNTHETIC_NOTE = (
+    "Golden set: synthetic — questions, answers and judgments by local models, "
+    "not reviewed by a person."
+)
 
 HEADER = (
     "# Retrieval results\n\n"
@@ -45,8 +51,10 @@ def _row(name: str, run: EvalRun) -> str:
     return "| " + " | ".join(cells) + " |\n"
 
 
-def render_report(runs: dict[str, EvalRun], notes: str) -> str:
+def render_report(runs: dict[str, EvalRun], notes: str, synthetic: bool = False) -> str:
     parts = [HEADER]
+    if synthetic:
+        parts.append(f"\n> {SYNTHETIC_NOTE}\n")
     if not runs:
         parts.append("\nNo runs yet: retrieval is measured once the golden set is frozen.\n")
     for split in ("dev", "test"):
@@ -74,6 +82,9 @@ def write_report(results_dir: Path) -> Path:
     }
     notes_path = results_dir / "notes.md"
     notes = notes_path.read_text(encoding="utf-8") if notes_path.exists() else ""
+    frozen_path = results_dir.parent / "golden" / "FROZEN.json"
+    frozen = json.loads(frozen_path.read_text(encoding="utf-8")) if frozen_path.exists() else {}
     out = results_dir / "README.md"
-    out.write_text(render_report(runs, notes), encoding="utf-8", newline="\n")
+    synthetic = frozen.get("human_reviewed") is False
+    out.write_text(render_report(runs, notes, synthetic), encoding="utf-8", newline="\n")
     return out
