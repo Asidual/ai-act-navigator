@@ -15,3 +15,18 @@ def fetch(update: bool = typer.Option(False, help="Accept upstream changes to ra
         entries = fetch_all(corpus_dir, client, update=update)
     for e in entries:
         typer.echo(f"{e.key}.{e.lang}  {e.sha256[:12]}  {e.resolved_url}")
+
+
+@app.command()
+def build(max_tokens: int = typer.Option(350, help="Chunk size limit (chars / 4).")):
+    """Parse the raw texts and write corpus/processed/chunks.jsonl."""
+    from collections import Counter
+
+    from navigator.corpus.build import build_corpus, load_chunks
+
+    path = build_corpus(get_settings().corpus_dir, max_tokens=max_tokens)
+    chunks = load_chunks(path)
+    counts = Counter((c.lang, c.kind) for c in chunks)
+    typer.echo(f"{len(chunks)} chunks -> {path}")
+    for (lang, kind), n in sorted(counts.items()):
+        typer.echo(f"  {lang} {kind:8} {n}")

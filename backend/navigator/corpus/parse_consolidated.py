@@ -254,6 +254,7 @@ def parse_consolidated(
                 label=node.label,
                 lead_in=_own_lead_in(node.parent) if node.level == "point" else None,
                 text=text,
+                own_text="\n".join(i for i in node.items if isinstance(i, str)) or None,
                 sources=_all_sources(node),
             )
         )
