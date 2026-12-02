@@ -20,5 +20,6 @@ class Provision(BaseModel):
     label: str | None = None  # label as printed: "1.", "(a)", "a)"
     lead_in: str | None = None  # parent's text before its points, for point-level nodes
     text: str  # normalised text; points included for paragraph-level and higher nodes
+    own_text: str | None = None  # text of this node without its child paragraphs/points
     sources: list[str]  # authentic CELEX ids the wording comes from
     cross_refs: list[str] = []

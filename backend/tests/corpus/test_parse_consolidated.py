@@ -122,3 +122,10 @@ def test_full_consolidated_counts():
         f"aia/anx_{r}" for r in "I II III IV V VI VII VIII IX X XI XII XIII XIV".split()
     }
     assert all(n.text for n in en.values())
+
+
+def test_own_text_excludes_children():
+    node = parse("cons_markers_en.xhtml")["aia/art_113"]
+    assert "It shall apply from 2 August 2026." in node.own_text
+    assert "Chapters I and II shall apply" not in node.own_text
+    assert parse("cons_art5_en.xhtml")["aia/art_5/par_1/pt_a"].own_text.startswith("the placing")

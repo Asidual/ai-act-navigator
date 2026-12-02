@@ -45,6 +45,9 @@ SOURCES: list[Source] = [
 ]
 
 
+OJ_DATES = {"32024R1689": "2024-07-12", "32026R1744": "2026-07-24"}  # publication in the OJ
+
+
 class ManifestEntry(BaseModel):
     key: str
     celex: str
