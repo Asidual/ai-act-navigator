@@ -1,0 +1,68 @@
+"""Golden-set items for retrieval and answer evaluation (`eval/golden/qa.jsonl`)."""
+
+import hashlib
+import os
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel
+
+
+def split_for(item_id: str) -> Literal["dev", "test"]:
+    """Deterministic 30/70 dev/test split from the item id."""
+    return "dev" if int(hashlib.sha256(item_id.encode()).hexdigest(), 16) % 10 < 3 else "test"
+
+
+class GoldenItem(BaseModel):
+    id: str  # "qa-0001"
+    lang: Literal["en", "it"]
+    question: str
+    type: Literal["factual", "multi_hop", "unanswerable", "recital"]
+    expected_provisions: list[str]  # empty iff type == "unanswerable"
+    reference_answer: str | None = None  # filled in milestone 1b
+    origin: Literal["hand", "generated"]
+    status: Literal["draft", "approved", "contested", "rejected"]
+    split: Literal["dev", "test"]
+    fast: bool = False  # member of the CI fast subset
+    notes: str = ""
+
+
+def load_golden(path: Path) -> list[GoldenItem]:
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8") as f:
+        return [GoldenItem.model_validate_json(line) for line in f if line.strip()]
+
+
+def save_golden(path: Path, items: list[GoldenItem]) -> None:
+    """Atomic write, one JSON object per line, LF line endings."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    with tmp.open("w", encoding="utf-8", newline="\n") as f:
+        for item in items:
+            f.write(item.model_dump_json() + "\n")
+    os.replace(tmp, path)
+
+
+def golden_sha256(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def validate_golden(items: list[GoldenItem], provision_ids: set[str]) -> list[str]:
+    """Human-readable problems; an empty list means the set is consistent with the corpus."""
+    errors: list[str] = []
+    seen: set[str] = set()
+    for item in items:
+        if item.id in seen:
+            errors.append(f"{item.id}: duplicate id")
+        seen.add(item.id)
+        if item.split != split_for(item.id):
+            errors.append(f"{item.id}: split is {item.split}, expected {split_for(item.id)}")
+        if item.type == "unanswerable" and item.expected_provisions:
+            errors.append(f"{item.id}: unanswerable item lists expected provisions")
+        if item.type != "unanswerable" and not item.expected_provisions:
+            errors.append(f"{item.id}: answerable item has no expected provisions")
+        for pid in item.expected_provisions:
+            if pid not in provision_ids:
+                errors.append(f"{item.id}: unknown provision {pid}")
+    return errors
