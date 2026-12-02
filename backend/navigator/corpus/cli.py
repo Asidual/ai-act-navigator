@@ -55,14 +55,14 @@ def contextualize(
 
     corpus_dir = get_settings().corpus_dir
     out = out or contexts_path(corpus_dir, model)
-    done = load_contexts(out)
-    chunks = [c for c in load_chunks(corpus_dir / "processed" / "chunks.jsonl")]
+    chunks = load_chunks(corpus_dir / "processed" / "chunks.jsonl")
+    done = load_contexts(out, chunks)  # contexts for changed chunk texts are not "done"
     todo = [c for c in chunks if c.id not in done][:limit]
-    typer.echo(f"{len(done)} done, {len(todo)} to write -> {out}")
+    typer.echo(f"{len(done)} up to date, {len(todo)} to write -> {out}")
     articles = article_texts_from(load_provisions(corpus_dir))
     started = time.perf_counter()
     made = contextualize(
-        todo, articles, litellm_complete, model, on_result=lambda i, c: append_context(out, i, c)
+        todo, articles, litellm_complete, model, on_result=lambda ch, c: append_context(out, ch, c)
     )
     elapsed = time.perf_counter() - started
     per = elapsed / len(made) if made else 0.0

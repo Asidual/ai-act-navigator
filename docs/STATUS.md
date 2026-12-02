@@ -37,6 +37,9 @@ Last update: 2026-12-02 · branch `m1a-ai-act-retrieval` (local, not pushed)
 
 - Context generation (Task 12) with `gemma4:26b` via Ollama, thinking off: 14.8 s per chunk
   on a 10-chunk sample (Annex I, long prompts) → roughly 10 hours for all 2583 chunks.
+  Long articles (Art. 3, Art. 5, IT Art. 57) are shown to the model as their beginning plus a
+  window around the passage (51 of 206 chunks in such articles); each context stores the
+  sha256 of its chunk text, so contexts for changed chunks are regenerated, never reused.
 - gemma4 with thinking on: ~4x slower and sometimes an empty answer; all local calls now
   turn thinking off by default (`--think` re-enables it for `golden generate`).
 

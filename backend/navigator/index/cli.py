@@ -51,14 +51,19 @@ def build(
         else:
             stats = build_index(conn, chunks, model, batch_size=batch_size)
         if contexts is not None:
-            found = load_contexts(contexts)
+            found = load_contexts(contexts, chunks)  # only contexts matching current texts
             ctx = build_contextual_index(
                 conn, with_contexts(chunks, found), model, batch_size=batch_size
             )
             typer.echo(
-                f"contextual index {model.name}+ctx: {len(found)} contexts for "
+                f"contextual index {model.name}+ctx: {len(found)} up-to-date contexts for "
                 f"{len(chunks)} chunks, {ctx['embedded']} embedded"
             )
+            if len(found) < len(chunks):
+                typer.echo(
+                    "warning: some chunks have no up-to-date context; the +ctx index mixes "
+                    "plain chunks, so do not use it for the ablation until coverage is complete"
+                )
     done = time.perf_counter()
     typer.echo(
         f"{stats['chunks']} chunks, {stats['embedded']} embedded, {stats['removed']} removed; "

@@ -1,5 +1,6 @@
 You help a search engine over EU law. Below is a provision of an EU legal act (the whole
-article, annex or recital) and one passage taken from it.
+article, annex or recital; for a long one, its beginning and the part around the passage, with
+[...] marking what is left out) and one passage taken from it.
 
 Write a short context for the passage, in {language}: one or two sentences, at most 60 words,
 that say what the passage is about and where it sits in the provision (who it applies to,
