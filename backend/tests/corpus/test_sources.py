@@ -66,3 +66,8 @@ def test_verify_manifest_detects_tampering(tmp_path):
     victim.write_bytes(b"tampered")
     with pytest.raises(ManifestError):
         verify_manifest(tmp_path)
+
+
+def test_manifest_uses_lf_line_endings(tmp_path):
+    fetch_all(tmp_path, make_client())
+    assert b"\r\n" not in (tmp_path / "manifest.json").read_bytes()
