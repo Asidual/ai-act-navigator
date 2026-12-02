@@ -1,6 +1,6 @@
 # AI Act Navigator
 
-An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian AI law). It gives cited answers and a guided AI Act assessment, with measured quality, cost and latency. It runs fully local or online.
+An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian AI law). It gives cited answers and a guided AI Act assessment, with measured quality, cost and latency. It runs fully local, at zero cost.
 
 > **Status: design phase (December 2026).** Nothing described below is built yet. This README is the plan; result tables will be filled in as each milestone lands. The FastAPI skeleton in `backend/` predates the redesign and will be replaced.
 >
@@ -18,8 +18,8 @@ It is built to show, with code and numbers anyone can check:
 - an agent with state, clarifying questions and a human approval step (LangGraph);
 - retrieval beyond "chat with your PDF": hybrid search, reranking, citation checks and abstention;
 - evaluation as engineering: fixed test sets, a regression gate in CI, and an LLM judge validated against human labels;
-- cost and latency per request, and routing between a local and a cloud model, chosen from measurements;
-- tracing (Langfuse) and a cloud deployment (GCP).
+- cost and latency per request, and routing between a cheap and a strong model, chosen from measurements;
+- tracing (Langfuse) and a one-command local deployment that is ready to move to the cloud.
 
 ## Planned architecture
 
@@ -27,12 +27,13 @@ It is built to show, with code and numbers anyone can check:
 - **Retrieval:** Postgres with pgvector plus full-text search, fused and reranked by a local cross-encoder.
 - **Agent:** LangGraph graph with Postgres checkpoints, step and token budgets, and a human-approval interrupt. Tools are exposed over MCP.
 - **API and UI:** FastAPI with streaming, and a small TypeScript/React web app.
-- **Models:** a local model via llama.cpp or Ollama, and cloud models through LiteLLM. A cheap tier and a strong tier are routed by a threshold chosen from a measured quality/cost curve.
+- **Models:** local models via llama.cpp or Ollama; hosted models only on free tiers, through LiteLLM. A cheap tier and a strong tier are routed by a threshold chosen from a measured quality/cost curve.
 
 ## Run modes
 
 - **Local:** `docker compose up` starts everything, including the local model and self-hosted Langfuse. It works offline.
-- **Online demo:** GCP Cloud Run, serverless Postgres, Langfuse Cloud and API models. It has a per-visitor rate limit and a daily spend cap.
+- **Showcase (free):** a static GitHub Pages site with the evaluation report and recorded example sessions, plus a 2-minute video.
+- **Online demo (later, phase 2):** designed but not deployed yet. Phase 1 costs nothing: no paid APIs, no paid hosting.
 
 ## Evaluation plan
 
@@ -44,8 +45,8 @@ It is built to show, with code and numbers anyone can check:
 
 - [ ] 1. Ingestion, hybrid retrieval, cited Q&A, golden set, eval harness, CI gate
 - [ ] 2. Guided assessment with human confirmation, and the assessment test set
-- [ ] 3. Local/cloud routing with cost and latency per request; MCP tool server
-- [ ] 4. Online demo on GCP, BigQuery cost export, red-team pass
+- [ ] 3. Cheap/strong routing with cost and latency per request; MCP tool server
+- [ ] 4. Red-team pass, static showcase on GitHub Pages, deployment configuration for phase 2
 - [ ] 5. Results write-up and a 2-minute demo video
 
 ## Design
