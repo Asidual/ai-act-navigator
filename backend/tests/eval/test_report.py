@@ -40,3 +40,12 @@ def test_report_shows_contextual_index():
     ctx = run()
     ctx.meta["index_model"] = "e5-base+ctx"
     assert "| e5-base+ctx |" in render_report({"dev-ctx": ctx}, notes="")
+
+
+def test_report_marks_runs_on_unfrozen_golden_set():
+    draft = run()
+    draft.meta["golden_frozen"] = False
+    text = render_report({"dev-draft": draft, "dev-final": run()}, notes="")
+    assert "| dev-draft (not final) |" in text
+    assert "| dev-final |" in text
+    assert "(not final): the golden set was not frozen" in text

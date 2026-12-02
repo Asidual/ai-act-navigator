@@ -28,3 +28,9 @@ def test_gate_fails_on_changed_golden():
 def test_gate_fails_on_changed_manifest():
     failures = check_gate(run(manifest="m2"), run(), tolerance=0.02)
     assert any("manifest" in f for f in failures)
+
+
+def test_gate_tolerates_one_item_flip():
+    # 40 items: one item losing its only expected provision moves recall@5 by 1/40 = 0.025
+    assert check_gate(run(recall5=0.775), run(), tolerance=0.02) == []
+    assert check_gate(run(recall5=0.75), run(), tolerance=0.02)  # two items: a regression

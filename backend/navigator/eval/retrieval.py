@@ -20,6 +20,7 @@ class ItemResult(BaseModel):
     type: str
     expected: list[str]
     hits: list[str]  # provision ids in rank order
+    partial: list[bool] = Field(default_factory=list)  # hit chunk lacks part of its text
     first_rank: int | None  # rank of the first covering hit
     recall: dict[str, float]  # "recall@k" -> value
     rr: float
@@ -86,8 +87,13 @@ def run_retrieval_eval(
     ks: tuple[int, ...] = (1, 3, 5, 8),
     candidates: int = 50,
     meta: dict[str, Any] | None = None,
+    partial: set[str] | None = None,
 ) -> EvalRun:
-    """Score approved, answerable items; contested items are listed, never scored."""
+    """Score approved, answerable items; contested items are listed, never scored.
+
+    `partial`: chunk ids that do not hold their provision's whole text (see
+    `metrics.partial_chunk_ids`); they match only their own provision or its ancestors."""
+    partial = partial or set()
     scored = [i for i in items if i.status == "approved" and i.type != "unanswerable"]
     contested = [i.id for i in items if i.status == "contested"]
     k_max = max(ks)
@@ -97,7 +103,9 @@ def run_retrieval_eval(
             item.question, item.lang, mode=mode, k=k_max, candidates=candidates
         )
         pids = [h.provision_id for h in found.hits]
-        rr = reciprocal_rank(pids, item.expected_provisions)
+        flags = [h.chunk_id in partial for h in found.hits]
+        whole = [not f for f in flags]
+        rr = reciprocal_rank(pids, item.expected_provisions, whole)
         results.append(
             ItemResult(
                 id=item.id,
@@ -105,8 +113,11 @@ def run_retrieval_eval(
                 type=item.type,
                 expected=item.expected_provisions,
                 hits=pids,
+                partial=flags,
                 first_rank=round(1 / rr) if rr else None,
-                recall={f"recall@{k}": recall_at_k(pids, item.expected_provisions, k) for k in ks},
+                recall={
+                    f"recall@{k}": recall_at_k(pids, item.expected_provisions, k, whole) for k in ks
+                },
                 rr=rr,
                 timings_ms=found.timings_ms,
             )

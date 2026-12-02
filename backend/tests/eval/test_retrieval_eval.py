@@ -79,3 +79,12 @@ def test_select_items_by_split_and_fast():
     assert [i.id for i in select_items(items, "test", fast=False)] == ["qa-0001"]
     assert [i.id for i in select_items(items, "test", fast=True)] == ["qa-0001"]
     assert select_items(items, "dev", fast=True) == []
+
+
+def test_partial_chunks_do_not_cover_descendants():
+    items = [item(1, expected=["aia/anx_III/pt_4"])]
+    retriever = FakeRetriever({"question 1": ["aia/anx_III", "aia/anx_III/pt_4"]})
+    result = run_retrieval_eval(items, retriever, "hybrid", ks=(1, 3), partial={"aia/anx_III#en"})
+    assert result.metrics["recall@1"] == 0.0
+    assert result.items[0].first_rank == 2
+    assert result.items[0].partial == [True, False]
