@@ -26,7 +26,10 @@ a guided AI Act assessment with human confirmation. Quality, cost and latency ar
   their sha256.
 - **No employer or client material** (code, data, prompts, names) anywhere in the repo.
 - **Honest numbers:** every number in a README comes from a committed file in `eval/results/`.
-  The golden set is frozen before tuning; tune on `dev`, report on `test`.
+  The golden set is frozen before tuning; tune on `dev`, report on `test`. The golden set is
+  synthetic (written and judged by local models, not reviewed by a person) and every
+  results table says so.
+- **No tracing for now:** Langfuse needs Docker; it is added later on another machine.
 - **Language:** repository content in English; conversation with the author in Italian.
 - **Git:** commit only with the author's OK; never push, force-push or rewrite history
   without explicit OK. `documents/Rapporto-Annuale-2024.pdf` (third-party) awaits removal
@@ -82,7 +85,8 @@ uv run navigator index build --embedder e5-base
 uv run navigator corpus contextualize      # long local run (~10 h); resumable
 uv run navigator index build --embedder e5-base --contexts ../corpus/contexts/<model>.jsonl
 uv run navigator search "question" --lang en --mode hybrid_rerank
-uv run navigator golden generate | review | validate | freeze
+uv run navigator golden generate          # ~1-2 h; needs Ollama and the index
+uv run navigator golden validate && uv run navigator golden freeze
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
 uv run navigator eval retrieval --split dev --contextual           # the '+ctx' index
 uv run navigator eval report              # regenerates eval/results/README.md

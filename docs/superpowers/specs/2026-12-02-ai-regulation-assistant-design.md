@@ -254,6 +254,10 @@ Test sets (written and committed before any tuning, kept out of prompts and exam
   and key obligations; some deliberately missing a decisive fact, to test that the agent asks.
 - Part of each set is written by hand by the author; the rest is generated with a
   writer + blind-judge pipeline (local or free-tier models) and reviewed.
+- Amended 2026-12-02 (`docs/superpowers/specs/2026-12-02-synthetic-golden-set-design.md`): the project is a demo, so the Q&A golden set is
+  fully synthetic: questions, reference answers and unanswerable items are written and
+  judged by local models and approved automatically, with no hand-written items and no
+  human review. Every result built on it says so.
 
 Metrics
 
@@ -263,7 +267,7 @@ Metrics
   questions, rate of unwarranted verdicts.
 - Trajectory: steps, tool errors, tokens, cost and latency per task (p50/p95 per stage).
 
-Judge validation: the LLM judge (local model, or a free-tier model if a local one does not
+Judge validation (deferred by the 2026-12-02 amendment: no author labels for now): the LLM judge (local model, or a free-tier model if a local one does not
 reach acceptable agreement) is checked against about 80–100 labels written by the author
 (agreement reported, e.g. Cohen's kappa); only a validated judge is used for gates.
 
@@ -288,6 +292,9 @@ without the citation check.
 
 - Every request traced (OpenTelemetry → self-hosted Langfuse): stages, tokens, cost,
   latency, model used, routing decision, retrieved provisions.
+  Deferred (2026-12-02): Langfuse needs Docker, which the author's machine does not have;
+  it will be added later and shown on a machine with Docker. Until then the repository
+  has no tracing components.
 - Inputs treated as untrusted: user text cannot change tool permissions; tools are read-only
   over the corpus; no tool can reach the network except the configured model endpoints.
 - A red-team pass (prompt injection, requests outside scope, attempts to get legal advice
@@ -314,7 +321,7 @@ runs and is measured.
    1a. Ingestion of the AI Act (IT + EN), hybrid retrieval with reranking, the retrieval part
        of the golden set, eval harness, CI gate on retrieval metrics.
    1b. Q&A with citations, citation check and abstention; rest of the golden set; answer
-       metrics; Langfuse locally; `docker compose up` for the whole stack.
+       metrics. (Langfuse and the full `docker compose` stack: deferred, see section 10.)
    1c. GDPR, NIS2 and the Italian AI law ingested; golden set extended to them.
 2. Guided assessment (LangGraph, checkpoints, human confirmation), assessment test set,
    Commission guidelines as non-binding source, judge validation against the author's labels.

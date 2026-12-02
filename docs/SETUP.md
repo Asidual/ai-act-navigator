@@ -12,10 +12,16 @@ All of it is free. Nothing needs Docker, administrator rights or a paid account.
 | Git | 2.55 | source control | https://git-scm.com |
 | Python | 3.13 | runtime | managed by uv (`uv python install 3.13`) |
 | uv | 0.12 | Python packages and virtualenv | https://docs.astral.sh/uv/ |
-| Ollama | 0.40 | local LLMs (golden-set generation; answers from milestone 1b) | https://ollama.com |
+| Ollama | 0.40.19 | local LLMs (golden-set generation; answers from milestone 1b) | https://ollama.com (or `winget install Ollama.Ollama`) |
 
 Reference machine: AMD Ryzen AI MAX PRO 390, Radeon 8050S iGPU, 48 GB RAM, Windows 11.
-Embeddings and reranking run on CPU.
+Embeddings and reranking run on CPU. Ollama runs on the iGPU through ROCm (`gfx1151`,
+~40 GB of shared memory): check `ollama ps` shows `100% GPU`. If the Ollama log says
+`library=cpu` only, the install is missing its GPU backends: `lib\ollama` must contain
+`rocm_v7_1` and `vulkan`; reinstall or `winget upgrade Ollama.Ollama` (0.40.14 lacked them
+here). On GPU, `gemma4:26b` and the judge generate ~50-60 tokens/s, but they do not fit
+in memory together: each switch reloads a model (~25-40 s), so the golden generator
+groups its calls by model.
 
 ## 2. Python dependencies
 
@@ -35,8 +41,9 @@ store. Status as of the last update of this file:
 | `intfloat/multilingual-e5-base` | Hugging Face (MIT) | 1.1 GB | embeddings (candidate) | downloaded |
 | `BAAI/bge-m3` | Hugging Face (MIT) | ~2.3 GB | embeddings (candidate) | not yet |
 | `BAAI/bge-reranker-v2-m3` | Hugging Face (Apache-2.0) | 2.2 GB | cross-encoder reranker | downloaded |
-| `gemma4:26b` | Ollama | 18 GB | golden-set writer | already on the machine |
-| `qwen3:30b` | Ollama | ~19 GB | golden-set blind judge | not yet (`ollama pull qwen3:30b`) |
+| `gemma4:26b` | Ollama | 18 GB | golden-set writer, contextual retrieval | already on the machine (`ollama pull gemma4:26b`) |
+| `qwen3:30b-a3b-instruct-2507-q4_K_M` | Ollama | ~18 GB | golden-set blind judge (no thinking) | downloaded (`ollama pull qwen3:30b-a3b-instruct-2507-q4_K_M`) |
+| `qwen3:30b` | Ollama | ~19 GB | not used: this tag always reasons (500-800 tokens per call, ignores `think=false`) | downloaded by mistake; can be removed (`ollama rm qwen3:30b`) |
 
 The final embedder/reranker choice comes from the benchmark in `eval/results/README.md`.
 
