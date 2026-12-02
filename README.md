@@ -31,7 +31,7 @@ It is built to show, with code and numbers anyone can check:
 
 ## Run modes
 
-- **Local:** `docker compose up` starts everything, including the local model and self-hosted Langfuse. It works offline.
+- **Local:** runs without Docker. Postgres + pgvector is embedded through a Python package, models run in Ollama, and it works offline. A `docker compose` file is provided as an alternative.
 - **Showcase (free):** a static GitHub Pages site with the evaluation report and recorded example sessions, plus a 2-minute video.
 - **Online demo (later, phase 2):** designed but not deployed yet. Phase 1 costs nothing: no paid APIs, no paid hosting.
 
