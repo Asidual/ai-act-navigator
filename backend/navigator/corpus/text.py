@@ -15,7 +15,8 @@ def classes(el: HtmlElement) -> set[str]:
 
 
 def is_footnote_call(el: HtmlElement) -> bool:
-    return el.tag == "a" and (el.get("href") or "").startswith("#E")
+    """Footnote calls: '#E0001' in consolidated texts, '#ntr5-...' in OJ texts."""
+    return el.tag == "a" and (el.get("href") or "").startswith(("#E", "#ntr"))
 
 
 def is_marker(el: HtmlElement) -> bool:
