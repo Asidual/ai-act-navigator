@@ -1,0 +1,145 @@
+"""Hybrid retrieval: dense (pgvector) + lexical (Postgres full text), RRF fusion, reranking."""
+
+import time
+from typing import Literal, get_args
+
+import numpy as np
+import psycopg
+from pydantic import BaseModel
+
+from navigator.index.db import TS_CONFIG
+from navigator.index.embed import Embedder
+from navigator.retrieval.rerank import Reranker
+
+Mode = Literal["dense", "lexical", "hybrid", "hybrid_rerank"]
+MODES: tuple[str, ...] = get_args(Mode)
+
+
+class Hit(BaseModel):
+    chunk_id: str
+    provision_id: str
+    heading: str
+    text: str
+    score: float
+    rank: int
+
+
+class SearchResult(BaseModel):
+    hits: list[Hit]
+    timings_ms: dict[str, float]
+
+
+def dense_search(
+    conn: psycopg.Connection, qvec: np.ndarray, model: str, lang: str, k: int
+) -> list[str]:
+    rows = conn.execute(
+        """
+        SELECT c.id FROM embeddings e JOIN chunks c ON c.id = e.chunk_id
+        WHERE e.model = %s AND c.lang = %s
+        ORDER BY e.embedding <=> %s, c.id
+        LIMIT %s
+        """,
+        (model, lang, np.asarray(qvec, dtype=np.float32), k),
+    ).fetchall()
+    return [r[0] for r in rows]
+
+
+def lexical_search(conn: psycopg.Connection, query: str, lang: str, k: int) -> list[str]:
+    """Full-text search with the language's stemmer; terms are OR-ed and ranked by coverage,
+    because natural-language questions rarely contain only words found in one provision."""
+    rows = conn.execute(
+        """
+        WITH q AS (
+            SELECT replace(plainto_tsquery(%s::regconfig, %s)::text, '&', '|')::tsquery AS query
+        )
+        SELECT c.id FROM chunks c, q
+        WHERE c.lang = %s AND q.query <> ''::tsquery AND c.tsv @@ q.query
+        ORDER BY ts_rank_cd(c.tsv, q.query) DESC, c.id
+        LIMIT %s
+        """,
+        (TS_CONFIG[lang], query, lang, k),
+    ).fetchall()
+    return [r[0] for r in rows]
+
+
+def rrf_fuse(rankings: list[list[str]], k: int = 60) -> list[tuple[str, float]]:
+    """Reciprocal rank fusion: score = sum of 1 / (k + rank), ranks from 1.
+    Ties keep the order of first appearance."""
+    scores: dict[str, float] = {}
+    for ranking in rankings:
+        for rank, doc in enumerate(ranking, start=1):
+            scores[doc] = scores.get(doc, 0.0) + 1.0 / (k + rank)
+    order: dict[str, int] = {}
+    for ranking in rankings:
+        for doc in ranking:
+            order.setdefault(doc, len(order))
+    return sorted(scores.items(), key=lambda item: (-item[1], order[item[0]]))
+
+
+class Retriever:
+    def __init__(
+        self,
+        conn: psycopg.Connection,
+        embedder: Embedder,
+        reranker: Reranker | None = None,
+        index_model: str | None = None,
+    ):
+        self.conn = conn
+        self.embedder = embedder
+        self.reranker = reranker
+        self.index_model = index_model or embedder.name
+
+    def search(
+        self, query: str, lang: str, mode: str = "hybrid_rerank", k: int = 8, candidates: int = 50
+    ) -> SearchResult:
+        if mode not in MODES:
+            raise ValueError(f"unknown mode {mode!r}; expected one of {MODES}")
+        if mode == "hybrid_rerank" and self.reranker is None:
+            raise ValueError("mode 'hybrid_rerank' needs a reranker")
+        timings: dict[str, float] = {}
+
+        def timed(key, fn, *args):
+            start = time.perf_counter()
+            value = fn(*args)
+            timings[key] = (time.perf_counter() - start) * 1000
+            return value
+
+        rankings: list[list[str]] = []
+        if mode != "lexical":
+            qvec = timed("embed", self.embedder.embed_query, query)
+            rankings.append(
+                timed("dense", dense_search, self.conn, qvec, self.index_model, lang, candidates)
+            )
+        if mode != "dense":
+            rankings.append(timed("lexical", lexical_search, self.conn, query, lang, candidates))
+        if mode.startswith("hybrid"):
+            scored = timed("fuse", rrf_fuse, rankings)
+        else:
+            scored = [(doc, 1.0 / rank) for rank, doc in enumerate(rankings[0], start=1)]
+        rows = self._rows([doc for doc, _ in scored[:candidates]])
+        if mode == "hybrid_rerank":
+            ids = [doc for doc, _ in scored[:candidates]]
+            texts = [rows[i][2] for i in ids]
+            scores = timed("rerank", self.reranker.score, query, texts)
+            scored = sorted(zip(ids, scores, strict=True), key=lambda x: -x[1])
+        hits = [
+            Hit(
+                chunk_id=doc,
+                provision_id=rows[doc][0],
+                heading=rows[doc][1],
+                text=rows[doc][3],
+                score=float(score),
+                rank=rank,
+            )
+            for rank, (doc, score) in enumerate(scored[:k], start=1)
+        ]
+        return SearchResult(hits=hits, timings_ms={key: round(v, 2) for key, v in timings.items()})
+
+    def _rows(self, ids: list[str]) -> dict[str, tuple[str, str, str, str]]:
+        if not ids:
+            return {}
+        rows = self.conn.execute(
+            "SELECT id, provision_id, heading, embed_text, text FROM chunks WHERE id = ANY(%s)",
+            (ids,),
+        ).fetchall()
+        return {r[0]: (r[1], r[2], r[3], r[4]) for r in rows}

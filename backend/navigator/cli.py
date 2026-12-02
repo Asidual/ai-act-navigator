@@ -6,6 +6,7 @@ import typer
 
 from navigator.corpus import cli as corpus_cli
 from navigator.index import cli as index_cli
+from navigator.retrieval import cli as retrieval_cli
 
 app = typer.Typer(no_args_is_help=True, help="AI Act Navigator command line.")
 
@@ -20,3 +21,4 @@ def main() -> None:
 
 app.add_typer(corpus_cli.app, name="corpus")
 app.add_typer(index_cli.app, name="index")
+app.command("search")(retrieval_cli.search)
