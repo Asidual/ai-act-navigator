@@ -1,0 +1,53 @@
+# AI Act Navigator
+
+An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian AI law). It gives cited answers and a guided AI Act assessment, with measured quality, cost and latency. It runs fully local or online.
+
+> **Status: design phase (December 2026).** Nothing described below is built yet. This README is the plan; result tables will be filled in as each milestone lands. The FastAPI skeleton in `backend/` predates the redesign and will be replaced.
+>
+> Informational tool, not legal advice.
+
+## What it will do
+
+1. **Q&A with citations.** Ask a question such as "Who must carry out a fundamental-rights impact assessment?". The answer comes only from the official texts and cites the exact article, paragraph or annex. It follows cross-references, and it says so when the texts do not answer the question.
+2. **Guided AI Act assessment.** Describe an AI system, for example "CV screening with an LLM". The agent asks for the facts it is missing and classifies the system: prohibited, high-risk, transparency obligations or minimal risk, plus the provider or deployer role. It lists the obligations with citations and the date each one applies from. It stops for you to confirm the facts before giving its verdict.
+
+## Why this project
+
+It is built to show, with code and numbers anyone can check:
+
+- an agent with state, clarifying questions and a human approval step (LangGraph);
+- retrieval beyond "chat with your PDF": hybrid search, reranking, citation checks and abstention;
+- evaluation as engineering: fixed test sets, a regression gate in CI, and an LLM judge validated against human labels;
+- cost and latency per request, and routing between a local and a cloud model, chosen from measurements;
+- tracing (Langfuse) and a cloud deployment (GCP).
+
+## Planned architecture
+
+- **Corpus:** official Italian and English texts from EUR-Lex and Normattiva, split along legal structure (article, paragraph, point). Each chunk keeps its identifiers and cross-references.
+- **Retrieval:** Postgres with pgvector plus full-text search, fused and reranked by a local cross-encoder.
+- **Agent:** LangGraph graph with Postgres checkpoints, step and token budgets, and a human-approval interrupt. Tools are exposed over MCP.
+- **API and UI:** FastAPI with streaming, and a small TypeScript/React web app.
+- **Models:** a local model via llama.cpp or Ollama, and cloud models through LiteLLM. A cheap tier and a strong tier are routed by a threshold chosen from a measured quality/cost curve.
+
+## Run modes
+
+- **Local:** `docker compose up` starts everything, including the local model and self-hosted Langfuse. It works offline.
+- **Online demo:** GCP Cloud Run, serverless Postgres, Langfuse Cloud and API models. It has a per-visitor rate limit and a daily spend cap.
+
+## Evaluation plan
+
+- **Q&A:** 200+ questions in Italian and English, including multi-hop and unanswerable ones. Metrics: recall@k, MRR, faithfulness, citation correctness and abstention.
+- **Assessment:** 60–100 system descriptions with the expected category, role and obligations. Borderline cases are marked as contested.
+- **Ablations:** dense vs hybrid vs hybrid + rerank vs contextual retrieval vs long context; local vs cloud vs routed.
+
+## Milestones
+
+- [ ] 1. Ingestion, hybrid retrieval, cited Q&A, golden set, eval harness, CI gate
+- [ ] 2. Guided assessment with human confirmation, and the assessment test set
+- [ ] 3. Local/cloud routing with cost and latency per request; MCP tool server
+- [ ] 4. Online demo on GCP, BigQuery cost export, red-team pass
+- [ ] 5. Results write-up and a 2-minute demo video
+
+## Design
+
+The full design is in [docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md](docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md).
