@@ -27,8 +27,9 @@ def _num(value: float | None) -> str:
 def _row(name: str, run: EvalRun) -> str:
     m, meta = run.metrics, run.meta
     total = run.latency_ms.get("total", {})
+    final = meta.get("golden_frozen", True)  # runs without the flag predate it
     cells = [
-        name,
+        name if final else f"{name} (not final)",
         meta.get("index_model", meta.get("embedder", "?")),
         meta.get("reranker", "?"),
         meta.get("mode", "?"),
@@ -55,6 +56,11 @@ def render_report(runs: dict[str, EvalRun], notes: str) -> str:
         label = "tuning" if split == "dev" else "reported"
         parts.append(f"\n## {split} ({label})\n\n{COLUMNS}")
         parts += [_row(name, run) for name, run in selected.items()]
+    if any(r.meta.get("golden_frozen") is False for r in runs.values()):
+        parts.append(
+            "\n(not final): the golden set was not frozen (or changed) when the run was made; "
+            "never quote these numbers.\n"
+        )
     if notes.strip():
         parts.append("\n## Notes\n\n" + notes.strip() + "\n")
     return "".join(parts)

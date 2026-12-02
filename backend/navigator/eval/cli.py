@@ -57,11 +57,17 @@ def retrieval(
         "manifest_sha256": _sha256(settings.corpus_dir / "manifest.json"),
         "index_model": f"{embedder}+ctx" if contextual else embedder,
     }
+    from navigator.corpus.build import load_chunks
+    from navigator.eval.metrics import partial_chunk_ids
+
+    partial = partial_chunk_ids(load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl"))
     with connect(settings.database_url) as conn:
         retriever = Retriever(
             conn, get_embedder(embedder), get_reranker(reranker), index_model=meta["index_model"]
         )
-        run = run_retrieval_eval(items, retriever, mode, candidates=candidates, meta=meta)
+        run = run_retrieval_eval(
+            items, retriever, mode, candidates=candidates, meta=meta, partial=partial
+        )
     if out is None:
         ctx = "+ctx" if contextual else ""
         name = f"{split}{'-fast' if fast else ''}-{embedder}{ctx}-{mode}-c{candidates}.json"

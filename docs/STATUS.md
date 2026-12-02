@@ -26,7 +26,8 @@ Last update: 2026-12-02 · branch `m1a-ai-act-retrieval` (local, not pushed)
 
 - Corpus: AI Act consolidated text `02024R1689-20260727` (as amended by Regulation (EU)
   2026/1744, the Digital Omnibus on AI) plus recitals of both acts, English and Italian.
-  1375 provisions per language, same ids in both; 14 annexes (Annex XIV added by 2026/1744).
+  1375 article and annex provisions per language (1602 with recitals), same ids in both;
+  14 annexes (Annex XIV added by 2026/1744).
 - Cross-references: 1299/1375 provisions have identical EN and IT reference sets; the rest
   differ only in granularity.
 - Chunks: 2583 (en 1276, it 1307), median 138 tokens, max 397 including the heading.
@@ -56,6 +57,9 @@ These are engineering facts, not quality numbers. Quality numbers come only from
 3. `uv run navigator golden generate`, then `uv run navigator golden review` until at least
    120 items are approved.
 4. `uv run navigator golden validate`, then `uv run navigator golden freeze`; commit.
+5. The CI baseline (`eval/baselines/retrieval_fast.json`) is taken from the `retrieval-fast`
+   artifact of a CI run, not from this machine: embeddings and reranker scores differ slightly
+   between Windows and Linux CPU builds.
 
 ## Long local run to schedule (Task 12, no golden set needed)
 
