@@ -34,7 +34,7 @@ store. Status as of the last update of this file:
 |---|---|---|---|---|
 | `intfloat/multilingual-e5-base` | Hugging Face (MIT) | 1.1 GB | embeddings (candidate) | downloaded |
 | `BAAI/bge-m3` | Hugging Face (MIT) | ~2.3 GB | embeddings (candidate) | not yet |
-| `BAAI/bge-reranker-v2-m3` | Hugging Face (Apache-2.0) | ~2.3 GB | cross-encoder reranker | not yet |
+| `BAAI/bge-reranker-v2-m3` | Hugging Face (Apache-2.0) | 2.2 GB | cross-encoder reranker | downloaded |
 | `gemma4:26b` | Ollama | 18 GB | golden-set writer | already on the machine |
 | `qwen3:30b` | Ollama | ~19 GB | golden-set blind judge | not yet (`ollama pull qwen3:30b`) |
 
