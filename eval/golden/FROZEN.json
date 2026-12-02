@@ -1,0 +1,28 @@
+{
+  "file": "eval/golden/qa.jsonl",
+  "sha256": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
+  "frozen_on": "2026-12-02",
+  "items": 221,
+  "by_status": {
+    "approved": 221
+  },
+  "by_lang_type": {
+    "en/multi_hop": 5,
+    "en/factual": 71,
+    "en/recital": 14,
+    "it/factual": 62,
+    "it/multi_hop": 10,
+    "it/recital": 14,
+    "en/unanswerable": 21,
+    "it/unanswerable": 24
+  },
+  "by_split": {
+    "test": 158,
+    "dev": 63
+  },
+  "fast": 40,
+  "by_origin": {
+    "generated": 221
+  },
+  "human_reviewed": false
+}
