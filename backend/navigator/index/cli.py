@@ -1,0 +1,51 @@
+import time
+from pathlib import Path
+
+import typer
+
+from navigator.config import get_settings
+
+app = typer.Typer(no_args_is_help=True, help="Load chunks into Postgres and embed them.")
+
+EMBEDDER = typer.Option("e5-base", help="Embedder key: e5-base, bge-m3 (or hash-64 for tests).")
+
+
+@app.command()
+def build(embedder: str = EMBEDDER, batch_size: int = typer.Option(64)):
+    """Upsert corpus/processed/chunks.jsonl and embed chunks whose text changed."""
+    from navigator.corpus.build import load_chunks
+    from navigator.index.build import build_index
+    from navigator.index.db import apply_schema, connect
+    from navigator.index.embed import get_embedder
+
+    settings = get_settings()
+    chunks = load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl")
+    started = time.perf_counter()
+    model = get_embedder(embedder)
+    loaded = time.perf_counter()
+    with connect(settings.database_url) as conn:
+        apply_schema(conn)
+        stats = build_index(conn, chunks, model, batch_size=batch_size)
+    done = time.perf_counter()
+    typer.echo(
+        f"{stats['chunks']} chunks, {stats['embedded']} embedded, {stats['removed']} removed; "
+        f"model load {loaded - started:.1f}s, indexing {done - loaded:.1f}s"
+    )
+
+
+@app.command("export")
+def export_cmd(embedder: str = EMBEDDER, path: Path = typer.Option(...)):
+    """Write the embeddings of one model to an .npz file."""
+    from navigator.index.db import connect, export_embeddings
+
+    with connect(get_settings().database_url) as conn:
+        typer.echo(f"{export_embeddings(conn, embedder, path)} embeddings -> {path}")
+
+
+@app.command("import")
+def import_cmd(embedder: str = EMBEDDER, path: Path = typer.Option(...)):
+    """Load embeddings from an .npz file (chunks must already be in the database)."""
+    from navigator.index.db import connect, import_embeddings
+
+    with connect(get_settings().database_url) as conn:
+        typer.echo(f"{import_embeddings(conn, embedder, path)} embeddings <- {path}")

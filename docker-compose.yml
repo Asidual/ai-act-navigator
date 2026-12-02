@@ -1,3 +1,6 @@
+# Optional. Local development does not need Docker: the default DATABASE_URL=embedded
+# runs Postgres + pgvector from the pgembed wheel. Use this file where Docker is available
+# and set DATABASE_URL=postgresql://navigator:navigator@localhost:5432/navigator.
 services:
   db:
     image: pgvector/pgvector:pg17

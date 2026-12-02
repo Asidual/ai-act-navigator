@@ -17,6 +17,7 @@ dependencies = [
     "torch>=2.5",
     "typer>=0.15",
     "litellm>=1.55",
+    "pgembed>=0.2",
 ]
 
 [project.scripts]
@@ -55,3 +56,6 @@ target-version = "py313"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument", "fastapi.Depends", "fastapi.Query"]
