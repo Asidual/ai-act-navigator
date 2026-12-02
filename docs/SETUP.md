@@ -43,7 +43,7 @@ store. Status as of the last update of this file:
 | `BAAI/bge-reranker-v2-m3` | Hugging Face (Apache-2.0) | 2.2 GB | cross-encoder reranker | downloaded |
 | `gemma4:26b` | Ollama | 18 GB | golden-set writer, contextual retrieval | already on the machine (`ollama pull gemma4:26b`) |
 | `qwen3:30b-a3b-instruct-2507-q4_K_M` | Ollama | ~18 GB | golden-set blind judge (no thinking) | downloaded (`ollama pull qwen3:30b-a3b-instruct-2507-q4_K_M`) |
-| `qwen3:30b` | Ollama | ~19 GB | not used: this tag always reasons (500-800 tokens per call, ignores `think=false`) | downloaded by mistake; can be removed (`ollama rm qwen3:30b`) |
+| `qwen3:30b` | Ollama | ~19 GB | not used: this tag always reasons (500-800 tokens per call, ignores `think=false`) | removed |
 
 The final embedder/reranker choice comes from the benchmark in `eval/results/README.md`.
 
