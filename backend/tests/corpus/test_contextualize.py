@@ -1,9 +1,14 @@
+import json
+
 from navigator.corpus.chunk import build_chunks
 from navigator.corpus.contextualize import (
     MAX_WORDS,
+    append_context,
     article_key,
     article_texts_from,
+    article_window,
     contextualize,
+    load_contexts,
 )
 from tests.corpus.test_chunk import article_with_paragraph
 
@@ -46,7 +51,7 @@ def test_resume_skips_done_ids():
     saved: list[tuple[str, str]] = []
     complete = fake()
     result = contextualize(
-        chunks, articles, complete, "m", done=done, on_result=lambda i, c: saved.append((i, c))
+        chunks, articles, complete, "m", done=done, on_result=lambda ch, c: saved.append((ch.id, c))
     )
     assert len(complete.calls) == len(chunks) - 1
     assert result[chunks[0].id] == "already there"
@@ -82,3 +87,39 @@ def test_prompt_has_article_chunk_and_language():
 def test_empty_answer_is_not_saved():
     chunks, articles = chunks_and_articles()
     assert contextualize(chunks[:1], articles, fake("   "), "m") == {}
+
+
+def test_long_article_window_keeps_head_and_chunk():
+    article = "TITLE Definitions\n" + "".join(f"({n}) definition {n} text; " for n in range(1, 800))
+    chunk_text = "(700) definition 700 text;"
+    window = article_window(article, chunk_text, cap=2000, head=300)
+    assert window.startswith("TITLE Definitions")
+    assert chunk_text in window
+    assert "\n[...]\n" in window
+    assert len(window) <= 2000 + len("\n[...]\n")
+
+
+def test_short_article_or_early_chunk_is_unchanged():
+    assert article_window("short article", "short", cap=2000, head=300) == "short article"
+    article = "A" * 100 + " target passage " + "B" * 5000
+    assert article_window(article, "target passage", cap=2000, head=300) == article[:2000]
+
+
+def test_contexts_file_records_text_hash_and_drops_stale(tmp_path):
+    chunks, _ = chunks_and_articles()
+    path = tmp_path / "ctx.jsonl"
+    append_context(path, chunks[0], "first")
+    append_context(path, chunks[1], "second")
+    append_context(path, chunks[1], "second, regenerated")  # a later line wins
+    both = {chunks[0].id: "first", chunks[1].id: "second, regenerated"}
+    assert load_contexts(path, chunks) == both
+    changed = [chunks[0].model_copy(update={"text": "new text"}), chunks[1]]
+    assert load_contexts(path, changed) == {chunks[1].id: "second, regenerated"}
+
+
+def test_rows_without_hash_are_stale(tmp_path):
+    chunks, _ = chunks_and_articles()
+    path = tmp_path / "ctx.jsonl"
+    row = json.dumps({"id": chunks[0].id, "context": "old format"})
+    path.write_text(row + "\n", encoding="utf-8")
+    assert load_contexts(path, chunks) == {}
