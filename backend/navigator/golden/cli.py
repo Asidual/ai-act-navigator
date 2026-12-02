@@ -15,28 +15,74 @@ def _golden_path():
 
 @app.command()
 def generate(
-    n: int = typer.Option(160, help="Number of drafts to attempt (half en, half it)."),
+    n: int = typer.Option(230, help="Answerable items to attempt (half en, half it)."),
+    unanswerable: int = typer.Option(50, help="Unanswerable items to attempt (needs the index)."),
+    approve: bool = typer.Option(
+        True, "--approve/--draft", help="Approve judge-passed items, or keep them as drafts."
+    ),
     writer: str = typer.Option("ollama_chat/gemma4:26b", help="LiteLLM model id of the writer."),
-    judge: str = typer.Option("ollama_chat/qwen3:30b", help="LiteLLM model id of the judge."),
+    judge: str = typer.Option(
+        "ollama_chat/qwen3:30b-a3b-instruct-2507-q4_K_M", help="LiteLLM model id of the judge."
+    ),
     seed: int = typer.Option(7),
     think: bool = typer.Option(False, help="Let thinking models reason first (slower)."),
 ):
-    """Generate draft items with a local writer model and a blind judge; append them."""
-    from functools import partial
+    """Generate golden items with a local writer model and a blind judge; append them.
+
+    Provisions already used by existing items are skipped, so the command can be re-run
+    (with another --seed) to top the set up."""
+    import time
 
     from navigator.corpus.build import load_provisions
     from navigator.golden.generate import generate as run
-    from navigator.golden.generate import litellm_complete
+    from navigator.golden.generate import (
+        generate_unanswerable,
+        litellm_complete,
+        used_provisions,
+    )
     from navigator.golden.schema import load_golden, save_golden
 
+    settings = get_settings()
     path = _golden_path()
-    existing = load_golden(path)
-    start = max((int(i.id.split("-")[1]) for i in existing), default=0) + 1
-    provisions = load_provisions(get_settings().corpus_dir)
-    complete = partial(litellm_complete, think=think)
-    new = run(provisions, n, complete, writer, judge, seed, start_id=start)
-    save_golden(path, existing + new)
-    typer.echo(f"{len(new)} drafts kept out of {n} attempts -> {path}")
+    items = load_golden(path)
+    provisions = load_provisions(settings.corpus_dir)
+    started, calls = time.perf_counter(), [0]
+
+    def complete(model: str, prompt: str) -> str:
+        calls[0] += 1
+        if calls[0] % 20 == 0:
+            typer.echo(f"  {calls[0]} model calls, {time.perf_counter() - started:.0f} s")
+        return litellm_complete(model, prompt, think=think)
+
+    def next_id() -> int:
+        return max((int(i.id.split("-")[1]) for i in items), default=0) + 1
+
+    common = dict(approve=approve, exclude=used_provisions(items))
+    new = run(provisions, n, complete, writer, judge, seed, start_id=next_id(), **common)
+    items += new
+    save_golden(path, items)
+    typer.echo(f"answerable: {len(new)} kept out of {n} attempts")
+    if unanswerable > 0:
+        from navigator.index.db import connect
+        from navigator.index.embed import get_embedder
+        from navigator.retrieval.search import Retriever
+
+        with connect(settings.database_url) as conn:
+            retriever = Retriever(conn, get_embedder(settings.embedder))
+
+            def search(question: str, lang: str) -> list[str]:
+                hits = retriever.search(question, lang, mode="hybrid", k=8).hits
+                return [h.text for h in hits]
+
+            common["exclude"] = used_provisions(items)
+            new = generate_unanswerable(
+                provisions, unanswerable, complete, search, writer, judge, seed,
+                start_id=next_id(), **common,
+            )  # fmt: skip
+        items += new
+        save_golden(path, items)
+        typer.echo(f"unanswerable: {len(new)} kept out of {unanswerable} attempts")
+    typer.echo(f"{len(items)} items in {path} ({time.perf_counter() - started:.0f} s)")
 
 
 @app.command()
@@ -84,11 +130,19 @@ def validate():
 
 @app.command()
 def freeze():
-    """Record the golden set's sha256 and counts in eval/golden/FROZEN.json."""
-    from navigator.golden.schema import golden_sha256, load_golden
+    """Mark the CI fast subset, then record the set's sha256 and counts in FROZEN.json."""
+    from navigator.golden.schema import (
+        AUTO_NOTE,
+        golden_sha256,
+        load_golden,
+        mark_fast,
+        save_golden,
+    )
 
     path = _golden_path()
-    items = load_golden(path)
+    items = mark_fast(load_golden(path))
+    save_golden(path, items)
+    approved = [i for i in items if i.status == "approved"]
     summary = {
         "file": "eval/golden/qa.jsonl",
         "sha256": golden_sha256(path),
@@ -100,6 +154,8 @@ def freeze():
         ),
         "by_split": dict(Counter(i.split for i in items if i.status == "approved")),
         "fast": sum(i.fast for i in items),
+        "by_origin": dict(Counter(i.origin for i in approved)),
+        "human_reviewed": not any(AUTO_NOTE in i.notes for i in approved),
     }
     out = path.with_name("FROZEN.json")
     out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")

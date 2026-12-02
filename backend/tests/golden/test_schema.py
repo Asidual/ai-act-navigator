@@ -3,6 +3,7 @@ from navigator.golden.schema import (
     GoldenItem,
     golden_sha256,
     load_golden,
+    mark_fast,
     save_golden,
     split_for,
     validate_golden,
@@ -16,7 +17,7 @@ def item(i: int = 1, **kw) -> GoldenItem:
     fields = dict(
         id=gid, lang="en", question="Which AI practices are prohibited?", type="factual",
         expected_provisions=["aia/art_5/par_1"], origin="hand", status="approved",
-        split=split_for(gid),
+        split=split_for(gid), reference_answer="Article 5 lists them.",
     )  # fmt: skip
     fields.update(kw)
     return GoldenItem(**fields)
@@ -76,3 +77,41 @@ def test_apply_review_keys():
     edited = apply_review(draft, "e", question="Which practices does Article 5 prohibit?")
     assert edited.status == "approved" and edited.question.startswith("Which practices")
     assert apply_review(draft, "s") == draft
+
+
+def mixed(n: int) -> list[GoldenItem]:
+    kinds = ["factual", "multi_hop", "unanswerable", "recital"]
+    statuses = ["approved", "approved", "approved", "draft", "rejected"]
+    out = []
+    for i in range(1, n + 1):
+        qtype = kinds[i % len(kinds)]
+        provisions = [] if qtype == "unanswerable" else ["aia/art_5/par_1"]
+        out.append(item(i, type=qtype, expected_provisions=provisions, status=statuses[i % 5]))
+    return out
+
+
+def eligible(i: GoldenItem) -> bool:
+    return i.status == "approved" and i.type != "unanswerable" and i.split == "test"
+
+
+def test_mark_fast_picks_n_test_answerable_approved():
+    items = mixed(240)
+    assert sum(eligible(i) for i in items) > 40
+    marked = mark_fast(items)
+    assert sum(i.fast for i in marked) == 40
+    assert all(eligible(i) for i in marked if i.fast)
+    assert [i.fast for i in mark_fast(items)] == [i.fast for i in marked]
+
+
+def test_mark_fast_with_few_eligible():
+    items = [i for i in mixed(240) if not eligible(i)] + [i for i in mixed(240) if eligible(i)][:5]
+    items = [i.model_copy(update={"fast": True}) if not eligible(i) else i for i in items]
+    marked = mark_fast(items)
+    assert sum(i.fast for i in marked) == 5
+    assert all(eligible(i) for i in marked if i.fast)
+
+
+def test_approved_without_reference_answer():
+    errors = validate_golden([item(1, reference_answer=None)], KNOWN)
+    assert errors == ["qa-0001: approved item has no reference answer"]
+    assert validate_golden([item(1, reference_answer=None, status="draft")], KNOWN) == []
