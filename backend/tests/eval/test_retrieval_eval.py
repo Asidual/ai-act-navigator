@@ -1,0 +1,81 @@
+from navigator.eval.retrieval import run_retrieval_eval, select_items
+from navigator.golden.schema import GoldenItem
+from navigator.retrieval.search import Hit, SearchResult
+
+
+def item(n: int, lang="en", type_="factual", status="approved", expected=None, fast=False):
+    return GoldenItem(
+        id=f"qa-{n:04d}", lang=lang, question=f"question {n}", type=type_,
+        expected_provisions=[] if type_ == "unanswerable" else (expected or ["aia/art_6/par_2"]),
+        origin="hand", status=status, split="test", fast=fast,
+    )  # fmt: skip
+
+
+class FakeRetriever:
+    """Returns fixed provision ids per question; records the calls."""
+
+    def __init__(self, answers: dict[str, list[str]]):
+        self.answers = answers
+        self.calls = []
+
+    def search(self, query, lang, mode="hybrid_rerank", k=8, candidates=50):
+        self.calls.append((query, lang, mode, k, candidates))
+        pids = self.answers.get(query, [])[:k]
+        hits = [
+            Hit(chunk_id=f"{p}#{lang}", provision_id=p, heading="", text="", score=1.0, rank=i)
+            for i, p in enumerate(pids, start=1)
+        ]
+        return SearchResult(hits=hits, timings_ms={"embed": 10.0, "dense": 5.0})
+
+
+def test_only_approved_answerable_items_are_scored():
+    items = [
+        item(1),
+        item(2, status="contested"),
+        item(3, status="draft"),
+        item(4, status="rejected"),
+        item(5, type_="unanswerable"),
+    ]
+    retriever = FakeRetriever({"question 1": ["aia/art_6/par_2"]})
+    result = run_retrieval_eval(items, retriever, "hybrid", ks=(1, 3))
+    assert [r.id for r in result.items] == ["qa-0001"]
+    assert result.contested == ["qa-0002"]
+    assert result.metrics["n"] == 1
+    assert retriever.calls == [("question 1", "en", "hybrid", 3, 50)]
+
+
+def test_aggregates_by_lang_and_type():
+    items = [
+        item(1, lang="en"),
+        item(2, lang="it", type_="multi_hop", expected=["aia/art_6/par_2", "aia/anx_III"]),
+    ]
+    retriever = FakeRetriever(
+        {"question 1": ["x", "aia/art_6/par_2"], "question 2": ["aia/anx_III/pt_4", "y"]}
+    )
+    result = run_retrieval_eval(items, retriever, "hybrid", ks=(1, 3))
+    assert result.metrics["recall@1"] == 0.25  # (0 + 0.5) / 2
+    assert result.metrics["recall@3"] == 0.75  # (1 + 0.5) / 2
+    assert result.metrics["mrr"] == 0.75  # (1/2 + 1) / 2
+    assert result.by_lang["it"]["recall@3"] == 0.5
+    assert result.by_type["factual"]["mrr"] == 0.5
+    assert result.items[0].first_rank == 2
+    assert result.latency_ms["embed"] == {"p50": 10.0, "p95": 10.0}
+    assert result.latency_ms["total"]["p50"] == 15.0
+
+
+def test_meta_is_recorded():
+    result = run_retrieval_eval(
+        [item(1)], FakeRetriever({}), "dense", ks=(1,), meta={"golden_sha256": "abc"}
+    )
+    assert result.meta["golden_sha256"] == "abc"
+    assert result.meta["mode"] == "dense"
+    assert result.meta["candidates"] == 50
+    assert "date" in result.meta and "git_sha" in result.meta
+
+
+def test_select_items_by_split_and_fast():
+    items = [item(1, fast=True), item(2)]
+    items[1] = items[1].model_copy(update={"split": "dev"})
+    assert [i.id for i in select_items(items, "test", fast=False)] == ["qa-0001"]
+    assert [i.id for i in select_items(items, "test", fast=True)] == ["qa-0001"]
+    assert select_items(items, "dev", fast=True) == []

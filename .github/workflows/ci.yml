@@ -1,0 +1,104 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: backend
+
+env:
+  # Retrieval setup checked by the gate; keep in sync with eval/baselines/retrieval_fast.json.
+  EMBEDDER: e5-base
+  RERANKER: bge-reranker-v2-m3
+  MODE: hybrid_rerank
+  CANDIDATES: "50"
+
+jobs:
+  lint-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked
+      - run: uv run ruff check . && uv run ruff format --check .
+      - run: uv run pytest -q -m "not db"  # default suite plus the committed-corpus tests
+
+  retrieval-gate:
+    # Runs once the golden set is frozen and a baseline is committed.
+    if: hashFiles('eval/baselines/retrieval_fast.json') != ''
+    needs: lint-test
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: navigator
+          POSTGRES_PASSWORD: navigator
+          POSTGRES_DB: navigator
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U navigator" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://navigator:navigator@localhost:5432/navigator
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: backend/uv.lock
+      - run: uv sync --locked
+      - name: Cache Hugging Face models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ env.EMBEDDER }}-${{ env.RERANKER }}
+      - run: uv run navigator corpus build
+      - run: uv run pytest -q -m db
+      - name: Restore embeddings
+        id: embeddings
+        uses: actions/cache/restore@v4
+        with:
+          path: /tmp/embeddings.npz
+          key: emb-${{ env.EMBEDDER }}-${{ hashFiles('corpus/processed/chunks.jsonl') }}
+      - name: Index (embeds only what the cache does not have)
+        run: >-
+          uv run navigator index build --embedder "$EMBEDDER"
+          --import-from /tmp/embeddings.npz
+      - name: Export embeddings
+        if: steps.embeddings.outputs.cache-hit != 'true'
+        run: uv run navigator index export --embedder "$EMBEDDER" --path /tmp/embeddings.npz
+      - name: Save embeddings
+        if: steps.embeddings.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: /tmp/embeddings.npz
+          key: ${{ steps.embeddings.outputs.cache-primary-key }}
+      - name: Retrieval eval (test split, fast subset)
+        run: >-
+          uv run navigator eval retrieval --split test --fast
+          --embedder "$EMBEDDER" --reranker "$RERANKER" --mode "$MODE"
+          --candidates "$CANDIDATES" --out /tmp/retrieval-fast.json
+      - name: Gate against the baseline
+        run: >-
+          uv run navigator eval gate --run /tmp/retrieval-fast.json
+          --baseline ../eval/baselines/retrieval_fast.json --tolerance 0.02
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: retrieval-fast
+          path: /tmp/retrieval-fast.json
+          if-no-files-found: ignore
