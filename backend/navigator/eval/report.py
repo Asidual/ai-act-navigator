@@ -29,7 +29,7 @@ def _row(name: str, run: EvalRun) -> str:
     total = run.latency_ms.get("total", {})
     cells = [
         name,
-        meta.get("embedder", "?"),
+        meta.get("index_model", meta.get("embedder", "?")),
         meta.get("reranker", "?"),
         meta.get("mode", "?"),
         str(meta.get("candidates", "?")),

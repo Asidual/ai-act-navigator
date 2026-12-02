@@ -20,7 +20,7 @@ Last update: 2026-12-02 · branch `m1a-ai-act-retrieval` (local, not pushed)
 | 9 | Golden-set schema, writer + blind-judge generator, review CLI | done |
 | 10 | Golden set written and reviewed by the author, then frozen | **waiting for the author** |
 | 11 | Retrieval metrics, eval harness, report, regression gate, CI workflow | code done; benchmark and baseline wait for Task 10 |
-| 12 | Contextual chunk headers + ablation | code next; numbers wait for Task 10 |
+| 12 | Contextual retrieval: context generator, `+ctx` index, eval flag | code done; contexts run and ablation wait (see below) |
 
 ## Facts measured so far
 
@@ -33,6 +33,11 @@ Last update: 2026-12-02 · branch `m1a-ai-act-retrieval` (local, not pushed)
 - Index: e5-base embeddings on CPU in 129 s (+35 s model load).
 - Rerank: 50 candidates with bge-reranker-v2-m3 on CPU take ~12.5 s — too slow for an
   interactive answer; the Task 11 benchmark varies the number of candidates.
+
+- Context generation (Task 12) with `gemma4:26b` via Ollama, thinking off: 14.8 s per chunk
+  on a 10-chunk sample (Annex I, long prompts) → roughly 10 hours for all 2583 chunks.
+- gemma4 with thinking on: ~4x slower and sometimes an empty answer; all local calls now
+  turn thinking off by default (`--think` re-enables it for `golden generate`).
 
 These are engineering facts, not quality numbers. Quality numbers come only from
 `eval/results/` once the golden set is frozen.
@@ -51,6 +56,15 @@ These are engineering facts, not quality numbers. Quality numbers come only from
 3. `uv run navigator golden generate`, then `uv run navigator golden review` until at least
    120 items are approved.
 4. `uv run navigator golden validate`, then `uv run navigator golden freeze`; commit.
+
+## Long local run to schedule (Task 12, no golden set needed)
+
+`uv run navigator corpus contextualize` (from `backend/`, Ollama running) writes
+`corpus/contexts/ollama_chat_gemma4-26b.jsonl`; about 10 hours, resumable (re-run the same
+command after an interruption). Then commit the file, build the `+ctx` index with
+`navigator index build --embedder e5-base --contexts ../corpus/contexts/ollama_chat_gemma4-26b.jsonl`
+and, once the golden set is frozen, compare `eval retrieval` with and without `--contextual`.
+Contexts become the default only if `dev` recall@5 improves by at least 0.02.
 
 ## Open items needing the author's explicit OK
 

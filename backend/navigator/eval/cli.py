@@ -24,6 +24,9 @@ def retrieval(
     split: str = typer.Option("dev", help="dev (tuning) or test (reported numbers)."),
     fast: bool = typer.Option(False, "--fast", help="Only the CI subset (fast = true)."),
     candidates: int = typer.Option(50, help="Candidates per retriever before fusion/rerank."),
+    contextual: bool = typer.Option(
+        False, "--contextual", help="Search the '<embedder>+ctx' index (contextual chunks)."
+    ),
     out: Path = typer.Option(None, help="Run file (default eval/results/<split>-...json)."),
 ):
     """Run the approved golden items of one split through the retriever and save the run."""
@@ -52,12 +55,16 @@ def retrieval(
         "golden_sha256": golden_sha,
         "golden_frozen": frozen,
         "manifest_sha256": _sha256(settings.corpus_dir / "manifest.json"),
+        "index_model": f"{embedder}+ctx" if contextual else embedder,
     }
     with connect(settings.database_url) as conn:
-        retriever = Retriever(conn, get_embedder(embedder), get_reranker(reranker))
+        retriever = Retriever(
+            conn, get_embedder(embedder), get_reranker(reranker), index_model=meta["index_model"]
+        )
         run = run_retrieval_eval(items, retriever, mode, candidates=candidates, meta=meta)
     if out is None:
-        name = f"{split}{'-fast' if fast else ''}-{embedder}-{mode}-c{candidates}.json"
+        ctx = "+ctx" if contextual else ""
+        name = f"{split}{'-fast' if fast else ''}-{embedder}{ctx}-{mode}-c{candidates}.json"
         out = settings.eval_dir / "results" / name
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")

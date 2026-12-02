@@ -70,3 +70,22 @@ def test_build_index_embeds_only_missing_and_drops_stale(db_conn):
     assert first == {"chunks": 2, "embedded": 2, "removed": 0}
     second = build_index(db_conn, [make_chunk("aia/art_1", "one")], e)
     assert second == {"chunks": 1, "embedded": 0, "removed": 1}
+
+
+def test_contextual_embeddings_leave_base_index_fresh(db_conn):
+    from navigator.corpus.chunk import with_contexts
+    from navigator.index.build import build_contextual_index
+
+    e = HashEmbedder()
+    chunks = [make_chunk("aia/art_1", "one"), make_chunk("aia/art_2", "two")]
+    build_index(db_conn, chunks, e)
+    ctx = with_contexts(chunks, {"aia/art_1#en": "About scope."})
+    assert build_contextual_index(db_conn, ctx, e) == {"chunks": 2, "embedded": 2}
+    assert missing_embeddings(db_conn, e.name) == []  # base index untouched
+    stored = db_conn.execute("SELECT embed_text FROM chunks ORDER BY id").fetchall()
+    assert [r[0] for r in stored] == [c.embed_text for c in chunks]
+    models = db_conn.execute("SELECT DISTINCT model FROM embeddings ORDER BY 1").fetchall()
+    assert [r[0] for r in models] == ["hash-64", "hash-64+ctx"]
+    assert build_contextual_index(db_conn, ctx, e)["embedded"] == 0
+    changed = with_contexts(chunks, {"aia/art_1#en": "About the scope, revised."})
+    assert build_contextual_index(db_conn, changed, e)["embedded"] == 1
