@@ -1,0 +1,85 @@
+# CLAUDE.md — AI Act Navigator
+
+Guidance for Claude Code (and any contributor) working in this repository. Keep it current:
+update it in the same commit as any change to rules, commands, layout or setup.
+
+## What this is
+
+A portfolio project: an assistant over EU AI and data regulation (AI Act as amended by the
+Digital Omnibus on AI, later GDPR, NIS2, Italian Law 132/2025). Cited Q&A with abstention, and
+a guided AI Act assessment with human confirmation. Quality, cost and latency are measured.
+
+- Design (approved): `docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md`
+- Current plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`
+- Status and next steps: `docs/STATUS.md`
+- Setup on a new machine, every download listed: `docs/SETUP.md`
+
+## Rules
+
+- **Zero cost (phase 1):** no paid APIs, no paid hosting, no account with a payment method.
+  Models run locally; hosted models only on free tiers after checking limits and terms.
+- **No Docker on the author's machine.** Postgres + pgvector runs embedded via `pgembed`
+  (`DATABASE_URL=embedded`, data in `.pgdata/`). `docker-compose.yml` exists for others/CI but
+  is never started here.
+- **Sources:** official texts only, fetched from the Publications Office Cellar API (never
+  scrape eur-lex.europa.eu). Raw files are committed byte-exact; `corpus/manifest.json` holds
+  their sha256.
+- **No employer or client material** (code, data, prompts, names) anywhere in the repo.
+- **Honest numbers:** every number in a README comes from a committed file in `eval/results/`.
+  The golden set is frozen before tuning; tune on `dev`, report on `test`.
+- **Language:** repository content in English; conversation with the author in Italian.
+- **Git:** commit only with the author's OK; never push, force-push or rewrite history
+  without explicit OK. `documents/Rapporto-Annuale-2024.pdf` (third-party) awaits removal
+  from files and history, only with explicit OK.
+- **Keep docs current:** when you download a model, add a tool or a dataset, update
+  `docs/SETUP.md`; when a milestone step lands, update `docs/STATUS.md`.
+
+## Commit messages (Conventional Commits)
+
+`<type>(<scope>): <summary>` in English, imperative, ≤ 72 chars, body optional.
+
+| Type | Use for |
+|---|---|
+| `feat` | new behaviour or capability |
+| `fix` | bug fix |
+| `refactor` | code change with no behaviour change |
+| `test` | tests only |
+| `docs` | documentation only (README, CLAUDE.md, docs/) |
+| `data` | corpus, golden set, eval results, baselines |
+| `chore` | tooling, dependencies, config, repo housekeeping |
+| `ci` | GitHub Actions |
+| `perf` | performance |
+
+Scopes in use: `corpus`, `index`, `retrieval`, `golden`, `eval`, `api`, `cli`.
+
+## Layout
+
+```
+backend/navigator/   Python package (uv project in backend/)
+  corpus/            fetch (Cellar), parsers, cross-references, chunker, build
+  index/             Postgres schema, embedders, indexing (pgembed or any Postgres URL)
+  retrieval/         dense + lexical search, RRF fusion, cross-encoder rerank
+  golden/            golden-set schema, writer + blind-judge generator, review
+  api/               FastAPI app
+backend/tests/       pytest; markers: db (needs Postgres), corpus (needs raw files)
+corpus/              raw official texts + manifest (committed); processed/ is generated
+eval/                golden set, results, baselines
+docs/                design, plans, setup, status
+```
+
+## Commands (run from `backend/`)
+
+```
+uv sync                                   # install
+uv run pytest                             # fast tests (no db, no corpus)
+uv run pytest -m "db or corpus or not (db or corpus)"   # everything
+uv run ruff check . && uv run ruff format --check .
+uv run navigator corpus fetch             # re-download (fails if upstream changed; --update)
+uv run navigator corpus build             # -> corpus/processed/chunks.jsonl
+uv run navigator index build --embedder e5-base
+uv run navigator search "question" --lang en --mode hybrid_rerank
+uv run uvicorn navigator.api.main:app     # API on :8000
+```
+
+Windows notes: write files with LF (`.gitattributes` enforces it); avoid `\n` escapes inside
+shell heredocs that pipe into Python — use files instead.
