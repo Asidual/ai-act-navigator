@@ -1,0 +1,56 @@
+[
+  {
+    "key": "aia-consolidated",
+    "celex": "02024R1689-20260727",
+    "lang": "en",
+    "url": "http://publications.europa.eu/resource/celex/02024R1689-20260727",
+    "resolved_url": "http://publications.europa.eu/resource/cellar/b1730fb2-8f1c-11f1-9262-01aa75ed71a1.0001.03/DOC_1",
+    "sha256": "5e7719f77e8a606b257dc25958ee3222c4383300a5a34270a5b850a2ce8b8715",
+    "fetched_at": "2026-12-02"
+  },
+  {
+    "key": "aia-consolidated",
+    "celex": "02024R1689-20260727",
+    "lang": "it",
+    "url": "http://publications.europa.eu/resource/celex/02024R1689-20260727",
+    "resolved_url": "http://publications.europa.eu/resource/cellar/b1730fb2-8f1c-11f1-9262-01aa75ed71a1.0015.02/DOC_1",
+    "sha256": "e551fd4e6b2e29d6ae5f66f22ff945ee06a44bd6f3b7031573fe2eee83f67d4e",
+    "fetched_at": "2026-12-02"
+  },
+  {
+    "key": "aia-oj",
+    "celex": "32024R1689",
+    "lang": "en",
+    "url": "http://publications.europa.eu/resource/celex/32024R1689",
+    "resolved_url": "http://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0006.03/DOC_1",
+    "sha256": "8f0b656302f9864cc87e040c371f209a9d65ae1a6cecc25ca5eb737e872d721a",
+    "fetched_at": "2026-12-02"
+  },
+  {
+    "key": "aia-oj",
+    "celex": "32024R1689",
+    "lang": "it",
+    "url": "http://publications.europa.eu/resource/celex/32024R1689",
+    "resolved_url": "http://publications.europa.eu/resource/cellar/dc8116a1-3fe6-11ef-865a-01aa75ed71a1.0013.03/DOC_1",
+    "sha256": "ba2ca075faa2ccfc19c57185692771db11319ecc3b4e5bb067a90f63aa8b2c86",
+    "fetched_at": "2026-12-02"
+  },
+  {
+    "key": "aiomni-oj",
+    "celex": "32026R1744",
+    "lang": "en",
+    "url": "http://publications.europa.eu/resource/celex/32026R1744",
+    "resolved_url": "http://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1.0006.03/DOC_1",
+    "sha256": "9d754652b867722807e4219c85912ce354233e58a1b4eb8c7752b4d1922993db",
+    "fetched_at": "2026-12-02"
+  },
+  {
+    "key": "aiomni-oj",
+    "celex": "32026R1744",
+    "lang": "it",
+    "url": "http://publications.europa.eu/resource/celex/32026R1744",
+    "resolved_url": "http://publications.europa.eu/resource/cellar/b459c07f-86fb-11f1-bf5e-01aa75ed71a1.0013.03/DOC_1",
+    "sha256": "4e9c979cee97597956d8a9bab72c84b1e6c94804461ab43d3e6e47c58fce0fbe",
+    "fetched_at": "2026-12-02"
+  }
+]

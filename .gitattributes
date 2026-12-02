@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# Official texts are stored byte-for-byte: their sha256 is recorded in corpus/manifest.json.
+corpus/raw/** -text
+*.pdf binary
