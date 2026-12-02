@@ -60,11 +60,13 @@ backend/navigator/   Python package (uv project in backend/)
   index/             Postgres schema, embedders, indexing (pgembed or any Postgres URL)
   retrieval/         dense + lexical search, RRF fusion, cross-encoder rerank
   golden/            golden-set schema, writer + blind-judge generator, review
+  eval/              retrieval metrics, eval runs, report, regression gate
   api/               FastAPI app
 backend/tests/       pytest; markers: db (needs Postgres), corpus (needs raw files)
 corpus/              raw official texts + manifest (committed); processed/ is generated
 eval/                golden set, results, baselines
 docs/                design, plans, setup, status
+.github/workflows/   CI: lint-test; retrieval-gate (only once a baseline is committed)
 ```
 
 ## Commands (run from `backend/`)
@@ -78,6 +80,10 @@ uv run navigator corpus fetch             # re-download (fails if upstream chang
 uv run navigator corpus build             # -> corpus/processed/chunks.jsonl
 uv run navigator index build --embedder e5-base
 uv run navigator search "question" --lang en --mode hybrid_rerank
+uv run navigator golden generate | review | validate | freeze
+uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
+uv run navigator eval report              # regenerates eval/results/README.md
+uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
 uv run uvicorn navigator.api.main:app     # API on :8000
 ```
 

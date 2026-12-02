@@ -2,7 +2,7 @@
 
 An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian AI law). It gives cited answers and a guided AI Act assessment, with measured quality, cost and latency. It runs fully local, at zero cost.
 
-> **Status: design phase (December 2026).** Nothing described below is built yet. This README is the plan; result tables will be filled in as each milestone lands. The FastAPI skeleton in `backend/` predates the redesign and will be replaced.
+> **Status: milestone 1a in progress (December 2026).** AI Act ingestion, hybrid retrieval with reranking, golden-set tooling and the eval harness are built; the golden set is being written, so there are no quality numbers yet. Details in [docs/STATUS.md](docs/STATUS.md).
 >
 > Informational tool, not legal advice.
 
@@ -40,6 +40,8 @@ It is built to show, with code and numbers anyone can check:
 - **Q&A:** 200+ questions in Italian and English, including multi-hop and unanswerable ones. Metrics: recall@k, MRR, faithfulness, citation correctness and abstention.
 - **Assessment:** 60–100 system descriptions with the expected category, role and obligations. Borderline cases are marked as contested.
 - **Ablations:** dense vs hybrid vs hybrid + rerank vs contextual retrieval vs long context; local vs cloud vs routed.
+- **Results:** [eval/results/README.md](eval/results/README.md), generated from the committed run files. A CI gate fails a pull request when recall@5 or MRR on the fast test subset drops by more than 0.02.
+- **Models:** embedder (`multilingual-e5-base` or `bge-m3`) and reranker (`bge-reranker-v2-m3`) are chosen by the benchmark on the `dev` split, on the reference machine (AMD Ryzen AI Max PRO 390, 48 GB RAM, CPU inference). Choice pending the frozen golden set.
 
 ## Milestones
 

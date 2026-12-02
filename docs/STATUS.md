@@ -19,7 +19,7 @@ Last update: 2026-12-02 · branch `m1a-ai-act-retrieval` (local, not pushed)
 | 8 | Dense + lexical search, RRF fusion, cross-encoder rerank, `/v1/search` | done |
 | 9 | Golden-set schema, writer + blind-judge generator, review CLI | done |
 | 10 | Golden set written and reviewed by the author, then frozen | **waiting for the author** |
-| 11 | Retrieval metrics, eval harness, regression gate, CI workflow | code next; numbers wait for Task 10 |
+| 11 | Retrieval metrics, eval harness, report, regression gate, CI workflow | code done; benchmark and baseline wait for Task 10 |
 | 12 | Contextual chunk headers + ablation | code next; numbers wait for Task 10 |
 
 ## Facts measured so far

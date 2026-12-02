@@ -1,0 +1,36 @@
+from navigator.eval.report import render_report, write_report
+from navigator.eval.retrieval import EvalRun
+
+
+def run(split="dev", mode="hybrid", recall5=0.8123):
+    return EvalRun(
+        meta={"split": split, "fast": False, "embedder": "e5-base", "reranker": "none",
+              "mode": mode, "candidates": 50, "golden_sha256": "abcdef1234", "git_sha": "1234567"},
+        metrics={"n": 30, "recall@1": 0.5, "recall@3": 0.7, "recall@5": recall5, "recall@8": 0.9,
+                 "mrr": 0.61},
+        latency_ms={"total": {"p50": 120.5, "p95": 300.0}},
+    )  # fmt: skip
+
+
+def test_report_has_one_row_per_run_grouped_by_split():
+    text = render_report({"dev-e5-hybrid": run(), "test-e5-hybrid": run(split="test")}, notes="")
+    assert "## dev" in text and "## test" in text
+    assert text.index("## dev") < text.index("dev-e5-hybrid") < text.index("## test")
+    assert "| 0.812 |" in text and "| 120 |" in text
+
+
+def test_report_without_runs_says_so():
+    assert "No runs yet" in render_report({}, notes="")
+
+
+def test_write_report_creates_missing_folder(tmp_path):
+    out = write_report(tmp_path / "results")
+    assert "No runs yet" in out.read_text(encoding="utf-8")
+
+
+def test_write_report_keeps_notes_and_reads_json(tmp_path):
+    (tmp_path / "dev-e5-dense.json").write_text(run(mode="dense").model_dump_json())
+    (tmp_path / "notes.md").write_text("Chose e5-base because it is faster.\n")
+    write_report(tmp_path)
+    text = (tmp_path / "README.md").read_text(encoding="utf-8")
+    assert "dev-e5-dense" in text and "Chose e5-base" in text

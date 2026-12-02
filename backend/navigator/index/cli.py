@@ -11,11 +11,23 @@ EMBEDDER = typer.Option("e5-base", help="Embedder key: e5-base, bge-m3 (or hash-
 
 
 @app.command()
-def build(embedder: str = EMBEDDER, batch_size: int = typer.Option(64)):
+def build(
+    embedder: str = EMBEDDER,
+    batch_size: int = typer.Option(64),
+    import_from: Path = typer.Option(
+        None, help="Embeddings .npz to load first (e.g. a CI cache); only the rest is embedded."
+    ),
+):
     """Upsert corpus/processed/chunks.jsonl and embed chunks whose text changed."""
     from navigator.corpus.build import load_chunks
     from navigator.index.build import build_index
-    from navigator.index.db import apply_schema, connect
+    from navigator.index.db import (
+        apply_schema,
+        connect,
+        delete_chunks_except,
+        import_embeddings,
+        upsert_chunks,
+    )
     from navigator.index.embed import get_embedder
 
     settings = get_settings()
@@ -25,7 +37,14 @@ def build(embedder: str = EMBEDDER, batch_size: int = typer.Option(64)):
     loaded = time.perf_counter()
     with connect(settings.database_url) as conn:
         apply_schema(conn)
-        stats = build_index(conn, chunks, model, batch_size=batch_size)
+        if import_from is not None and import_from.exists():
+            upsert_chunks(conn, chunks)
+            removed = delete_chunks_except(conn, [c.id for c in chunks])
+            typer.echo(f"{import_embeddings(conn, model.name, import_from)} embeddings imported")
+            stats = build_index(conn, chunks, model, batch_size=batch_size, upsert=False)
+            stats["removed"] = removed
+        else:
+            stats = build_index(conn, chunks, model, batch_size=batch_size)
     done = time.perf_counter()
     typer.echo(
         f"{stats['chunks']} chunks, {stats['embedded']} embedded, {stats['removed']} removed; "
