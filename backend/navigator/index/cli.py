@@ -17,10 +17,15 @@ def build(
     import_from: Path = typer.Option(
         None, help="Embeddings .npz to load first (e.g. a CI cache); only the rest is embedded."
     ),
+    contexts: Path = typer.Option(
+        None, help="Contexts .jsonl: also build the contextual index '<embedder>+ctx'."
+    ),
 ):
     """Upsert corpus/processed/chunks.jsonl and embed chunks whose text changed."""
     from navigator.corpus.build import load_chunks
-    from navigator.index.build import build_index
+    from navigator.corpus.chunk import with_contexts
+    from navigator.corpus.contextualize import load_contexts
+    from navigator.index.build import build_contextual_index, build_index
     from navigator.index.db import (
         apply_schema,
         connect,
@@ -45,6 +50,15 @@ def build(
             stats["removed"] = removed
         else:
             stats = build_index(conn, chunks, model, batch_size=batch_size)
+        if contexts is not None:
+            found = load_contexts(contexts)
+            ctx = build_contextual_index(
+                conn, with_contexts(chunks, found), model, batch_size=batch_size
+            )
+            typer.echo(
+                f"contextual index {model.name}+ctx: {len(found)} contexts for "
+                f"{len(chunks)} chunks, {ctx['embedded']} embedded"
+            )
     done = time.perf_counter()
     typer.echo(
         f"{stats['chunks']} chunks, {stats['embedded']} embedded, {stats['removed']} removed; "

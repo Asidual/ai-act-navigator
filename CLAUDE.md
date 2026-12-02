@@ -79,13 +79,19 @@ uv run ruff check . && uv run ruff format --check .
 uv run navigator corpus fetch             # re-download (fails if upstream changed; --update)
 uv run navigator corpus build             # -> corpus/processed/chunks.jsonl
 uv run navigator index build --embedder e5-base
+uv run navigator corpus contextualize      # long local run (~10 h); resumable
+uv run navigator index build --embedder e5-base --contexts ../corpus/contexts/<model>.jsonl
 uv run navigator search "question" --lang en --mode hybrid_rerank
 uv run navigator golden generate | review | validate | freeze
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
+uv run navigator eval retrieval --split dev --contextual           # the '+ctx' index
 uv run navigator eval report              # regenerates eval/results/README.md
 uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
 uv run uvicorn navigator.api.main:app     # API on :8000
 ```
+
+Local models: call them with thinking off (`litellm_complete(..., think=False)`, the default);
+gemma4 otherwise reasons ~1500 tokens per call, is ~4x slower and can return empty answers.
 
 Windows notes: write files with LF (`.gitattributes` enforces it); avoid `\n` escapes inside
 shell heredocs that pipe into Python — use files instead.

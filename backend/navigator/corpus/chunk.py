@@ -109,8 +109,22 @@ def _split_long(text: str, max_tokens: int) -> list[str]:
     return [p for p in parts if p.strip()]
 
 
-def build_chunks(provisions: list[Provision], max_tokens: int = 350) -> list[Chunk]:
-    """Chunks for all provisions (any languages), sorted by chunk id."""
+def with_contexts(chunks: list[Chunk], contexts: dict[str, str]) -> list[Chunk]:
+    """Prepend a chunk's context line (contextual retrieval) to its embedded text only;
+    `text` and `heading` stay as they are. Chunks without a context are returned unchanged."""
+    return [
+        c.model_copy(update={"embed_text": f"{contexts[c.id]}\n{c.embed_text}"})
+        if contexts.get(c.id)
+        else c
+        for c in chunks
+    ]
+
+
+def build_chunks(
+    provisions: list[Provision], max_tokens: int = 350, contexts: dict[str, str] | None = None
+) -> list[Chunk]:
+    """Chunks for all provisions (any languages), sorted by chunk id; `contexts` (chunk id ->
+    context line) are prepended to the embedded text."""
     by_key = {(p.lang, p.id): p for p in provisions}
     children: dict[tuple[str, str], list[Provision]] = {}
     for p in sorted(provisions, key=lambda x: (x.lang, x.id)):
@@ -170,4 +184,4 @@ def build_chunks(provisions: list[Provision], max_tokens: int = 350) -> list[Chu
     for p in sorted(provisions, key=lambda x: (x.lang, order[(x.lang, x.id)])):
         if p.parent_id is None or (p.lang, p.parent_id) not in by_key:
             emit(p)
-    return sorted(out, key=lambda c: c.id)
+    return with_contexts(sorted(out, key=lambda c: c.id), contexts or {})

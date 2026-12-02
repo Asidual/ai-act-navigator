@@ -34,3 +34,9 @@ def test_write_report_keeps_notes_and_reads_json(tmp_path):
     write_report(tmp_path)
     text = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "dev-e5-dense" in text and "Chose e5-base" in text
+
+
+def test_report_shows_contextual_index():
+    ctx = run()
+    ctx.meta["index_model"] = "e5-base+ctx"
+    assert "| e5-base+ctx |" in render_report({"dev-ctx": ctx}, notes="")
