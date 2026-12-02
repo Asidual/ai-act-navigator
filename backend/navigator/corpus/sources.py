@@ -69,7 +69,7 @@ def load_manifest(corpus_dir: Path) -> list[ManifestEntry]:
 def _write_manifest(corpus_dir: Path, entries: list[ManifestEntry]) -> None:
     data = [e.model_dump() for e in entries]
     (corpus_dir / "manifest.json").write_text(
-        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+        json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
     )
 
 
