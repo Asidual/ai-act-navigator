@@ -42,11 +42,11 @@ flowchart TB
     S2 --> F
     F --> R["A second model re-orders the best candidates<br/>(cross-encoder rerank)"]
     R --> P["Passages with a relevance %<br/>(search explorer and API)"]
-    P --> ANS["A local LLM answers only from these passages,<br/>citing article and paragraph for every claim,<br/>or says the texts do not answer (gemma4, LangGraph)"]
+    P --> G["The LLM checks which passages actually answer the question;<br/>if none does, it says so and stops"]
+    G --> ANS["A local LLM answers only from the useful passages,<br/>citing article and paragraph for every claim,<br/>or says the texts do not answer (gemma4, LangGraph)"]
     ANS --> CK["Every citation is checked against the passages:<br/>one rewrite, then abstention"]
     CK --> OUT["The answer streams into the web UI;<br/>each citation opens the provision's text"]
-    P -.-> G["An LLM checks each source against the question"]:::next
-    G -.-> ANS
+    ANS -.-> X["Follow cross-references to the provisions a passage points to"]:::next
   end
   D --> S1
   D --> S2
