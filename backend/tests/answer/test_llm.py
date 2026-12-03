@@ -23,3 +23,13 @@ def test_stream_yields_content_deltas_with_thinking_off(monkeypatch):
     assert seen["think"] is False
     assert seen["temperature"] <= 0.3
     assert seen["messages"] == [{"role": "user", "content": "prompt"}]
+
+
+def test_litellm_is_loaded_offline(monkeypatch):
+    import os
+
+    from navigator.answer.llm import load_litellm
+
+    monkeypatch.delenv("LITELLM_LOCAL_MODEL_COST_MAP", raising=False)
+    assert load_litellm() is litellm
+    assert os.environ["LITELLM_LOCAL_MODEL_COST_MAP"] == "True"

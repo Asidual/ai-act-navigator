@@ -20,22 +20,45 @@ Rules:
 - If the passages do not answer the question, reply with exactly {marker} and nothing else.
 """
 
+PARTIAL = (
+    "The passages answer this question only in part. Not covered: {missing}. Answer what "
+    "the passages do say, and state plainly that the provisions do not say the rest."
+)
+
+
+def passage_blocks(hits: list[Hit], numbers: list[int] | None = None) -> list[str]:
+    """`[n] heading` + text for each passage, keeping each passage's original number.
+
+    The indexed passage carries the parent's lead-in ("Deployers shall ... consisting of:"),
+    without which a point such as "(f) the measures ..." cannot be understood.
+    """
+    chosen = numbers if numbers is not None else list(range(1, len(hits) + 1))
+    blocks = []
+    for n in chosen:
+        hit = hits[n - 1]
+        note = "" if is_binding(hit.provision_id) else " (recital, not binding)"
+        body = hit.passage.split("\n", 1)[1] if "\n" in hit.passage else hit.text
+        blocks.append(f"[{n}] {hit.heading}{note}\n{body}")
+    return blocks
+
 
 def build_prompt(
-    question: str, lang: Lang, hits: list[Hit], problems: list[str] | None = None
+    question: str,
+    lang: Lang,
+    hits: list[Hit],
+    problems: list[str] | None = None,
+    numbers: list[int] | None = None,
+    missing: str | None = None,
 ) -> str:
-    passages = []
-    for n, hit in enumerate(hits, start=1):
-        note = "" if is_binding(hit.provision_id) else " (recital, not binding)"
-        # The indexed passage carries the parent's lead-in ("Deployers shall ... consisting
-        # of:"), without which a point such as "(f) the measures ..." cannot be understood.
-        body = hit.passage.split("\n", 1)[1] if "\n" in hit.passage else hit.text
-        passages.append(f"[{n}] {hit.heading}{note}\n{body}")
+    """`numbers`: the passages to show (all by default); `missing`: what the grader found
+    the passages do not cover, for a partial answer."""
     parts = [
         INSTRUCTIONS.format(language=LANGUAGE[lang], marker=NO_ANSWER),
-        "Passages:\n\n" + "\n\n".join(passages),
+        "Passages:\n\n" + "\n\n".join(passage_blocks(hits, numbers)),
         f"Question: {question}",
     ]
+    if missing:
+        parts.append(PARTIAL.format(missing=missing))
     if problems:
         parts.append(
             "Your previous answer was rejected: "

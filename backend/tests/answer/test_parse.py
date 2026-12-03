@@ -35,3 +35,8 @@ def test_check_no_citation():
 
 def test_check_abstained_is_fine():
     assert check_citations(ParsedAnswer(abstained=True, text="", cited=[]), 8) == []
+
+
+def test_check_only_the_shown_passages():
+    parsed = ParsedAnswer(abstained=False, text="x [3] [5]", cited=[3, 5])
+    assert check_citations(parsed, {2, 5}) == ["unknown passage [3]"]

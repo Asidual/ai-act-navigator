@@ -235,8 +235,9 @@ def litellm_complete(model: str, prompt: str, think: bool | None = False) -> str
 
     Thinking is off by default: with it, gemma4 spends ~1500 tokens reasoning, is ~4x slower
     and sometimes returns an empty answer. `think=None` leaves the model's default."""
-    import litellm
+    from navigator.answer.llm import load_litellm
 
+    litellm = load_litellm()
     extra = {} if think is None else {"think": think}
     response = litellm.completion(
         model=model,

@@ -38,3 +38,11 @@ def test_prompt_uses_the_indexed_passage_with_the_lead_in():
 def test_prompt_prefers_binding_provisions():
     prompt = build_prompt("Who?", "en", [hit(1, "aia/art_1/par_1")])
     assert "binding provisions" in prompt.lower()
+
+
+def test_prompt_shows_chosen_passages_with_original_numbers_and_the_missing_part():
+    hits = [hit(n, f"aia/art_{n}/par_1") for n in range(1, 9)]
+    prompt = build_prompt("Who?", "en", hits, numbers=[2, 5], missing="the deadline")
+    assert "[2] AI Act › heading 2" in prompt and "[5] AI Act › heading 5" in prompt
+    assert "[1] AI Act" not in prompt
+    assert "the deadline" in prompt

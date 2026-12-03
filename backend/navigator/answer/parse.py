@@ -27,10 +27,12 @@ def parse_answer(raw: str) -> ParsedAnswer:
     return ParsedAnswer(abstained=False, text=text, cited=cited)
 
 
-def check_citations(parsed: ParsedAnswer, n_passages: int) -> list[str]:
-    """Problems with the citations; empty when the answer can be shown."""
+def check_citations(parsed: ParsedAnswer, allowed: int | set[int]) -> list[str]:
+    """Problems with the citations; empty when the answer can be shown. `allowed` is the
+    number of passages (1..n) or the set of passage numbers shown to the model."""
+    shown = set(range(1, allowed + 1)) if isinstance(allowed, int) else allowed
     if parsed.abstained:
         return []
     if not parsed.cited:
         return ["no citation"]
-    return [f"unknown passage [{n}]" for n in parsed.cited if not 1 <= n <= n_passages]
+    return [f"unknown passage [{n}]" for n in parsed.cited if n not in shown]
