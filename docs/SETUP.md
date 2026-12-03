@@ -46,7 +46,7 @@ store. Status as of the last update of this file:
 | `intfloat/multilingual-e5-base` | Hugging Face (MIT) | 1.1 GB | embeddings (candidate) | downloaded |
 | `BAAI/bge-m3` | Hugging Face (MIT) | ~2.3 GB | embeddings (candidate) | not yet |
 | `BAAI/bge-reranker-v2-m3` | Hugging Face (Apache-2.0) | 2.2 GB | cross-encoder reranker | downloaded |
-| `gemma4:26b` | Ollama | 18 GB | golden-set writer, contextual retrieval | already on the machine (`ollama pull gemma4:26b`) |
+| `gemma4:26b` | Ollama | 18 GB | cited answers, golden-set writer, contextual retrieval | already on the machine (`ollama pull gemma4:26b`) |
 | `qwen3:30b-a3b-instruct-2507-q4_K_M` | Ollama | ~18 GB | golden-set blind judge (no thinking) | downloaded (`ollama pull qwen3:30b-a3b-instruct-2507-q4_K_M`) |
 | `qwen3:30b` | Ollama | ~19 GB | not used: this tag always reasons (500-800 tokens per call, ignores `think=false`) | removed |
 
@@ -81,10 +81,26 @@ uv run navigator index build --embedder e5-base --contexts ../corpus/contexts/ol
 uv run navigator eval retrieval --split dev --contextual
 ```
 
-## 6. Search explorer (web UI)
+## 6. Cited answers
 
-A page that runs one question against two retrieval configurations side by side, with each
-source's relevance. Two terminals:
+Needs Ollama running with `gemma4:26b` pulled (section 3). The first answer loads the model
+(tens of seconds); then about 10 s of retrieval (the rerank, on CPU) plus 5-15 s of writing.
+
+```
+uv run navigator ask "Who must carry out a fundamental rights impact assessment?" --lang en
+uv run navigator eval answers --split dev          # ~20 min; -> eval/results/answers/
+uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50.json
+```
+
+The relevance gate (`ANSWER_THRESHOLD`, default in `backend/navigator/config.py`) is the
+best reranker score below which the assistant abstains without calling the model; it is
+tuned on `dev` with `eval tune-gate`. `ANSWER_MODEL` picks another local model.
+
+## 7. Web UI: Ask and Search explorer
+
+Two tabs: **Ask** (a cited answer that streams in, citations that open the provision text,
+abstention when the texts do not answer) and **Search explorer** (one question against two
+retrieval configurations side by side, with each source's relevance). Two terminals:
 
 ```
 cd backend && uv run uvicorn navigator.api.main:app     # API on :8000
@@ -92,9 +108,10 @@ cd frontend && npm install && npm run dev               # UI on http://localhost
 ```
 
 The Vite dev server forwards `/v1/*` to the API. Columns with contexts on need the `+ctx`
-index (section 5). `npm test` runs the unit tests, `npm run build` type-checks and builds.
+index (section 5). The Ask tab needs Ollama (section 6); without it the tab says how to start
+it. `npm test` runs the unit tests, `npm run build` type-checks and builds.
 
-## 7. Optional: Docker
+## 8. Optional: Docker
 
 `docker-compose.yml` starts Postgres + pgvector for machines that use Docker; then set
 `DATABASE_URL=postgresql://navigator:navigator@localhost:5432/navigator` in `.env`.

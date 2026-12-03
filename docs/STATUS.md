@@ -3,7 +3,32 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-03 · branch `m1a-ai-act-retrieval` (local, not pushed)
+Last update: 2026-12-03 (milestone 1b) · branch `m1a-ai-act-retrieval` (local, not pushed)
+
+## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
+
+Design: `docs/superpowers/specs/2026-12-03-m1b-cited-answers-design.md`.
+
+| Task | What | State |
+|---|---|---|
+| 1 | Citation labels (EN/IT), answer prompt, answer parsing and citation check | done |
+| 2 | LangGraph answer graph (retrieve, relevance gate, generate, check, one rewrite), `navigator ask` | done |
+| 3 | `POST /v1/ask`, Server-Sent Events; stops the model when the client goes away | done |
+| 4 | "Ask" tab in the web UI: streaming answer, citation chips that open the provision | done |
+| 5 | Answer eval on `dev`, gate tuning (`eval tune-gate`), report table, docs | done on `dev`; `test` run pending |
+
+Measured on `dev` (63 questions, synthetic golden set; details in `eval/results/notes.md`):
+all 50 answerable questions answered, 10 of 13 unanswerable refused (the other 3 are
+partial answers), every citation valid on the first draft, citation recall 0.77 and
+precision 0.48, p50 19.6 s per question (rerank ~12 s on CPU, writing ~7.5 s). The
+relevance gate defaults to off: on `dev` it only turned answerable questions into
+abstentions.
+
+Next, one at a time: an LLM check of each source against the question (aimed at the
+"missing detail" questions above); following cross-references for multi-hop questions;
+citing the paragraph rather than the point when a claim rests on a paragraph's lead-in;
+question rewriting; LLM-judged faithfulness (reported as an unvalidated judge); the `test`
+run. Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
 
@@ -145,8 +170,10 @@ to be committed with the ablation runs.
 
 ## Open items needing the author's explicit OK
 
-- Commit of the work since `aeeaf45`: lexical ranking fix, contexts file, `+ctx` runs, docs,
-  search explorer (API + frontend).
+- Commit of milestone 1b (answer graph, `/v1/ask`, Ask tab, answer eval, docs), then a
+  repeat of the `dev` answer run so it records a clean commit. The retrieval runs at
+  `c764f82` are marked `-dirty` because the runs rewrote the tracked result files while
+  they ran; the dirty check now ignores `eval/results/`.
 
 - Remove `documents/Rapporto-Annuale-2024.pdf` (third-party) from files and git history
   (history rewrite + force push).
@@ -154,7 +181,7 @@ to be committed with the ablation runs.
 
 ## Next milestones
 
-From spec section 12: 1b Q&A with citations, citation check and abstention · 1c GDPR, NIS2,
+From spec section 12: 1b (in progress, above) · 1c GDPR, NIS2,
 Italian Law 132/2025 · 2 guided assessment (LangGraph, human confirmation) · 3 cheap/strong
 routing with cost and latency, MCP tool server · 4 red-team pass, static showcase on GitHub
 Pages · 5 README write-up, 2-minute video. Online demo: phase 2, not scheduled.

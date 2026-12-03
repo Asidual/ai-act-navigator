@@ -2,7 +2,7 @@
 
 An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian AI law). It gives cited answers and a guided AI Act assessment, with measured quality, cost and latency. It runs fully local, at zero cost.
 
-> **Status: milestone 1a in progress (December 2026).** AI Act ingestion, hybrid retrieval with reranking, a web UI to explore the search, a synthetic golden set and the eval harness are built; the first retrieval results on the tuning split are in [eval/results/](eval/results/README.md). Cited answers come next. Details in [docs/STATUS.md](docs/STATUS.md).
+> **Status: milestone 1b in progress (December 2026).** AI Act ingestion, hybrid retrieval with reranking, cited answers with a citation check and abstention, a web UI to ask questions and explore the search, a synthetic golden set and the eval harness are built; the first results on the tuning split are in [eval/results/](eval/results/README.md). Details in [docs/STATUS.md](docs/STATUS.md).
 >
 > Informational tool, not legal advice.
 
@@ -25,7 +25,7 @@ It is built to show, with code and numbers anyone can check:
 
 Solid boxes work today; dashed boxes are the next milestones.
 
-### From the law to the passages that answer a question
+### From the law to a cited answer
 
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 360}}}%%
@@ -41,18 +41,23 @@ flowchart TB
     S1 --> F["Merge the two result lists<br/>(reciprocal rank fusion)"]
     S2 --> F
     F --> R["A second model re-orders the best candidates<br/>(cross-encoder rerank)"]
-    R --> P["Passages with a relevance %<br/>(web UI and API)"]
+    R --> P["Passages with a relevance %<br/>(search explorer and API)"]
+    P --> ANS["A local LLM answers only from these passages,<br/>citing article and paragraph for every claim,<br/>or says the texts do not answer (gemma4, LangGraph)"]
+    ANS --> CK["Every citation is checked against the passages:<br/>one rewrite, then abstention"]
+    CK --> OUT["The answer streams into the web UI;<br/>each citation opens the provision's text"]
     P -.-> G["An LLM checks each source against the question"]:::next
-    G -.-> ANS["Answer citing article and paragraph,<br/>or a clear 'the texts do not say'"]:::next
+    G -.-> ANS
   end
   D --> S1
   D --> S2
   classDef next stroke-dasharray: 5 5
 ```
 
+![The Ask tab: an answer whose citations open the provision text, next to the retrieved provisions with their relevance](docs/images/ask.png)
+
 ![The search explorer: one question, two retrieval setups side by side, each passage with its relevance](docs/images/search-explorer.png)
 
-Every step runs on a laptop with open models, offline and at zero cost. Searching by meaning and by words together finds passages that either one alone misses, and the reranker puts the ones that actually answer the question first. The search explorer above runs one question against two setups side by side, so each choice can be seen, not only claimed.
+Every step runs on a laptop with open models, offline and at zero cost. Searching by meaning and by words together finds passages that either one alone misses, and the reranker puts the ones that actually answer the question first. The answer may only use those passages: a citation that does not point to one of them is rejected, and when the passages do not answer, the assistant says so instead of guessing. The search explorer runs one question against two setups side by side, so each retrieval choice can be seen, not only claimed.
 
 ### How quality is measured
 
@@ -61,7 +66,7 @@ Every step runs on a laptop with open models, offline and at zero cost. Searchin
 flowchart TB
   W["A local model writes questions and reference answers<br/>from the official texts (gemma4)"] --> J["A model from another family judges each one blind<br/>and drops the weak ones (qwen3)"]
   J --> GS[("Frozen test set:<br/>a tuning split and a reporting split")]
-  GS --> E["Every retrieval setup is run on it<br/>(recall@k, MRR, latency)"]
+  GS --> E["Every retrieval setup and the answer path are run on it<br/>(recall@k, MRR, abstention, citations, latency)"]
   E --> RR["Results report, generated from the committed run files"]
   RR -.-> CI["CI gate: a pull request fails if quality drops<br/>(active once the baseline is committed)"]:::next
   classDef next stroke-dasharray: 5 5
@@ -71,8 +76,8 @@ Changes are judged by numbers, not by impressions: the test set is fixed before 
 
 ### Built with
 
-- **Today:** Python, FastAPI, Postgres + pgvector (embedded, no Docker), local embedding and reranking models (sentence-transformers), local LLMs through Ollama and LiteLLM, React + TypeScript, GitHub Actions. Models and their measured speed: [docs/MODELS.md](docs/MODELS.md).
-- **Next:** cited answers with abstention; a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
+- **Today:** Python, FastAPI (streaming answers), LangGraph, Postgres + pgvector (embedded, no Docker), local embedding and reranking models (sentence-transformers), local LLMs through Ollama and LiteLLM, React + TypeScript, GitHub Actions. Models and their measured speed: [docs/MODELS.md](docs/MODELS.md).
+- **Next:** an LLM check of each source; following cross-references; a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
 
 ## Run modes
 
