@@ -96,3 +96,17 @@ def test_best_threshold_skips_rows_without_a_balanced_score():
     assert best_threshold(rows) == 0.05
     with pytest.raises(ValueError):
         best_threshold([{"threshold": 0.0, "balanced": None}])
+
+
+def test_partial_answers_are_counted_apart():
+    u_partial = item("u3", type="unanswerable", expected=(), top=0.9).model_copy(
+        update={"coverage": "partial"}
+    )
+    a_partial = item("a5").model_copy(update={"coverage": "partial"})
+    items = [*ITEMS, u_partial, a_partial]
+    m = answer_metrics(items, threshold=0.0)
+    # unanswerable: u1 abstains, u2 answers, u3 answers as partial -> 2 of 3 flagged
+    assert m["abstain_or_partial_on_unanswerable"] == pytest.approx(2 / 3, abs=1e-4)
+    assert m["abstain_on_unanswerable"] == pytest.approx(1 / 3, abs=1e-4)
+    # answered answerable: a1 a2 a3 a5 -> one partial
+    assert m["partial_on_answerable"] == pytest.approx(1 / 4)

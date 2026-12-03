@@ -107,3 +107,12 @@ def test_report_shows_runs_made_with_uncommitted_code():
     retrieval.meta["git_sha"] = "9c7a68725104a9e09cc5d199b0be482a6ef4716c-dirty"
     text = render_report({"dev-x": retrieval}, notes="", answers={"dev-a": dirty})
     assert text.count("| 9c7a687-dirty |") == 2
+
+
+def test_report_marks_graded_runs_and_partial_answers():
+    graded = answer_run()
+    graded.meta["grade"] = True
+    graded.metrics["abstain_or_partial_on_unanswerable"] = 0.923
+    text = render_report({}, notes="", answers={"dev-g": graded})
+    assert "gemma4:26b + grader" in text
+    assert "| 0.923 |" in text
