@@ -1,0 +1,2038 @@
+{
+  "meta": {
+    "split": "dev",
+    "fast": false,
+    "embedder": "e5-base",
+    "reranker": "none",
+    "golden_sha256": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
+    "golden_frozen": true,
+    "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
+    "index_model": "e5-base+ctx",
+    "mode": "lexical",
+    "candidates": 50,
+    "ks": [
+      1,
+      3,
+      5,
+      8
+    ],
+    "date": "2026-12-03T09:38:27+00:00",
+    "git_sha": "aeeaf451b2db628507fb0242291392d3a00f2614-dirty"
+  },
+  "metrics": {
+    "n": 50.0,
+    "recall@1": 0.23,
+    "recall@3": 0.41,
+    "recall@5": 0.49,
+    "recall@8": 0.57,
+    "mrr": 0.3595
+  },
+  "by_lang": {
+    "en": {
+      "n": 27.0,
+      "recall@1": 0.1481,
+      "recall@3": 0.3704,
+      "recall@5": 0.4444,
+      "recall@8": 0.5556,
+      "mrr": 0.2927
+    },
+    "it": {
+      "n": 23.0,
+      "recall@1": 0.3261,
+      "recall@3": 0.4565,
+      "recall@5": 0.5435,
+      "recall@8": 0.587,
+      "mrr": 0.438
+    }
+  },
+  "by_type": {
+    "factual": {
+      "n": 43.0,
+      "recall@1": 0.2558,
+      "recall@3": 0.4419,
+      "recall@5": 0.5116,
+      "recall@8": 0.6047,
+      "mrr": 0.3774
+    },
+    "multi_hop": {
+      "n": 1.0,
+      "recall@1": 0.5,
+      "recall@3": 0.5,
+      "recall@5": 0.5,
+      "recall@8": 0.5,
+      "mrr": 1.0
+    },
+    "recital": {
+      "n": 6.0,
+      "recall@1": 0.0,
+      "recall@3": 0.1667,
+      "recall@5": 0.3333,
+      "recall@8": 0.3333,
+      "mrr": 0.125
+    }
+  },
+  "latency_ms": {
+    "lexical": {
+      "p50": 18.88,
+      "p95": 32.27
+    },
+    "total": {
+      "p50": 18.88,
+      "p95": 32.27
+    }
+  },
+  "contested": [],
+  "items": [
+    {
+      "id": "qa-0004",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_2/par_13"
+      ],
+      "hits": [
+        "aia/rct_166",
+        "aia/art_47/par_3",
+        "aia/art_16/pt_l",
+        "aia/rct_46",
+        "aia/art_48/par_5",
+        "aia/rct_49",
+        "aia/art_7/par_3",
+        "aiomni/rct_39"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 24.07
+      }
+    },
+    {
+      "id": "qa-0005",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_67/par_4"
+      ],
+      "hits": [
+        "aia/art_67/par_4",
+        "aia/art_67/par_3",
+        "aia/art_67/par_5",
+        "aia/art_67/par_6",
+        "aia/art_67/par_7",
+        "aia/art_67/par_8",
+        "aia/art_67/par_10",
+        "aia/art_67/par_1"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 2.59
+      }
+    },
+    {
+      "id": "qa-0013",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_75c/par_7"
+      ],
+      "hits": [
+        "aia/art_75c/par_7",
+        "aia/art_75c/par_6",
+        "aia/art_75c/par_9",
+        "aia/art_75c/par_1",
+        "aia/art_75c/par_2",
+        "aia/art_75c/par_5",
+        "aia/art_75c/par_4",
+        "aia/art_101/par_1"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 0.97
+      }
+    },
+    {
+      "id": "qa-0017",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_49/par_3"
+      ],
+      "hits": [
+        "aia/art_26/par_8",
+        "aia/art_49/par_3",
+        "aia/rct_131",
+        "aia/anx_III/pt_7/pt_a",
+        "aia/art_46/par_2",
+        "aia/rct_177",
+        "aia/art_11/par_1",
+        "aia/anx_III/pt_5"
+      ],
+      "partial": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 9.33
+      }
+    },
+    {
+      "id": "qa-0021",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_79/par_5"
+      ],
+      "hits": [
+        "aia/rct_155",
+        "aia/art_17/par_1/pt_j",
+        "aia/art_5/par_4",
+        "aia/rct_83",
+        "aia/art_82/par_2",
+        "aia/rct_36",
+        "aia/art_79/par_5",
+        "aia/art_57/par_10"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 7,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.14285714285714285,
+      "timings_ms": {
+        "lexical": 8.29
+      }
+    },
+    {
+      "id": "qa-0023",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_24/par_1"
+      ],
+      "hits": [
+        "aia/art_16/pt_a",
+        "aia/art_24/par_4",
+        "aia/art_26/par_1",
+        "aia/art_24/par_3",
+        "aia/art_24/par_6",
+        "aia/rct_177",
+        "aia/art_16/pt_l",
+        "aia/art_20/par_1"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 9.87
+      }
+    },
+    {
+      "id": "qa-0024",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_55/par_2"
+      ],
+      "hits": [
+        "aia/art_52/par_2",
+        "aia/rct_113",
+        "aia/rct_112",
+        "aia/art_52/par_1",
+        "aia/rct_163",
+        "aia/art_55/par_2",
+        "aia/art_90/par_1",
+        "aia/art_54/par_6"
+      ],
+      "partial": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 6,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.16666666666666666,
+      "timings_ms": {
+        "lexical": 7.82
+      }
+    },
+    {
+      "id": "qa-0026",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_58/par_1"
+      ],
+      "hits": [
+        "aia/rct_139",
+        "aia/art_57/par_13",
+        "aia/art_58/par_2/pt_g",
+        "aiomni/rct_24",
+        "aia/art_58/par_4",
+        "aia/rct_140",
+        "aia/art_58/par_1",
+        "aia/art_58/par_2/pt_c"
+      ],
+      "partial": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 7,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.14285714285714285,
+      "timings_ms": {
+        "lexical": 8.07
+      }
+    },
+    {
+      "id": "qa-0030",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_56/par_5"
+      ],
+      "hits": [
+        "aia/art_56/par_9",
+        "aia/rct_162",
+        "aia/art_89/par_1",
+        "aia/art_56/par_6",
+        "aia/art_56/par_4",
+        "aia/art_56/par_8",
+        "aia/rct_117",
+        "aia/rct_116"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 8.38
+      }
+    },
+    {
+      "id": "qa-0031",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_90/par_1"
+      ],
+      "hits": [
+        "aia/rct_113",
+        "aia/art_90/par_1",
+        "aia/rct_163",
+        "aia/art_92/par_1",
+        "aia/art_68/par_3",
+        "aia/rct_116",
+        "aia/rct_151",
+        "aia/art_51/par_1"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 7.03
+      }
+    },
+    {
+      "id": "qa-0038",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_86/par_1"
+      ],
+      "hits": [
+        "aia/rct_93",
+        "aia/rct_61",
+        "aia/rct_171",
+        "aia/art_27/par_2",
+        "aia/art_86/par_1",
+        "aia/rct_58",
+        "aia/rct_96",
+        "aia/rct_72"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "first_rank": 5,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.2,
+      "timings_ms": {
+        "lexical": 32.49
+      }
+    },
+    {
+      "id": "qa-0042",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_36/par_5"
+      ],
+      "hits": [
+        "aia/art_45/par_2",
+        "aia/art_36/par_5",
+        "aia/art_44/par_3",
+        "aia/art_36/par_4",
+        "aia/art_37/par_4",
+        "aia/art_36/par_8/pt_b",
+        "aia/art_35/par_1",
+        "aia/art_33/par_2"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 2.32
+      }
+    },
+    {
+      "id": "qa-0044",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_2/par_11"
+      ],
+      "hits": [
+        "aia/rct_9",
+        "aia/rct_105",
+        "aia/rct_46",
+        "aia/rct_3",
+        "aia/rct_57",
+        "aiomni/rct_31",
+        "aia/rct_8",
+        "aiomni/rct_42"
+      ],
+      "partial": [
+        true,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 15.22
+      }
+    },
+    {
+      "id": "qa-0048",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_21/par_2"
+      ],
+      "hits": [
+        "aia/art_22/par_3/pt_c",
+        "aia/art_21/par_2",
+        "aia/art_19/par_2",
+        "aia/art_60/par_6",
+        "aia/art_57/par_7",
+        "aia/rct_73",
+        "aia/art_16/pt_e",
+        "aia/art_26/par_6"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 11.72
+      }
+    },
+    {
+      "id": "qa-0051",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/art_43/par_2"
+      ],
+      "hits": [
+        "aia/rct_125",
+        "aiomni/rct_20",
+        "aia/rct_51",
+        "aia/rct_90",
+        "aia/art_43/par_3",
+        "aia/art_25/par_4",
+        "aia/art_6/par_1c",
+        "aia/rct_84"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        true
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 27.46
+      }
+    },
+    {
+      "id": "qa-0055",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/anx_VIII/sec_A/pt_3"
+      ],
+      "hits": [
+        "aia/anx_VIII/sec_A/pt_3",
+        "aia/rct_82",
+        "aia/anx_VIII/sec_B",
+        "aia/art_61/par_1",
+        "aia/art_13/par_3/pt_a",
+        "aia/art_54/par_3",
+        "aia/art_54/par_1",
+        "aia/art_22/par_1"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 10.71
+      }
+    },
+    {
+      "id": "qa-0060",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/anx_XIV/pt_4"
+      ],
+      "hits": [
+        "aiomni/rct_43",
+        "aia/art_43/par_1/pt_b",
+        "aia/art_45/par_3",
+        "aiomni/rct_43",
+        "aia/art_46/par_7",
+        "aia/art_43/par_1",
+        "aia/art_43/par_3",
+        "aia/art_43/par_1/pt_c"
+      ],
+      "partial": [
+        true,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 17.19
+      }
+    },
+    {
+      "id": "qa-0063",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/anx_XIV/pt_1"
+      ],
+      "hits": [
+        "aia/art_26/par_7",
+        "aia/art_26/par_8",
+        "aia/art_6/par_2",
+        "aia/art_16/pt_c",
+        "aia/rct_46",
+        "aia/art_16/pt_i",
+        "aia/art_6/par_5",
+        "aia/rct_62"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 18.16
+      }
+    },
+    {
+      "id": "qa-0066",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/anx_X/pt_7/pt_a"
+      ],
+      "hits": [
+        "aia/anx_X/pt_2",
+        "aia/art_3/pt_52",
+        "aia/art_3/pt_37",
+        "aia/art_3/pt_50",
+        "aia/art_3/pt_26",
+        "aia/art_3/pt_27",
+        "aia/art_94",
+        "aia/art_3/pt_51"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 5.2
+      }
+    },
+    {
+      "id": "qa-0068",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/anx_X/pt_7/pt_b"
+      ],
+      "hits": [
+        "aia/anx_X/pt_2",
+        "aia/anx_X/pt_3",
+        "aia/art_3/pt_52",
+        "aia/art_3/pt_37",
+        "aia/art_3/pt_50",
+        "aia/art_3/pt_26",
+        "aia/art_3/pt_27",
+        "aia/art_94"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 5.38
+      }
+    },
+    {
+      "id": "qa-0070",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/anx_III/pt_7/pt_c"
+      ],
+      "hits": [
+        "aia/rct_60",
+        "aia/anx_III/pt_7/pt_c",
+        "aia/rct_27",
+        "aia/rct_103",
+        "aia/rct_69",
+        "aia/anx_IV/pt_2/pt_c",
+        "aia/art_26/par_5",
+        "aia/anx_III/pt_7/pt_a"
+      ],
+      "partial": [
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 21.26
+      }
+    },
+    {
+      "id": "qa-0073",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/anx_VII/pt_3/pt_a"
+      ],
+      "hits": [
+        "aia/art_71/par_5",
+        "aia/art_13/par_3/pt_a",
+        "aia/art_13/par_3/pt_b/pt_vii",
+        "aia/art_13/par_3/pt_b/pt_iv",
+        "aia/anx_XI/sec_1/pt_2/pt_c",
+        "aia/art_54/par_3",
+        "aia/anx_VIII/sec_A/pt_3",
+        "aia/art_28/par_7"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 8.38
+      }
+    },
+    {
+      "id": "qa-0074",
+      "lang": "en",
+      "type": "factual",
+      "expected": [
+        "aia/anx_X/pt_2/pt_a"
+      ],
+      "hits": [
+        "aia/anx_X/pt_2",
+        "aia/art_3/pt_52",
+        "aia/art_3/pt_37",
+        "aia/art_3/pt_50",
+        "aia/art_3/pt_26",
+        "aia/art_3/pt_27",
+        "aia/art_94",
+        "aia/art_3/pt_51"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 7.76
+      }
+    },
+    {
+      "id": "qa-0084",
+      "lang": "en",
+      "type": "recital",
+      "expected": [
+        "aia/rct_67"
+      ],
+      "hits": [
+        "aia/art_17/par_1/pt_e",
+        "aia/art_9/par_5",
+        "aia/anx_III/pt_3",
+        "aia/art_9/par_6",
+        "aia/anx_III/pt_2",
+        "aia/art_17/par_1/pt_d",
+        "aia/art_13/par_3/pt_b/pt_vi",
+        "aia/art_17/par_1/pt_b"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 32.06
+      }
+    },
+    {
+      "id": "qa-0086",
+      "lang": "en",
+      "type": "recital",
+      "expected": [
+        "aia/rct_6"
+      ],
+      "hits": [
+        "aia/rct_27",
+        "aia/art_96/par_1/pt_g",
+        "aia/art_53/par_6",
+        "aia/rct_6",
+        "aia/art_51/par_3",
+        "aia/art_57/par_17",
+        "aia/art_6/par_8",
+        "aia/rct_25"
+      ],
+      "partial": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true
+      ],
+      "first_rank": 4,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.25,
+      "timings_ms": {
+        "lexical": 21.1
+      }
+    },
+    {
+      "id": "qa-0088",
+      "lang": "en",
+      "type": "recital",
+      "expected": [
+        "aia/rct_29"
+      ],
+      "hits": [
+        "aia/anx_IV/pt_2/pt_a",
+        "aia/rct_29",
+        "aia/rct_53",
+        "aia/anx_III/pt_8",
+        "aia/rct_62",
+        "aia/rct_67",
+        "aia/rct_58",
+        "aia/rct_72"
+      ],
+      "partial": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        true
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 21.67
+      }
+    },
+    {
+      "id": "qa-0089",
+      "lang": "en",
+      "type": "recital",
+      "expected": [
+        "aia/rct_117"
+      ],
+      "hits": [
+        "aia/art_52/par_2",
+        "aia/art_92/par_5",
+        "aia/rct_113",
+        "aia/art_52/par_1",
+        "aia/rct_112",
+        "aia/art_40/par_2",
+        "aia/rct_163",
+        "aia/art_91/par_5"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 23.19
+      }
+    },
+    {
+      "id": "qa-0102",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_77/par_4"
+      ],
+      "hits": [
+        "aia/art_77/par_1",
+        "aiomni/rct_36",
+        "aia/art_79/par_2",
+        "aia/art_31/par_7",
+        "aia/rct_131",
+        "aia/rct_81",
+        "aia/art_77/par_1a",
+        "aia/art_77/par_4"
+      ],
+      "partial": [
+        false,
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 8,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.125,
+      "timings_ms": {
+        "lexical": 21.48
+      }
+    },
+    {
+      "id": "qa-0107",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_26/par_3"
+      ],
+      "hits": [
+        "aia/art_26/par_3",
+        "aia/rct_73",
+        "aia/rct_96",
+        "aia/art_14/par_3",
+        "aia/art_14/par_4/pt_d",
+        "aia/rct_72",
+        "aia/anx_VII/pt_3",
+        "aia/rct_66"
+      ],
+      "partial": [
+        false,
+        true,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 24.06
+      }
+    },
+    {
+      "id": "qa-0108",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_57/par_10"
+      ],
+      "hits": [
+        "aia/rct_10",
+        "aia/art_57/par_10",
+        "aia/art_59/par_1/pt_j",
+        "aia/rct_13",
+        "aia/art_71/par_5",
+        "aia/rct_139",
+        "aia/rct_141",
+        "aia/art_59/par_2"
+      ],
+      "partial": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        true,
+        false
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 38.91
+      }
+    },
+    {
+      "id": "qa-0110",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_9/par_9"
+      ],
+      "hits": [
+        "aia/art_6/par_2",
+        "aia/rct_7",
+        "aia/art_6/par_5",
+        "aia/rct_93",
+        "aia/art_16/pt_e",
+        "aia/rct_96",
+        "aia/art_6/par_1a",
+        "aiomni/rct_42"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        false,
+        true
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 22.86
+      }
+    },
+    {
+      "id": "qa-0111",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_33/par_3"
+      ],
+      "hits": [
+        "aia/art_5/par_1/pt_a",
+        "aia/rct_44",
+        "aia/art_5/par_1/pt_b",
+        "aia/rct_29",
+        "aia/rct_130",
+        "aia/rct_3",
+        "aia/rct_58",
+        "aia/art_69/par_1"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        true,
+        true,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 9.93
+      }
+    },
+    {
+      "id": "qa-0112",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_28/par_1"
+      ],
+      "hits": [
+        "aia/anx_VII/pt_4",
+        "aia/anx_VII/pt_4",
+        "aia/anx_VII/pt_4",
+        "aia/anx_V/pt_7",
+        "aia/art_6/par_1c",
+        "aia/anx_VIII/sec_A/pt_9",
+        "aiomni/rct_20",
+        "aia/rct_78"
+      ],
+      "partial": [
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 12.7
+      }
+    },
+    {
+      "id": "qa-0115",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_80/par_6"
+      ],
+      "hits": [
+        "aia/art_44/par_3",
+        "aia/art_80/par_6",
+        "aiomni/rct_8",
+        "aia/art_50/par_6",
+        "aia/art_82/par_2",
+        "aiomni/rct_38",
+        "aia/art_36/par_7",
+        "aia/art_80/par_2"
+      ],
+      "partial": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 29.8
+      }
+    },
+    {
+      "id": "qa-0116",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_23/par_6"
+      ],
+      "hits": [
+        "aia/art_60/par_3",
+        "aia/art_60/par_8",
+        "aia/art_16/pt_k",
+        "aia/art_82/par_1",
+        "aia/art_60/par_4/pt_b",
+        "aia/art_60/par_6",
+        "aia/anx_VIII/sec_A",
+        "aia/art_60a/par_4"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 32.45
+      }
+    },
+    {
+      "id": "qa-0117",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_71/par_6"
+      ],
+      "hits": [
+        "aia/art_71/par_6",
+        "aia/rct_105",
+        "aia/rct_103",
+        "aia/rct_14",
+        "aia/art_71/par_2",
+        "aia/rct_131",
+        "aia/art_80/par_8",
+        "aia/rct_131"
+      ],
+      "partial": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 15.88
+      }
+    },
+    {
+      "id": "qa-0122",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_22/par_3"
+      ],
+      "hits": [
+        "aia/art_22/par_2",
+        "aia/art_54/par_2",
+        "aia/anx_VIII/sec_B",
+        "aia/art_22/par_3",
+        "aia/rct_82",
+        "aia/art_22/par_3/pt_a",
+        "aia/art_22/par_3/pt_e",
+        "aia/art_22/par_3/pt_d"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 4,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.25,
+      "timings_ms": {
+        "lexical": 17.03
+      }
+    },
+    {
+      "id": "qa-0124",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_73/par_4"
+      ],
+      "hits": [
+        "aia/art_73/par_4",
+        "aia/art_20/par_2",
+        "aia/rct_174",
+        "aia/art_48/par_3",
+        "aia/art_73/par_1",
+        "aia/art_6/par_5",
+        "aia/art_16",
+        "aia/rct_73"
+      ],
+      "partial": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        true
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 31.67
+      }
+    },
+    {
+      "id": "qa-0128",
+      "lang": "it",
+      "type": "multi_hop",
+      "expected": [
+        "aia/art_60/par_2",
+        "aia/anx_I/sec_A"
+      ],
+      "hits": [
+        "aia/art_60/par_2",
+        "aia/art_60/par_4/pt_k",
+        "aia/art_60/par_4/pt_g",
+        "aia/art_60/par_4/pt_d",
+        "aia/art_60/par_3",
+        "aia/art_60/par_1",
+        "aia/art_60/par_4/pt_a",
+        "aia/art_60/par_4/pt_e"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "recall@8": 0.5
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 28.64
+      }
+    },
+    {
+      "id": "qa-0132",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_56/par_1"
+      ],
+      "hits": [
+        "aiomni/rct_33",
+        "aia/art_112/par_5",
+        "aia/art_54/par_4",
+        "aia/art_64/par_2",
+        "aia/art_56/par_1",
+        "aia/rct_164",
+        "aia/art_75a/par_6",
+        "aia/rct_112"
+      ],
+      "partial": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        true,
+        false,
+        true
+      ],
+      "first_rank": 5,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.2,
+      "timings_ms": {
+        "lexical": 22.16
+      }
+    },
+    {
+      "id": "qa-0133",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/art_79/par_8"
+      ],
+      "hits": [
+        "aia/art_79/par_8",
+        "aia/art_75a/par_5",
+        "aia/art_79/par_5",
+        "aia/art_36/par_7",
+        "aia/art_79/par_7",
+        "aia/art_37/par_4",
+        "aia/art_36/par_6",
+        "aia/art_75a/par_7"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 19.59
+      }
+    },
+    {
+      "id": "qa-0145",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/anx_XI/sec_1/pt_2"
+      ],
+      "hits": [
+        "aia/anx_XI/sec_1/pt_2",
+        "aia/anx_XI/sec_1",
+        "aia/anx_XI/sec_1/pt_2/pt_a",
+        "aia/anx_XI/sec_1/pt_1",
+        "aia/rct_104",
+        "aia/rct_109",
+        "aia/anx_XII/pt_2",
+        "aia/anx_IV/pt_1"
+      ],
+      "partial": [
+        true,
+        true,
+        false,
+        false,
+        true,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 20.32
+      }
+    },
+    {
+      "id": "qa-0146",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/anx_XII/pt_1/pt_d"
+      ],
+      "hits": [
+        "aia/rct_100",
+        "aia/art_3/pt_66",
+        "aia/rct_111",
+        "aia/rct_101",
+        "aia/rct_88",
+        "aia/art_51/par_3",
+        "aia/rct_97",
+        "aia/art_3/pt_68"
+      ],
+      "partial": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        true,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 16.27
+      }
+    },
+    {
+      "id": "qa-0148",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/anx_IV/pt_6"
+      ],
+      "hits": [
+        "aia/anx_IV/pt_6",
+        "aia/anx_IV/pt_3",
+        "aia/anx_IV",
+        "aia/anx_XI/sec_1/pt_2",
+        "aia/rct_71",
+        "aia/anx_IV/pt_4",
+        "aia/anx_XI/sec_1/pt_1",
+        "aia/anx_IV/pt_5"
+      ],
+      "partial": [
+        false,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 19.76
+      }
+    },
+    {
+      "id": "qa-0156",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/anx_VIII/sec_B/pt_6"
+      ],
+      "hits": [
+        "aia/rct_173",
+        "aia/rct_7",
+        "aiomni/rct_37",
+        "aia/rct_51",
+        "aia/rct_64",
+        "aia/anx_VIII/sec_A",
+        "aia/rct_96",
+        "aia/rct_129"
+      ],
+      "partial": [
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 25.26
+      }
+    },
+    {
+      "id": "qa-0158",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/anx_VII/pt_4/pt_b"
+      ],
+      "hits": [
+        "aia/anx_VII/pt_3/pt_f",
+        "aia/anx_VII/pt_4/pt_b",
+        "aia/art_66/pt_e/pt_ii",
+        "aiomni/rct_2",
+        "aia/art_92/par_4",
+        "aia/art_91/par_4",
+        "aia/art_91/par_2",
+        "aia/art_99/par_7/pt_b"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": 2,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 0.5,
+      "timings_ms": {
+        "lexical": 7.34
+      }
+    },
+    {
+      "id": "qa-0159",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/anx_X/pt_2"
+      ],
+      "hits": [
+        "aia/anx_X/pt_2",
+        "aia/anx_X/pt_6",
+        "aia/anx_X/pt_7",
+        "aia/rct_77",
+        "aia/rct_158",
+        "aia/anx_X/pt_5",
+        "aia/rct_78",
+        "aia/rct_104"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true,
+        true
+      ],
+      "first_rank": 1,
+      "recall": {
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
+      },
+      "rr": 1.0,
+      "timings_ms": {
+        "lexical": 21.11
+      }
+    },
+    {
+      "id": "qa-0161",
+      "lang": "it",
+      "type": "factual",
+      "expected": [
+        "aia/anx_VIII/sec_B/pt_8"
+      ],
+      "hits": [
+        "aia/rct_1",
+        "aia/art_14/par_4/pt_d",
+        "aia/rct_155",
+        "aia/art_15/par_4",
+        "aia/art_68/par_3",
+        "aia/rct_44",
+        "aia/art_25/par_1",
+        "aia/art_1/par_1"
+      ],
+      "partial": [
+        false,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 24.17
+      }
+    },
+    {
+      "id": "qa-0173",
+      "lang": "it",
+      "type": "recital",
+      "expected": [
+        "aiomni/rct_27"
+      ],
+      "hits": [
+        "aia/art_60/par_4/pt_k",
+        "aia/art_60/par_4/pt_a",
+        "aia/art_60/par_4/pt_e",
+        "aia/art_60/par_1",
+        "aia/art_60/par_4/pt_f",
+        "aia/art_60/par_2",
+        "aia/art_60/par_4/pt_b",
+        "aia/art_60/par_4/pt_d"
+      ],
+      "partial": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 24.44
+      }
+    },
+    {
+      "id": "qa-0175",
+      "lang": "it",
+      "type": "recital",
+      "expected": [
+        "aia/rct_66"
+      ],
+      "hits": [
+        "aia/art_16/pt_i",
+        "aia/art_16",
+        "aia/art_13/par_1",
+        "aia/art_26/par_8",
+        "aia/rct_178",
+        "aia/rct_146",
+        "aia/art_16/pt_a",
+        "aia/art_16/pt_d"
+      ],
+      "partial": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "first_rank": null,
+      "recall": {
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
+      },
+      "rr": 0.0,
+      "timings_ms": {
+        "lexical": 26.35
+      }
+    }
+  ]
+}
