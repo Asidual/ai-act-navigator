@@ -19,8 +19,8 @@ Design: `docs/superpowers/specs/2026-12-03-m1b-cited-answers-design.md`.
 
 Measured on `dev` (63 questions, synthetic golden set; details in `eval/results/notes.md`):
 all 50 answerable questions answered, 10 of 13 unanswerable refused (the other 3 are
-partial answers), every citation valid on the first draft, citation recall 0.77 and
-precision 0.48, p50 19.6 s per question (rerank ~12 s on CPU, writing ~7.5 s). The
+partial answers), every citation valid on the first draft, citation recall 0.75 and
+precision 0.47, p50 18.4 s per question (rerank ~11 s on CPU, writing ~7.4 s). The
 relevance gate defaults to off: on `dev` it only turned answerable questions into
 abstentions.
 
@@ -170,10 +170,9 @@ to be committed with the ablation runs.
 
 ## Open items needing the author's explicit OK
 
-- Commit of milestone 1b (answer graph, `/v1/ask`, Ask tab, answer eval, docs), then a
-  repeat of the `dev` answer run so it records a clean commit. The retrieval runs at
-  `c764f82` are marked `-dirty` because the runs rewrote the tracked result files while
-  they ran; the dirty check now ignores `eval/results/`.
+- The retrieval runs at `c764f82` are marked `-dirty` because the runs rewrote the
+  tracked result files while they ran; the dirty check now ignores `eval/results/`.
+  Re-running them (~1 h) would clear the mark.
 
 - Remove `documents/Rapporto-Annuale-2024.pdf` (third-party) from files and git history
   (history rewrite + force push).
