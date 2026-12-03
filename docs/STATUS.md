@@ -24,8 +24,16 @@ precision 0.47, p50 18.4 s per question (rerank ~11 s on CPU, writing ~7.4 s). T
 relevance gate defaults to off: on `dev` it only turned answerable questions into
 abstentions.
 
-Next, one at a time: an LLM check of each source against the question (aimed at the
-"missing detail" questions above); following cross-references for multi-hop questions;
+Source check (one LLM call grading the passages before the answer; design
+`docs/superpowers/specs/2026-12-03-source-grading-design.md`, plan
+`docs/superpowers/plans/2026-12-03-source-grading.md`): built and measured on `dev`. It
+flags all 13 unanswerable questions (8 refused, 5 answered as explicitly partial) but marks
+some answerable ones partial too; strict abstention fell 10 → 8 and `balanced` 0.885 →
+0.798, so by the rule fixed before the run it is off by default (`--grade`,
+`ANSWER_GRADE=true`). Costs ~6 s per question. Details in `eval/results/notes.md`.
+
+Next, one at a time: the source check without the partial instruction (refuse on "none",
+drop unhelpful passages); following cross-references for multi-hop questions;
 citing the paragraph rather than the point when a claim rests on a paragraph's lead-in;
 question rewriting; LLM-judged faithfulness (reported as an unvalidated judge); the `test`
 run. Deferred review minors are listed in the final review notes of the branch.
