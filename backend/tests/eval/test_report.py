@@ -61,3 +61,49 @@ def test_write_report_reads_frozen_flag(tmp_path):
     (tmp_path / "golden" / "FROZEN.json").write_text('{"human_reviewed": false}')
     out = write_report(tmp_path / "results")
     assert SYNTHETIC_NOTE in out.read_text(encoding="utf-8")
+
+
+def answer_run():
+    from navigator.eval.answers import AnswerRun
+
+    row = {"threshold": 0.05, "n": 63, "abstain_on_unanswerable": 0.769,
+           "answer_on_answerable": 0.92, "balanced": 0.845, "citation_valid_rate": 0.98,
+           "citation_precision": 0.71, "citation_recall": 0.66, "latency_p50_ms": 19500.0,
+           "latency_p95_ms": 31000.0}  # fmt: skip
+    gate_off = {**row, "threshold": 0.0, "abstain_on_unanswerable": 0.5}
+    return AnswerRun(
+        meta={
+            "split": "dev",
+            "model": "ollama_chat/gemma4:26b",
+            "candidates": 50,
+            "golden_sha256": "abcdef1234",
+            "git_sha": "1234567",
+        },  # fmt: skip
+        threshold=0.05,
+        metrics=row,
+        sweep=[gate_off, row],
+    )
+
+
+def test_report_has_an_answers_table_at_the_chosen_threshold():
+    text = render_report({}, notes="", answers={"dev-gemma4-26b-c50": answer_run()})
+    assert "## Answers" in text
+    assert "dev-gemma4-26b-c50" in text and "gemma4:26b" in text
+    assert "| 0.05 |" in text and "| 0.769 |" in text and "| 19.5 |" in text
+    assert "| 0.500 |" not in text  # the gate-off row is not the reported one
+
+
+def test_write_report_reads_answer_runs(tmp_path):
+    (tmp_path / "answers").mkdir()
+    (tmp_path / "answers" / "dev-gemma4.json").write_text(answer_run().model_dump_json())
+    write_report(tmp_path)
+    assert "dev-gemma4" in (tmp_path / "README.md").read_text(encoding="utf-8")
+
+
+def test_report_shows_runs_made_with_uncommitted_code():
+    dirty = answer_run()
+    dirty.meta["git_sha"] = "9c7a68725104a9e09cc5d199b0be482a6ef4716c-dirty"
+    retrieval = run()
+    retrieval.meta["git_sha"] = "9c7a68725104a9e09cc5d199b0be482a6ef4716c-dirty"
+    text = render_report({"dev-x": retrieval}, notes="", answers={"dev-a": dirty})
+    assert text.count("| 9c7a687-dirty |") == 2

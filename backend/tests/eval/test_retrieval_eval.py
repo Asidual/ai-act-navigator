@@ -88,3 +88,11 @@ def test_partial_chunks_do_not_cover_descendants():
     assert result.metrics["recall@1"] == 0.0
     assert result.items[0].first_rank == 2
     assert result.items[0].partial == [True, False]
+
+
+def test_rewritten_result_files_do_not_mark_a_run_dirty():
+    from navigator.eval.retrieval import is_dirty
+
+    assert is_dirty("") is False
+    assert is_dirty(" M eval/results/dev-x.json\n M eval/results/README.md\n") is False
+    assert is_dirty(" M eval/results/dev-x.json\n M backend/navigator/eval/answers.py\n") is True

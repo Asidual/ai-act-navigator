@@ -1,0 +1,143 @@
+"""Answer evaluation: abstention, citation validity, citation precision/recall, latency.
+
+The run calls the answer graph with the relevance gate off (threshold 0) and records each
+item's best relevance, so the gate's threshold is tuned offline on `dev` with `sweep`:
+at threshold t an item abstains when the model or the citation check abstained, or when its
+best relevance is below t.
+"""
+
+from collections.abc import Iterable
+from datetime import UTC, datetime
+from typing import Any
+
+import numpy as np
+from pydantic import BaseModel, Field
+
+from navigator.eval.metrics import covers
+from navigator.eval.retrieval import git_sha
+from navigator.golden.schema import GoldenItem
+
+THRESHOLDS = [0.0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7]
+
+
+class AnswerItemResult(BaseModel):
+    id: str
+    lang: str
+    type: str
+    question: str
+    expected: list[str]
+    answer: str
+    abstained: bool  # by the model or the citation check (the gate is off in the run)
+    reason: str
+    top_relevance: float | None
+    cited: list[str]  # provision ids of the cited passages, in order
+    retried: bool
+    timings_ms: dict[str, float]
+
+
+class AnswerRun(BaseModel):
+    meta: dict[str, Any] = Field(default_factory=dict)
+    threshold: float = 0.0  # the gate threshold `metrics` are reported at
+    metrics: dict[str, float | None] = Field(default_factory=dict)  # None: empty group
+    sweep: list[dict[str, float | None]] = Field(default_factory=list)
+    items: list[AnswerItemResult] = Field(default_factory=list)
+
+
+def _abstains(item: AnswerItemResult, threshold: float) -> bool:
+    gated = item.top_relevance is None or item.top_relevance < threshold
+    return item.abstained or gated
+
+
+def _mean(values: list[float]) -> float | None:
+    """None for an empty group: no items is not a score of zero."""
+    return round(float(np.mean(values)), 4) if values else None
+
+
+def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str, float | None]:
+    unanswerable = [i for i in items if i.type == "unanswerable"]
+    answerable = [i for i in items if i.type != "unanswerable"]
+    abstain_u = _mean([float(_abstains(i, threshold)) for i in unanswerable])
+    answer_a = _mean([float(not _abstains(i, threshold)) for i in answerable])
+    # The model was asked and the gate let it through: did its citations survive the check?
+    attempted = [
+        i for i in items
+        if (i.top_relevance or 0) >= threshold and i.reason in ("answered", "citation_check")
+    ]  # fmt: skip
+    valid = _mean([float(i.reason == "answered") for i in attempted])
+    answered = [i for i in answerable if not _abstains(i, threshold) and i.cited]
+    precision = [
+        sum(any(covers(c, e) for e in i.expected) for c in i.cited) / len(i.cited) for i in answered
+    ]
+    recall = [
+        sum(any(covers(c, e) for c in i.cited) for e in i.expected) / len(i.expected)
+        for i in answered
+        if i.expected
+    ]
+    totals = [sum(i.timings_ms.values()) for i in items]
+    both = abstain_u is not None and answer_a is not None
+    return {
+        "n": len(items),
+        "n_unanswerable": len(unanswerable),
+        "n_answerable": len(answerable),
+        "n_answered": len(answered),
+        "abstain_on_unanswerable": abstain_u,
+        "answer_on_answerable": answer_a,
+        "balanced": round((abstain_u + answer_a) / 2, 4) if both else None,
+        "citation_valid_rate": valid,
+        "citation_precision": _mean(precision),
+        "citation_recall": _mean(recall),
+        "latency_p50_ms": round(float(np.percentile(totals, 50)), 1) if totals else 0.0,
+        "latency_p95_ms": round(float(np.percentile(totals, 95)), 1) if totals else 0.0,
+    }
+
+
+def sweep(
+    items: list[AnswerItemResult], thresholds: Iterable[float]
+) -> list[dict[str, float | None]]:
+    return [{"threshold": t, **answer_metrics(items, t)} for t in thresholds]
+
+
+def best_threshold(rows: list[dict[str, float | None]]) -> float:
+    """Highest balanced score; ties go to the lower threshold (fewer needless abstentions).
+    Rows without a balanced score (no answerable or no unanswerable items) are skipped."""
+    scored = [r for r in rows if r.get("balanced") is not None]
+    if not scored:
+        raise ValueError("no row has a balanced score: the run needs both kinds of question")
+    return max(scored, key=lambda r: (r["balanced"], -r["threshold"]))["threshold"]
+
+
+def run_answer_eval(
+    items: list[GoldenItem], graph, meta: dict[str, Any], progress=None
+) -> AnswerRun:
+    from navigator.answer.graph import answer
+
+    results = []
+    for n, golden in enumerate(items, start=1):
+        result = answer(golden.question, golden.lang, graph)
+        results.append(
+            AnswerItemResult(
+                id=golden.id,
+                lang=golden.lang,
+                type=golden.type,
+                question=golden.question,
+                expected=golden.expected_provisions,
+                answer=result.answer,
+                abstained=result.abstained,
+                reason=result.reason,
+                top_relevance=result.top_relevance,
+                cited=[c.provision_id for c in result.citations],
+                retried=result.retried,
+                timings_ms=result.timings_ms,
+            )  # fmt: skip
+        )
+        if progress:
+            progress(n, len(items), results[-1])
+    rows = sweep(results, THRESHOLDS)
+    meta = {**meta, "git_sha": git_sha(), "created": datetime.now(UTC).isoformat()}
+    return AnswerRun(meta=meta, threshold=0.0, metrics=rows[0], sweep=rows, items=results)
+
+
+def apply_threshold(run: AnswerRun, threshold: float) -> AnswerRun:
+    """The run reported at `threshold`: its metrics become that row of the sweep."""
+    (row,) = [r for r in run.sweep if r["threshold"] == threshold]
+    return run.model_copy(update={"threshold": threshold, "metrics": row})

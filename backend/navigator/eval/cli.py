@@ -79,6 +79,101 @@ def retrieval(
 
 
 @app.command()
+def answers(
+    split: str = typer.Option("dev", help="dev (tuning) or test (reported numbers)."),
+    candidates: int = typer.Option(50, help="Candidates per retriever before rerank."),
+    limit: int = typer.Option(0, help="Only the first N items (0 = all), for a quick check."),
+    out: Path = typer.Option(None, help="Run file (default eval/results/answers/<split>-...)."),
+):
+    """Answer the golden questions of one split (relevance gate off) and save the run with a
+    threshold sweep, so the gate is tuned offline."""
+    from navigator.answer.graph import build_answer_graph
+    from navigator.answer.llm import ollama_stream
+    from navigator.eval.answers import run_answer_eval
+    from navigator.eval.retrieval import select_items
+    from navigator.golden.schema import load_golden
+    from navigator.index.db import connect
+    from navigator.index.embed import get_embedder
+    from navigator.retrieval.rerank import get_reranker
+    from navigator.retrieval.search import Retriever
+
+    settings = get_settings()
+    golden_path = settings.eval_dir / "golden" / "qa.jsonl"
+    items = [i for i in select_items(load_golden(golden_path), split, False)
+             if i.status == "approved"]  # fmt: skip
+    if limit:
+        items = items[:limit]
+    meta = {
+        "split": split,
+        "limit": limit,
+        "model": settings.answer_model,
+        "embedder": settings.embedder,
+        "reranker": settings.reranker,
+        "candidates": candidates,
+        "golden_sha256": _sha256(golden_path),
+        "manifest_sha256": _sha256(settings.corpus_dir / "manifest.json"),
+    }
+
+    def progress(n: int, total: int, item) -> None:
+        top = "n/a" if item.top_relevance is None else f"{item.top_relevance:.2f}"
+        typer.echo(f"{n}/{total} {item.id} {item.type} -> {item.reason} (top {top})")
+
+    with connect(settings.database_url) as conn:
+        retriever = Retriever(
+            conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
+        )
+        graph = build_answer_graph(
+            retriever, ollama_stream(settings.answer_model), threshold=0.0,
+            candidates=candidates,
+        )  # fmt: skip
+        run = run_answer_eval(items, graph, meta, progress=progress)
+    if out is None:
+        model = settings.answer_model.split("/")[-1].replace(":", "-")
+        suffix = f"-n{limit}" if limit else ""
+        out = (
+            settings.eval_dir
+            / "results"
+            / "answers"
+            / f"{split}-{model}-c{candidates}{suffix}.json"
+        )
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+    for row in run.sweep:
+        typer.echo(json.dumps(row))
+    typer.echo(f"-> {out}")
+
+
+@app.command("tune-gate")
+def tune_gate(
+    run: Path = typer.Option(..., help="Answer run file (from `eval answers`) to tune on."),
+):
+    """Choose the relevance gate from the run's sweep (best balanced abstention, ties to the
+    lower threshold) and report the run at it. Tune on dev only."""
+    from navigator.eval.answers import (
+        THRESHOLDS,
+        AnswerRun,
+        apply_threshold,
+        best_threshold,
+        sweep,
+    )
+
+    loaded = AnswerRun.model_validate_json(run.read_text(encoding="utf-8"))
+    if loaded.meta.get("split") != "dev":
+        typer.echo("refusing: the gate is tuned on dev only")
+        raise typer.Exit(1)
+    if loaded.meta.get("limit"):
+        typer.echo("refusing: a --limit run is a smoke check, not a sample to tune on")
+        raise typer.Exit(1)
+    # Recompute from the per-item results, so the sweep follows the current metric code.
+    loaded = loaded.model_copy(update={"sweep": sweep(loaded.items, THRESHOLDS)})
+    chosen = best_threshold(loaded.sweep)
+    tuned = apply_threshold(loaded, chosen)
+    run.write_text(tuned.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+    typer.echo(json.dumps(tuned.metrics))
+    typer.echo(f"gate threshold: {chosen} (set ANSWER_THRESHOLD or the default in config.py)")
+
+
+@app.command()
 def report():
     """Regenerate eval/results/README.md from the run files."""
     from navigator.eval.report import write_report
