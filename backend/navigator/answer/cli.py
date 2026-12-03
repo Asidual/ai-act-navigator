@@ -57,7 +57,7 @@ def ask(
     if result.abstained:
         typer.echo(result.answer)
         typer.echo(f"(abstained: {REASONS[result.reason]})")
-    elif result.coverage == "partial":
+    elif result.coverage == "partial" and result.missing:  # partial mode only
         typer.echo(f"(partial answer: the provisions do not say {result.missing})")
     typer.echo("")
     for c in result.citations:

@@ -118,6 +118,14 @@ export function splitTimings(t: Record<string, number>): { search: number; check
   return { search, check, answer };
 }
 
+/** The partial-answer note, or null. Only the "partial" mode names what is missing; the
+ * "filter" mode records the coverage for the metrics but shows no note. */
+export function partialNote(
+  r: Pick<AnswerResult, "abstained" | "coverage" | "missing">,
+): string | null {
+  return !r.abstained && r.coverage === "partial" && r.missing ? partialText(r.missing) : null;
+}
+
 export const STREAM_INTERRUPTED =
   "The answer stream was interrupted before it finished. Ask again.";
 
