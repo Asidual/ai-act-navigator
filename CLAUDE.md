@@ -94,7 +94,7 @@ uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/res
 uv run navigator eval retrieval --split dev --contextual           # the '+ctx' index
 uv run navigator eval report              # regenerates eval/results/README.md
 uv run navigator ask "question" --lang en  # cited answer or abstention (Ollama running)
-uv run navigator eval answers --split dev  # ~20 min -> eval/results/answers/*.json (--grade: source check)
+uv run navigator eval answers --split dev  # ~20 min -> eval/results/answers/*.json (--grade off|filter|partial)
 uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50.json
 uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
 uv run uvicorn navigator.api.main:app     # API on :8000

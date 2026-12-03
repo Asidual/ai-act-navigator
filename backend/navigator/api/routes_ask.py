@@ -38,13 +38,13 @@ def get_complete() -> Complete:
     return ollama_stream(get_settings().answer_model)
 
 
-def get_grader():
-    """The source grader, or None when grading is off (setting `answer_grade`)."""
-    from navigator.answer.grade import ollama_complete
+def get_grading() -> dict:
+    """The source check's graph options, from the setting `answer_grade`."""
+    from navigator.answer.grade import grading_options
     from navigator.config import get_settings
 
     settings = get_settings()
-    return ollama_complete(settings.answer_model) if settings.answer_grade else None
+    return grading_options(settings.answer_grade, settings.answer_model)
 
 
 def get_threshold() -> float:
@@ -104,12 +104,12 @@ def ask(
     retriever: Retriever = Depends(get_retriever),
     complete: Complete = Depends(get_complete),
     threshold: float = Depends(get_threshold),
-    grader=Depends(get_grader),
+    grading: dict = Depends(get_grading),
 ) -> StreamingResponse:
     if not retriever.has_index():
         raise HTTPException(409, missing_index_detail(retriever.index_model))
     graph = build_answer_graph(
-        retriever, complete, threshold=threshold, candidates=request.candidates, grader=grader
+        retriever, complete, threshold=threshold, candidates=request.candidates, **grading
     )
     return StreamingResponse(
         event_stream(request, graph),

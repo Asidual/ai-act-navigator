@@ -114,5 +114,5 @@ def test_report_marks_graded_runs_and_partial_answers():
     graded.meta["grade"] = True
     graded.metrics["abstain_or_partial_on_unanswerable"] = 0.923
     text = render_report({}, notes="", answers={"dev-g": graded})
-    assert "gemma4:26b + grader" in text
+    assert "gemma4:26b + source check" in text
     assert "| 0.923 |" in text

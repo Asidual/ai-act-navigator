@@ -89,3 +89,16 @@ def test_without_a_grader_nothing_changes():
     model = Recorder("Deployers [7].")
     result = answer("Who?", "en", build_answer_graph(StubRetriever(0.9), model, threshold=0.0))
     assert result.graded is False and "[8] AI Act" in model.prompts[0]
+
+
+def test_filter_mode_drops_passages_without_the_partial_instruction():
+    model = Recorder("Deployers must notify [1].")
+    graph = build_answer_graph(
+        StubRetriever(0.9), model, threshold=0.0, partial=False,
+        grader=grader('{"relevant": [1], "coverage": "partial", "missing": "the deadline"}'),
+    )  # fmt: skip
+    result = answer("Who?", "en", graph)
+    assert "the deadline" not in model.prompts[0]
+    assert "[2] AI Act" not in model.prompts[0]
+    assert result.coverage == "partial"  # recorded for the metrics
+    assert result.missing is None  # but not shown as a partial answer

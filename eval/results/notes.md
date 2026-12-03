@@ -78,7 +78,7 @@ asks the answer to say what the provisions do not say. Compared with the run wit
 Decision, by the rule fixed in the design before the run (adopt if `balanced` does not
 drop, precision does not drop, and at least 48 of 50 answerable questions are answered):
 `balanced` fell from 0.885 to 0.798, so the check is **not the default**
-(`answer_grade = False`); it stays available (`--grade`, `ANSWER_GRADE=true`). What it does
+(`answer_grade = "off"`); it stays available (`--grade partial`, `ANSWER_GRADE=partial`). What it does
 well, flagging every unanswerable question, is offset by partial flags on answerable ones.
 Next candidates: use the verdict only to refuse ("none") and to drop unhelpful passages,
 without the partial instruction; or a stricter definition of "partial" in the prompt.

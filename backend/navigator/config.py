@@ -1,6 +1,7 @@
 """Runtime settings, read from environment variables or a `.env` file."""
 
 from pathlib import Path
+from typing import Literal
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -22,7 +23,9 @@ class Settings(BaseSettings):
     answer_threshold: float = 0.0
     # Grade the passages with the answer model before answering (one extra call); the
     # default comes from the dev comparison in eval/results/notes.md.
-    answer_grade: bool = False
+    # off | filter (refuse on "none", drop unhelpful passages) | partial (also answer as
+    # explicitly partial)
+    answer_grade: Literal["off", "filter", "partial"] = "off"
     corpus_dir: Path = REPO_ROOT / "corpus"
     eval_dir: Path = REPO_ROOT / "eval"
 

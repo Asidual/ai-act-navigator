@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from navigator.api.main import app
-from navigator.api.routes_ask import get_complete, get_grader, get_threshold
+from navigator.api.routes_ask import get_complete, get_grading, get_threshold
 from navigator.api.routes_search import get_retriever
 from navigator.retrieval.search import Hit, SearchResult
 
@@ -44,7 +44,7 @@ def events(body: str) -> list[tuple[str, dict]]:
 def http():
     app.dependency_overrides[get_retriever] = lambda: StubRetriever()
     app.dependency_overrides[get_threshold] = lambda: 0.1
-    app.dependency_overrides[get_grader] = lambda: None  # never call Ollama from tests
+    app.dependency_overrides[get_grading] = lambda: {"grader": None, "partial": True}
     yield TestClient(app)
     app.dependency_overrides.clear()
 
@@ -122,12 +122,13 @@ def test_closing_the_stream_stops_the_model():
 
 def test_ask_with_grading_streams_the_verdict(http):
     use_model("Deployers [2].")
-    app.dependency_overrides[get_grader] = lambda: (
-        lambda prompt: '{"relevant": [2], "coverage": "partial", "missing": "the deadline"}'
-    )
+    app.dependency_overrides[get_grading] = lambda: {
+        "grader": lambda prompt: '{"relevant": [2], "coverage": "partial", "missing": "x"}',
+        "partial": True,
+    }
     got = events(http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text)
     names = [n for n, _ in got]
     assert names[:2] == ["passages", "graded"]
-    assert got[1][1] == {"relevant": [2], "coverage": "partial", "missing": "the deadline"}
+    assert got[1][1] == {"relevant": [2], "coverage": "partial", "missing": "x"}
     final = got[-1][1]
-    assert final["coverage"] == "partial" and final["missing"] == "the deadline"
+    assert final["coverage"] == "partial" and final["missing"] == "x"

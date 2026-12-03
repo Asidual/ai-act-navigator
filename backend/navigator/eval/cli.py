@@ -83,14 +83,14 @@ def answers(
     split: str = typer.Option("dev", help="dev (tuning) or test (reported numbers)."),
     candidates: int = typer.Option(50, help="Candidates per retriever before rerank."),
     limit: int = typer.Option(0, help="Only the first N items (0 = all), for a quick check."),
-    grade: bool = typer.Option(
-        None, "--grade/--no-grade", help="Grade the passages first (default from settings)."
+    grade: str = typer.Option(
+        None, help="Source check: off, filter or partial (default from settings)."
     ),
     out: Path = typer.Option(None, help="Run file (default eval/results/answers/<split>-...)."),
 ):
     """Answer the golden questions of one split (relevance gate off) and save the run with a
     threshold sweep, so the gate is tuned offline."""
-    from navigator.answer.grade import ollama_complete
+    from navigator.answer.grade import grading_options
     from navigator.answer.graph import build_answer_graph
     from navigator.answer.llm import ollama_stream
     from navigator.eval.answers import run_answer_eval
@@ -102,7 +102,9 @@ def answers(
     from navigator.retrieval.search import Retriever
 
     settings = get_settings()
-    grading = settings.answer_grade if grade is None else grade
+    mode = settings.answer_grade if grade is None else grade
+    if mode not in ("off", "filter", "partial"):
+        raise typer.BadParameter("--grade is off, filter or partial")
     golden_path = settings.eval_dir / "golden" / "qa.jsonl"
     items = [i for i in select_items(load_golden(golden_path), split, False)
              if i.status == "approved"]  # fmt: skip
@@ -115,7 +117,7 @@ def answers(
         "embedder": settings.embedder,
         "reranker": settings.reranker,
         "candidates": candidates,
-        "grade": grading,
+        "grade": mode,
         "golden_sha256": _sha256(golden_path),
         "manifest_sha256": _sha256(settings.corpus_dir / "manifest.json"),
     }
@@ -131,12 +133,13 @@ def answers(
         graph = build_answer_graph(
             retriever, ollama_stream(settings.answer_model), threshold=0.0,
             candidates=candidates,
-            grader=ollama_complete(settings.answer_model) if grading else None,
+            **grading_options(mode, settings.answer_model),
         )  # fmt: skip
         run = run_answer_eval(items, graph, meta, progress=progress)
     if out is None:
         model = settings.answer_model.split("/")[-1].replace(":", "-")
-        suffix = ("-grade" if grading else "") + (f"-n{limit}" if limit else "")
+        tag = {"off": "", "filter": "-filter", "partial": "-grade"}[mode]
+        suffix = tag + (f"-n{limit}" if limit else "")
         out = (
             settings.eval_dir
             / "results"
