@@ -5,6 +5,7 @@ from navigator.index.build import build_index
 from navigator.index.db import (
     as_array,
     export_embeddings,
+    has_embeddings,
     import_embeddings,
     missing_embeddings,
     store_embeddings,
@@ -89,3 +90,30 @@ def test_contextual_embeddings_leave_base_index_fresh(db_conn):
     assert build_contextual_index(db_conn, ctx, e)["embedded"] == 0
     changed = with_contexts(chunks, {"aia/art_1#en": "About the scope, revised."})
     assert build_contextual_index(db_conn, changed, e)["embedded"] == 1
+
+
+def test_has_embeddings(db_conn):
+    e = HashEmbedder()
+    chunk = make_chunk("aia/art_1", "one")
+    upsert_chunks(db_conn, [chunk])
+    (row,) = missing_embeddings(db_conn, e.name)
+    store_embeddings(db_conn, e.name, [(row[0], row[1], e.embed_documents([row[2]])[0])])
+    assert has_embeddings(db_conn, "hash-64") is True
+    assert has_embeddings(db_conn, "hash-64+ctx") is False
+
+
+def test_autocommit_connection_survives_sql_error(database_url):
+    import psycopg
+
+    from navigator.index.db import connect
+
+    try:
+        conn = connect(database_url, autocommit=True)
+    except psycopg.OperationalError as exc:
+        pytest.skip(f"Postgres not reachable: {exc}")
+    try:
+        with pytest.raises(psycopg.errors.UndefinedTable):
+            conn.execute("SELECT * FROM table_that_does_not_exist")
+        assert conn.execute("SELECT 1").fetchone() == (1,)
+    finally:
+        conn.close()

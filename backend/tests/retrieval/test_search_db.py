@@ -102,3 +102,55 @@ def test_lexical_prefers_focused_chunk_over_long_list(db_conn):
 def test_unknown_mode_rejected(retriever):
     with pytest.raises(ValueError):
         retriever.search("x", "en", mode="semantic")
+
+
+class ConstantReranker:
+    name = "constant"
+
+    def score(self, query: str, texts: list[str]) -> list[float]:
+        return [0.25] * len(texts)
+
+
+def test_relevance_scores_shown_hits_without_reordering(retriever):
+    retriever.reranker = ConstantReranker()
+    plain = retriever.search("biometric identification", "en", mode="dense", k=4)
+    scored = retriever.search("biometric identification", "en", mode="dense", k=4, relevance=True)
+    assert [h.chunk_id for h in scored.hits] == [h.chunk_id for h in plain.hits]
+    assert [h.rank for h in scored.hits] == [h.rank for h in plain.hits]
+    assert all(h.relevance == 0.25 for h in scored.hits)
+    assert "relevance" in scored.timings_ms
+
+
+def test_relevance_off_leaves_none(retriever):
+    result = retriever.search("biometric identification", "en", mode="hybrid", k=4)
+    assert all(h.relevance is None for h in result.hits)
+
+
+def test_cosine_filled_and_bounded(retriever):
+    result = retriever.search("subliminal techniques", "en", mode="lexical", k=3, relevance=True)
+    assert result.hits
+    assert all(h.cosine is not None and -1 <= h.cosine <= 1 for h in result.hits)
+    assert "cosine" in result.timings_ms
+
+
+def test_scores_off_keeps_eval_path_unchanged(retriever):
+    result = retriever.search("subliminal techniques", "en", mode="lexical", k=3)
+    assert all(h.cosine is None for h in result.hits)
+    assert set(result.timings_ms) == {"lexical"}
+
+
+def test_rerank_mode_relevance_is_rerank_score(retriever):
+    result = retriever.search("emotion recognition", "en", mode="hybrid_rerank", k=3)
+    assert all(h.relevance == h.score for h in result.hits)
+
+
+def test_has_index(retriever):
+    assert retriever.has_index() is True
+    retriever.index_model = "hash-64+ctx"
+    assert retriever.has_index() is False
+
+
+def test_hybrid_k_above_candidates_does_not_crash(retriever):
+    # The fused list can hold up to twice `candidates` ids; only `candidates` rows were loaded.
+    result = retriever.search("biometric identification", "en", mode="hybrid", k=5, candidates=2)
+    assert 1 <= len(result.hits) <= 2
