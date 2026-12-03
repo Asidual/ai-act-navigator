@@ -3,14 +3,12 @@ import type { Hit, Lang } from "./api";
 import SearchColumn, { type ColumnSettings, type SubmittedQuery } from "./SearchColumn";
 import { canSearch, parseK } from "./logic";
 
-const CORPUS_VERSION = "02024R1689-20260727";
-
 const DEFAULTS: [ColumnSettings, ColumnSettings] = [
   { mode: "hybrid_rerank", contextual: false, candidates: 50, relevance: true },
   { mode: "dense", contextual: true, candidates: 50, relevance: true },
 ];
 
-export default function App() {
+export default function SearchExplorer() {
   const [question, setQuestion] = useState("");
   const [lang, setLang] = useState<Lang>("en");
   const [kText, setKText] = useState("8");
@@ -30,11 +28,8 @@ export default function App() {
     setHits((prev) => (i === 0 ? [h, prev[1]] : [prev[0], h]));
 
   return (
-    <div className="page">
-      <header>
-        <h1>
-          AI Act Navigator <span>Search explorer</span>
-        </h1>
+    <>
+      <section className="toolbar">
         <form className="ask" onSubmit={submit}>
           <input
             className="question"
@@ -75,7 +70,7 @@ export default function App() {
             Search
           </button>
         </form>
-      </header>
+      </section>
 
       <main className="columns">
         {([0, 1] as const).map((i) => (
@@ -91,13 +86,6 @@ export default function App() {
           />
         ))}
       </main>
-
-      <footer>
-        <span>Informational, not legal advice.</span>
-        <span>
-          Corpus {CORPUS_VERSION}: AI Act as amended by the Digital Omnibus on AI.
-        </span>
-      </footer>
-    </div>
+    </>
   );
 }
