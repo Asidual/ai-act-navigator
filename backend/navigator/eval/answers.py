@@ -33,6 +33,7 @@ class AnswerItemResult(BaseModel):
     cited: list[str]  # provision ids of the cited passages, in order
     retried: bool
     timings_ms: dict[str, float]
+    coverage: str | None = None  # the source grader's verdict; None when not graded
 
 
 class AnswerRun(BaseModel):
@@ -65,6 +66,12 @@ def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str,
     ]  # fmt: skip
     valid = _mean([float(i.reason == "answered") for i in attempted])
     answered = [i for i in answerable if not _abstains(i, threshold) and i.cited]
+    # An unanswerable question refused, or answered as explicitly partial ("the provisions
+    # do not say ..."): both tell the user the texts do not settle it.
+    flagged_u = _mean(
+        [float(_abstains(i, threshold) or i.coverage == "partial") for i in unanswerable]
+    )
+    partial_a = _mean([float(i.coverage == "partial") for i in answered])
     precision = [
         sum(any(covers(c, e) for e in i.expected) for c in i.cited) / len(i.cited) for i in answered
     ]
@@ -83,6 +90,8 @@ def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str,
         "abstain_on_unanswerable": abstain_u,
         "answer_on_answerable": answer_a,
         "balanced": round((abstain_u + answer_a) / 2, 4) if both else None,
+        "abstain_or_partial_on_unanswerable": flagged_u,
+        "partial_on_answerable": partial_a,
         "citation_valid_rate": valid,
         "citation_precision": _mean(precision),
         "citation_recall": _mean(recall),
@@ -128,6 +137,7 @@ def run_answer_eval(
                 cited=[c.provision_id for c in result.citations],
                 retried=result.retried,
                 timings_ms=result.timings_ms,
+                coverage=result.coverage,
             )  # fmt: skip
         )
         if progress:

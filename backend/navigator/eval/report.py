@@ -58,10 +58,10 @@ def _row(name: str, run: EvalRun) -> str:
 
 
 ANSWER_COLUMNS = (
-    "| run | model | gate | n | abstains when unanswerable | answers when answerable "
-    "| citations valid | citation precision | citation recall | p50 s | p95 s | golden "
-    "| commit |\n"
-    "|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+    "| run | model | gate | n | abstains when unanswerable | abstains or answers as partial "
+    "| answers when answerable | citations valid | citation precision | citation recall "
+    "| p50 s | p95 s | golden | commit |\n"
+    "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
 )
 
 
@@ -69,13 +69,14 @@ def _answer_row(name: str, run: AnswerRun) -> str:
     m, meta = run.metrics, run.meta
     cells = [
         name,
-        str(meta.get("model", "?")).split("/")[-1],
+        str(meta.get("model", "?")).split("/")[-1] + (" + grader" if meta.get("grade") else ""),
         f"{run.threshold:g}" if run.threshold else "off",
         str(int(m.get("n", 0))),
         *(
             _num(m.get(key))
             for key in (
                 "abstain_on_unanswerable",
+                "abstain_or_partial_on_unanswerable",
                 "answer_on_answerable",
                 "citation_valid_rate",
                 "citation_precision",
