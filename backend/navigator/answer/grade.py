@@ -18,6 +18,7 @@ from navigator.corpus.model import Lang
 from navigator.retrieval.search import Hit
 
 Coverage = Literal["full", "partial", "none"]
+GradeMode = Literal["off", "filter", "partial"]
 
 GRADE_INSTRUCTIONS = """You check whether numbered passages of the EU AI Act answer a question.
 Read the question and every passage. Then reply with JSON only, in this form:
@@ -83,6 +84,15 @@ def parse_grade(raw: str, n_passages: int) -> Grade | None:
     missing = data.get("missing")
     missing = missing.strip() if isinstance(missing, str) and missing.strip() else None
     return Grade(relevant=relevant, coverage=coverage, missing=missing)
+
+
+def grading_options(mode: GradeMode, model: str) -> dict:
+    """`build_answer_graph` keyword arguments for a grading mode: `off` (no check),
+    `filter` (refuse on "none", drop unhelpful passages), `partial` (also answer as
+    explicitly partial)."""
+    if mode == "off":
+        return {"grader": None, "partial": True}
+    return {"grader": ollama_complete(model), "partial": mode == "partial"}
 
 
 def ollama_complete(model: str) -> Callable[[str], str]:

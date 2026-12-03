@@ -48,3 +48,25 @@ def test_prompt_numbers_passages_and_names_the_verdicts():
     for word in ('"full"', '"partial"', '"none"', '"relevant"', '"missing"'):
         assert word in prompt
     assert "Who must do a FRIA?" in prompt
+
+
+def test_grading_options_per_mode():
+    from navigator.answer.grade import grading_options
+
+    assert grading_options("off", "m") == {"grader": None, "partial": True}
+    filt = grading_options("filter", "m")
+    assert callable(filt["grader"]) and filt["partial"] is False
+    assert grading_options("partial", "m")["partial"] is True
+
+
+def test_settings_accept_only_known_modes(monkeypatch):
+    import pytest
+    from pydantic import ValidationError
+
+    from navigator.config import Settings
+
+    monkeypatch.setenv("ANSWER_GRADE", "filter")
+    assert Settings().answer_grade == "filter"
+    monkeypatch.setenv("ANSWER_GRADE", "maybe")
+    with pytest.raises(ValidationError):
+        Settings()

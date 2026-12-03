@@ -57,6 +57,13 @@ def _row(name: str, run: EvalRun) -> str:
     return "| " + " | ".join(cells) + " |\n"
 
 
+def _grade_label(grade) -> str:
+    """The source check of an answer run (runs before the modes recorded `True`)."""
+    if grade in (True, "partial"):
+        return " + source check"
+    return " + source check (filter)" if grade == "filter" else ""
+
+
 ANSWER_COLUMNS = (
     "| run | model | gate | n | abstains when unanswerable | abstains or answers as partial "
     "| answers when answerable | citations valid | citation precision | citation recall "
@@ -69,7 +76,7 @@ def _answer_row(name: str, run: AnswerRun) -> str:
     m, meta = run.metrics, run.meta
     cells = [
         name,
-        str(meta.get("model", "?")).split("/")[-1] + (" + grader" if meta.get("grade") else ""),
+        str(meta.get("model", "?")).split("/")[-1] + _grade_label(meta.get("grade")),
         f"{run.threshold:g}" if run.threshold else "off",
         str(int(m.get("n", 0))),
         *(

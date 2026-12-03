@@ -125,9 +125,12 @@ def build_answer_graph(
     k: int = 8,
     candidates: int = 50,
     grader: Grader | None = None,
+    partial: bool = True,
 ):
     """`grader`: optional source grader (one LLM call returning JSON) run before the answer;
-    without it every retrieved passage goes to the answer prompt."""
+    without it every retrieved passage goes to the answer prompt. `partial=False` ("filter"
+    mode) uses the verdict only to refuse and to drop passages: no partial-answer
+    instruction, no partial note on the answer."""
 
     def retrieve(state: State) -> State:
         found = retriever.search(
@@ -174,7 +177,9 @@ def build_answer_graph(
         prompt = build_prompt(
             state["question"], state["lang"], state["hits"], state["problems"] or None,
             numbers=verdict.relevant if verdict else None,
-            missing=verdict.missing if verdict and verdict.coverage == "partial" else None,
+            missing=verdict.missing
+            if partial and verdict and verdict.coverage == "partial"
+            else None,
         )  # fmt: skip
         start = time.perf_counter()
         raw = _stream_deltas(complete(prompt), lambda d: writer({"token": d}), cancel)
@@ -232,7 +237,9 @@ def build_answer_graph(
             top_relevance=state.get("top_relevance"), graded=verdict is not None,
             relevant=verdict.relevant if verdict else None,
             coverage=verdict.coverage if verdict else None,
-            missing=verdict.missing if verdict and verdict.coverage != "full" else None,
+            missing=verdict.missing
+            if verdict and (verdict.coverage == "none" or partial and verdict.coverage == "partial")
+            else None,
         )  # fmt: skip
         return {"result": result}
 

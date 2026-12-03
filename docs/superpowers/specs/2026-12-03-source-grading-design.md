@@ -51,3 +51,13 @@ questions lost). The result and the decision go in `eval/results/notes.md` eithe
 
 A different (smaller) grading model — possible later with routing (milestone 3);
 grading recitals differently from articles.
+
+## Variant "filter" (added 2026-12-03, before its run)
+
+The first run (`partial` mode) flagged every unanswerable question but lost strict
+abstentions: told what is missing, the model answers the covered part. Variant: the verdict
+only refuses ("none") and drops the unhelpful passages; the answer prompt gets no "partial"
+instruction, and the answer carries no partial note (the coverage is still recorded for
+the metrics). Setting `answer_grade`: `off` | `filter` | `partial`; `--grade <mode>` on
+`ask` and `eval answers`. Measured on `dev` against the run without the check; same
+adoption rule as above.

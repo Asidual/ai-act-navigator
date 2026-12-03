@@ -29,8 +29,8 @@ Source check (one LLM call grading the passages before the answer; design
 `docs/superpowers/plans/2026-12-03-source-grading.md`): built and measured on `dev`. It
 flags all 13 unanswerable questions (8 refused, 5 answered as explicitly partial) but marks
 some answerable ones partial too; strict abstention fell 10 → 8 and `balanced` 0.885 →
-0.798, so by the rule fixed before the run it is off by default (`--grade`,
-`ANSWER_GRADE=true`). Costs ~6 s per question. Details in `eval/results/notes.md`.
+0.798, so by the rule fixed before the run it is off by default (`--grade partial`,
+`ANSWER_GRADE=partial`). Costs ~6 s per question. Details in `eval/results/notes.md`.
 
 Next, one at a time: the source check without the partial instruction (refuse on "none",
 drop unhelpful passages); following cross-references for multi-hop questions;

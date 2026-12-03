@@ -15,12 +15,12 @@ def ask(
     lang: str = typer.Option("en", help="en or it (corpus and answer language)."),
     candidates: int = typer.Option(50, help="Candidates per retriever before rerank."),
     threshold: float = typer.Option(None, help="Relevance gate (default from settings)."),
-    grade: bool = typer.Option(
-        None, "--grade/--no-grade", help="Grade the passages first (default from settings)."
+    grade: str = typer.Option(
+        None, help="Source check: off, filter or partial (default from settings)."
     ),
 ):
     """Answer a question from the AI Act with citations, or abstain."""
-    from navigator.answer.grade import ollama_complete
+    from navigator.answer.grade import grading_options
     from navigator.answer.graph import build_answer_graph, stream_answer
     from navigator.answer.llm import ollama_stream
     from navigator.index.db import connect
@@ -30,7 +30,9 @@ def ask(
 
     settings = get_settings()
     gate = settings.answer_threshold if threshold is None else threshold
-    grading = settings.answer_grade if grade is None else grade
+    mode = settings.answer_grade if grade is None else grade
+    if mode not in ("off", "filter", "partial") or lang not in ("en", "it"):
+        raise typer.BadParameter("--grade is off, filter or partial; --lang is en or it")
     with connect(settings.database_url) as conn:
         retriever = Retriever(
             conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
@@ -38,7 +40,7 @@ def ask(
         graph = build_answer_graph(
             retriever, ollama_stream(settings.answer_model), threshold=gate,
             candidates=candidates,
-            grader=ollama_complete(settings.answer_model) if grading else None,
+            **grading_options(mode, settings.answer_model),
         )  # fmt: skip
         result = None
         for event in stream_answer(question, lang, graph):
