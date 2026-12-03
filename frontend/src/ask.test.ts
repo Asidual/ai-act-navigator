@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ask, parseSSE, partialText, reasonText, splitCitations, splitTimings, STREAM_INTERRUPTED } from "./ask";
+import { ask, parseSSE, partialNote, partialText, reasonText, splitCitations, splitTimings, STREAM_INTERRUPTED } from "./ask";
 
 describe("parseSSE", () => {
   it("returns complete events and keeps a partial one", () => {
@@ -76,5 +76,16 @@ describe("splitTimings", () => {
     expect(
       splitTimings({ embed: 20, rerank: 10000, cosine: 2, grade: 6000, generate: 7000, generate_2: 500 }),
     ).toEqual({ search: 10022, check: 6000, answer: 7500 });
+  });
+});
+
+describe("partialNote", () => {
+  it("shows a note only when the answer says what is missing (partial mode)", () => {
+    expect(partialNote({ abstained: false, coverage: "partial", missing: "the deadline" })).toBe(
+      "Partial answer: the provisions do not say the deadline.",
+    );
+    expect(partialNote({ abstained: false, coverage: "partial", missing: null })).toBeNull(); // filter mode
+    expect(partialNote({ abstained: false, coverage: "full", missing: null })).toBeNull();
+    expect(partialNote({ abstained: true, coverage: "partial", missing: "x" })).toBeNull();
   });
 });

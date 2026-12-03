@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { ApiError, type Hit, type Lang } from "./api";
-import { ask, partialText, reasonText, splitCitations, splitTimings, type AnswerResult, type Grade } from "./ask";
+import { ask, partialNote, reasonText, splitCitations, splitTimings, type AnswerResult, type Grade } from "./ask";
 import { canSearch, describeError, formatRelevance } from "./logic";
 
 type Phase = "idle" | "searching" | "writing" | "done" | "error";
@@ -182,9 +182,9 @@ export default function AskView() {
             </p>
           )}
 
-          {result && !result.abstained && result.coverage === "partial" && (
+          {result && partialNote(result) && (
             <div className="partial" role="status">
-              {partialText(result.missing)}
+              {partialNote(result)}
             </div>
           )}
 
