@@ -13,6 +13,7 @@ a guided AI Act assessment with human confirmation. Quality, cost and latency ar
 - Current plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`
 - Status and next steps: `docs/STATUS.md`
 - Setup on a new machine, every download listed: `docs/SETUP.md`
+- Models used, their characteristics and measured speed: `docs/MODELS.md`
 
 ## Rules
 
@@ -35,7 +36,7 @@ a guided AI Act assessment with human confirmation. Quality, cost and latency ar
   without explicit OK. `documents/Rapporto-Annuale-2024.pdf` (third-party) awaits removal
   from files and history, only with explicit OK.
 - **Keep docs current:** when you download a model, add a tool or a dataset, update
-  `docs/SETUP.md`; when a milestone step lands, update `docs/STATUS.md`.
+  `docs/SETUP.md` (and `docs/MODELS.md` for a model); when a milestone step lands, update `docs/STATUS.md`.
 
 ## Commit messages (Conventional Commits)
 
@@ -53,7 +54,7 @@ a guided AI Act assessment with human confirmation. Quality, cost and latency ar
 | `ci` | GitHub Actions |
 | `perf` | performance |
 
-Scopes in use: `corpus`, `index`, `retrieval`, `golden`, `eval`, `api`, `cli`.
+Scopes in use: `corpus`, `index`, `retrieval`, `golden`, `eval`, `api`, `cli`, `ui`.
 
 ## Layout
 
@@ -66,6 +67,7 @@ backend/navigator/   Python package (uv project in backend/)
   eval/              retrieval metrics, eval runs, report, regression gate
   api/               FastAPI app
 backend/tests/       pytest; markers: db (needs Postgres), corpus (needs raw files)
+frontend/            web UI: Vite + React + TypeScript (search explorer for now)
 corpus/              raw official texts + manifest (committed); processed/ is generated
 eval/                golden set, results, baselines
 docs/                design, plans, setup, status
@@ -82,7 +84,7 @@ uv run ruff check . && uv run ruff format --check .
 uv run navigator corpus fetch             # re-download (fails if upstream changed; --update)
 uv run navigator corpus build             # -> corpus/processed/chunks.jsonl
 uv run navigator index build --embedder e5-base
-uv run navigator corpus contextualize      # long local run (~10 h); resumable
+uv run navigator corpus contextualize      # ~1 h on the iGPU (Ollama running); resumable
 uv run navigator index build --embedder e5-base --contexts ../corpus/contexts/<model>.jsonl
 uv run navigator search "question" --lang en --mode hybrid_rerank
 uv run navigator golden generate          # ~1-2 h; needs Ollama and the index
@@ -93,6 +95,9 @@ uv run navigator eval report              # regenerates eval/results/README.md
 uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
 uv run uvicorn navigator.api.main:app     # API on :8000
 ```
+
+Frontend (run from `frontend/`, API running): `npm install`, `npm run dev` (UI on :5173,
+`/v1` forwarded to :8000), `npm test`, `npm run build` (type-check + build).
 
 Local models: call them with thinking off (`litellm_complete(..., think=False)`, the default);
 gemma4 otherwise reasons ~1500 tokens per call, is ~4x slower and can return empty answers.
