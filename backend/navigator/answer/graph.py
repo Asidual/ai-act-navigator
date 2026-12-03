@@ -17,6 +17,7 @@ from langgraph.config import get_stream_writer
 from langgraph.graph import END, START, StateGraph
 from pydantic import BaseModel
 
+from navigator.answer.grade import Coverage, Grade, build_grade_prompt, parse_grade
 from navigator.answer.labels import citation_label, is_binding
 from navigator.answer.parse import NO_ANSWER, check_citations, parse_answer
 from navigator.answer.prompt import build_prompt
@@ -28,8 +29,9 @@ ABSTAIN_TEXT = {
     "it": "Le disposizioni recuperate non rispondono a questa domanda.",
 }
 MAX_ATTEMPTS = 2
-Reason = Literal["answered", "low_relevance", "model", "citation_check"]
+Reason = Literal["answered", "low_relevance", "no_relevant_source", "model", "citation_check"]
 Complete = Callable[[str], Iterator[str]]
+Grader = Callable[[str], str]  # prompt -> JSON verdict
 
 
 class Citation(BaseModel):
@@ -54,6 +56,10 @@ class AnswerResult(BaseModel):
     retried: bool
     timings_ms: dict[str, float]
     top_relevance: float | None
+    graded: bool = False  # the source grader ran and its verdict could be read
+    relevant: list[int] | None = None  # passages the grader kept; None = not graded
+    coverage: Coverage | None = None
+    missing: str | None = None  # what the provisions do not say, for a partial answer
 
 
 class State(TypedDict, total=False):
@@ -65,6 +71,7 @@ class State(TypedDict, total=False):
     raw: str
     problems: list[str]
     attempts: int
+    grade: Grade | None
     result: AnswerResult
 
 
@@ -112,8 +119,16 @@ def _stream_deltas(
 
 
 def build_answer_graph(
-    retriever, complete: Complete, threshold: float, k: int = 8, candidates: int = 50
+    retriever,
+    complete: Complete,
+    threshold: float,
+    k: int = 8,
+    candidates: int = 50,
+    grader: Grader | None = None,
 ):
+    """`grader`: optional source grader (one LLM call returning JSON) run before the answer;
+    without it every retrieved passage goes to the answer prompt."""
+
     def retrieve(state: State) -> State:
         found = retriever.search(
             state["question"], state["lang"], mode="hybrid_rerank", k=k,
@@ -131,7 +146,21 @@ def build_answer_graph(
 
     def gate(state: State) -> str:
         top = state.get("top_relevance")
-        return "generate" if top is not None and top >= threshold else "finalize"
+        if top is None or top < threshold:
+            return "finalize"
+        return "grade" if grader is not None else "generate"
+
+    def grade(state: State) -> State:
+        start = time.perf_counter()
+        raw = grader(build_grade_prompt(state["question"], state["lang"], state["hits"]))
+        verdict = parse_grade(raw, len(state["hits"]))
+        timings = {**state["timings"], "grade": round((time.perf_counter() - start) * 1000, 2)}
+        get_stream_writer()({"graded": None if verdict is None else verdict.model_dump()})
+        return {"grade": verdict, "timings": timings}
+
+    def after_grade(state: State) -> str:
+        verdict = state.get("grade")
+        return "finalize" if verdict is not None and verdict.coverage == "none" else "generate"
 
     def generate(state: State, config: RunnableConfig) -> State:
         cancel = config.get("configurable", {}).get("cancel")
@@ -141,9 +170,12 @@ def build_answer_graph(
         writer = get_stream_writer()
         if attempts:
             writer({"retry": state["problems"]})
+        verdict = state.get("grade")
         prompt = build_prompt(
-            state["question"], state["lang"], state["hits"], state["problems"] or None
-        )
+            state["question"], state["lang"], state["hits"], state["problems"] or None,
+            numbers=verdict.relevant if verdict else None,
+            missing=verdict.missing if verdict and verdict.coverage == "partial" else None,
+        )  # fmt: skip
         start = time.perf_counter()
         raw = _stream_deltas(complete(prompt), lambda d: writer({"token": d}), cancel)
         key = "generate" if attempts == 0 else f"generate_{attempts + 1}"
@@ -151,7 +183,9 @@ def build_answer_graph(
         return {"raw": raw, "attempts": attempts + 1, "timings": timings}
 
     def check(state: State) -> State:
-        problems = check_citations(parse_answer(state["raw"]), len(state["hits"]))
+        verdict = state.get("grade")
+        allowed = set(verdict.relevant) if verdict else len(state["hits"])
+        problems = check_citations(parse_answer(state["raw"]), allowed)
         return {"problems": problems}
 
     def after_check(state: State) -> str:
@@ -164,7 +198,10 @@ def build_answer_graph(
         attempts = state.get("attempts", 0)
         reason: Reason
         citations: list[Citation] = []
-        if attempts == 0:
+        verdict = state.get("grade")
+        if attempts == 0 and verdict is not None:  # graded "none": nothing to answer from
+            reason, text = "no_relevant_source", ABSTAIN_TEXT[lang]
+        elif attempts == 0:
             reason, text = "low_relevance", ABSTAIN_TEXT[lang]
         elif state["problems"]:
             reason, text = "citation_check", ABSTAIN_TEXT[lang]
@@ -192,17 +229,22 @@ def build_answer_graph(
             question=state["question"], lang=lang, answer=text,
             abstained=reason != "answered", reason=reason, citations=citations,
             passages=hits, retried=attempts > 1, timings_ms=state.get("timings", {}),
-            top_relevance=state.get("top_relevance"),
+            top_relevance=state.get("top_relevance"), graded=verdict is not None,
+            relevant=verdict.relevant if verdict else None,
+            coverage=verdict.coverage if verdict else None,
+            missing=verdict.missing if verdict and verdict.coverage != "full" else None,
         )  # fmt: skip
         return {"result": result}
 
     graph = StateGraph(State)
     graph.add_node("retrieve", retrieve)
+    graph.add_node("grade", grade)
     graph.add_node("generate", generate)
     graph.add_node("check", check)
     graph.add_node("finalize", finalize)
     graph.add_edge(START, "retrieve")
-    graph.add_conditional_edges("retrieve", gate, ["generate", "finalize"])
+    graph.add_conditional_edges("retrieve", gate, ["grade", "generate", "finalize"])
+    graph.add_conditional_edges("grade", after_grade, ["generate", "finalize"])
     graph.add_edge("generate", "check")
     graph.add_conditional_edges("check", after_check, ["generate", "finalize"])
     graph.add_edge("finalize", END)
@@ -216,7 +258,8 @@ def answer(question: str, lang: Lang, graph) -> AnswerResult:
 def stream_answer(
     question: str, lang: Lang, graph, cancel: threading.Event | None = None
 ) -> Iterator[dict]:
-    """Events: `passages` (hits), `token` (text delta), `retry` (problems), `final` (result).
+    """Events: `passages` (hits), `graded` (the grader's verdict or None), `token` (text
+    delta), `retry` (problems), `final` (result).
 
     Setting `cancel` stops the model at its next delta; the stream then ends without `final`.
     """
@@ -238,6 +281,8 @@ def stream_answer(
                 yield {"event": "token", "text": chunk["token"]}
             elif "retry" in chunk:
                 yield {"event": "retry", "problems": chunk["retry"]}
+            elif "graded" in chunk:
+                yield {"event": "graded", "grade": chunk["graded"]}
     except AnswerCancelled:
         return
     yield {"event": "final", "result": final}

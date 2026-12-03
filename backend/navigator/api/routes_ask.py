@@ -38,6 +38,15 @@ def get_complete() -> Complete:
     return ollama_stream(get_settings().answer_model)
 
 
+def get_grader():
+    """The source grader, or None when grading is off (setting `answer_grade`)."""
+    from navigator.answer.grade import ollama_complete
+    from navigator.config import get_settings
+
+    settings = get_settings()
+    return ollama_complete(settings.answer_model) if settings.answer_grade else None
+
+
 def get_threshold() -> float:
     from navigator.config import get_settings
 
@@ -66,6 +75,8 @@ def _events(request: AskRequest, graph, cancel: threading.Event) -> Iterator[str
                 yield _sse(name, {"text": event["text"]})
             elif name == "retry":
                 yield _sse(name, {"problems": event["problems"]})
+            elif name == "graded":
+                yield _sse(name, event["grade"] or {"relevant": None, "coverage": None})
             else:
                 yield _sse(name, event["result"].model_dump())
     except Exception as error:  # the stream has started: report in-band, not as a 500
@@ -93,11 +104,12 @@ def ask(
     retriever: Retriever = Depends(get_retriever),
     complete: Complete = Depends(get_complete),
     threshold: float = Depends(get_threshold),
+    grader=Depends(get_grader),
 ) -> StreamingResponse:
     if not retriever.has_index():
         raise HTTPException(409, missing_index_detail(retriever.index_model))
     graph = build_answer_graph(
-        retriever, complete, threshold=threshold, candidates=request.candidates
+        retriever, complete, threshold=threshold, candidates=request.candidates, grader=grader
     )
     return StreamingResponse(
         event_stream(request, graph),

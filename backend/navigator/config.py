@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     # See eval/results/notes.md.
     answer_model: str = "ollama_chat/gemma4:26b"
     answer_threshold: float = 0.0
+    # Grade the passages with the answer model before answering (one extra call); the
+    # default comes from the dev comparison in eval/results/notes.md.
+    answer_grade: bool = False
     corpus_dir: Path = REPO_ROOT / "corpus"
     eval_dir: Path = REPO_ROOT / "eval"
 

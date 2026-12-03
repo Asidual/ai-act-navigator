@@ -4,6 +4,7 @@ from navigator.config import get_settings
 
 REASONS = {
     "low_relevance": "no retrieved passage is relevant enough",
+    "no_relevant_source": "the grader found no passage that answers the question",
     "model": "the model found no answer in the passages",
     "citation_check": "the answer failed the citation check twice",
 }
@@ -14,8 +15,12 @@ def ask(
     lang: str = typer.Option("en", help="en or it (corpus and answer language)."),
     candidates: int = typer.Option(50, help="Candidates per retriever before rerank."),
     threshold: float = typer.Option(None, help="Relevance gate (default from settings)."),
+    grade: bool = typer.Option(
+        None, "--grade/--no-grade", help="Grade the passages first (default from settings)."
+    ),
 ):
     """Answer a question from the AI Act with citations, or abstain."""
+    from navigator.answer.grade import ollama_complete
     from navigator.answer.graph import build_answer_graph, stream_answer
     from navigator.answer.llm import ollama_stream
     from navigator.index.db import connect
@@ -25,6 +30,7 @@ def ask(
 
     settings = get_settings()
     gate = settings.answer_threshold if threshold is None else threshold
+    grading = settings.answer_grade if grade is None else grade
     with connect(settings.database_url) as conn:
         retriever = Retriever(
             conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
@@ -32,6 +38,7 @@ def ask(
         graph = build_answer_graph(
             retriever, ollama_stream(settings.answer_model), threshold=gate,
             candidates=candidates,
+            grader=ollama_complete(settings.answer_model) if grading else None,
         )  # fmt: skip
         result = None
         for event in stream_answer(question, lang, graph):
@@ -39,12 +46,17 @@ def ask(
                 typer.echo(event["text"], nl=False)
             elif event["event"] == "retry":
                 typer.echo(f"\n[citation check failed: {'; '.join(event['problems'])}; retrying]")
+            elif event["event"] == "graded" and event["grade"]:
+                g = event["grade"]
+                typer.echo(f"[sources used: {g['relevant']}, coverage: {g['coverage']}]")
             elif event["event"] == "final":
                 result = event["result"]
     typer.echo("")
     if result.abstained:
         typer.echo(result.answer)
         typer.echo(f"(abstained: {REASONS[result.reason]})")
+    elif result.coverage == "partial":
+        typer.echo(f"(partial answer: the provisions do not say {result.missing})")
     typer.echo("")
     for c in result.citations:
         binding = "" if c.binding else "  [recital, not binding]"
