@@ -42,7 +42,7 @@ It is built to show, with code and numbers anyone can check:
 - **Assessment:** 60–100 system descriptions with the expected category, role and obligations. Borderline cases are marked as contested.
 - **Ablations:** dense vs hybrid vs hybrid + rerank vs contextual retrieval vs long context; local vs cloud vs routed.
 - **Results:** [eval/results/README.md](eval/results/README.md), generated from the committed run files. A CI gate fails a pull request when recall@5 or MRR on the fast test subset drops by more than 0.02.
-- **Models:** embedder (`multilingual-e5-base` or `bge-m3`) and reranker (`bge-reranker-v2-m3`) are chosen by the benchmark on the `dev` split, on the reference machine (AMD Ryzen AI Max PRO 390, 48 GB RAM, CPU inference). Choice pending the frozen golden set.
+- **Models:** embedder (`multilingual-e5-base` or `bge-m3`) and reranker (`bge-reranker-v2-m3`) are chosen by the benchmark on the `dev` split, on the reference machine (AMD Ryzen AI Max PRO 390, 48 GB RAM, CPU inference). The golden set is frozen; so far only `multilingual-e5-base` has been run, so the choice is still pending. Contextual retrieval (a generated context line per chunk) was measured on `dev` and is not the default: see the notes in the results.
 
 ## Milestones
 
