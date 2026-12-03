@@ -26,7 +26,8 @@ Cited answers with abstention (`navigator eval answers`). Gate: the relevance th
 | run | model | gate | n | abstains when unanswerable | abstains or answers as partial | answers when answerable | citations valid | citation precision | citation recall | p50 s | p95 s | golden | commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dev-gemma4-26b-c50 | gemma4:26b | off | 63 | 0.769 | – | 1.000 | 1.000 | 0.473 | 0.750 | 18.4 | 23.6 | 6d33a208 | e129779 |
-| dev-gemma4-26b-c50-grade | gemma4:26b + grader | off | 63 | 0.615 | 1.000 | 0.980 | 1.000 | 0.479 | 0.745 | 20.5 | 27.6 | 6d33a208 | 027753f-dirty |
+| dev-gemma4-26b-c50-filter | gemma4:26b + source check (filter) | off | 63 | 0.846 | 1.000 | 0.980 | 1.000 | 0.489 | 0.745 | 18.6 | 23.1 | 6d33a208 | a3675d5 |
+| dev-gemma4-26b-c50-grade | gemma4:26b + source check | off | 63 | 0.615 | 1.000 | 0.980 | 1.000 | 0.479 | 0.745 | 20.5 | 27.6 | 6d33a208 | 027753f-dirty |
 
 ## Notes
 
@@ -110,9 +111,29 @@ asks the answer to say what the provisions do not say. Compared with the run wit
 Decision, by the rule fixed in the design before the run (adopt if `balanced` does not
 drop, precision does not drop, and at least 48 of 50 answerable questions are answered):
 `balanced` fell from 0.885 to 0.798, so the check is **not the default**
-(`answer_grade = False`); it stays available (`--grade`, `ANSWER_GRADE=true`). What it does
+(`answer_grade = "off"`); it stays available (`--grade partial`, `ANSWER_GRADE=partial`). What it does
 well, flagging every unanswerable question, is offset by partial flags on answerable ones.
 Next candidates: use the verdict only to refuse ("none") and to drop unhelpful passages,
 without the partial instruction; or a stricter definition of "partial" in the prompt.
 
 The run was made with the source-check code not yet committed (`-dirty`).
+
+### Source check, "filter" mode (dev, 2026-12-03)
+
+The variant recorded in the design before its run: the check only refuses when no passage
+answers and drops the unhelpful passages; no partial-answer instruction. Same 63 `dev`
+items, run at `a3675d5`; off / partial / filter:
+
+- Strict abstention on unanswerable items: 10 / 8 / **11** of 13. The 2 not refused were
+  graded partial and answered with what the provisions do say.
+- Answerable questions answered: 50 / 49 / 49 of 50 (the same one lost in both modes:
+  "What is the main purpose of Regulation (EU) 2019/817?", graded "none").
+- `balanced`: 0.885 / 0.798 / **0.913**; citation precision 0.473 / 0.479 / **0.489**;
+  recall 0.75 / 0.745 / 0.745; every citation valid.
+- Latency p50 18.4 / 20.5 / 18.6 s, p95 23.6 / 27.6 / 23.1 s: the check costs ~6.3 s, won
+  back by refusals that skip the answer and by shorter answer prompts.
+
+Decision: by the rule fixed before the run (`balanced` and precision do not drop, at least
+48 of 50 answered), `filter` is the default (`answer_grade = "filter"`). The gain is small
+and rests on one run per configuration: one more unanswerable item refused, one
+answerable item lost. The `test` run will say whether it holds.
