@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { ApiError, type Hit, type Lang } from "./api";
-import { ask, reasonText, splitCitations, type AnswerResult } from "./ask";
+import { ask, partialText, reasonText, splitCitations, splitTimings, type AnswerResult, type Grade } from "./ask";
 import { canSearch, describeError, formatRelevance } from "./logic";
 
 type Phase = "idle" | "searching" | "writing" | "done" | "error";
@@ -19,16 +19,6 @@ function seconds(ms: number): string {
   return `${(ms / 1000).toFixed(1)} s`;
 }
 
-function splitTimings(t: Record<string, number>): { search: number; answer: number } {
-  let search = 0;
-  let answer = 0;
-  for (const [key, ms] of Object.entries(t)) {
-    if (key.startsWith("generate")) answer += ms;
-    else search += ms;
-  }
-  return { search, answer };
-}
-
 export default function AskView() {
   const [question, setQuestion] = useState("");
   const [lang, setLang] = useState<Lang>("en");
@@ -37,7 +27,8 @@ export default function AskView() {
   const [text, setText] = useState("");
   const [result, setResult] = useState<AnswerResult | null>(null);
   const [error, setError] = useState("");
-  const [retried, setRetried] = useState(false);
+  const [retried, setRetried] = useState<string[] | null>(null);
+  const [grade, setGrade] = useState<Grade | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const controller = useRef<AbortController | null>(null);
 
@@ -50,7 +41,8 @@ export default function AskView() {
     setText("");
     setResult(null);
     setError("");
-    setRetried(false);
+    setRetried(null);
+    setGrade(null);
     setSelected(null);
     try {
       await ask(
@@ -60,9 +52,10 @@ export default function AskView() {
           if (e.event === "passages") {
             setHits(e.data.hits);
             setPhase("writing");
-          } else if (e.event === "token") setText((prev) => prev + e.data.text);
+          } else if (e.event === "graded") setGrade(e.data);
+          else if (e.event === "token") setText((prev) => prev + e.data.text);
           else if (e.event === "retry") {
-            setRetried(true);
+            setRetried(e.data.problems);
             setText("");
           } else if (e.event === "final") {
             setResult(e.data);
@@ -158,9 +151,13 @@ export default function AskView() {
             </div>
           )}
           {phase === "searching" && <p className="status">Finding the relevant provisions…</p>}
-          {phase === "writing" && !text && <p className="status">{MODEL_HINT}</p>}
+          {phase === "writing" && !text && (
+            <p className="status">{grade ? MODEL_HINT : "Reading the retrieved provisions…"}</p>
+          )}
           {retried && phase !== "done" && (
-            <p className="status">The first draft cited a passage that does not exist; rewriting it.</p>
+            <p className="status">
+              The first draft failed the citation check ({retried.join("; ")}); rewriting it.
+            </p>
           )}
 
           {shownText && (
@@ -185,6 +182,12 @@ export default function AskView() {
             </p>
           )}
 
+          {result && !result.abstained && result.coverage === "partial" && (
+            <div className="partial" role="status">
+              {partialText(result.missing)}
+            </div>
+          )}
+
           {result?.abstained && (
             <div className="abstain" role="status">
               <strong>{result.answer}</strong>
@@ -199,7 +202,12 @@ export default function AskView() {
               <span>
                 Search <strong>{seconds(splitTimings(result.timings_ms).search)}</strong>
               </span>
-              {!result.abstained || result.reason !== "low_relevance" ? (
+              {result.timings_ms.grade !== undefined && (
+                <span>
+                  Source check <strong>{seconds(splitTimings(result.timings_ms).check)}</strong>
+                </span>
+              )}
+              {splitTimings(result.timings_ms).answer > 0 ? (
                 <span>
                   Answer <strong>{seconds(splitTimings(result.timings_ms).answer)}</strong>
                 </span>
@@ -221,12 +229,13 @@ export default function AskView() {
               const n = i + 1;
               const citation = cited.get(n);
               const recital = hit.provision_id.includes("/rct_");
+              const used = grade?.relevant ? grade.relevant.includes(n) : true;
               const isOpen = selected === n;
               return (
                 <li
                   key={hit.chunk_id}
                   id={`source-${n}`}
-                  className={[isOpen ? "open" : "", citation ? "is-cited" : ""].join(" ")}
+                  className={[isOpen ? "open" : "", citation ? "is-cited" : "", used ? "" : "unused"].join(" ")}
                 >
                   <button
                     type="button"
@@ -240,6 +249,11 @@ export default function AskView() {
                       <span className="source-tags">
                         {citation && <span className="tag cited">Cited</span>}
                         {recital && <span className="tag">Not binding</span>}
+                        {!used && (
+                          <span className="tag" title="The check before the answer found this passage does not help answer the question">
+                            Not used
+                          </span>
+                        )}
                         <span className="source-rel">relevance {formatRelevance(hit.relevance)}</span>
                       </span>
                     </span>

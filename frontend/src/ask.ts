@@ -1,7 +1,14 @@
 // Client for POST /v1/ask (Server-Sent Events) and pure helpers for the Ask view.
 import { ApiError, type Hit, type Lang } from "./api";
 
-export type Reason = "answered" | "low_relevance" | "model" | "citation_check";
+export type Reason = "answered" | "low_relevance" | "no_relevant_source" | "model" | "citation_check";
+export type Coverage = "full" | "partial" | "none";
+
+export interface Grade {
+  relevant: number[] | null; // null: the grader's reply could not be read
+  coverage: Coverage | null;
+  missing?: string | null;
+}
 
 export interface Citation {
   n: number;
@@ -25,11 +32,16 @@ export interface AnswerResult {
   retried: boolean;
   timings_ms: Record<string, number>;
   top_relevance: number | null;
+  graded?: boolean;
+  relevant?: number[] | null;
+  coverage?: Coverage | null;
+  missing?: string | null;
 }
 
 export type AskEvent =
   | { event: "passages"; data: { hits: Hit[] } }
   | { event: "token"; data: { text: string } }
+  | { event: "graded"; data: Grade }
   | { event: "retry"; data: { problems: string[] } }
   | { event: "final"; data: AnswerResult }
   | { event: "error"; data: { detail: string } };
@@ -76,6 +88,8 @@ export function reasonText(reason: Reason): string {
   switch (reason) {
     case "low_relevance":
       return "None of the retrieved provisions is relevant enough to this question.";
+    case "no_relevant_source":
+      return "A check of the retrieved provisions found none that answers this question.";
     case "model":
       return "The model found no answer in the retrieved passages.";
     case "citation_check":
@@ -83,6 +97,25 @@ export function reasonText(reason: Reason): string {
     default:
       return "";
   }
+}
+
+export function partialText(missing: string | null | undefined): string {
+  return missing
+    ? `Partial answer: the provisions do not say ${missing.replace(/\.$/, "")}.`
+    : "Partial answer: the provisions cover only part of the question.";
+}
+
+/** Milliseconds per phase: retrieval (search), the source check (grade), writing (generate). */
+export function splitTimings(t: Record<string, number>): { search: number; check: number; answer: number } {
+  let search = 0;
+  let check = 0;
+  let answer = 0;
+  for (const [key, ms] of Object.entries(t)) {
+    if (key.startsWith("generate")) answer += ms;
+    else if (key === "grade") check += ms;
+    else search += ms;
+  }
+  return { search, check, answer };
 }
 
 export const STREAM_INTERRUPTED =
