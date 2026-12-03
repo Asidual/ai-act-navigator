@@ -84,6 +84,8 @@ Qwen3 release, from memory and not checked.
   chunk for contextual retrieval; answers with citations from milestone 1b.
 - **Speed:** 50-60 tokens/s on the iGPU (ROCm, `100% GPU` in `ollama ps`). Cited answers
   (8 passages, ~3 000 prompt tokens): 7.4 s p50, 9.2 s p95 on the 63 `dev` questions.
+  Source check (optional, one call over the 8 passages, short JSON reply): 6.3 s p50,
+  7.3 s p95; with `format="json"` (constrained decoding) it was 3-4x slower.
   Contexts:
   1.6 s per chunk in the full run (~1 hour for 2583); an earlier 10-chunk sample measured
   6.1 s on the iGPU and 14.8 s on CPU.

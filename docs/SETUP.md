@@ -94,7 +94,11 @@ uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50
 
 The relevance gate (`ANSWER_THRESHOLD`, default in `backend/navigator/config.py`) is the
 best reranker score below which the assistant abstains without calling the model; it is
-tuned on `dev` with `eval tune-gate`. `ANSWER_MODEL` picks another local model.
+tuned on `dev` with `eval tune-gate`. `ANSWER_GRADE=true` (or `--grade` on `ask` and
+`eval answers`) adds the source check: one more call to the model reads the question and
+the passages, drops the ones that do not help, abstains when none answers and marks a
+partial answer. `ANSWER_MODEL` picks another local model. LiteLLM is loaded with
+`LITELLM_LOCAL_MODEL_COST_MAP=True`, so it makes no network call at start-up.
 
 ## 7. Web UI: Ask and Search explorer
 
