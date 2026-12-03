@@ -34,11 +34,11 @@ recomputed the threshold sweep from the per-item results.
   the provisions do say and, in the English case, that "the provided passages do not
   specify" the deadline asked for. The metric counts them as failures to abstain.
 - Every answer passed the citation check on the first draft (no rewrite was needed).
-- Citation recall 0.77, precision 0.48: answers cite 2.8 provisions on average, while most
+- Citation recall 0.75, precision 0.47: answers cite 2.8 provisions on average, while most
   golden items expect one, so precision is a lower bound (a second, relevant provision
   counts as a miss).
-- Latency per question: p50 19.6 s, p95 23.9 s on the reference machine; of which the
-  rerank of 50 candidates on CPU ~12 s (p50) and writing the answer ~7.5 s (p50, 9.1 s
+- Latency per question: p50 18.4 s, p95 23.6 s on the reference machine; of which the
+  rerank of 50 candidates on CPU ~11 s (p50) and writing the answer ~7.4 s (p50, 9.2 s
   p95). The first question includes loading the model.
 
 Decision: the relevance gate defaults to 0 (off). On `dev` every threshold above 0 turns
@@ -50,5 +50,6 @@ relevant (up to 0.98). Off-topic questions are not in the golden set; checked by
 with the gate off, at the cost of one model call (~10 s). The next improvement aimed at
 these cases is an LLM check of each source against the question.
 
-The run was made at commit `9c7a687` with the milestone 1b code not yet committed
-(`-dirty`); it is repeated once that code is committed.
+The run file was made at commit `e129779` (clean). A first run with the same code before
+it was committed gave the same abstention and validity figures; recall and precision
+moved by 0.01-0.02, as the answers are generated text.
