@@ -24,8 +24,8 @@ class Settings(BaseSettings):
     # Grade the passages with the answer model before answering (one extra call); the
     # default comes from the dev comparison in eval/results/notes.md.
     # off | filter (refuse on "none", drop unhelpful passages) | partial (also answer as
-    # explicitly partial)
-    answer_grade: Literal["off", "filter", "partial"] = "off"
+    # explicitly partial). Default from the dev comparison in eval/results/notes.md.
+    answer_grade: Literal["off", "filter", "partial"] = "filter"
     corpus_dir: Path = REPO_ROOT / "corpus"
     eval_dir: Path = REPO_ROOT / "eval"
 

@@ -31,9 +31,11 @@ flags all 13 unanswerable questions (8 refused, 5 answered as explicitly partial
 some answerable ones partial too; strict abstention fell 10 → 8 and `balanced` 0.885 →
 0.798, so by the rule fixed before the run it is off by default (`--grade partial`,
 `ANSWER_GRADE=partial`). Costs ~6 s per question. Details in `eval/results/notes.md`.
+The `filter` mode (refuse on "none", drop unhelpful passages, no partial instruction)
+passed the same rule: 11 of 13 unanswerable refused, 49 of 50 answerable answered,
+`balanced` 0.913, precision 0.489, p50 18.6 s; it is the default since 2026-12-03.
 
-Next, one at a time: the source check without the partial instruction (refuse on "none",
-drop unhelpful passages); following cross-references for multi-hop questions;
+Next, one at a time: following cross-references for multi-hop questions;
 citing the paragraph rather than the point when a claim rests on a paragraph's lead-in;
 question rewriting; LLM-judged faithfulness (reported as an unvalidated judge); the `test`
 run. Deferred review minors are listed in the final review notes of the branch.
