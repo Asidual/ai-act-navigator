@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from navigator.corpus.chunk import build_chunks
+from navigator.corpus.chunk import Chunk, build_chunks
 from navigator.corpus.parse_consolidated import parse_consolidated
 from navigator.index.build import build_index
 from navigator.index.embed import HashEmbedder
@@ -70,6 +70,33 @@ def test_timings_keys(retriever):
     result = retriever.search("emotion recognition", "en", mode="hybrid_rerank", k=3)
     assert set(result.timings_ms) == {"embed", "dense", "lexical", "fuse", "rerank"}
     assert set(retriever.search("x", "en", mode="lexical").timings_ms) == {"lexical"}
+
+
+def chunk(pid: str, text: str) -> Chunk:
+    return Chunk(
+        id=f"{pid}#en", provision_id=pid, lang="en", version="v", kind="annex", binding=True,
+        sources=["s"], heading=pid, text=text, embed_text=text, cross_refs=[],
+    )  # fmt: skip
+
+
+def test_lexical_prefers_focused_chunk_over_long_list(db_conn):
+    # A long list that mentions the query's words in passing must not outrank a short
+    # provision about them: ts_rank_cd without length normalisation favoured long chunks.
+    filler = " ".join(
+        f"item{n} concerning operation number{n} of the arrangement." for n in range(80)
+    )
+    long_list = chunk(
+        "aia/anx_X/pt_1",
+        f"Providers keep records. {filler} Providers report incidents. {filler} "
+        "Deployers register in the database. Providers inform users.",
+    )
+    focused = chunk(
+        "aia/art_49/par_1", "Providers shall register high-risk systems in the database."
+    )
+    build_index(db_conn, [long_list, focused], HashEmbedder())
+    retriever = Retriever(db_conn, HashEmbedder())
+    hits = retriever.search("Where do providers register?", "en", mode="lexical", k=2).hits
+    assert [h.provision_id for h in hits] == ["aia/art_49/par_1", "aia/anx_X/pt_1"]
 
 
 def test_unknown_mode_rejected(retriever):
