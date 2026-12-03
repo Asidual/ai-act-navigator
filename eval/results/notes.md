@@ -53,3 +53,34 @@ these cases is an LLM check of each source against the question.
 The run file was made at commit `e129779` (clean). A first run with the same code before
 it was committed gave the same abstention and validity figures; recall and precision
 moved by 0.01-0.02, as the answers are generated text.
+
+### Source check before the answer (dev, 2026-12-03)
+
+Design: `docs/superpowers/specs/2026-12-03-source-grading-design.md`. One extra call to
+`gemma4:26b` reads the question and the 8 passages and returns the passages that help and
+whether they cover the question fully, in part or not at all; "none" abstains, "partial"
+asks the answer to say what the provisions do not say. Compared with the run without it
+(`dev-gemma4-26b-c50`, gate off), on the 63 `dev` items:
+
+- Every unanswerable question was flagged: 8 of 13 refused, the other 5 answered as
+  explicitly partial ("the provisions do not say …"); without the check, 10 were refused
+  and 3 got partial answers that the system did not mark as such.
+- Strict abstention on unanswerable items fell from 10 to 8 of 13: told what is missing,
+  the model answers the covered part instead of refusing.
+- 49 of 50 answerable questions answered (one lost: "What is the main purpose of
+  Regulation (EU) 2019/817?", graded "none"); 11 of the 49 were marked partial, some of
+  them wrongly (by hand: "transparency obligations for chatbots" is covered by Art. 50(1)
+  but was marked partial).
+- Citation precision 0.48 (0.47 without), recall 0.74 (0.75); every citation valid.
+- The check costs ~6.3 s per question (p50; 7.3 s p95): p50 20.5 s, p95 27.6 s in total.
+  JSON-constrained decoding (`format="json"`) made the call 3-4x slower and was dropped.
+
+Decision, by the rule fixed in the design before the run (adopt if `balanced` does not
+drop, precision does not drop, and at least 48 of 50 answerable questions are answered):
+`balanced` fell from 0.885 to 0.798, so the check is **not the default**
+(`answer_grade = False`); it stays available (`--grade`, `ANSWER_GRADE=true`). What it does
+well, flagging every unanswerable question, is offset by partial flags on answerable ones.
+Next candidates: use the verdict only to refuse ("none") and to drop unhelpful passages,
+without the partial instruction; or a stricter definition of "partial" in the prompt.
+
+The run was made with the source-check code not yet committed (`-dirty`).
