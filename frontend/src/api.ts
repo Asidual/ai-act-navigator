@@ -1,4 +1,4 @@
-// Client for the FastAPI search endpoint (GET /v1/search).
+// Client for the FastAPI search endpoint (GET /v1/search); shared types.
 
 export type Mode = "dense" | "lexical" | "hybrid" | "hybrid_rerank";
 export type Lang = "en" | "it";
@@ -8,6 +8,7 @@ export interface Hit {
   provision_id: string;
   heading: string;
   text: string;
+  passage?: string; // as indexed: heading chain, parent lead-in, then the text
   score: number;
   rank: number;
   relevance: number | null;

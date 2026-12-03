@@ -1,0 +1,66 @@
+import { describe, expect, it } from "vitest";
+import { ask, parseSSE, reasonText, splitCitations, STREAM_INTERRUPTED } from "./ask";
+
+describe("parseSSE", () => {
+  it("returns complete events and keeps a partial one", () => {
+    const buffer =
+      'event: token\ndata: {"text":"A"}\n\nevent: token\ndata: {"text":"B"}\n\nevent: fin';
+    const { events, rest } = parseSSE(buffer);
+    expect(events).toEqual([
+      { event: "token", data: { text: "A" } },
+      { event: "token", data: { text: "B" } },
+    ]);
+    expect(rest).toBe("event: fin");
+  });
+
+  it("accepts CRLF line endings", () => {
+    const { events, rest } = parseSSE('event: final\r\ndata: {"answer":"x"}\r\n\r\n');
+    expect(events).toEqual([{ event: "final", data: { answer: "x" } }]);
+    expect(rest).toBe("");
+  });
+});
+
+describe("splitCitations", () => {
+  it("splits grouped and adjacent citations into chips", () => {
+    expect(splitCitations("A [1][3]. B [1, 2].")).toEqual([
+      { text: "A " },
+      { cite: 1 },
+      { cite: 3 },
+      { text: ". B " },
+      { cite: 1 },
+      { cite: 2 },
+      { text: "." },
+    ]);
+  });
+
+  it("leaves text without citations whole", () => {
+    expect(splitCitations("No citation")).toEqual([{ text: "No citation" }]);
+  });
+});
+
+describe("reasonText", () => {
+  it("explains each abstention reason in plain words", () => {
+    expect(reasonText("low_relevance")).toMatch(/relevant/);
+    expect(reasonText("model")).toMatch(/passages/);
+    expect(reasonText("citation_check")).toMatch(/citation/);
+  });
+});
+
+describe("ask", () => {
+  const respond = (body: string) => {
+    globalThis.fetch = (async () =>
+      new Response(body, { status: 200, headers: { "Content-Type": "text/event-stream" } })) as typeof fetch;
+  };
+
+  it("delivers events until final", async () => {
+    respond('event: token\ndata: {"text":"A [1]"}\n\nevent: final\ndata: {"answer":"A [1]"}\n\n');
+    const seen: string[] = [];
+    await ask({ question: "q", lang: "en" }, (e) => seen.push(e.event));
+    expect(seen).toEqual(["token", "final"]);
+  });
+
+  it("rejects when the stream ends without a final or error event", async () => {
+    respond('event: token\ndata: {"text":"A [1]"}\n\n');
+    await expect(ask({ question: "q", lang: "en" }, () => {})).rejects.toThrow(STREAM_INTERRUPTED);
+  });
+});
