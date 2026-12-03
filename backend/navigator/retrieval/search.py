@@ -7,7 +7,7 @@ import numpy as np
 import psycopg
 from pydantic import BaseModel
 
-from navigator.index.db import TS_CONFIG
+from navigator.index.db import TS_CONFIG, has_embeddings
 from navigator.index.embed import Embedder
 from navigator.retrieval.rerank import Reranker
 
@@ -22,6 +22,8 @@ class Hit(BaseModel):
     text: str
     score: float
     rank: int
+    relevance: float | None = None  # cross-encoder score of question vs chunk, 0-1
+    cosine: float | None = None  # raw embedding similarity in the searched index
 
 
 class SearchResult(BaseModel):
@@ -94,9 +96,24 @@ class Retriever:
         self.reranker = reranker
         self.index_model = index_model or embedder.name
 
+    def has_index(self) -> bool:
+        return has_embeddings(self.conn, self.index_model)
+
     def search(
-        self, query: str, lang: str, mode: str = "hybrid_rerank", k: int = 8, candidates: int = 50
+        self,
+        query: str,
+        lang: str,
+        mode: str = "hybrid_rerank",
+        k: int = 8,
+        candidates: int = 50,
+        relevance: bool = False,
     ) -> SearchResult:
+        """Rank chunks for `query`. With `relevance`, the `k` shown hits also get their raw
+        `cosine` in this index and, when a reranker exists, a cross-encoder `relevance`;
+        neither reorders them. In `hybrid_rerank` the rerank score is the relevance anyway.
+        The CrossEncoder applies a sigmoid for a single-label model such as
+        bge-reranker-v2-m3, so relevance is 0-1. Without the flag (eval runs), nothing
+        beyond the ranking is computed."""
         if mode not in MODES:
             raise ValueError(f"unknown mode {mode!r}; expected one of {MODES}")
         if mode == "hybrid_rerank" and self.reranker is None:
@@ -110,6 +127,7 @@ class Retriever:
             return value
 
         rankings: list[list[str]] = []
+        qvec = None
         if mode != "lexical":
             qvec = timed("embed", self.embedder.embed_query, query)
             rankings.append(
@@ -127,6 +145,16 @@ class Retriever:
             texts = [rows[i][2] for i in ids]
             scores = timed("rerank", self.reranker.score, query, texts)
             scored = sorted(zip(ids, scores, strict=True), key=lambda x: -x[1])
+        shown = scored[: min(k, candidates)]  # rows were loaded for the top `candidates` only
+        relevances: list[float | None] = [None] * len(shown)
+        if mode == "hybrid_rerank":
+            relevances = [float(score) for _, score in shown]
+        elif relevance and self.reranker is not None and shown:
+            texts = [rows[doc][2] for doc, _ in shown]
+            relevances = timed("relevance", self.reranker.score, query, texts)
+        cosines: dict[str, float] = {}
+        if relevance and shown:
+            cosines = timed("cosine", self._cosines, [doc for doc, _ in shown], query, qvec)
         hits = [
             Hit(
                 chunk_id=doc,
@@ -135,10 +163,22 @@ class Retriever:
                 text=rows[doc][3],
                 score=float(score),
                 rank=rank,
+                relevance=rel,
+                cosine=cosines.get(doc),
             )
-            for rank, (doc, score) in enumerate(scored[:k], start=1)
+            for rank, ((doc, score), rel) in enumerate(zip(shown, relevances, strict=True), 1)
         ]
         return SearchResult(hits=hits, timings_ms={key: round(v, 2) for key, v in timings.items()})
+
+    def _cosines(self, ids: list[str], query: str, qvec: np.ndarray | None) -> dict[str, float]:
+        if qvec is None:
+            qvec = self.embedder.embed_query(query)
+        rows = self.conn.execute(
+            "SELECT chunk_id, 1 - (embedding <=> %s) FROM embeddings"
+            " WHERE model = %s AND chunk_id = ANY(%s)",
+            (np.asarray(qvec, dtype=np.float32), self.index_model, ids),
+        ).fetchall()
+        return {r[0]: float(r[1]) for r in rows}
 
     def _rows(self, ids: list[str]) -> dict[str, tuple[str, str, str, str]]:
         if not ids:

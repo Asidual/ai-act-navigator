@@ -46,10 +46,11 @@ def resolve_database_url(url: str) -> str:
     return _embedded_server.get_uri()
 
 
-def connect(url: str) -> psycopg.Connection:
-    conn = psycopg.connect(resolve_database_url(url), connect_timeout=5)
+def connect(url: str, autocommit: bool = False) -> psycopg.Connection:
+    conn = psycopg.connect(resolve_database_url(url), connect_timeout=5, autocommit=autocommit)
     conn.execute("CREATE EXTENSION IF NOT EXISTS vector SCHEMA public")
-    conn.commit()
+    if not autocommit:
+        conn.commit()
     register_vector(conn)
     return conn
 
@@ -106,6 +107,12 @@ def missing_embeddings(conn: psycopg.Connection, model: str) -> list[tuple[str, 
         """,
         (model,),
     ).fetchall()
+
+
+def has_embeddings(conn: psycopg.Connection, model: str) -> bool:
+    """True if the index `model` (e.g. `e5-base+ctx`) holds at least one embedding."""
+    row = conn.execute("SELECT EXISTS (SELECT 1 FROM embeddings WHERE model = %s)", (model,))
+    return bool(row.fetchone()[0])
 
 
 def store_embeddings(
