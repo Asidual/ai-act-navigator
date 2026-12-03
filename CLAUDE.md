@@ -10,7 +10,7 @@ Digital Omnibus on AI, later GDPR, NIS2, Italian Law 132/2025). Cited Q&A with a
 a guided AI Act assessment with human confirmation. Quality, cost and latency are measured.
 
 - Design (approved): `docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md`
-- Current plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`
+- Current plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md` (1a: `2026-12-02-m1a-ai-act-retrieval.md`)
 - Status and next steps: `docs/STATUS.md`
 - Setup on a new machine, every download listed: `docs/SETUP.md`
 - Models used, their characteristics and measured speed: `docs/MODELS.md`
@@ -54,7 +54,7 @@ a guided AI Act assessment with human confirmation. Quality, cost and latency ar
 | `ci` | GitHub Actions |
 | `perf` | performance |
 
-Scopes in use: `corpus`, `index`, `retrieval`, `golden`, `eval`, `api`, `cli`, `ui`.
+Scopes in use: `corpus`, `index`, `retrieval`, `answer`, `golden`, `eval`, `api`, `cli`, `ui`.
 
 ## Layout
 
@@ -63,11 +63,12 @@ backend/navigator/   Python package (uv project in backend/)
   corpus/            fetch (Cellar), parsers, cross-references, chunker, build
   index/             Postgres schema, embedders, indexing (pgembed or any Postgres URL)
   retrieval/         dense + lexical search, RRF fusion, cross-encoder rerank
+  answer/            cited answers: LangGraph graph, prompt, citation check, labels
   golden/            golden-set schema, writer + blind-judge generator, review
-  eval/              retrieval metrics, eval runs, report, regression gate
-  api/               FastAPI app
+  eval/              retrieval and answer metrics, eval runs, report, regression gate
+  api/               FastAPI app (/v1/search, /v1/ask as Server-Sent Events)
 backend/tests/       pytest; markers: db (needs Postgres), corpus (needs raw files)
-frontend/            web UI: Vite + React + TypeScript (search explorer for now)
+frontend/            web UI: Vite + React + TypeScript (Ask tab, search explorer)
 corpus/              raw official texts + manifest (committed); processed/ is generated
 eval/                golden set, results, baselines
 docs/                design, plans, setup, status
@@ -92,6 +93,9 @@ uv run navigator golden validate && uv run navigator golden freeze
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
 uv run navigator eval retrieval --split dev --contextual           # the '+ctx' index
 uv run navigator eval report              # regenerates eval/results/README.md
+uv run navigator ask "question" --lang en  # cited answer or abstention (Ollama running)
+uv run navigator eval answers --split dev  # ~20 min -> eval/results/answers/*.json
+uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50.json
 uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
 uv run uvicorn navigator.api.main:app     # API on :8000
 ```

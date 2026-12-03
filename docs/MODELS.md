@@ -82,7 +82,9 @@ Qwen3 release, from memory and not checked.
 - **Used for:** writing the synthetic golden set (questions, reference answers,
   unanswerable items); writing one context line (≤ 60 words, in the chunk's language) per
   chunk for contextual retrieval; answers with citations from milestone 1b.
-- **Speed:** 50-60 tokens/s on the iGPU (ROCm, `100% GPU` in `ollama ps`). Contexts:
+- **Speed:** 50-60 tokens/s on the iGPU (ROCm, `100% GPU` in `ollama ps`). Cited answers
+  (8 passages, ~3 000 prompt tokens): 7.5 s p50, 9.1 s p95 on the 63 `dev` questions.
+  Contexts:
   1.6 s per chunk in the full run (~1 hour for 2583); an earlier 10-chunk sample measured
   6.1 s on the iGPU and 14.8 s on CPU.
 
