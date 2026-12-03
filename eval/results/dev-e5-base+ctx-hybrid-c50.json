@@ -16,8 +16,8 @@
       5,
       8
     ],
-    "date": "2026-12-03T09:38:43+00:00",
-    "git_sha": "aeeaf451b2db628507fb0242291392d3a00f2614-dirty"
+    "date": "2026-12-03T10:44:23+00:00",
+    "git_sha": "c764f82e7472e2be4b3d7a3907b8a18acef14b5a-dirty"
   },
   "metrics": {
     "n": 50.0,
@@ -73,24 +73,24 @@
   },
   "latency_ms": {
     "embed": {
-      "p50": 26.36,
-      "p95": 31.3
+      "p50": 23.74,
+      "p95": 28.11
     },
     "dense": {
-      "p50": 7.23,
-      "p95": 8.09
+      "p50": 6.19,
+      "p95": 7.49
     },
     "lexical": {
-      "p50": 16.81,
-      "p95": 30.23
+      "p50": 13.42,
+      "p95": 23.49
     },
     "fuse": {
-      "p50": 0.1,
-      "p95": 0.13
+      "p50": 0.09,
+      "p95": 0.11
     },
     "total": {
-      "p50": 50.5,
-      "p95": 67.12
+      "p50": 43.48,
+      "p95": 59.17
     }
   },
   "contested": [],
@@ -131,10 +131,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 31.95,
-        "dense": 15.66,
-        "lexical": 12.13,
-        "fuse": 0.12
+        "embed": 32.95,
+        "dense": 14.98,
+        "lexical": 12.2,
+        "fuse": 0.09
       }
     },
     {
@@ -173,9 +173,9 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 24.65,
-        "dense": 6.74,
-        "lexical": 1.83,
+        "embed": 23.08,
+        "dense": 7.17,
+        "lexical": 1.79,
         "fuse": 0.07
       }
     },
@@ -215,10 +215,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 23.56,
-        "dense": 8.4,
-        "lexical": 1.35,
-        "fuse": 0.09
+        "embed": 23.58,
+        "dense": 6.98,
+        "lexical": 1.22,
+        "fuse": 0.07
       }
     },
     {
@@ -257,10 +257,10 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "embed": 27.93,
-        "dense": 7.34,
-        "lexical": 8.87,
-        "fuse": 0.09
+        "embed": 24.85,
+        "dense": 6.48,
+        "lexical": 7.01,
+        "fuse": 0.07
       }
     },
     {
@@ -299,10 +299,10 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "embed": 24.97,
-        "dense": 7.13,
-        "lexical": 7.72,
-        "fuse": 0.09
+        "embed": 23.14,
+        "dense": 6.31,
+        "lexical": 6.87,
+        "fuse": 0.07
       }
     },
     {
@@ -341,10 +341,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 25.65,
-        "dense": 7.72,
-        "lexical": 10.58,
-        "fuse": 0.11
+        "embed": 22.98,
+        "dense": 7.55,
+        "lexical": 7.57,
+        "fuse": 0.09
       }
     },
     {
@@ -383,10 +383,10 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "embed": 31.49,
-        "dense": 7.16,
-        "lexical": 9.88,
-        "fuse": 0.09
+        "embed": 27.42,
+        "dense": 6.45,
+        "lexical": 9.1,
+        "fuse": 0.08
       }
     },
     {
@@ -425,10 +425,10 @@
       },
       "rr": 0.25,
       "timings_ms": {
-        "embed": 25.21,
-        "dense": 8.02,
-        "lexical": 9.58,
-        "fuse": 0.09
+        "embed": 23.46,
+        "dense": 6.18,
+        "lexical": 7.09,
+        "fuse": 0.07
       }
     },
     {
@@ -467,10 +467,10 @@
       },
       "rr": 0.14285714285714285,
       "timings_ms": {
-        "embed": 26.36,
-        "dense": 7.12,
-        "lexical": 8.05,
-        "fuse": 0.08
+        "embed": 26.01,
+        "dense": 6.67,
+        "lexical": 8.28,
+        "fuse": 0.11
       }
     },
     {
@@ -509,10 +509,10 @@
       },
       "rr": 0.3333333333333333,
       "timings_ms": {
-        "embed": 29.1,
-        "dense": 8.14,
-        "lexical": 10.2,
-        "fuse": 0.1
+        "embed": 28.19,
+        "dense": 7.95,
+        "lexical": 7.35,
+        "fuse": 0.09
       }
     },
     {
@@ -551,9 +551,9 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "embed": 32.92,
-        "dense": 7.69,
-        "lexical": 35.05,
+        "embed": 25.66,
+        "dense": 6.2,
+        "lexical": 28.85,
         "fuse": 0.1
       }
     },
@@ -593,10 +593,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 23.83,
-        "dense": 6.62,
-        "lexical": 3.5,
-        "fuse": 0.09
+        "embed": 24.32,
+        "dense": 6.14,
+        "lexical": 2.65,
+        "fuse": 0.07
       }
     },
     {
@@ -635,10 +635,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 25.83,
-        "dense": 7.73,
-        "lexical": 22.61,
-        "fuse": 0.09
+        "embed": 24.92,
+        "dense": 6.29,
+        "lexical": 17.08,
+        "fuse": 0.11
       }
     },
     {
@@ -677,10 +677,10 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "embed": 27.87,
-        "dense": 7.41,
-        "lexical": 16.65,
-        "fuse": 0.09
+        "embed": 23.91,
+        "dense": 7.33,
+        "lexical": 12.04,
+        "fuse": 0.11
       }
     },
     {
@@ -719,9 +719,9 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 27.08,
-        "dense": 6.26,
-        "lexical": 30.24,
+        "embed": 23.34,
+        "dense": 6.95,
+        "lexical": 23.67,
         "fuse": 0.09
       }
     },
@@ -761,10 +761,10 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "embed": 22.48,
-        "dense": 7.87,
-        "lexical": 10.9,
-        "fuse": 0.1
+        "embed": 23.19,
+        "dense": 7.35,
+        "lexical": 10.45,
+        "fuse": 0.08
       }
     },
     {
@@ -803,10 +803,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 22.55,
-        "dense": 7.0,
-        "lexical": 23.59,
-        "fuse": 0.1
+        "embed": 28.25,
+        "dense": 6.2,
+        "lexical": 20.07,
+        "fuse": 0.09
       }
     },
     {
@@ -845,10 +845,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 24.71,
-        "dense": 5.88,
-        "lexical": 16.98,
-        "fuse": 0.09
+        "embed": 24.27,
+        "dense": 6.11,
+        "lexical": 22.11,
+        "fuse": 0.1
       }
     },
     {
@@ -887,10 +887,10 @@
       },
       "rr": 0.3333333333333333,
       "timings_ms": {
-        "embed": 26.35,
-        "dense": 6.09,
-        "lexical": 7.27,
-        "fuse": 0.09
+        "embed": 24.66,
+        "dense": 6.43,
+        "lexical": 5.88,
+        "fuse": 0.08
       }
     },
     {
@@ -929,10 +929,10 @@
       },
       "rr": 0.3333333333333333,
       "timings_ms": {
-        "embed": 22.81,
-        "dense": 7.83,
-        "lexical": 7.66,
-        "fuse": 0.08
+        "embed": 20.78,
+        "dense": 6.05,
+        "lexical": 5.56,
+        "fuse": 0.09
       }
     },
     {
@@ -971,10 +971,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 25.43,
-        "dense": 7.64,
-        "lexical": 23.09,
-        "fuse": 0.11
+        "embed": 21.03,
+        "dense": 7.13,
+        "lexical": 21.44,
+        "fuse": 0.08
       }
     },
     {
@@ -1013,9 +1013,9 @@
       },
       "rr": 0.16666666666666666,
       "timings_ms": {
-        "embed": 20.8,
-        "dense": 7.16,
-        "lexical": 7.97,
+        "embed": 18.58,
+        "dense": 6.16,
+        "lexical": 6.14,
         "fuse": 0.1
       }
     },
@@ -1055,10 +1055,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 24.44,
-        "dense": 7.34,
-        "lexical": 6.8,
-        "fuse": 0.1
+        "embed": 21.34,
+        "dense": 6.02,
+        "lexical": 6.11,
+        "fuse": 0.11
       }
     },
     {
@@ -1097,9 +1097,9 @@
       },
       "rr": 0.16666666666666666,
       "timings_ms": {
-        "embed": 26.6,
-        "dense": 7.5,
-        "lexical": 27.78,
+        "embed": 28.01,
+        "dense": 5.96,
+        "lexical": 19.48,
         "fuse": 0.1
       }
     },
@@ -1139,9 +1139,9 @@
       },
       "rr": 0.3333333333333333,
       "timings_ms": {
-        "embed": 23.65,
-        "dense": 7.4,
-        "lexical": 19.21,
+        "embed": 20.64,
+        "dense": 5.89,
+        "lexical": 13.74,
         "fuse": 0.11
       }
     },
@@ -1181,10 +1181,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 24.24,
-        "dense": 5.71,
-        "lexical": 14.61,
-        "fuse": 0.1
+        "embed": 23.51,
+        "dense": 7.24,
+        "lexical": 19.56,
+        "fuse": 0.12
       }
     },
     {
@@ -1223,10 +1223,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 27.12,
-        "dense": 7.45,
-        "lexical": 23.02,
-        "fuse": 0.09
+        "embed": 27.4,
+        "dense": 7.13,
+        "lexical": 23.27,
+        "fuse": 0.08
       }
     },
     {
@@ -1265,10 +1265,10 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "embed": 26.71,
-        "dense": 7.37,
-        "lexical": 19.33,
-        "fuse": 0.09
+        "embed": 24.16,
+        "dense": 6.14,
+        "lexical": 14.61,
+        "fuse": 0.11
       }
     },
     {
@@ -1307,10 +1307,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 27.75,
-        "dense": 6.39,
-        "lexical": 21.96,
-        "fuse": 0.13
+        "embed": 26.44,
+        "dense": 6.14,
+        "lexical": 15.45,
+        "fuse": 0.09
       }
     },
     {
@@ -1349,10 +1349,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 29.35,
-        "dense": 6.53,
-        "lexical": 36.2,
-        "fuse": 0.11
+        "embed": 24.94,
+        "dense": 7.3,
+        "lexical": 30.77,
+        "fuse": 0.08
       }
     },
     {
@@ -1391,10 +1391,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 27.75,
-        "dense": 7.46,
-        "lexical": 22.73,
-        "fuse": 0.12
+        "embed": 23.0,
+        "dense": 5.97,
+        "lexical": 15.52,
+        "fuse": 0.1
       }
     },
     {
@@ -1433,10 +1433,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 28.07,
-        "dense": 6.89,
-        "lexical": 7.73,
-        "fuse": 0.11
+        "embed": 22.93,
+        "dense": 6.22,
+        "lexical": 6.28,
+        "fuse": 0.09
       }
     },
     {
@@ -1475,10 +1475,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 26.68,
-        "dense": 7.12,
-        "lexical": 11.86,
-        "fuse": 0.11
+        "embed": 23.16,
+        "dense": 6.17,
+        "lexical": 11.47,
+        "fuse": 0.09
       }
     },
     {
@@ -1517,10 +1517,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 29.53,
-        "dense": 7.27,
-        "lexical": 27.02,
-        "fuse": 0.13
+        "embed": 25.89,
+        "dense": 7.23,
+        "lexical": 18.78,
+        "fuse": 0.08
       }
     },
     {
@@ -1559,10 +1559,10 @@
       },
       "rr": 0.25,
       "timings_ms": {
-        "embed": 30.05,
-        "dense": 7.7,
-        "lexical": 30.22,
-        "fuse": 0.13
+        "embed": 22.61,
+        "dense": 7.42,
+        "lexical": 20.47,
+        "fuse": 0.09
       }
     },
     {
@@ -1601,10 +1601,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 27.23,
-        "dense": 7.2,
-        "lexical": 11.88,
-        "fuse": 0.09
+        "embed": 24.64,
+        "dense": 5.85,
+        "lexical": 9.8,
+        "fuse": 0.1
       }
     },
     {
@@ -1643,10 +1643,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 26.27,
-        "dense": 7.15,
-        "lexical": 15.69,
-        "fuse": 0.09
+        "embed": 21.39,
+        "dense": 6.05,
+        "lexical": 10.9,
+        "fuse": 0.1
       }
     },
     {
@@ -1685,10 +1685,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 31.06,
-        "dense": 6.78,
-        "lexical": 27.98,
-        "fuse": 0.11
+        "embed": 26.89,
+        "dense": 5.85,
+        "lexical": 19.01,
+        "fuse": 0.08
       }
     },
     {
@@ -1728,10 +1728,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 25.64,
-        "dense": 7.02,
-        "lexical": 25.05,
-        "fuse": 0.09
+        "embed": 23.1,
+        "dense": 5.78,
+        "lexical": 18.0,
+        "fuse": 0.08
       }
     },
     {
@@ -1770,10 +1770,10 @@
       },
       "rr": 0.3333333333333333,
       "timings_ms": {
-        "embed": 27.43,
-        "dense": 7.5,
-        "lexical": 21.52,
-        "fuse": 0.11
+        "embed": 21.93,
+        "dense": 7.25,
+        "lexical": 14.42,
+        "fuse": 0.09
       }
     },
     {
@@ -1812,10 +1812,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 25.89,
-        "dense": 7.0,
-        "lexical": 16.43,
-        "fuse": 0.11
+        "embed": 25.05,
+        "dense": 5.78,
+        "lexical": 12.24,
+        "fuse": 0.08
       }
     },
     {
@@ -1854,10 +1854,10 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "embed": 27.0,
-        "dense": 7.22,
-        "lexical": 18.52,
-        "fuse": 0.1
+        "embed": 21.64,
+        "dense": 5.83,
+        "lexical": 13.72,
+        "fuse": 0.08
       }
     },
     {
@@ -1896,10 +1896,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 25.53,
-        "dense": 7.36,
-        "lexical": 14.31,
-        "fuse": 0.11
+        "embed": 20.6,
+        "dense": 5.78,
+        "lexical": 9.65,
+        "fuse": 0.1
       }
     },
     {
@@ -1938,10 +1938,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 25.54,
-        "dense": 7.84,
-        "lexical": 19.06,
-        "fuse": 0.17
+        "embed": 23.91,
+        "dense": 5.91,
+        "lexical": 13.12,
+        "fuse": 0.1
       }
     },
     {
@@ -1980,10 +1980,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 27.8,
-        "dense": 6.62,
-        "lexical": 18.54,
-        "fuse": 0.11
+        "embed": 27.57,
+        "dense": 5.8,
+        "lexical": 17.83,
+        "fuse": 0.09
       }
     },
     {
@@ -2022,10 +2022,10 @@
       },
       "rr": 0.3333333333333333,
       "timings_ms": {
-        "embed": 25.06,
-        "dense": 6.72,
-        "lexical": 6.94,
-        "fuse": 0.12
+        "embed": 22.48,
+        "dense": 6.34,
+        "lexical": 4.79,
+        "fuse": 0.09
       }
     },
     {
@@ -2064,10 +2064,10 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "embed": 26.21,
-        "dense": 6.03,
-        "lexical": 18.28,
-        "fuse": 0.12
+        "embed": 23.35,
+        "dense": 6.1,
+        "lexical": 19.41,
+        "fuse": 0.09
       }
     },
     {
@@ -2106,10 +2106,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 24.47,
-        "dense": 7.57,
-        "lexical": 21.97,
-        "fuse": 0.12
+        "embed": 24.21,
+        "dense": 5.84,
+        "lexical": 19.05,
+        "fuse": 0.09
       }
     },
     {
@@ -2148,9 +2148,9 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 28.05,
-        "dense": 7.02,
-        "lexical": 21.97,
+        "embed": 22.61,
+        "dense": 5.71,
+        "lexical": 15.38,
         "fuse": 0.09
       }
     },
@@ -2190,10 +2190,10 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "embed": 29.23,
-        "dense": 7.24,
-        "lexical": 23.88,
-        "fuse": 0.09
+        "embed": 25.7,
+        "dense": 5.87,
+        "lexical": 18.89,
+        "fuse": 0.11
       }
     }
   ]
