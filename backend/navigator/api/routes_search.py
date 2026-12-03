@@ -46,6 +46,13 @@ def get_retriever(
         return _retriever(contextual)
 
 
+def missing_index_detail(model: str) -> str:
+    command = f"uv run navigator index build --embedder {model.removesuffix('+ctx')}"
+    if model.endswith("+ctx"):
+        command += f" --contexts {CONTEXTS_FILE}"
+    return f"Index '{model}' has no embeddings. Build it with: {command}"
+
+
 @router.get("/search", response_model=SearchResult)
 def search(
     q: str = Query(..., min_length=1, max_length=1000),
@@ -57,9 +64,5 @@ def search(
     retriever: Retriever = Depends(get_retriever),
 ) -> SearchResult:
     if mode != "lexical" and not retriever.has_index():
-        model = retriever.index_model
-        command = f"uv run navigator index build --embedder {model.removesuffix('+ctx')}"
-        if model.endswith("+ctx"):
-            command += f" --contexts {CONTEXTS_FILE}"
-        raise HTTPException(409, f"Index '{model}' has no embeddings. Build it with: {command}")
+        raise HTTPException(409, missing_index_detail(retriever.index_model))
     return retriever.search(q, lang, mode=mode, k=k, candidates=candidates, relevance=relevance)

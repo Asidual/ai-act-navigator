@@ -14,6 +14,12 @@ class Settings(BaseSettings):
     database_url: str = "embedded"
     embedder: str = "e5-base"
     reranker: str = "bge-reranker-v2-m3"
+    # Answer model (LiteLLM name, local Ollama) and the relevance gate: below this best
+    # reranker score the assistant abstains without calling the model. Tuned on dev
+    # (`eval tune-gate`): 0, i.e. off; the model's own abstention does the work there.
+    # See eval/results/notes.md.
+    answer_model: str = "ollama_chat/gemma4:26b"
+    answer_threshold: float = 0.0
     corpus_dir: Path = REPO_ROOT / "corpus"
     eval_dir: Path = REPO_ROOT / "eval"
 
