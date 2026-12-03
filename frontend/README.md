@@ -9,6 +9,9 @@ from the retrieved provisions. The answer streams in; every citation is a chip t
 the provision's text in the list of retrieved provisions (cited ones marked, recitals marked
 not binding, each with its relevance). When the provisions do not answer, the tab says so
 and why (no relevant provision, the model found no answer, or the citation check failed).
+With the source check on (`ANSWER_GRADE=true` for the API), provisions it found unhelpful
+are dimmed and marked "Not used", and an answer that covers only part of the question says
+what the provisions do not say.
 Errors name the fix: API not running, or Ollama not running.
 
 **Search explorer**: a question runs against two retrieval configurations side by side (mode, contexts on/off, number of

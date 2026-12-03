@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ask, parseSSE, reasonText, splitCitations, STREAM_INTERRUPTED } from "./ask";
+import { ask, parseSSE, partialText, reasonText, splitCitations, splitTimings, STREAM_INTERRUPTED } from "./ask";
 
 describe("parseSSE", () => {
   it("returns complete events and keeps a partial one", () => {
@@ -43,6 +43,12 @@ describe("reasonText", () => {
     expect(reasonText("low_relevance")).toMatch(/relevant/);
     expect(reasonText("model")).toMatch(/passages/);
     expect(reasonText("citation_check")).toMatch(/citation/);
+    expect(reasonText("no_relevant_source")).toMatch(/answers this question/);
+  });
+
+  it("describes a partial answer with what is missing", () => {
+    expect(partialText("the deadline")).toBe("Partial answer: the provisions do not say the deadline.");
+    expect(partialText(null)).toBe("Partial answer: the provisions cover only part of the question.");
   });
 });
 
@@ -62,5 +68,13 @@ describe("ask", () => {
   it("rejects when the stream ends without a final or error event", async () => {
     respond('event: token\ndata: {"text":"A [1]"}\n\n');
     await expect(ask({ question: "q", lang: "en" }, () => {})).rejects.toThrow(STREAM_INTERRUPTED);
+  });
+});
+
+describe("splitTimings", () => {
+  it("separates search, source check and answer writing", () => {
+    expect(
+      splitTimings({ embed: 20, rerank: 10000, cosine: 2, grade: 6000, generate: 7000, generate_2: 500 }),
+    ).toEqual({ search: 10022, check: 6000, answer: 7500 });
   });
 });
