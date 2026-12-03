@@ -84,3 +84,23 @@ Next candidates: use the verdict only to refuse ("none") and to drop unhelpful p
 without the partial instruction; or a stricter definition of "partial" in the prompt.
 
 The run was made with the source-check code not yet committed (`-dirty`).
+
+### Source check, "filter" mode (dev, 2026-12-03)
+
+The variant recorded in the design before its run: the check only refuses when no passage
+answers and drops the unhelpful passages; no partial-answer instruction. Same 63 `dev`
+items, run at `a3675d5`; off / partial / filter:
+
+- Strict abstention on unanswerable items: 10 / 8 / **11** of 13. The 2 not refused were
+  graded partial and answered with what the provisions do say.
+- Answerable questions answered: 50 / 49 / 49 of 50 (the same one lost in both modes:
+  "What is the main purpose of Regulation (EU) 2019/817?", graded "none").
+- `balanced`: 0.885 / 0.798 / **0.913**; citation precision 0.473 / 0.479 / **0.489**;
+  recall 0.75 / 0.745 / 0.745; every citation valid.
+- Latency p50 18.4 / 20.5 / 18.6 s, p95 23.6 / 27.6 / 23.1 s: the check costs ~6.3 s, won
+  back by refusals that skip the answer and by shorter answer prompts.
+
+Decision: by the rule fixed before the run (`balanced` and precision do not drop, at least
+48 of 50 answered), `filter` is the default (`answer_grade = "filter"`). The gain is small
+and rests on one run per configuration: one more unanswerable item refused, one
+answerable item lost. The `test` run will say whether it holds.
