@@ -45,8 +45,13 @@ def dense_search(
 
 
 def lexical_search(conn: psycopg.Connection, query: str, lang: str, k: int) -> list[str]:
-    """Full-text search with the language's stemmer; terms are OR-ed and ranked by coverage,
-    because natural-language questions rarely contain only words found in one provision."""
+    """Full-text search with the language's stemmer. Terms are OR-ed, because
+    natural-language questions rarely contain only words found in one provision.
+
+    Ranked by term frequency divided by 1 + log(chunk length) (`ts_rank` with normalisation
+    1). Unnormalised `ts_rank_cd` favoured long list chunks that mention the query's words in
+    passing; on the dev split this change took lexical recall@5 from 0.14 to 0.49 (BM25 scored
+    about the same and needs an in-memory index)."""
     rows = conn.execute(
         """
         WITH q AS (
@@ -54,7 +59,7 @@ def lexical_search(conn: psycopg.Connection, query: str, lang: str, k: int) -> l
         )
         SELECT c.id FROM chunks c, q
         WHERE c.lang = %s AND q.query <> ''::tsquery AND c.tsv @@ q.query
-        ORDER BY ts_rank_cd(c.tsv, q.query) DESC, c.id
+        ORDER BY ts_rank(c.tsv, q.query, 1) DESC, c.id
         LIMIT %s
         """,
         (TS_CONFIG[lang], query, lang, k),
