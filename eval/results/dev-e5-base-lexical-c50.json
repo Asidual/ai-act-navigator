@@ -16,8 +16,8 @@
       5,
       8
     ],
-    "date": "2026-12-03T00:53:54+00:00",
-    "git_sha": "aeeaf451b2db628507fb0242291392d3a00f2614-dirty"
+    "date": "2026-12-03T10:29:49+00:00",
+    "git_sha": "c764f82e7472e2be4b3d7a3907b8a18acef14b5a-dirty"
   },
   "metrics": {
     "n": 50.0,
@@ -73,12 +73,12 @@
   },
   "latency_ms": {
     "lexical": {
-      "p50": 15.48,
-      "p95": 28.96
+      "p50": 17.93,
+      "p95": 27.46
     },
     "total": {
-      "p50": 15.48,
-      "p95": 28.96
+      "p50": 17.93,
+      "p95": 27.46
     }
   },
   "contested": [],
@@ -119,7 +119,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 190.37
+        "lexical": 25.36
       }
     },
     {
@@ -158,7 +158,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 4.21
+        "lexical": 1.86
       }
     },
     {
@@ -197,7 +197,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 1.63
+        "lexical": 0.74
       }
     },
     {
@@ -236,7 +236,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 9.35
+        "lexical": 8.98
       }
     },
     {
@@ -275,7 +275,7 @@
       },
       "rr": 0.14285714285714285,
       "timings_ms": {
-        "lexical": 9.08
+        "lexical": 6.68
       }
     },
     {
@@ -314,7 +314,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 10.47
+        "lexical": 8.3
       }
     },
     {
@@ -353,7 +353,7 @@
       },
       "rr": 0.16666666666666666,
       "timings_ms": {
-        "lexical": 11.18
+        "lexical": 8.43
       }
     },
     {
@@ -392,7 +392,7 @@
       },
       "rr": 0.14285714285714285,
       "timings_ms": {
-        "lexical": 8.78
+        "lexical": 6.44
       }
     },
     {
@@ -431,7 +431,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 8.4
+        "lexical": 6.05
       }
     },
     {
@@ -470,7 +470,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 8.85
+        "lexical": 6.33
       }
     },
     {
@@ -509,7 +509,7 @@
       },
       "rr": 0.2,
       "timings_ms": {
-        "lexical": 40.63
+        "lexical": 37.55
       }
     },
     {
@@ -548,7 +548,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 3.09
+        "lexical": 3.47
       }
     },
     {
@@ -587,7 +587,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 25.03
+        "lexical": 22.05
       }
     },
     {
@@ -626,7 +626,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 18.06
+        "lexical": 16.85
       }
     },
     {
@@ -665,7 +665,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 31.54
+        "lexical": 27.64
       }
     },
     {
@@ -704,7 +704,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 10.86
+        "lexical": 9.64
       }
     },
     {
@@ -743,7 +743,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 21.01
+        "lexical": 24.54
       }
     },
     {
@@ -782,7 +782,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 18.68
+        "lexical": 25.0
       }
     },
     {
@@ -821,7 +821,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 15.02
+        "lexical": 5.75
       }
     },
     {
@@ -860,7 +860,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 5.6
+        "lexical": 4.72
       }
     },
     {
@@ -899,7 +899,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 17.98
+        "lexical": 22.45
       }
     },
     {
@@ -938,7 +938,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 7.09
+        "lexical": 6.78
       }
     },
     {
@@ -977,7 +977,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 4.57
+        "lexical": 6.87
       }
     },
     {
@@ -1016,7 +1016,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 19.05
+        "lexical": 24.5
       }
     },
     {
@@ -1055,7 +1055,7 @@
       },
       "rr": 0.25,
       "timings_ms": {
-        "lexical": 12.96
+        "lexical": 18.02
       }
     },
     {
@@ -1094,7 +1094,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 17.6
+        "lexical": 20.71
       }
     },
     {
@@ -1133,7 +1133,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 19.29
+        "lexical": 22.45
       }
     },
     {
@@ -1172,7 +1172,7 @@
       },
       "rr": 0.125,
       "timings_ms": {
-        "lexical": 18.46
+        "lexical": 20.27
       }
     },
     {
@@ -1211,7 +1211,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 15.12
+        "lexical": 14.87
       }
     },
     {
@@ -1250,7 +1250,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 25.49
+        "lexical": 29.11
       }
     },
     {
@@ -1289,7 +1289,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 15.64
+        "lexical": 20.65
       }
     },
     {
@@ -1328,7 +1328,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 5.71
+        "lexical": 8.54
       }
     },
     {
@@ -1367,7 +1367,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 8.75
+        "lexical": 9.29
       }
     },
     {
@@ -1406,7 +1406,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 23.96
+        "lexical": 24.9
       }
     },
     {
@@ -1445,7 +1445,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 25.14
+        "lexical": 26.44
       }
     },
     {
@@ -1484,7 +1484,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 12.06
+        "lexical": 9.59
       }
     },
     {
@@ -1523,7 +1523,7 @@
       },
       "rr": 0.25,
       "timings_ms": {
-        "lexical": 11.9
+        "lexical": 14.21
       }
     },
     {
@@ -1562,7 +1562,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 20.72
+        "lexical": 27.24
       }
     },
     {
@@ -1602,7 +1602,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 25.44
+        "lexical": 23.93
       }
     },
     {
@@ -1641,7 +1641,7 @@
       },
       "rr": 0.2,
       "timings_ms": {
-        "lexical": 19.9
+        "lexical": 20.0
       }
     },
     {
@@ -1680,7 +1680,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 12.39
+        "lexical": 16.32
       }
     },
     {
@@ -1719,7 +1719,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 15.31
+        "lexical": 18.82
       }
     },
     {
@@ -1758,7 +1758,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 13.93
+        "lexical": 11.73
       }
     },
     {
@@ -1797,7 +1797,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 16.72
+        "lexical": 18.35
       }
     },
     {
@@ -1836,7 +1836,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 21.73
+        "lexical": 23.72
       }
     },
     {
@@ -1875,7 +1875,7 @@
       },
       "rr": 0.5,
       "timings_ms": {
-        "lexical": 6.48
+        "lexical": 6.54
       }
     },
     {
@@ -1914,7 +1914,7 @@
       },
       "rr": 1.0,
       "timings_ms": {
-        "lexical": 20.87
+        "lexical": 19.25
       }
     },
     {
@@ -1953,7 +1953,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 22.66
+        "lexical": 18.29
       }
     },
     {
@@ -1992,7 +1992,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 23.01
+        "lexical": 17.84
       }
     },
     {
@@ -2031,7 +2031,7 @@
       },
       "rr": 0.0,
       "timings_ms": {
-        "lexical": 25.8
+        "lexical": 22.39
       }
     }
   ]
