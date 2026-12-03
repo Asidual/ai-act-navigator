@@ -48,7 +48,14 @@ def git_sha() -> str:
         )  # fmt: skip
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
-    return out.stdout.strip() + ("-dirty" if dirty.stdout.strip() else "")
+    return out.stdout.strip() + ("-dirty" if is_dirty(dirty.stdout) else "")
+
+
+def is_dirty(porcelain: str) -> bool:
+    """Uncommitted changes other than the eval's own outputs: runs rewrite the tracked files
+    in `eval/results/`, which says nothing about the code that produced them."""
+    paths = [line[3:] for line in porcelain.splitlines() if line.strip()]
+    return any(not path.startswith("eval/results/") for path in paths)
 
 
 def select_items(items: Iterable[GoldenItem], split: str, fast: bool) -> list[GoldenItem]:

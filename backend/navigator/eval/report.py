@@ -7,6 +7,7 @@ Every number in the report comes from a JSON file next to it. Hand-written comme
 import json
 from pathlib import Path
 
+from navigator.eval.answers import AnswerRun
 from navigator.eval.retrieval import EvalRun
 
 SYNTHETIC_NOTE = (
@@ -30,6 +31,11 @@ def _num(value: float | None) -> str:
     return "–" if value is None else f"{value:.3f}"
 
 
+def _sha(sha: str) -> str:
+    """Short commit id; keeps the `-dirty` mark of a run made with uncommitted code."""
+    return sha[:7] + ("-dirty" if sha.endswith("-dirty") else "")
+
+
 def _row(name: str, run: EvalRun) -> str:
     m, meta = run.metrics, run.meta
     total = run.latency_ms.get("total", {})
@@ -46,12 +52,50 @@ def _row(name: str, run: EvalRun) -> str:
         f"{total['p50']:.0f}" if "p50" in total else "–",
         f"{total['p95']:.0f}" if "p95" in total else "–",
         str(meta.get("golden_sha256", "?"))[:8],
-        str(meta.get("git_sha", "?"))[:7],
+        _sha(meta.get("git_sha", "?")),
     ]
     return "| " + " | ".join(cells) + " |\n"
 
 
-def render_report(runs: dict[str, EvalRun], notes: str, synthetic: bool = False) -> str:
+ANSWER_COLUMNS = (
+    "| run | model | gate | n | abstains when unanswerable | answers when answerable "
+    "| citations valid | citation precision | citation recall | p50 s | p95 s | golden "
+    "| commit |\n"
+    "|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+)
+
+
+def _answer_row(name: str, run: AnswerRun) -> str:
+    m, meta = run.metrics, run.meta
+    cells = [
+        name,
+        str(meta.get("model", "?")).split("/")[-1],
+        f"{run.threshold:g}" if run.threshold else "off",
+        str(int(m.get("n", 0))),
+        *(
+            _num(m.get(key))
+            for key in (
+                "abstain_on_unanswerable",
+                "answer_on_answerable",
+                "citation_valid_rate",
+                "citation_precision",
+                "citation_recall",
+            )
+        ),  # fmt: skip
+        f"{m.get('latency_p50_ms', 0) / 1000:.1f}",
+        f"{m.get('latency_p95_ms', 0) / 1000:.1f}",
+        str(meta.get("golden_sha256", "?"))[:8],
+        _sha(meta.get("git_sha", "?")),
+    ]
+    return "| " + " | ".join(cells) + " |\n"
+
+
+def render_report(
+    runs: dict[str, EvalRun],
+    notes: str,
+    synthetic: bool = False,
+    answers: dict[str, AnswerRun] | None = None,
+) -> str:
     parts = [HEADER]
     if synthetic:
         parts.append(f"\n> {SYNTHETIC_NOTE}\n")
@@ -64,6 +108,15 @@ def render_report(runs: dict[str, EvalRun], notes: str, synthetic: bool = False)
         label = "tuning" if split == "dev" else "reported"
         parts.append(f"\n## {split} ({label})\n\n{COLUMNS}")
         parts += [_row(name, run) for name, run in selected.items()]
+    if answers:
+        parts.append(
+            "\n## Answers\n\nCited answers with abstention (`navigator eval answers`). "
+            "Gate: the relevance threshold below which the assistant abstains without calling "
+            "the model. Citation precision and recall compare the cited provisions with the "
+            "expected ones, on the answerable questions the assistant answered.\n\n"
+            + ANSWER_COLUMNS
+        )
+        parts += [_answer_row(name, run) for name, run in sorted(answers.items())]
     if any(r.meta.get("golden_frozen") is False for r in runs.values()):
         parts.append(
             "\n(not final): the golden set was not frozen (or changed) when the run was made; "
@@ -84,7 +137,12 @@ def write_report(results_dir: Path) -> Path:
     notes = notes_path.read_text(encoding="utf-8") if notes_path.exists() else ""
     frozen_path = results_dir.parent / "golden" / "FROZEN.json"
     frozen = json.loads(frozen_path.read_text(encoding="utf-8")) if frozen_path.exists() else {}
+    answers = {
+        path.stem: AnswerRun.model_validate_json(path.read_text(encoding="utf-8"))
+        for path in sorted((results_dir / "answers").glob("*.json"))
+    }
     out = results_dir / "README.md"
     synthetic = frozen.get("human_reviewed") is False
-    out.write_text(render_report(runs, notes, synthetic), encoding="utf-8", newline="\n")
+    text = render_report(runs, notes, synthetic, answers)
+    out.write_text(text, encoding="utf-8", newline="\n")
     return out
