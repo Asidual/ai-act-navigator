@@ -1,0 +1,55 @@
+import typer
+
+from navigator.config import get_settings
+
+REASONS = {
+    "low_relevance": "no retrieved passage is relevant enough",
+    "model": "the model found no answer in the passages",
+    "citation_check": "the answer failed the citation check twice",
+}
+
+
+def ask(
+    question: str = typer.Argument(..., help="The question."),
+    lang: str = typer.Option("en", help="en or it (corpus and answer language)."),
+    candidates: int = typer.Option(50, help="Candidates per retriever before rerank."),
+    threshold: float = typer.Option(None, help="Relevance gate (default from settings)."),
+):
+    """Answer a question from the AI Act with citations, or abstain."""
+    from navigator.answer.graph import build_answer_graph, stream_answer
+    from navigator.answer.llm import ollama_stream
+    from navigator.index.db import connect
+    from navigator.index.embed import get_embedder
+    from navigator.retrieval.rerank import get_reranker
+    from navigator.retrieval.search import Retriever
+
+    settings = get_settings()
+    gate = settings.answer_threshold if threshold is None else threshold
+    with connect(settings.database_url) as conn:
+        retriever = Retriever(
+            conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
+        )
+        graph = build_answer_graph(
+            retriever, ollama_stream(settings.answer_model), threshold=gate,
+            candidates=candidates,
+        )  # fmt: skip
+        result = None
+        for event in stream_answer(question, lang, graph):
+            if event["event"] == "token":
+                typer.echo(event["text"], nl=False)
+            elif event["event"] == "retry":
+                typer.echo(f"\n[citation check failed: {'; '.join(event['problems'])}; retrying]")
+            elif event["event"] == "final":
+                result = event["result"]
+    typer.echo("")
+    if result.abstained:
+        typer.echo(result.answer)
+        typer.echo(f"(abstained: {REASONS[result.reason]})")
+    typer.echo("")
+    for c in result.citations:
+        binding = "" if c.binding else "  [recital, not binding]"
+        typer.echo(f"[{c.n}] {c.label} — {c.heading}{binding}")
+    top = "n/a" if result.top_relevance is None else f"{result.top_relevance:.0%}"
+    typer.echo(f"best relevance: {top}")
+    typer.echo("timings ms: " + ", ".join(f"{k}={v}" for k, v in result.timings_ms.items()))
+    typer.echo("Informational, not legal advice.")

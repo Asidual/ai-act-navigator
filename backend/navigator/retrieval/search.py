@@ -20,6 +20,7 @@ class Hit(BaseModel):
     provision_id: str
     heading: str
     text: str
+    passage: str = ""  # the text as indexed: heading chain, parent lead-in, then the text
     score: float
     rank: int
     relevance: float | None = None  # cross-encoder score of question vs chunk, 0-1
@@ -161,6 +162,7 @@ class Retriever:
                 provision_id=rows[doc][0],
                 heading=rows[doc][1],
                 text=rows[doc][3],
+                passage=rows[doc][2],
                 score=float(score),
                 rank=rank,
                 relevance=rel,

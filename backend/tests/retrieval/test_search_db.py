@@ -154,3 +154,11 @@ def test_hybrid_k_above_candidates_does_not_crash(retriever):
     # The fused list can hold up to twice `candidates` ids; only `candidates` rows were loaded.
     result = retriever.search("biometric identification", "en", mode="hybrid", k=5, candidates=2)
     assert 1 <= len(result.hits) <= 2
+
+
+def test_hit_carries_the_indexed_passage(retriever):
+    """`passage` is the text as indexed: heading chain, parent lead-in, then the text."""
+    result = retriever.search("subliminal techniques", "en", mode="lexical", k=3)
+    for hit in result.hits:
+        assert hit.passage.startswith(hit.heading)
+        assert hit.text.strip()[:40] in hit.passage
