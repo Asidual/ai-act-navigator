@@ -104,3 +104,36 @@ Decision: by the rule fixed before the run (`balanced` and precision do not drop
 48 of 50 answered), `filter` is the default (`answer_grade = "filter"`). The gain is small
 and rests on one run per configuration: one more unanswerable item refused, one
 answerable item lost. The `test` run will say whether it holds.
+
+## Reported split: `test` (2026-12-04)
+
+All three runs at `9778573`, on the 158 `test` items (126 answerable, of which 90
+factual, 22 recital, 14 multi-hop; 32 unanswerable), with the setup chosen on `dev`:
+`multilingual-e5-base`, hybrid search with rerank, 50 candidates, no contexts, gate off.
+
+Retrieval (`test-e5-base-hybrid_rerank-c50`): recall@5 0.857, recall@8 0.881, MRR 0.702,
+p50 11.5 s; factual recall@5 0.911, recital 0.864, multi-hop 0.500 (14 items). Higher
+than on `dev` (recall@5 0.81), which has only one multi-hop item.
+
+Answers, with the source check in `filter` mode (the setup chosen on `dev`) and without:
+
+| test, 158 items | source check off | filter (chosen on dev) |
+|---|---|---|
+| unanswerable refused | 26 of 32 (0.812) | 25 of 32 (0.781) |
+| answerable answered | 125 of 126 (0.992) | 121 of 126 (0.960) |
+| balanced | **0.902** | 0.871 |
+| citations valid | 1.000 | 0.992 |
+| citation precision / recall | 0.517 / 0.852 | **0.558** / 0.860 |
+| p50 / p95 | 19.0 / 22.4 s | 20.0 / 24.1 s |
+
+The `dev` gain of the source check (one item each way) did not hold: on `test` it refused
+5 answerable questions, 3 of them multi-hop, where each passage covers only part of the
+answer and the grader reads that as "no passage answers". What it does gain is citation
+precision (+0.04): with the unhelpful passages gone, the answer cites fewer wrong ones.
+
+Decision (2026-12-04): the `test` numbers above are reported as measured, the chosen
+`filter` setup next to the run without it. The default goes back to `off`; this is a new
+decision taken on `test` evidence, so a later version of the check must be tuned on `dev`
+and confirmed on a fresh `test` run, not on these numbers. Multi-hop questions are the
+weak spot in both retrieval (recall@5 0.50) and answers: the next step follows
+cross-references.
