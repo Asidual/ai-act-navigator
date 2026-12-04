@@ -110,3 +110,66 @@ def test_partial_answers_are_counted_apart():
     assert m["abstain_on_unanswerable"] == pytest.approx(1 / 3, abs=1e-4)
     # answered answerable: a1 a2 a3 a5 -> one partial
     assert m["partial_on_answerable"] == pytest.approx(1 / 4)
+
+
+def _golden(n):
+    from navigator.golden.schema import GoldenItem
+
+    return [
+        GoldenItem(
+            id=f"qa-{i}",
+            lang="en",
+            question=f"q{i}",
+            type="factual",
+            expected_provisions=["aia/art_1"],
+            origin="generated",
+            status="approved",
+            split="test",
+        )  # fmt: skip
+        for i in range(1, n + 1)
+    ]
+
+
+def _fake_answer(calls, fail_on=None):
+    from navigator.answer.graph import AnswerResult
+
+    def answer(question, lang, graph):
+        if question == fail_on:
+            raise RuntimeError("model down")
+        calls.append(question)
+        return AnswerResult(question=question, lang=lang, answer="ok [1]", abstained=False,
+                            reason="answered", citations=[], passages=[], retried=False,
+                            timings_ms={"generate": 1.0}, top_relevance=0.9)  # fmt: skip
+
+    return answer
+
+
+def test_an_interrupted_run_resumes_from_its_checkpoint(tmp_path, monkeypatch):
+    import navigator.answer.graph as graph_module
+    from navigator.eval.answers import run_answer_eval
+
+    checkpoint = tmp_path / "run.partial.jsonl"
+    calls = []
+    monkeypatch.setattr(graph_module, "answer", _fake_answer(calls, fail_on="q3"))
+    with pytest.raises(RuntimeError):
+        run_answer_eval(_golden(4), None, {"split": "test"}, checkpoint=checkpoint)
+    assert calls == ["q1", "q2"]  # q1 and q2 were saved before the failure
+
+    calls.clear()
+    monkeypatch.setattr(graph_module, "answer", _fake_answer(calls))
+    run = run_answer_eval(_golden(4), None, {"split": "test"}, checkpoint=checkpoint)
+    assert calls == ["q3", "q4"]  # only the missing items are answered again
+    assert [i.id for i in run.items] == ["qa-1", "qa-2", "qa-3", "qa-4"]
+    assert checkpoint.exists()  # the CLI removes it after writing the run file
+
+
+def test_a_checkpoint_from_another_setup_is_refused(tmp_path, monkeypatch):
+    import navigator.answer.graph as graph_module
+    from navigator.eval.answers import run_answer_eval
+
+    checkpoint = tmp_path / "run.partial.jsonl"
+    monkeypatch.setattr(graph_module, "answer", _fake_answer([], fail_on="q2"))
+    with pytest.raises(RuntimeError):
+        run_answer_eval(_golden(3), None, {"grade": "filter"}, checkpoint=checkpoint)
+    with pytest.raises(ValueError, match="checkpoint"):
+        run_answer_eval(_golden(3), None, {"grade": "off"}, checkpoint=checkpoint)

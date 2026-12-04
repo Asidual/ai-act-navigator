@@ -6,8 +6,10 @@ at threshold t an item abstains when the model or the citation check abstained, 
 best relevance is below t.
 """
 
+import json
 from collections.abc import Iterable
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -115,14 +117,45 @@ def best_threshold(rows: list[dict[str, float | None]]) -> float:
     return max(scored, key=lambda r: (r["balanced"], -r["threshold"]))["threshold"]
 
 
-def run_answer_eval(
-    items: list[GoldenItem], graph, meta: dict[str, Any], progress=None
-) -> AnswerRun:
-    from navigator.answer.graph import answer
+def _load_checkpoint(path: Path, key: dict[str, Any]) -> dict[str, "AnswerItemResult"]:
+    """Items already answered by an interrupted run of the same setup (same meta, same
+    commit); a checkpoint of another setup is refused rather than mixed in."""
+    if not path.exists():
+        return {}
+    lines = [line for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not lines or json.loads(lines[0]) != {"checkpoint_of": key}:
+        raise ValueError(
+            f"{path} is the checkpoint of another setup or commit; delete it to start over"
+        )
+    done = (AnswerItemResult.model_validate_json(line) for line in lines[1:])
+    return {item.id: item for item in done}
 
+
+def run_answer_eval(
+    items: list[GoldenItem],
+    graph,
+    meta: dict[str, Any],
+    progress=None,
+    checkpoint: Path | None = None,
+) -> AnswerRun:
+    """Answer every item. With `checkpoint`, each result is appended to that file as soon
+    as it is ready, so an interrupted run resumes where it stopped; the caller removes it
+    once the run file is written."""
+    from navigator.answer import graph as graph_module
+
+    key = {**meta, "git_sha": git_sha()}
+    done = _load_checkpoint(checkpoint, key) if checkpoint else {}
+    if checkpoint and not checkpoint.exists():
+        checkpoint.parent.mkdir(parents=True, exist_ok=True)
+        checkpoint.write_text(
+            json.dumps({"checkpoint_of": key}) + "\n", encoding="utf-8", newline="\n"
+        )
     results = []
     for n, golden in enumerate(items, start=1):
-        result = answer(golden.question, golden.lang, graph)
+        if golden.id in done:
+            results.append(done[golden.id])
+            continue
+        result = graph_module.answer(golden.question, golden.lang, graph)
         results.append(
             AnswerItemResult(
                 id=golden.id,
@@ -140,6 +173,9 @@ def run_answer_eval(
                 coverage=result.coverage,
             )  # fmt: skip
         )
+        if checkpoint:
+            with checkpoint.open("a", encoding="utf-8", newline="\n") as f:
+                f.write(results[-1].model_dump_json() + "\n")
         if progress:
             progress(n, len(items), results[-1])
     rows = sweep(results, THRESHOLDS)
