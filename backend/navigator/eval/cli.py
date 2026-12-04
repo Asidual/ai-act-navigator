@@ -126,16 +126,6 @@ def answers(
         top = "n/a" if item.top_relevance is None else f"{item.top_relevance:.2f}"
         typer.echo(f"{n}/{total} {item.id} {item.type} -> {item.reason} (top {top})")
 
-    with connect(settings.database_url) as conn:
-        retriever = Retriever(
-            conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
-        )
-        graph = build_answer_graph(
-            retriever, ollama_stream(settings.answer_model), threshold=0.0,
-            candidates=candidates,
-            **grading_options(mode, settings.answer_model),
-        )  # fmt: skip
-        run = run_answer_eval(items, graph, meta, progress=progress)
     if out is None:
         model = settings.answer_model.split("/")[-1].replace(":", "-")
         tag = {"off": "", "filter": "-filter", "partial": "-grade"}[mode]
@@ -146,8 +136,23 @@ def answers(
             / "answers"
             / f"{split}-{model}-c{candidates}{suffix}.json"
         )
+    # an interrupted run resumes from here (same setup and commit); git-ignored
+    checkpoint = out.with_name(out.stem + ".partial.jsonl")
+    if checkpoint.exists():
+        typer.echo(f"Resuming from {checkpoint}")
+    with connect(settings.database_url) as conn:
+        retriever = Retriever(
+            conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
+        )
+        graph = build_answer_graph(
+            retriever, ollama_stream(settings.answer_model), threshold=0.0,
+            candidates=candidates,
+            **grading_options(mode, settings.answer_model),
+        )  # fmt: skip
+        run = run_answer_eval(items, graph, meta, progress=progress, checkpoint=checkpoint)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+    checkpoint.unlink(missing_ok=True)
     for row in run.sweep:
         typer.echo(json.dumps(row))
     typer.echo(f"-> {out}")
