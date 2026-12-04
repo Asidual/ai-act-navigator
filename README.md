@@ -2,7 +2,7 @@
 
 An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian AI law). It gives cited answers and a guided AI Act assessment, with measured quality, cost and latency. It runs fully local, at zero cost.
 
-> **Status: milestone 1b in progress (December 2026).** AI Act ingestion, hybrid retrieval with reranking, cited answers with a citation check and abstention, a web UI to ask questions and explore the search, a synthetic golden set and the eval harness are built; the first results on the tuning split are in [eval/results/](eval/results/README.md). Details in [docs/STATUS.md](docs/STATUS.md).
+> **Status: milestone 1b in progress (December 2026).** AI Act ingestion, hybrid retrieval with reranking, cited answers with a citation check and abstention, a web UI to ask questions and explore the search, a synthetic golden set and the eval harness are built; results on the reporting split are below and in [eval/results/](eval/results/README.md). Details in [docs/STATUS.md](docs/STATUS.md).
 >
 > Informational tool, not legal advice.
 
@@ -23,7 +23,7 @@ It is built to show, with code and numbers anyone can check:
 
 ## How it works
 
-Solid boxes work today; dashed boxes are the next milestones.
+Solid boxes work today; dashed boxes are optional or next.
 
 ### From the law to a cited answer
 
@@ -42,8 +42,9 @@ flowchart TB
     S2 --> F
     F --> R["A second model re-orders the best candidates<br/>(cross-encoder rerank)"]
     R --> P["Passages with a relevance %<br/>(search explorer and API)"]
-    P --> G["The LLM checks which passages actually answer the question;<br/>if none does, it says so and stops"]
-    G --> ANS["A local LLM answers only from the useful passages,<br/>citing article and paragraph for every claim,<br/>or says the texts do not answer (gemma4, LangGraph)"]
+    P --> ANS["A local LLM answers only from these passages,<br/>citing article and paragraph for every claim,<br/>or says the texts do not answer (gemma4, LangGraph)"]
+    P -.-> G["Optional: the LLM first checks which passages answer the question<br/>(measured, off by default)"]:::next
+    G -.-> ANS
     ANS --> CK["Every citation is checked against the passages:<br/>one rewrite, then abstention"]
     CK --> OUT["The answer streams into the web UI;<br/>each citation opens the provision's text"]
     ANS -.-> X["Follow cross-references to the provisions a passage points to"]:::next
@@ -74,10 +75,25 @@ flowchart TB
 
 Changes are judged by numbers, not by impressions: the test set is fixed before any tuning, choices are tuned on one split and reported on the other, and every result in [eval/results/](eval/results/README.md) comes from a file in the repository. The test set is synthetic (written and judged by models, not reviewed by a person), and every results table says so.
 
+### Results so far
+
+On the reporting split (`test`, 158 questions in English and Italian; 126 answerable, 32 with no answer in the texts). The test set is synthetic: written and judged by local models, not reviewed by a person.
+
+| | |
+|---|---|
+| Right provision among the first 5 passages (recall@5) | 0.857 (multi-hop questions: 0.50) |
+| Answerable questions answered | 125 of 126 |
+| Questions without an answer in the texts, refused | 26 of 32 |
+| Citations pointing to a passage actually shown | 100 % |
+| Expected provisions cited (citation recall) | 0.852 |
+| Time per answer, median, on a laptop CPU/iGPU | 19 s |
+
+An LLM check of the passages before the answer looked better on the tuning split and worse on this one (it refused multi-hop questions whose passages each cover only part of the answer), so it is off by default. Every number comes from [eval/results/](eval/results/README.md), with the notes on each decision.
+
 ### Built with
 
 - **Today:** Python, FastAPI (streaming answers), LangGraph, Postgres + pgvector (embedded, no Docker), local embedding and reranking models (sentence-transformers), local LLMs through Ollama and LiteLLM, React + TypeScript, GitHub Actions. Models and their measured speed: [docs/MODELS.md](docs/MODELS.md).
-- **Next:** an LLM check of each source; following cross-references; a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
+- **Next:** following cross-references; a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
 
 ## Run modes
 

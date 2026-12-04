@@ -33,12 +33,16 @@ some answerable ones partial too; strict abstention fell 10 → 8 and `balanced`
 `ANSWER_GRADE=partial`). Costs ~6 s per question. Details in `eval/results/notes.md`.
 The `filter` mode (refuse on "none", drop unhelpful passages, no partial instruction)
 passed the same rule: 11 of 13 unanswerable refused, 49 of 50 answerable answered,
-`balanced` 0.913, precision 0.489, p50 18.6 s; it is the default since 2026-12-03.
+`balanced` 0.913, precision 0.489, p50 18.6 s, and became the default on 2026-12-03.
 
-Next, one at a time: following cross-references for multi-hop questions;
-citing the paragraph rather than the point when a claim rests on a paragraph's lead-in;
-question rewriting; LLM-judged faithfulness (reported as an unvalidated judge); the `test`
-run. Deferred review minors are listed in the final review notes of the branch.
+Reported on `test` (158 questions, 2026-12-04, at `9778573`): retrieval recall@5 0.857,
+MRR 0.702 (multi-hop recall@5 0.50). Answers without the source check: 125 of 126
+answerable answered, 26 of 32 unanswerable refused, `balanced` 0.902, every citation
+valid, precision 0.517, recall 0.852, p50 19.0 s. With `filter`: `balanced` 0.871,
+precision 0.558; it refused 5 answerable questions, 3 multi-hop. The `dev` gain did not
+hold, so the default is back to `off`.
+
+Next: following cross-references for multi-hop questions (the weak spot on `test`). Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
 
