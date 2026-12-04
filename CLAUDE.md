@@ -12,6 +12,7 @@ a guided AI Act assessment with human confirmation. Quality, cost and latency ar
 - Design (approved): `docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md`
 - Current plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md` (1a: `2026-12-02-m1a-ai-act-retrieval.md`)
 - Status and next steps: `docs/STATUS.md`
+- Roadmap (path so far, weak points, next phases): `docs/ROADMAP.md`
 - Setup on a new machine, every download listed: `docs/SETUP.md`
 - Models used, their characteristics and measured speed: `docs/MODELS.md`
 

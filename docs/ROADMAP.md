@@ -1,0 +1,145 @@
+# Roadmap: from the first commit to a consistent, defensible system
+
+Where the project started, what each step taught, where it stands, and what comes next.
+Every number comes from a committed file in `eval/results/`; the golden set is synthetic
+(written and judged by local models, not reviewed by a person). Written 2026-12-04, after
+the first `test` run; drafted with an independent review by a second model, whose claims
+were checked against the run files before they went in.
+
+## 1. The path so far
+
+| Step | What was built | What it taught (decision) |
+|---|---|---|
+| Design (Dec 2) | Scope, zero-cost and no-Docker rules, honest-numbers rule, milestones | Measure before claiming; tune on `dev`, report on `test` |
+| Corpus | AI Act fetched from the Cellar API with a sha256 manifest; parsed into articles, paragraphs, points, annexes, recitals; cross-references extracted | Chunk along the legal structure; keep each point's lead-in, without which "(f) the measures..." means nothing |
+| Index and retrieval | Postgres + pgvector embedded; dense, lexical, RRF hybrid, cross-encoder rerank | Hybrid fell below dense until lexical ranking was length-normalised (`ts_rank` fix) |
+| Golden set | Writer (gemma4) + blind judge (qwen3); 221 items frozen, `dev` 63 / `test` 158 | Thinking mode made the judge slow and empty; local models are called with thinking off |
+| Retrieval ablation (`dev`) | dense 0.51, hybrid 0.61, hybrid + rerank 0.81 recall@5 | The reranker carries the quality |
+| Contextual retrieval | A context line per chunk, written by gemma4 (~1 h) | Dense 0.51 → 0.65, but nothing once reranked (0.81 → 0.79): not adopted, by a rule fixed before the run |
+| Cited answers (1b) | LangGraph graph, citation check with one rewrite, abstention, SSE streaming, Ask tab | The relevance gate cannot separate the synthetic unanswerables (on-topic "missing detail" questions): gate off |
+| Source check | One LLM call grading the passages before the answer; modes `partial` and `filter` | `partial` failed its rule on `dev`; `filter` passed it on `dev` by one item each way |
+| First `test` run | Retrieval and answers on 158 items, resumable eval | `filter` lost on `test` (refused multi-hop questions); reported as measured, default back to `off` |
+
+The source-check episode is the project's clearest lesson: a one-item gain on 63 items was
+noise, the reporting split showed it, and the result was published rather than hidden.
+
+## 2. Where it stands (test, 158 items)
+
+Strengths: retrieval recall@5 0.857 (MRR 0.702); 125 of 126 answerable questions answered;
+26 of 32 unanswerable refused; every citation points to a passage shown; reproducible
+sources and runs (manifest, frozen golden sha256, commit id on every run).
+
+Weak points, as an interviewer would probe them:
+
+1. **Circular evaluation.** gemma4 writes the golden questions, answers them and grades the
+   sources. Unanswerable items were kept only if our own top-8 search did not answer them,
+   so they are selected relative to the retriever under test. Multi-hop items were built
+   from the parsed cross-references, so cross-reference expansion would replay the
+   generator's recipe.
+2. **No correctness or faithfulness metric.** "Citations valid 100 %" means each `[n]` is a
+   passage that was shown, not that the passage supports the sentence. The reference
+   answers in the golden set are never used.
+3. **"Answered" is not "answered right".** 14 of the 125 answers cite none of the expected
+   provisions (8 factual, 4 recital, 2 multi-hop; 10 of the 14 in Italian). Either the
+   model answers from the wrong provisions or the labels are incomplete; without a human
+   look nobody can tell.
+4. **Decisions inside the noise.** `dev` has 13 unanswerable items and one multi-hop item;
+   one run per configuration at temperature 0.2. 26 of 32 refused has a 95 % interval of
+   roughly 0.65–0.91; multi-hop recall@5 0.50 on 14 items, roughly 0.27–0.73.
+5. **`test` is no longer untouched.** The default went back to `off` on `test` evidence. A
+   new version of anything must be confirmed on a fresh test set.
+6. **Italian is weaker and unreported.** Recall@5 0.929 in English, 0.786 in Italian (63
+   items each); 9 of the 14 multi-hop items are Italian.
+7. **Latency.** 19 s per answer (p50), of which ~11.5 s is the CPU reranker; nothing reaches
+   the user before the rerank ends.
+8. **Claims ahead of the code.** The CI retrieval gate has never run (no baseline
+   committed); no tracing; one shared database connection for all API requests; the agent,
+   routing, MCP and red-team milestones are not built.
+
+## 3. The roadmap
+
+Effort: S (hours), M (a day or two), L (several days). All items keep the zero-cost and
+no-Docker rules.
+
+### Phase A — Measure honestly (first: every later claim depends on it)
+
+| What | Moves | Measured by | Effort |
+|---|---|---|---|
+| Confidence intervals (bootstrap / Wilson) and a paired test (McNemar) in `eval report`; adoption rules require the interval to exclude 0 | Weak point 4 | New report columns | S |
+| Hand error analysis of the 14 zero-overlap answers and the 6 answered unanswerables | Weak point 3 | A table in `notes.md`: label error or model error | S |
+| Answer correctness against the reference answers, and per-sentence faithfulness to the cited passage, judged by qwen3 (not gemma4); the judge validated on ~30 hand labels | Weak point 2 | `correct_on_answerable`, `faithfulness` columns; judge agreement reported | M |
+| Repeat each answer run 3 times (or fix the seed) | Weak point 4 | Mean and range per metric | S (compute) |
+| Report citation precision and the per-language split in the README | Weak points 6, 8 | Existing run files | S |
+
+### Phase B — Golden set v2 (a clean test set again)
+
+| What | Moves | Measured by | Effort |
+|---|---|---|---|
+| A stratified sample of ~60 items reviewed by the author (`golden review`), with a `human_reviewed` flag | Weak point 1 | Label-error rate; metrics on the audited subset beside the full set | M (~3 h of reading) |
+| New items: 60+ multi-hop (some hand-written, not built from cross-references), off-topic, false-premise and other-law unanswerables, prompt-injection questions | Weak points 1, 4 | New frozen file; v1 kept for continuity | M |
+| Swap roles (qwen3 writes, gemma4 judges) and stratify the split by type and language | Weak points 1, 4, 5 | Split counts per type | S |
+
+### Phase C — Retrieval and answers where they fail (multi-hop, Italian)
+
+| What | Moves | Measured by | Effort |
+|---|---|---|---|
+| Cross-reference expansion: add the provisions the top hits point to, rerank the union | Multi-hop recall@5 0.50 | `eval retrieval` by type, on v2 | M |
+| Return the parent article when several hits share it | Multi-hop pairs that are two paragraphs of one article | Recall@5 multi-hop | S |
+| Italian diagnosis: dense and lexical per language; try `bge-m3`; check the Italian text-search configuration | Weak point 6 | `by_lang` in the run files | S–M |
+| Source check v2: judge the passages as a set, never refuse when several are partly relevant; keep the precision gain (0.517 → 0.558) | The `filter` failure | `dev` v2, confirmed once on `test` v2 | S |
+| Citation of the paragraph, not the point, when a claim rests on the lead-in | Citation correctness | Faithfulness judge | S |
+
+### Phase D — Latency
+
+| What | Moves | Measured by | Effort |
+|---|---|---|---|
+| Reranker: ONNX int8, `max_length` 256, 20 candidates (`dev` recall@5 0.77 at ~5 s) | 11.5 s rerank | `timings_ms`; recall within its interval | M |
+| Time to first token, passages streamed before the answer | Perceived latency | New timing key | S |
+| Fast mode: dense with contexts, no rerank (`dev` recall@5 0.65 at 40 ms) | Interactive search | Quality vs latency chart | S |
+| Shared prompt prefix so Ollama reuses its cache between calls | Source check cost | Grade + generate time | S |
+
+### Phase E — The agent (milestone 2), then routing and tools (milestone 3)
+
+| What | Moves | Measured by | Effort |
+|---|---|---|---|
+| Guided AI Act assessment: LangGraph with `interrupt` for clarifying questions and human approval, a persisted checkpointer | Weak point 8; the differentiator | A hand-written set of 60–100 system descriptions (category, role, obligations; contested cases marked) | L |
+| Routing between a small local model and gemma4:26b | Cost and latency, measured in seconds and tokens (no paid APIs) | Quality vs latency per route | M |
+| MCP server exposing search and ask | Tool interoperability | Contract tests | S–M |
+
+### Phase F — Production and safety
+
+| What | Moves | Measured by | Effort |
+|---|---|---|---|
+| Structured per-request traces (node timings, prompt hash, tokens) to JSONL or OpenTelemetry, until Langfuse is possible | Observability without Docker | Trace per request | S |
+| Connection pool for the API | Concurrency | Parallel-request test | S |
+| Commit the retrieval baseline so the CI gate runs (needs a push) | Weak point 8 | Gate on a pull request | S |
+| Red-team set (~40 items: injected instructions, forged citations, legal-advice bait, language switching) | Safety | A new item type in `eval answers` | S–M |
+| GitHub Pages showcase and a 2-minute video | Visibility | — | M |
+| More laws (GDPR, NIS2, Law 132/2025) | Breadth | After phase E | L |
+
+## 4. Order and why
+
+1. **Phase A** (about 2 days): cheap, and without it no later number can be defended.
+2. **Phase B**: restores a clean `test` and gives multi-hop enough items to measure.
+3. **Phase C**, cross-references and Italian first: the weakest numbers on `test`.
+4. **Phase D**: 19 s is too slow for a demo video.
+5. **Phase E**: what separates the project from "RAG with evals".
+6. **Phase F**, then the showcase.
+
+## 5. Questions this project invites, and today's answer
+
+| Question | Today's answer, or the gap |
+|---|---|
+| Why trust a golden set written by the model you evaluate? | Disclosed, not yet mitigated: phase B (human audit, role swap) |
+| What does "100 % citations valid" mean? | Every citation is a passage that was shown; support is not checked yet: phase A |
+| Is 26 of 32 better than 25 of 32? | No; intervals are next (phase A) |
+| Why is contextual retrieval off? | Rule fixed before the run; it helps dense search, the reranker absorbs it |
+| What happened with the source check? | Gain on `dev` did not hold on `test`; reported and reverted; `test` is now used, so v2 follows |
+| Why does the relevance gate not work? | The reranker scores topicality, not answerability; the unanswerables are on-topic by construction |
+| Why is multi-hop at 0.50? | Single-shot retrieval; cross-references are parsed but unused at query time; only 14 items |
+| Why is Italian worse? | Not analysed yet: phase C |
+| 19 s is slow: what would you do? | 11.5 s is the CPU reranker; ONNX int8, fewer candidates, streaming (phase D) |
+| Why LangGraph for a linear pipeline? | The retry loop, and groundwork for the assessment agent with human approval |
+| What breaks with concurrent users? | One shared connection, one local model, a CPU reranker (phase F) |
+| How do you handle amendments to the law? | Byte-exact official sources, a sha256 manifest, runs refused on mismatched inputs |
+| How would you scale to GDPR and NIS2? | Same pipeline per law; needs routing across corpora and other-law unanswerables (phase F) |

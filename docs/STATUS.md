@@ -42,7 +42,7 @@ valid, precision 0.517, recall 0.852, p50 19.0 s. With `filter`: `balanced` 0.87
 precision 0.558; it refused 5 answerable questions, 3 multi-hop. The `dev` gain did not
 hold, so the default is back to `off`.
 
-Next: following cross-references for multi-hop questions (the weak spot on `test`). Deferred review minors are listed in the final review notes of the branch.
+Next: the roadmap in `docs/ROADMAP.md` (measurement first, then golden set v2, multi-hop and Italian). Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
 
