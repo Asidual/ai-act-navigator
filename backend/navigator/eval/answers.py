@@ -56,11 +56,30 @@ def _mean(values: list[float]) -> float | None:
     return round(float(np.mean(values)), 4) if values else None
 
 
+def answer_outcomes(items: list[AnswerItemResult], threshold: float) -> dict[str, dict]:
+    """Per-item outcomes behind the headline metrics, keyed by item id, so two runs on
+    the same items can be compared item by item: unanswerable refused, answerable
+    answered, and citation recall of each answer that cites something."""
+    unanswerable = [i for i in items if i.type == "unanswerable"]
+    answerable = [i for i in items if i.type != "unanswerable"]
+    answered = [i for i in answerable if not _abstains(i, threshold) and i.cited]
+    return {
+        "refused_unanswerable": {i.id: _abstains(i, threshold) for i in unanswerable},
+        "answered_answerable": {i.id: not _abstains(i, threshold) for i in answerable},
+        "citation_recall": {
+            i.id: sum(any(covers(c, e) for c in i.cited) for e in i.expected) / len(i.expected)
+            for i in answered
+            if i.expected
+        },
+    }
+
+
 def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str, float | None]:
     unanswerable = [i for i in items if i.type == "unanswerable"]
     answerable = [i for i in items if i.type != "unanswerable"]
-    abstain_u = _mean([float(_abstains(i, threshold)) for i in unanswerable])
-    answer_a = _mean([float(not _abstains(i, threshold)) for i in answerable])
+    outcomes = answer_outcomes(items, threshold)
+    abstain_u = _mean([float(v) for v in outcomes["refused_unanswerable"].values()])
+    answer_a = _mean([float(v) for v in outcomes["answered_answerable"].values()])
     # The model was asked and the gate let it through: did its citations survive the check?
     attempted = [
         i for i in items
@@ -77,11 +96,7 @@ def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str,
     precision = [
         sum(any(covers(c, e) for e in i.expected) for c in i.cited) / len(i.cited) for i in answered
     ]
-    recall = [
-        sum(any(covers(c, e) for c in i.cited) for e in i.expected) / len(i.expected)
-        for i in answered
-        if i.expected
-    ]
+    recall = list(outcomes["citation_recall"].values())
     totals = [sum(i.timings_ms.values()) for i in items]
     both = abstain_u is not None and answer_a is not None
     return {

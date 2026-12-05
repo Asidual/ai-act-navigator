@@ -116,3 +116,75 @@ def test_report_marks_graded_runs_and_partial_answers():
     text = render_report({}, notes="", answers={"dev-g": graded})
     assert "gemma4:26b + source check" in text
     assert "| 0.923 |" in text
+
+
+def run_with_items(recalls, index_model="e5-base", split="test"):
+    from navigator.eval.retrieval import ItemResult
+
+    r = run(split=split, mode="hybrid_rerank")
+    r.meta["index_model"] = index_model
+    r.items = [
+        ItemResult(id=f"q{n}", lang="en", type="factual", expected=["aia/art_1"], hits=[],
+                   first_rank=1 if v else None, recall={"recall@5": v}, rr=v, timings_ms={})
+        for n, v in enumerate(recalls)
+    ]  # fmt: skip
+    return r
+
+
+def answer_run_with_items(outcomes, grade="off"):
+    from navigator.eval.answers import AnswerItemResult
+
+    a = answer_run()
+    a.meta.update(split="test", grade=grade)
+    a.threshold = 0.0
+    a.items = [
+        AnswerItemResult(id=f"q{n}", lang="en", type=t, question="?",
+                         expected=[] if t == "unanswerable" else ["aia/art_1"],
+                         answer="", abstained=abstained,
+                         reason="no_relevant_source" if abstained else "answered",
+                         top_relevance=0.9, cited=[] if abstained else ["aia/art_1"],
+                         retried=False, timings_ms={})
+        for n, (t, abstained) in enumerate(outcomes)
+    ]  # fmt: skip
+    return a
+
+
+def test_report_gives_95_percent_intervals():
+    text = render_report({"test-r": run_with_items([1.0, 0.0, 1.0, 1.0])}, notes="",
+                         answers={"test-a": answer_run_with_items(
+                             [("unanswerable", True), ("unanswerable", False),
+                              ("factual", False), ("factual", False)])})  # fmt: skip
+    assert "## How sure" in text
+    section = text[text.index("## How sure") :]
+    assert "test-r" in section and "0.750 (" in section  # recall@5 with its interval
+    assert "1 of 2 (0.095–0.905)" in section  # unanswerable refused, Wilson
+
+
+def test_report_compares_paired_runs_item_by_item():
+    plain = run_with_items([1.0, 0.0, 1.0, 0.0])
+    ctx = run_with_items([1.0, 1.0, 1.0, 0.0], index_model="e5-base+ctx")
+    off = answer_run_with_items([("unanswerable", True), ("factual", False), ("factual", False)])
+    graded = answer_run_with_items(
+        [("unanswerable", True), ("factual", True), ("factual", False)], grade="filter"
+    )
+    text = render_report({"test-plain": plain, "test-ctx": ctx}, notes="",
+                         answers={"test-off": off, "test-filter": graded})  # fmt: skip
+    section = text[text.index("## How sure") :]
+    assert "test-ctx vs test-plain" in section and "+0.250" in section
+    assert "test-filter vs test-off" in section
+    assert "| 0 | 1 | 1.000 |" in section  # right only in filter: 0; only in off: 1; p
+
+
+def test_answer_outcomes_match_the_metrics():
+    from navigator.eval.answers import answer_metrics, answer_outcomes
+
+    items = answer_run_with_items(
+        [("unanswerable", True), ("unanswerable", False), ("factual", False), ("recital", True)]
+    ).items
+    out = answer_outcomes(items, 0.0)
+    m = answer_metrics(items, 0.0)
+    assert sum(out["refused_unanswerable"].values()) / 2 == m["abstain_on_unanswerable"]
+    assert sum(out["answered_answerable"].values()) / 2 == m["answer_on_answerable"]
+    assert (
+        sum(out["citation_recall"].values()) / len(out["citation_recall"]) == m["citation_recall"]
+    )
