@@ -137,3 +137,20 @@ decision taken on `test` evidence, so a later version of the check must be tuned
 and confirmed on a fresh `test` run, not on these numbers. Multi-hop questions are the
 weak spot in both retrieval (recall@5 0.50) and answers: the next step follows
 cross-references.
+
+## How sure are these numbers (2026-12-04)
+
+The report now gives each number its 95 % interval and compares paired runs item by item
+(section "How sure"). What it shows about the decisions above:
+
+- Source check, `filter` vs off: on `dev` 1 item right only with the check and 1 only
+  without (McNemar p = 1.0), so the "gain" that made it the default was no evidence at
+  all; on `test` 1 against 6 (p = 0.125), the same direction as the revert but not
+  significant either. `partial` vs off on `dev`: 1 against 4 (p = 0.375).
+- Contextual retrieval helps dense search (recall@5 +0.14, interval +0.02 to +0.26) and
+  makes no difference once reranked (-0.02, interval -0.06 to 0.00): the decision holds.
+- Unanswerable refusals on `test`: 26 of 32, interval 0.65-0.91.
+
+From now on an adoption rule asks for an interval of the difference that excludes 0
+(or McNemar p < 0.05), not only "does not drop". On sets this small that is a high bar:
+it is the reason for a larger golden set (roadmap, phase B).

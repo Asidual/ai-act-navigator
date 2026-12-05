@@ -37,6 +37,46 @@ Cited answers with abstention (`navigator eval answers`). Gate: the relevance th
 | test-gemma4-26b-c50 | gemma4:26b | off | 158 | 0.812 | 0.812 | 0.992 | 1.000 | 0.517 | 0.852 | 19.0 | 22.4 | 6d33a208 | 9778573 |
 | test-gemma4-26b-c50-filter | gemma4:26b + source check (filter) | off | 158 | 0.781 | 0.969 | 0.960 | 0.992 | 0.558 | 0.860 | 20.0 | 24.1 | 6d33a208 | 9778573 |
 
+## How sure: 95 % intervals and paired comparisons
+
+The golden set is small, so each number comes with its 95 % interval: Wilson for a share of items, a bootstrap over items (2000 resamples, fixed seed) for recall and MRR. Two runs on the same items are compared item by item: for retrieval, the interval of the difference; for answers, the items only one run gets right (refuses an unanswerable question, answers an answerable one) and McNemar's exact p. An interval that contains 0, or a large p, means the runs are not shown to differ.
+
+| retrieval run | n | R@5 (95 %) | MRR (95 %) |
+|---|---|---|---|
+| dev-e5-base+ctx-dense-c50 | 50 | 0.650 (0.520–0.780) | 0.550 (0.429–0.670) |
+| dev-e5-base+ctx-hybrid-c50 | 50 | 0.630 (0.500–0.760) | 0.460 (0.355–0.572) |
+| dev-e5-base+ctx-hybrid_rerank-c20 | 50 | 0.770 (0.650–0.880) | 0.617 (0.504–0.726) |
+| dev-e5-base+ctx-hybrid_rerank-c50 | 50 | 0.790 (0.680–0.900) | 0.596 (0.485–0.707) |
+| dev-e5-base+ctx-lexical-c50 | 50 | 0.490 (0.360–0.620) | 0.360 (0.253–0.468) |
+| dev-e5-base-dense-c50 | 50 | 0.510 (0.370–0.650) | 0.401 (0.288–0.518) |
+| dev-e5-base-hybrid-c50 | 50 | 0.610 (0.480–0.740) | 0.467 (0.358–0.581) |
+| dev-e5-base-hybrid_rerank-c20 | 50 | 0.770 (0.650–0.880) | 0.609 (0.496–0.722) |
+| dev-e5-base-hybrid_rerank-c50 | 50 | 0.810 (0.700–0.910) | 0.603 (0.492–0.712) |
+| dev-e5-base-lexical-c50 | 50 | 0.490 (0.360–0.620) | 0.360 (0.253–0.468) |
+| test-e5-base-hybrid_rerank-c50 | 126 | 0.857 (0.798–0.913) | 0.702 (0.639–0.765) |
+
+| answer run | unanswerable refused (95 %) | answerable answered (95 %) | citation recall (95 %) |
+|---|---|---|---|
+| dev-gemma4-26b-c50 | 10 of 13 (0.497–0.918) | 50 of 50 (0.929–1.000) | 0.750 (0.640–0.860) |
+| dev-gemma4-26b-c50-filter | 11 of 13 (0.578–0.957) | 49 of 50 (0.895–0.997) | 0.745 (0.622–0.857) |
+| dev-gemma4-26b-c50-grade | 8 of 13 (0.355–0.823) | 49 of 50 (0.895–0.997) | 0.745 (0.622–0.857) |
+| test-gemma4-26b-c50 | 26 of 32 (0.647–0.911) | 125 of 126 (0.956–0.999) | 0.852 (0.792–0.904) |
+| test-gemma4-26b-c50-filter | 25 of 32 (0.613–0.890) | 121 of 126 (0.910–0.983) | 0.860 (0.797–0.913) |
+
+| retrieval comparison | items | ΔR@5 (95 %) | ΔMRR (95 %) |
+|---|---|---|---|
+| dev-e5-base+ctx-dense-c50 vs dev-e5-base-dense-c50 | 50 | +0.140 (+0.020 to +0.260) | +0.149 (+0.064 to +0.235) |
+| dev-e5-base+ctx-hybrid-c50 vs dev-e5-base-hybrid-c50 | 50 | +0.020 (-0.040 to +0.080) | -0.007 (-0.063 to +0.049) |
+| dev-e5-base+ctx-hybrid_rerank-c20 vs dev-e5-base-hybrid_rerank-c20 | 50 | +0.000 (+0.000 to +0.000) | +0.008 (+0.000 to +0.018) |
+| dev-e5-base+ctx-hybrid_rerank-c50 vs dev-e5-base-hybrid_rerank-c50 | 50 | -0.020 (-0.060 to +0.000) | -0.007 (-0.020 to +0.000) |
+| dev-e5-base+ctx-lexical-c50 vs dev-e5-base-lexical-c50 | 50 | +0.000 (+0.000 to +0.000) | +0.000 (+0.000 to +0.000) |
+
+| answer comparison | items | right only in the first | right only in the second | McNemar p |
+|---|---|---|---|---|
+| dev-gemma4-26b-c50-filter vs dev-gemma4-26b-c50 | 63 | 1 | 1 | 1.000 |
+| dev-gemma4-26b-c50-grade vs dev-gemma4-26b-c50 | 63 | 1 | 4 | 0.375 |
+| test-gemma4-26b-c50-filter vs test-gemma4-26b-c50 | 158 | 1 | 6 | 0.125 |
+
 ## Notes
 
 ### Lexical ranking (dev, 2026-12-03)
@@ -178,3 +218,20 @@ decision taken on `test` evidence, so a later version of the check must be tuned
 and confirmed on a fresh `test` run, not on these numbers. Multi-hop questions are the
 weak spot in both retrieval (recall@5 0.50) and answers: the next step follows
 cross-references.
+
+## How sure are these numbers (2026-12-04)
+
+The report now gives each number its 95 % interval and compares paired runs item by item
+(section "How sure"). What it shows about the decisions above:
+
+- Source check, `filter` vs off: on `dev` 1 item right only with the check and 1 only
+  without (McNemar p = 1.0), so the "gain" that made it the default was no evidence at
+  all; on `test` 1 against 6 (p = 0.125), the same direction as the revert but not
+  significant either. `partial` vs off on `dev`: 1 against 4 (p = 0.375).
+- Contextual retrieval helps dense search (recall@5 +0.14, interval +0.02 to +0.26) and
+  makes no difference once reranked (-0.02, interval -0.06 to 0.00): the decision holds.
+- Unanswerable refusals on `test`: 26 of 32, interval 0.65-0.91.
+
+From now on an adoption rule asks for an interval of the difference that excludes 0
+(or McNemar p < 0.05), not only "does not drop". On sets this small that is a high bar:
+it is the reason for a larger golden set (roadmap, phase B).
