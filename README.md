@@ -81,14 +81,15 @@ On the reporting split (`test`, 158 questions in English and Italian; 126 answer
 
 | | |
 |---|---|
-| Right provision among the first 5 passages (recall@5) | 0.857 (multi-hop questions: 0.50) |
+| Right provision among the first 5 passages (recall@5) | 0.857 (95 % interval 0.80–0.91); English 0.929, Italian 0.786; multi-hop questions 0.50 |
 | Answerable questions answered | 125 of 126 |
-| Questions without an answer in the texts, refused | 26 of 32 |
+| Questions without an answer in the texts, refused | 26 of 32 (95 % interval 0.65–0.91) |
 | Citations pointing to a passage actually shown | 100 % |
 | Expected provisions cited (citation recall) | 0.852 |
+| Cited provisions that are among the expected ones (citation precision) | 0.517 |
 | Time per answer, median, on a laptop CPU/iGPU | 19 s |
 
-An LLM check of the passages before the answer looked better on the tuning split and worse on this one (it refused multi-hop questions whose passages each cover only part of the answer), so it is off by default. Every number comes from [eval/results/](eval/results/README.md), with the notes on each decision.
+An LLM check of the passages before the answer looked better on the tuning split and worse on this one (it refused multi-hop questions whose passages each cover only part of the answer), so it is off by default; item by item, neither difference is statistically significant (McNemar p = 1.0 and 0.125). Every number comes from [eval/results/](eval/results/README.md), with the notes on each decision.
 
 ### Built with
 
