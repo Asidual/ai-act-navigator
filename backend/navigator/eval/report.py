@@ -7,8 +7,11 @@ Every number in the report comes from a JSON file next to it. Hand-written comme
 import json
 from pathlib import Path
 
-from navigator.eval.answers import AnswerRun
+import numpy as np
+
+from navigator.eval.answers import AnswerRun, answer_outcomes
 from navigator.eval.retrieval import EvalRun
+from navigator.eval.stats import bootstrap_ci, mcnemar, paired_bootstrap_diff, wilson
 
 SYNTHETIC_NOTE = (
     "Golden set: synthetic — questions, answers and judgments by local models, "
@@ -98,6 +101,131 @@ def _answer_row(name: str, run: AnswerRun) -> str:
     return "| " + " | ".join(cells) + " |\n"
 
 
+HOW_SURE = (
+    "\n## How sure: 95 % intervals and paired comparisons\n\n"
+    "The golden set is small, so each number comes with its 95 % interval: Wilson for a "
+    "share of items, a bootstrap over items (2000 resamples, fixed seed) for recall and "
+    "MRR. Two runs on the same items are compared item by item: for retrieval, the "
+    "interval of the difference; for answers, the items only one run gets right "
+    "(refuses an unanswerable question, answers an answerable one) and McNemar's exact "
+    "p. An interval that contains 0, or a large p, means the runs are not shown to "
+    "differ.\n"
+)
+
+
+def _ci(value: float | None, interval: tuple[float, float] | None) -> str:
+    if value is None or interval is None:
+        return "–"
+    return f"{value:.3f} ({interval[0]:.3f}–{interval[1]:.3f})"
+
+
+def _share(flags: dict[str, bool]) -> str:
+    """'k of n (lo–hi)', with the Wilson interval."""
+    if not flags:
+        return "–"
+    k, n = sum(flags.values()), len(flags)
+    lo, hi = wilson(k, n)
+    return f"{k} of {n} ({lo:.3f}–{hi:.3f})"
+
+
+def _delta(a: list[float], b: list[float]) -> str:
+    """Mean paired difference a - b, with its 95 % interval."""
+    lo, hi = paired_bootstrap_diff(a, b)
+    return f"{float(np.mean(a) - np.mean(b)):+.3f} ({lo:+.3f} to {hi:+.3f})"
+
+
+def _retrieval_twin(name: str, run: EvalRun, runs: dict[str, EvalRun]) -> str | None:
+    """The run without contexts that a `+ctx` run is compared with."""
+    model = str(run.meta.get("index_model", ""))
+    if not model.endswith("+ctx"):
+        return None
+    same = ("split", "mode", "candidates")
+    for other, r in sorted(runs.items()):
+        if other != name and r.items and r.meta.get("index_model") == model[: -len("+ctx")]:
+            if all(r.meta.get(k) == run.meta.get(k) for k in same):
+                return other
+    return None
+
+
+def _answer_twin(name: str, run: AnswerRun, answers: dict[str, AnswerRun]) -> str | None:
+    """The run without the source check that a graded run is compared with."""
+    if run.meta.get("grade") in (None, False, "off"):
+        return None
+    same = ("split", "candidates", "model", "limit")
+    for other, r in sorted(answers.items()):
+        if other != name and r.items and r.meta.get("grade") in (None, False, "off"):
+            if all(r.meta.get(k) == run.meta.get(k) for k in same):
+                return other
+    return None
+
+
+def _how_sure(runs: dict[str, EvalRun], answers: dict[str, AnswerRun]) -> str:
+    runs = {n: r for n, r in sorted(runs.items()) if r.items}
+    answers = {n: r for n, r in sorted(answers.items()) if r.items}
+    if not runs and not answers:
+        return ""
+    parts = [HOW_SURE]
+    if runs:
+        parts.append("\n| retrieval run | n | R@5 (95 %) | MRR (95 %) |\n|---|---|---|---|\n")
+        for name, r in runs.items():
+            r5 = [i.recall.get("recall@5", 0.0) for i in r.items]
+            rr = [i.rr for i in r.items]
+            parts.append(
+                f"| {name} | {len(r.items)} | {_ci(np.mean(r5), bootstrap_ci(r5))} "
+                f"| {_ci(np.mean(rr), bootstrap_ci(rr))} |\n"
+            )
+    if answers:
+        parts.append(
+            "\n| answer run | unanswerable refused (95 %) | answerable answered (95 %) "
+            "| citation recall (95 %) |\n|---|---|---|---|\n"
+        )
+        for name, a in answers.items():
+            out = answer_outcomes(a.items, a.threshold)
+            rec = list(out["citation_recall"].values())
+            mean = float(np.mean(rec)) if rec else None
+            parts.append(
+                f"| {name} | {_share(out['refused_unanswerable'])} "
+                f"| {_share(out['answered_answerable'])} | {_ci(mean, bootstrap_ci(rec))} |\n"
+            )
+    pairs = [(n, t) for n, r in runs.items() if (t := _retrieval_twin(n, r, runs))]
+    if pairs:
+        parts.append(
+            "\n| retrieval comparison | items | ΔR@5 (95 %) | ΔMRR (95 %) |\n|---|---|---|---|\n"
+        )
+        for name, twin in pairs:
+            a = {i.id: i for i in runs[name].items}
+            b = {i.id: i for i in runs[twin].items}
+            ids = sorted(a.keys() & b.keys())
+            d5 = _delta(
+                [a[i].recall.get("recall@5", 0.0) for i in ids],
+                [b[i].recall.get("recall@5", 0.0) for i in ids],
+            )
+            drr = _delta([a[i].rr for i in ids], [b[i].rr for i in ids])
+            parts.append(f"| {name} vs {twin} | {len(ids)} | {d5} | {drr} |\n")
+    pairs = [(n, t) for n, r in answers.items() if (t := _answer_twin(n, r, answers))]
+    if pairs:
+        parts.append(
+            "\n| answer comparison | items | right only in the first | right only in the "
+            "second | McNemar p |\n|---|---|---|---|---|\n"
+        )
+        for name, twin in pairs:
+            a, b = answers[name], answers[twin]
+            right_a, right_b = _right(a), _right(b)
+            ids = sorted(right_a.keys() & right_b.keys())
+            test = mcnemar([right_a[i] for i in ids], [right_b[i] for i in ids])
+            parts.append(
+                f"| {name} vs {twin} | {len(ids)} | {test['a_only']} | {test['b_only']} "
+                f"| {test['p']:.3f} |\n"
+            )
+    return "".join(parts)
+
+
+def _right(run: AnswerRun) -> dict[str, bool]:
+    """Per item: an unanswerable question refused, or an answerable one answered."""
+    out = answer_outcomes(run.items, run.threshold)
+    return {**out["refused_unanswerable"], **out["answered_answerable"]}
+
+
 def render_report(
     runs: dict[str, EvalRun],
     notes: str,
@@ -125,6 +253,7 @@ def render_report(
             + ANSWER_COLUMNS
         )
         parts += [_answer_row(name, run) for name, run in sorted(answers.items())]
+    parts.append(_how_sure(runs, answers or {}))
     if any(r.meta.get("golden_frozen") is False for r in runs.values()):
         parts.append(
             "\n(not final): the golden set was not frozen (or changed) when the run was made; "
