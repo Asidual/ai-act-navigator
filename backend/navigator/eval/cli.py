@@ -220,3 +220,37 @@ def gate(
                                 for m in ("recall@5", "mrr"))
         )  # fmt: skip
     raise typer.Exit(1 if failures else 0)
+
+
+@app.command("review-sheet")
+def review_sheet(
+    run: Path = typer.Option(..., help="Answer run file (from `eval answers`)."),
+    out: Path = typer.Option(..., help="New sheet to write, e.g. ../eval/review/x.md."),
+    controls: int = typer.Option(20, help="Ordinary answers mixed in as controls."),
+):
+    """Write a review sheet: answers that cite none of the expected provisions, answered
+    unanswerable questions and a seeded sample of controls, in random order."""
+    from navigator.corpus.build import load_chunks
+    from navigator.eval.answers import AnswerRun
+    from navigator.eval.review import provision_texts, select_for_review, write_sheet
+
+    settings = get_settings()
+    answer_run = AnswerRun.model_validate_json(run.read_text(encoding="utf-8"))
+    chunks = load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl")
+    chosen = select_for_review(answer_run.items, controls=controls)
+    write_sheet(chosen, provision_texts(chunks), out, name=run.stem)
+    typer.echo(f"{len(chosen)} answers -> {out}")
+
+
+@app.command("review-status")
+def review_status(sheet: Path = typer.Option(..., help="A review sheet being filled in.")):
+    """How many items of a review sheet are done, and the labels so far."""
+    from collections import Counter
+
+    from navigator.eval.review import parse_sheet
+
+    labels = parse_sheet(sheet.read_text(encoding="utf-8"))
+    done = [v for v in labels.values() if v]
+    typer.echo(f"{len(done)} of {len(labels)} reviewed")
+    for key in ("answer", "supported", "golden"):
+        typer.echo(f"{key}: {dict(Counter(v[key] for v in done))}")
