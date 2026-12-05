@@ -71,7 +71,7 @@ backend/navigator/   Python package (uv project in backend/)
 backend/tests/       pytest; markers: db (needs Postgres), corpus (needs raw files)
 frontend/            web UI: Vite + React + TypeScript (Ask tab, search explorer)
 corpus/              raw official texts + manifest (committed); processed/ is generated
-eval/                golden set, results, baselines
+eval/                golden set, results, baselines, review (sheets filled in by a person)
 docs/                design, plans, setup, status
 .github/workflows/   CI: lint-test; retrieval-gate (only once a baseline is committed)
 ```
@@ -94,6 +94,8 @@ uv run navigator golden validate && uv run navigator golden freeze
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
 uv run navigator eval retrieval --split dev --contextual           # the '+ctx' index
 uv run navigator eval report              # regenerates eval/results/README.md
+uv run navigator eval review-sheet --run ../eval/results/answers/X.json --out ../eval/review/X.md
+uv run navigator eval review-status --sheet ../eval/review/X.md   # a person ticks the boxes
 uv run navigator ask "question" --lang en  # cited answer or abstention (Ollama running)
 uv run navigator eval answers --split dev  # ~20 min -> eval/results/answers/*.json (--grade off|filter|partial); resumable
 uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50.json
