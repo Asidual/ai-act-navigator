@@ -95,7 +95,7 @@ def grading_options(mode: GradeMode, model: str) -> dict:
     return {"grader": ollama_complete(model), "partial": mode == "partial"}
 
 
-def ollama_complete(model: str) -> Callable[[str], str]:
+def ollama_complete(model: str, num_ctx: int | None = None) -> Callable[[str], str]:
     """`grade(prompt)` returning the model's reply; thinking off, deterministic. No
     `format="json"`: Ollama's constrained decoding made the call 3-4x slower, and
     `parse_grade` reads JSON inside a ```json fence or prose anyway."""
@@ -109,7 +109,7 @@ def ollama_complete(model: str) -> Callable[[str], str]:
             model=model,
             messages=[{"role": "user", "content": prompt}],
             temperature=0,
-            num_ctx=NUM_CTX,
+            num_ctx=num_ctx or NUM_CTX,
             think=False,
         )
         return response.choices[0].message.content or ""

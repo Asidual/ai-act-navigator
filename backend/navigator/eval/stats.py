@@ -65,3 +65,19 @@ def mcnemar(a: list[bool], b: list[bool]) -> dict[str, float]:
         return {"a_only": 0, "b_only": 0, "p": 1.0}
     tail = sum(comb(n, k) for k in range(min(a_only, b_only) + 1)) / 2**n
     return {"a_only": a_only, "b_only": b_only, "p": round(min(1.0, 2 * tail), 4)}
+
+
+def cohen_kappa(a: list[bool], b: list[bool]) -> float | None:
+    """Agreement of two raters on yes/no labels, corrected for chance; None when it is
+    undefined (no items, or both raters always give the same single label)."""
+    if len(a) != len(b):
+        raise ValueError("kappa needs the same items from both raters")
+    n = len(a)
+    if n == 0:
+        return None
+    observed = sum(x == y for x, y in zip(a, b, strict=True)) / n
+    pa, pb = sum(a) / n, sum(b) / n
+    chance = pa * pb + (1 - pa) * (1 - pb)
+    if chance == 1:
+        return None
+    return round((observed - chance) / (1 - chance), 4)

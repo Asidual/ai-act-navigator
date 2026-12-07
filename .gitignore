@@ -213,3 +213,4 @@ corpus/processed/
 frontend/node_modules/
 frontend/dist/
 eval/results/answers/*.partial.jsonl
+eval/results/judge/*.partial.jsonl

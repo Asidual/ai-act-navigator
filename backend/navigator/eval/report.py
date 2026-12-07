@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from navigator.eval.answers import AnswerRun, answer_outcomes
+from navigator.eval.judge import KAPPA, JudgeRun, judge_agreement
 from navigator.eval.retrieval import EvalRun
 from navigator.eval.review import COUNTS, labelled_by, parse_sheet, review_summary
 from navigator.eval.stats import bootstrap_ci, mcnemar, paired_bootstrap_diff, wilson
@@ -266,12 +267,87 @@ def read_reviews(review_dir: Path, answers: dict[str, AnswerRun]):
     return out
 
 
+JUDGE = (
+    "\n## Answer judge\n\n"
+    "A local model judges every answer with the questions of the review sheet "
+    "(`navigator eval judge`): is the answer right against the golden set's reference "
+    "answer, and is each sentence backed by the passage it cites. Its numbers are shown "
+    "only once it agrees with a review sheet of the same run: Cohen's kappa of at least "
+    f"{KAPPA} on both yes/no outcomes (answer right or incomplete; every sentence "
+    "supported), a rule fixed before the first run.\n"
+)
+
+
+def _judge(judges: dict[str, JudgeRun], agreements: list[tuple[str, str, dict]]) -> str:
+    if not judges:
+        return ""
+    parts = [
+        JUDGE,
+        "\n| judge run | review sheet | n | answer agree | answer κ | supported agree "
+        "| supported κ | validated |\n|---|---|---|---|---|---|---|---|\n",
+    ]
+    for name, sheet, a in agreements:
+        cells = [name, sheet, str(a["n"])] + [
+            _num(a[k])
+            for k in ("answer_agree", "answer_kappa", "supported_agree", "supported_kappa")
+        ]
+        parts.append("| " + " | ".join([*cells, "yes" if a["validated"] else "no"]) + " |\n")
+    validated = {
+        (judges[n].meta.get("model"), judges[n].meta.get("prompt_sha"))
+        for n, _, a in agreements
+        if a["validated"]
+    }
+    shown = {
+        n: j for n, j in judges.items()
+        if (j.meta.get("model"), j.meta.get("prompt_sha")) in validated
+    }  # fmt: skip
+    if shown:
+        parts.append(
+            "\n| judge run | model | answers | unreadable | correct (answerable) "
+            "| correct or incomplete | faithful answers | faithful sentences |\n"
+            "|---|---|---|---|---|---|---|---|\n"
+        )
+        for name, j in shown.items():
+            m = j.metrics
+            model = str(j.meta.get("model", "?")).split("/")[-1]
+            cells = [name, model, str(int(m.get("n") or 0)), str(int(m.get("unreadable") or 0))]
+            cells += [_num(m.get(k)) for k in
+                      ("correct", "correct_or_incomplete", "faithful_answers",
+                       "faithful_sentences")]  # fmt: skip
+            parts.append("| " + " | ".join(cells) + " |\n")
+    if withheld := sorted(set(judges) - set(shown)):
+        parts.append(
+            f"\nNumbers withheld for {', '.join(withheld)}: the judge is not validated "
+            "(kappa below the bar, or no labelled review sheet of the run).\n"
+        )
+    return "".join(parts)
+
+
+def read_judges(results_dir: Path, review_dir: Path):
+    """Judge runs, and their agreement with every fully labelled review sheet of the
+    same answer run (the file name up to the first dot names the run)."""
+    judges = {
+        path.stem: JudgeRun.model_validate_json(path.read_text(encoding="utf-8"))
+        for path in sorted((results_dir / "judge").glob("*.json"))
+    }
+    agreements = []
+    for name, judge in judges.items():
+        for path in sorted(review_dir.glob("*.md")):
+            if path.name.split(".")[0] != name.split(".")[0]:
+                continue
+            labels = parse_sheet(path.read_text(encoding="utf-8"))
+            if labels and all(labels.values()):
+                agreements.append((name, path.name, judge_agreement(judge.items, labels)))
+    return judges, agreements
+
+
 def render_report(
     runs: dict[str, EvalRun],
     notes: str,
     synthetic: bool = False,
     answers: dict[str, AnswerRun] | None = None,
     reviews: list | None = None,
+    judges: tuple[dict[str, JudgeRun], list] | None = None,
 ) -> str:
     parts = [HEADER]
     if synthetic:
@@ -296,6 +372,7 @@ def render_report(
         parts += [_answer_row(name, run) for name, run in sorted(answers.items())]
     parts.append(_how_sure(runs, answers or {}))
     parts.append(_review(reviews or []))
+    parts.append(_judge(*(judges or ({}, []))))
     if any(r.meta.get("golden_frozen") is False for r in runs.values()):
         parts.append(
             "\n(not final): the golden set was not frozen (or changed) when the run was made; "
@@ -323,6 +400,7 @@ def write_report(results_dir: Path) -> Path:
     out = results_dir / "README.md"
     synthetic = frozen.get("human_reviewed") is False
     reviews = read_reviews(results_dir.parent / "review", answers)
-    text = render_report(runs, notes, synthetic, answers, reviews)
+    judges = read_judges(results_dir, results_dir.parent / "review")
+    text = render_report(runs, notes, synthetic, answers, reviews, judges)
     out.write_text(text, encoding="utf-8", newline="\n")
     return out
