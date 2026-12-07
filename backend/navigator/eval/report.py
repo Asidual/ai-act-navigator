@@ -11,6 +11,7 @@ import numpy as np
 
 from navigator.eval.answers import AnswerRun, answer_outcomes
 from navigator.eval.retrieval import EvalRun
+from navigator.eval.review import COUNTS, labelled_by, parse_sheet, review_summary
 from navigator.eval.stats import bootstrap_ci, mcnemar, paired_bootstrap_diff, wilson
 
 SYNTHETIC_NOTE = (
@@ -226,11 +227,51 @@ def _right(run: AnswerRun) -> dict[str, bool]:
     return {**out["refused_unanswerable"], **out["answered_answerable"]}
 
 
+REVIEW = (
+    "\n## Answer review\n\n"
+    "Answers of one run labelled on a review sheet (`navigator eval review-sheet`): every "
+    "answer citing none of the expected provisions, every answered unanswerable question, "
+    "and a seeded sample of other answers as controls, shuffled. The columns count the "
+    "labels: is the answer right, is each statement supported by the passage it cites, "
+    "and is the golden-set label right (when not: incomplete, wrong or flawed). The "
+    "sheets are in `eval/review/`; each says who labelled it.\n"
+)
+
+
+def _review(reviews: list[tuple[str, str, str, dict[str, dict[str, int]]]]) -> str:
+    if not reviews:
+        return ""
+    names = " | ".join(c.replace("_", " ") for c in COUNTS)
+    head = f"| group | {names} |\n" + "|---" * (len(COUNTS) + 1) + "|\n"
+    parts = [REVIEW]
+    for sheet, run, by, rows in reviews:
+        parts.append(f"\n`{sheet}`, answers of `{run}`; labelled by: {by}.\n\n{head}")
+        for name, r in rows.items():
+            parts.append("| " + " | ".join([name, *(str(r[c]) for c in COUNTS)]) + " |\n")
+    return "".join(parts)
+
+
+def read_reviews(review_dir: Path, answers: dict[str, AnswerRun]):
+    """Every fully labelled sheet whose run is among the answer runs; a sheet
+    `<run>.md` or `<run>.<anything>.md` belongs to the run `<run>`."""
+    out = []
+    for path in sorted(review_dir.glob("*.md")):
+        run = path.name.split(".")[0]
+        sheet = path.read_text(encoding="utf-8")
+        labels = parse_sheet(sheet)
+        if run not in answers or not labels or not all(labels.values()):
+            continue
+        summary = review_summary(labels, answers[run].items)
+        out.append((path.name, run, labelled_by(sheet), summary))
+    return out
+
+
 def render_report(
     runs: dict[str, EvalRun],
     notes: str,
     synthetic: bool = False,
     answers: dict[str, AnswerRun] | None = None,
+    reviews: list | None = None,
 ) -> str:
     parts = [HEADER]
     if synthetic:
@@ -254,6 +295,7 @@ def render_report(
         )
         parts += [_answer_row(name, run) for name, run in sorted(answers.items())]
     parts.append(_how_sure(runs, answers or {}))
+    parts.append(_review(reviews or []))
     if any(r.meta.get("golden_frozen") is False for r in runs.values()):
         parts.append(
             "\n(not final): the golden set was not frozen (or changed) when the run was made; "
@@ -280,6 +322,7 @@ def write_report(results_dir: Path) -> Path:
     }
     out = results_dir / "README.md"
     synthetic = frozen.get("human_reviewed") is False
-    text = render_report(runs, notes, synthetic, answers)
+    reviews = read_reviews(results_dir.parent / "review", answers)
+    text = render_report(runs, notes, synthetic, answers, reviews)
     out.write_text(text, encoding="utf-8", newline="\n")
     return out

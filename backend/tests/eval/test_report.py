@@ -188,3 +188,35 @@ def test_answer_outcomes_match_the_metrics():
     assert (
         sum(out["citation_recall"].values()) / len(out["citation_recall"]) == m["citation_recall"]
     )
+
+
+def test_report_summarises_complete_review_sheets(tmp_path):
+    from navigator.eval.answers import AnswerItemResult, AnswerRun
+    from navigator.eval.review import render_sheet
+
+    def item(id, cited):
+        return AnswerItemResult(id=id, lang="en", type="factual", question="Q?",
+                                expected=["aia/art_1"], answer="A [1].", abstained=False,
+                                reason="answered", top_relevance=0.9, cited=[cited],
+                                retried=False, timings_ms={})  # fmt: skip
+
+    items = [item("qa-1", "aia/art_1"), item("qa-2", "aia/art_9")]
+    answers = tmp_path / "results" / "answers"
+    answers.mkdir(parents=True)
+    (answers / "test-x.json").write_text(
+        AnswerRun(meta={"split": "test"}, items=items, metrics={}, sweep=[]).model_dump_json()
+    )
+    review = tmp_path / "review"
+    review.mkdir()
+    blank = render_sheet(items, lambda p, lang: "text", name="test-x")
+    (review / "test-x.md").write_text(blank, encoding="utf-8")  # not filled in: ignored
+    filled = blank.replace("# Answer review: ", "# Answer review (labels by agents): ", 1)
+    for label in ("correct and complete", "yes", "right"):
+        filled = filled.replace(f"- [ ] {label}\n", f"- [x] {label}\n")
+    (review / "test-x.agents.md").write_text(filled, encoding="utf-8")
+    text = write_report(tmp_path / "results").read_text(encoding="utf-8")
+    assert "## Answer review" in text
+    assert "test-x.agents.md" in text and "labels by agents" in text
+    assert "| control | 1 | 1 |" in text
+    assert "| cites none of the expected | 1 | 1 |" in text
+    assert "`test-x.md`" not in text

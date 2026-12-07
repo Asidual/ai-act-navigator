@@ -110,3 +110,45 @@ def test_write_sheet_never_overwrites_a_sheet(tmp_path):
     with pytest.raises(FileExistsError):
         write_sheet([item("qa-1")], texts, out)
     assert out.read_text(encoding="utf-8") == "my ticks"
+
+
+def labels(answer="correct", supported="yes", golden="right"):
+    return {"answer": answer, "supported": supported, "golden": golden, "note": ""}
+
+
+def test_review_summary_counts_labels_by_group_and_language():
+    from navigator.eval.review import review_summary
+
+    reviewed = [item("miss-0", cited=["aia/art_9"]),
+                item("unans-0", type="unanswerable", expected=[]),
+                item("ok-0"), item("ok-1")]  # fmt: skip
+    reviewed[1] = reviewed[1].model_copy(update={"lang": "it"})
+    got = review_summary(
+        {"miss-0": labels("wrong", "no", "incomplete"), "unans-0": labels("should_refuse"),
+         "ok-0": labels(), "ok-1": labels("incomplete", golden="flawed")},
+        reviewed,
+    )  # fmt: skip
+    assert got["control"] == {"n": 2, "correct": 1, "incomplete": 1, "wrong": 0,
+                              "should_refuse": 0, "unsupported": 0, "golden_incomplete": 0,
+                              "golden_wrong": 0, "golden_flawed": 1}  # fmt: skip
+    assert got["cites none of the expected"]["wrong"] == 1
+    assert got["cites none of the expected"]["unsupported"] == 1
+    assert got["unanswerable, answered"]["should_refuse"] == 1
+    assert got["all"]["n"] == 4 and got["all, en"]["n"] == 3 and got["all, it"]["n"] == 1
+    assert list(got)[:3] == ["control", "cites none of the expected", "unanswerable, answered"]
+
+
+def test_review_summary_needs_every_item_labelled():
+    from navigator.eval.review import review_summary
+
+    with pytest.raises(ValueError, match="ok-1"):
+        review_summary({"ok-0": labels(), "ok-1": None}, [item("ok-0"), item("ok-1")])
+
+
+def test_who_labelled_a_sheet_is_read_from_its_title():
+    from navigator.eval.review import labelled_by
+
+    sheet = render_sheet([item("qa-1")], texts, name="run")
+    assert labelled_by(sheet) == "a person"
+    marked = sheet.replace("# Answer review: ", "# Answer review (labels by Claude agents): ", 1)
+    assert labelled_by(marked) == "labels by Claude agents"
