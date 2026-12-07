@@ -36,3 +36,12 @@ def test_paired_bootstrap_difference():
     assert lo < 1 / 6 < hi
     with pytest.raises(ValueError):
         paired_bootstrap_diff([1.0], [1.0, 0.0])
+
+
+def test_cohen_kappa_corrects_agreement_for_chance():
+    from navigator.eval.stats import cohen_kappa
+
+    assert cohen_kappa([True, True, False, False], [True, False, False, False]) == 0.5
+    assert cohen_kappa([True, False], [True, False]) == 1.0
+    assert cohen_kappa([True, True], [True, True]) is None  # one class only: undefined
+    assert cohen_kappa([], []) is None

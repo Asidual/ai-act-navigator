@@ -220,3 +220,54 @@ def test_report_summarises_complete_review_sheets(tmp_path):
     assert "| control | 1 | 1 |" in text
     assert "| cites none of the expected | 1 | 1 |" in text
     assert "`test-x.md`" not in text
+
+
+def judge_setup(tmp_path, judge_verdicts):
+    """A run of 4 answers, a review sheet labelling them all, and a judge run."""
+    from navigator.eval.answers import AnswerItemResult, AnswerRun
+    from navigator.eval.judge import JudgedSentence, JudgeItem, JudgeRun
+    from navigator.eval.review import render_sheet
+
+    items = [AnswerItemResult(id=f"qa-{k}", lang="en", type="factual", question="Q?",
+                              expected=["aia/art_1"], answer="A [1].", abstained=False,
+                              reason="answered", top_relevance=0.9, cited=["aia/art_1"],
+                              retried=False, timings_ms={}) for k in range(4)]  # fmt: skip
+    answers = tmp_path / "results" / "answers"
+    answers.mkdir(parents=True)
+    (answers / "test-x.json").write_text(AnswerRun(items=items).model_dump_json())
+    sheet = render_sheet(items, lambda p, lang: "text", name="test-x")
+    ticks = [("correct and complete", "yes"), ("wrong", "yes"),
+             ("correct and complete", "no, a sentence says something its cited passage does not"),
+             ("wrong", "no, a sentence says something its cited passage does not")]  # fmt: skip
+    blocks = sheet.split("<!-- id: ")
+    for k, (answer, supported) in enumerate(ticks, start=1):
+        for label in (answer, supported, "right"):
+            blocks[k] = blocks[k].replace(f"- [ ] {label}\n", f"- [x] {label}\n", 1)
+    review = tmp_path / "review"
+    review.mkdir()
+    (review / "test-x.agents.md").write_text("<!-- id: ".join(blocks), encoding="utf-8")
+    judged = [JudgeItem(id=f"qa-{k}", lang="en", type="factual", answer=a,
+                        sentences=[JudgedSentence(text="A [1].", cites=[1], verdict=s)],
+                        supported=s) for k, (a, s) in enumerate(judge_verdicts)]  # fmt: skip
+    run = JudgeRun(meta={"model": "ollama_chat/qwen3:30b", "prompt_sha": "abc"}, items=judged,
+                   metrics={"n": 4, "unreadable": 0, "correct": 0.5, "correct_or_incomplete": 0.5,
+                            "faithful_answers": 0.5, "faithful_sentences": 0.5})  # fmt: skip
+    (tmp_path / "results" / "judge").mkdir()
+    (tmp_path / "results" / "judge" / "test-x.json").write_text(run.model_dump_json())
+    return write_report(tmp_path / "results").read_text(encoding="utf-8")
+
+
+def test_report_gives_the_judge_numbers_once_it_agrees_with_a_review_sheet(tmp_path):
+    agrees = [("correct", "yes"), ("wrong", "yes"), ("correct", "no"), ("wrong", "no")]
+    text = judge_setup(tmp_path, agrees)
+    assert "## Answer judge" in text
+    assert "| test-x | test-x.agents.md | 4 | 1.000 | 1.000 | 1.000 | 1.000 | yes |" in text
+    assert "| test-x | qwen3:30b | 4 | 0 | 0.500 |" in text
+
+
+def test_report_withholds_the_judge_numbers_when_it_disagrees(tmp_path):
+    disagrees = [("correct", "yes"), ("correct", "yes"), ("correct", "no"), ("wrong", "yes")]
+    text = judge_setup(tmp_path, disagrees)
+    assert "| no |" in text
+    assert "| test-x | qwen3:30b |" not in text
+    assert "withheld" in text

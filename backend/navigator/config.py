@@ -27,6 +27,8 @@ class Settings(BaseSettings):
     # explicitly partial). Off since the test run (eval/results/notes.md): the check
     # refused multi-hop questions whose passages each cover only part of the answer.
     answer_grade: Literal["off", "filter", "partial"] = "off"
+    # The judge of the answers (`eval judge`): another model family than the answer model.
+    judge_model: str = "ollama_chat/qwen3:30b-a3b-instruct-2507-q4_K_M"
     corpus_dir: Path = REPO_ROOT / "corpus"
     eval_dir: Path = REPO_ROOT / "eval"
 

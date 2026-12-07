@@ -242,6 +242,56 @@ def review_sheet(
     typer.echo(f"{len(chosen)} answers -> {out}")
 
 
+@app.command()
+def judge(
+    run: Path = typer.Option(..., help="Answer run file (from `eval answers`)."),
+    only_reviewed: Path = typer.Option(
+        None, help="Judge only the items of this review sheet, and report agreement with it."
+    ),
+):
+    """Judge the answers of a run with a local model: answer right, sentences supported.
+    Resumable; -> eval/results/judge/<run>[.reviewed].json"""
+    from navigator.answer.grade import ollama_complete
+    from navigator.corpus.build import load_chunks
+    from navigator.eval.answers import AnswerRun
+    from navigator.eval.judge import JUDGE_CTX, judge_agreement, run_judge
+    from navigator.eval.review import parse_sheet, provision_texts
+    from navigator.golden.schema import load_golden
+
+    settings = get_settings()
+    answer_run = AnswerRun.model_validate_json(run.read_text(encoding="utf-8"))
+    items, labels = answer_run.items, None
+    if only_reviewed:
+        labels = parse_sheet(only_reviewed.read_text(encoding="utf-8"))
+        items = [i for i in items if i.id in labels]
+    golden = load_golden(settings.eval_dir / "golden" / "qa.jsonl")
+    references = {g.id: g.reference_answer for g in golden}
+    chunks = load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl")
+    out = settings.eval_dir / "results" / "judge" / (
+        run.stem + (".reviewed" if only_reviewed else "") + ".json"
+    )  # fmt: skip
+    checkpoint = out.with_name(out.stem + ".partial.jsonl")
+    if checkpoint.exists():
+        typer.echo(f"Resuming from {checkpoint}")
+    meta = {"run": run.stem, "model": settings.judge_model, "only_reviewed": bool(only_reviewed),
+            "golden_sha256": _sha256(settings.eval_dir / "golden" / "qa.jsonl")}  # fmt: skip
+
+    def progress(n: int, total: int, item) -> None:
+        typer.echo(f"{n}/{total} {item.id} answer={item.answer} supported={item.supported}")
+
+    complete = ollama_complete(settings.judge_model, JUDGE_CTX)
+    result = run_judge(
+        items, references, provision_texts(chunks), complete, meta,
+        checkpoint=checkpoint, progress=progress,
+    )  # fmt: skip
+    out.write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+    checkpoint.unlink(missing_ok=True)
+    typer.echo(json.dumps(result.metrics))
+    if labels:
+        typer.echo(json.dumps(judge_agreement(result.items, labels)))
+    typer.echo(f"-> {out}")
+
+
 @app.command("review-status")
 def review_status(sheet: Path = typer.Option(..., help="A review sheet being filled in.")):
     """How many items of a review sheet are done, and the labels so far."""

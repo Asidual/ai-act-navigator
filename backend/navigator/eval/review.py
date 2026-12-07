@@ -97,6 +97,15 @@ def _quote(text: str) -> str:
     return "\n".join("> " + line if line else ">" for line in text.strip().splitlines())
 
 
+def numbered_citations(item: AnswerItemResult) -> list[tuple[int, str]]:
+    """(n, provision id) of each passage the answer cites, in number order: the run
+    stores the cited provisions in order of first citation."""
+    numbers = parse_answer(item.answer).cited
+    if len(numbers) != len(item.cited):
+        numbers = list(range(1, len(item.cited) + 1))
+    return sorted(zip(numbers, item.cited, strict=True))
+
+
 def render_sheet(
     items: list[AnswerItemResult],
     provision_text: Callable[[str, str], str],
@@ -104,13 +113,10 @@ def render_sheet(
 ) -> str:
     parts = [HEADER.format(name=name)]
     for k, item in enumerate(items, start=1):
-        numbers = parse_answer(item.answer).cited
-        if len(numbers) != len(item.cited):
-            numbers = list(range(1, len(item.cited) + 1))
         parts.append(f"---\n\n## {k}. {item.id} ({item.lang}, {item.type})\n\n")
         parts.append(f"<!-- id: {item.id} -->\n\n**Question:** {item.question}\n\n")
         parts.append(f"**Answer:**\n\n{_quote(item.answer)}\n\n**Passages the answer cites**\n\n")
-        for n, pid in sorted(zip(numbers, item.cited, strict=True)):
+        for n, pid in numbered_citations(item):
             label = citation_label(pid, item.lang)
             parts.append(f"- **[{n}] {label}**\n\n{_quote(provision_text(pid, item.lang))}\n\n")
         parts.append("**Provisions the golden set expects**\n\n")
