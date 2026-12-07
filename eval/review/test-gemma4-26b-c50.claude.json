@@ -1,0 +1,1467 @@
+{
+ "qa-0164": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Answer correctly draws on Art. 99(7) but omits (g) degree of responsibility given technical and organisational measures and (j) action taken to mitigate harm. Golden only lists Recital 168, while Art. 99(7) is the operative list of factors."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0164",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_99/par_7/pt_g",
+    "aia/art_99/par_7/pt_j",
+    "aia/art_99/par_7"
+   ],
+   "note": "Answer correctly draws on Art. 99(7) but omits (g) degree of responsibility given technical and organisational measures and (j) action taken to mitigate harm. Golden only lists Recital 168, while Art. 99(7) is the operative list of factors."
+  },
+  "sonnet_citations": {
+   "id": "qa-0164",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_99/par_7/pt_a",
+    "aia/art_99/par_7/pt_b",
+    "aia/art_99/par_7/pt_c",
+    "aia/art_99/par_7/pt_d",
+    "aia/art_99/par_7/pt_e",
+    "aia/art_99/par_7/pt_f",
+    "aia/art_99/par_7/pt_g",
+    "aia/art_99/par_7/pt_h",
+    "aia/art_99/par_7/pt_i",
+    "aia/art_99/par_7/pt_j"
+   ],
+   "note": "Each factor matches its own Art. 99(7) item; only the opening framing (deciding whether to fine and the amount) comes from the paragraph chapeau, which is not among the cited chunks. Recital 168 names only some factors; Art. 99(7) is the full answer and is missing from the golden label."
+  },
+  "doubt": []
+ },
+ "qa-0067": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Correct that such tools fall outside the Annex III point 8(b) high-risk category, but the opening 'No' to 'does the law apply' overreaches (only high-risk classification is excluded) and the answer drops the condition that natural persons are not directly exposed to the output. Golden Annex III 8(b) is right; Recital 62 says the same."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0067",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/rct_62"
+   ],
+   "note": "Correct that such tools fall outside the Annex III point 8(b) high-risk category, but the opening 'No' to 'does the law apply' overreaches (only high-risk classification is excluded) and the answer drops the condition that natural persons are not directly exposed to the output. Golden Annex III 8(b) is right; Recital 62 says the same."
+  },
+  "sonnet_citations": {
+   "id": "qa-0067",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/rct_62",
+    "aia/anx_III/pt_8"
+   ],
+   "note": "Annex III 8(b) and Recital 62 back the answer. The question asks whether 'the law applies', but the exclusion only concerns the high-risk classification; the answer's opening 'No' is slightly loose and drops the 'output not directly exposed to natural persons' condition."
+  },
+  "doubt": []
+ },
+ "qa-0162": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Answer accurately covers Annex XI s.1 point 2 (b) design/training methods, (c) training data, (d) compute and the energy note, via Art. 53(1)(a); it assumes a GPAI model, which is reasonable but not stated by the question. Golden lists only point 2(d) (compute) although (b) and (c) equally answer a question about training information."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0162",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/anx_XI/sec_1/pt_2/pt_b",
+    "aia/anx_XI/sec_1/pt_2/pt_c",
+    "aia/anx_XI/sec_1/pt_2"
+   ],
+   "note": "Answer accurately covers Annex XI s.1 point 2 (b) design/training methods, (c) training data, (d) compute and the energy note, via Art. 53(1)(a); it assumes a GPAI model, which is reasonable but not stated by the question. Golden lists only point 2(d) (compute) although (b) and (c) equally answer a question about training information."
+  },
+  "sonnet_citations": {
+   "id": "qa-0162",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/anx_XI/sec_1/pt_2/pt_b",
+    "aia/anx_XI/sec_1/pt_2/pt_c",
+    "aia/art_53/par_1/pt_a",
+    "aia/anx_XII/pt_2/pt_c",
+    "aia/anx_IV/pt_2/pt_d"
+   ],
+   "note": "Every statement matches its passage (Annex XI s.1 pt 2 b/c/d, Art. 53(1)(a), energy-consumption note). The golden label lists only pt 2(d) (compute); the training methods and data information in 2(b),(c) also answer the question, and Annex IV 2(d) applies if the 'model' is a high-risk system."
+  },
+  "doubt": []
+ },
+ "qa-0099": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "opus",
+   "note": "Every statement matches Art. 57(1), (2) and (4). The question asks how Member States may organise sandboxes, and Art. 57(2) (additional regional or local sandboxes) is one of those options, so the golden entry with only Art. 57(1) is incomplete."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0099",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_57/par_2",
+    "aia/art_57/par_4"
+   ],
+   "note": "Art. 57(1), (2) and (4) support every statement (national sandbox by 2 Aug 2027, joint or existing sandbox, regional/local extras, resources). Golden Art. 57(1) is the core provision; par. 2 and 4 add detail."
+  },
+  "sonnet_citations": {
+   "id": "qa-0099",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_57/par_2",
+    "aia/art_57/par_4"
+   ],
+   "note": "All statements are backed by Art. 57(1), (2), (4); the 2 August 2027 date matches the corpus text. Golden covers only par. 1; par. 2 (regional/local or joint additional sandboxes) also answers how Member States may organise them."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0096": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 78(5) is stated faithfully, including the conditions (where necessary, per international and trade agreements, confidentiality agreements with the third country). Golden label matches."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0096",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 78(5) is stated faithfully, including the conditions (where necessary, per international and trade agreements, confidentiality agreements with the third country). Golden label matches."
+  },
+  "sonnet_citations": {
+   "id": "qa-0096",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 78(5) says exactly this: exchange where necessary, per international and trade agreements, with third-country regulators with which confidentiality agreements guaranteeing adequate confidentiality are concluded."
+  },
+  "doubt": []
+ },
+ "qa-0202": {
+  "final": {
+   "answer": "should_refuse",
+   "supported": "no",
+   "golden": "right",
+   "by": "opus",
+   "note": "The texts give no practical procedure or forms for accreditation, which national accreditation bodies grant outside the AI Act. Art. 29 covers only the separate application for notification, so the answer presents it as an answer to a different question. It also stretches Art. 28(8), which is limited to Annex I Section A legislation, to 'tali normative' (any harmonisation legislation)."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0202",
+   "answer": "incomplete",
+   "answer_confidence": "low",
+   "golden": "flawed",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/art_29/par_1",
+    "aia/art_29/par_2",
+    "aia/art_30/par_3"
+   ],
+   "note": "The texts do describe the application for notification (Art. 29-30) but contain no forms and no accreditation procedure (accreditation is by national accreditation bodies, outside the texts). The answer reports Art. 29 content accurately but conflates accreditation with notification and does not say that no forms are prescribed. Golden 'unanswerable' is only partly right: the question mixes accreditation and notification, so it is ill-posed."
+  },
+  "sonnet_citations": {
+   "id": "qa-0202",
+   "supported": "no",
+   "supported_confidence": "low",
+   "unsupported_statements": [
+    "Per gli organismi già designati secondo tali normative, è disponibile una procedura di domanda unica e di valutazione unificata — Art. 28(8) [3] is limited to Union harmonisation legislation in Annex I, Section A, and the answer generalises 'tali normative' (any other harmonisation legislation)."
+   ],
+   "golden": "wrong",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/art_29/par_1",
+    "aia/art_29/par_2",
+    "aia/art_29/par_3",
+    "aia/art_28/par_8"
+   ],
+   "note": "Art. 29 does set out the application procedure for notification (contents, accreditation certificate or documentary evidence), so the texts partly answer; only the 'forms to fill in' and 'accreditation' (vs notification) are not in the texts. Marking as unanswerable is too strong, though the question is loosely worded. Other statements are supported."
+  },
+  "doubt": [
+   "low confidence",
+   "golden: flawed vs wrong"
+  ]
+ },
+ "qa-0154": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "opus",
+   "note": "Statements match Annex XI s.1 pt 1(a), Annex XII pt 1(a) and pt 2(a). Annex XII pt 1(a) requires the same information for downstream providers, so a careful reader needs it as well as Annex XI pt 1(a)."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0154",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_XII/pt_1"
+   ],
+   "note": "Answer matches Annex XI s.1 point 1(a) (tasks and type of AI systems for integration) and Annex XII point 1/2(a) for downstream providers. The question is vague ('functions', 'my model') and the answer does not distinguish the Annex XI audience (authorities) from Annex XII (downstream providers), but content is supported."
+  },
+  "sonnet_citations": {
+   "id": "qa-0154",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_XI/sec_1/pt_1",
+    "aia/anx_XII/pt_1/pt_a",
+    "aia/anx_XII/pt_2/pt_a"
+   ],
+   "note": "Statements match Annex XI s.1 pt 1(a), Annex XII pt 1(a) and pt 2(a) (the Annex XII heading supports the downstream-provider framing). The question is vague ('my AI model'); the golden covers only Annex XI pt 1(a), while Annex XII pt 1(a) answers it equally."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0095": {
+  "final": {
+   "answer": "wrong",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Under Art. 84(1) the Commission designates the Union AI testing support structures. The answer cites Art. 75a(7) (AI Office experts for monitoring) and Art. 92(2) (independent evaluators), which back its statements but miss the point."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0095",
+   "answer": "wrong",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_84/par_2"
+   ],
+   "note": "The question points to the bodies supporting AI testing, which Art. 84(1) says the Commission designates (Union AI testing support structures). The answer cites Art. 75a(7) (AI Office appointing experts for monitoring) and Art. 92(2) (independent evaluators for GPAI), which are different roles, and never mentions Art. 84. Golden is plausible though the question is vague."
+  },
+  "sonnet_citations": {
+   "id": "qa-0095",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/art_84/par_2"
+   ],
+   "note": "Cited passages (Art. 75a(7), Art. 92(2)) support the statements, though they concern experts for monitoring/evaluation and not testing bodies, so the answer misses the point. Golden Art. 84(1) (Commission designates Union AI testing support structures) fits the wording, but the question is vague (could also mean notified bodies or sandboxes)."
+  },
+  "doubt": [
+   "low confidence"
+  ]
+ },
+ "qa-0127": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Question does not say whether the company provides a high-risk system or a GPAI model. Answer covers only Art. 22(3) (high-risk) without flagging the ambiguity or Art. 54(3) for GPAI models, and omits the registration duty in Art. 22(3)(e). Golden covers only Art. 54(3), but Art. 22(3) answers equally."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0127",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_22/par_3",
+    "aia/art_54/par_3"
+   ],
+   "note": "Question does not say whether the company provides a high-risk system or a GPAI model. Answer covers only Art. 22(3) (high-risk) without flagging the ambiguity or Art. 54(3) for GPAI models, and omits the registration duty in Art. 22(3)(e). Golden covers only Art. 54(3), but Art. 22(3) answers equally."
+  },
+  "sonnet_citations": {
+   "id": "qa-0127",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_22/par_3",
+    "aia/art_22/par_3/pt_a",
+    "aia/art_22/par_3/pt_b",
+    "aia/art_22/par_3/pt_c",
+    "aia/art_22/par_3/pt_d",
+    "aia/art_3/pt_5"
+   ],
+   "note": "Statements match Art. 3(5) and Art. 22(3) a-d; the answer omits 'motivata' (reasoned request) in 22(3)(c), a minor imprecision. The question does not say which kind of provider; golden covers only the GPAI-model representative (Art. 54(3)) and omits the high-risk one (Art. 22(3))."
+  },
+  "doubt": []
+ },
+ "qa-0050": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Answer correctly uses Art. 28(1), (3), (4) but omits Art. 28(5), which bars notifying authorities from offering activities of conformity assessment bodies or commercial/competitive consultancy, a direct conflict-of-interest safeguard. Golden lists only par. 4, while par. 3 (no conflict of interest) and par. 5 also answer."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0050",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_28/par_3",
+    "aia/art_28/par_5",
+    "aia/art_28/par_1"
+   ],
+   "note": "Answer correctly uses Art. 28(1), (3), (4) but omits Art. 28(5), which bars notifying authorities from offering activities of conformity assessment bodies or commercial/competitive consultancy, a direct conflict-of-interest safeguard. Golden lists only par. 4, while par. 3 (no conflict of interest) and par. 5 also answer."
+  },
+  "sonnet_citations": {
+   "id": "qa-0050",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_28/par_3",
+    "aia/art_28/par_5"
+   ],
+   "note": "Each statement matches Art. 28(1), (3), (4). The golden label gives only par. 4; par. 3 (no conflict of interest, objectivity) answers the question most directly, and par. 5 (no commercial consultancy) also applies."
+  },
+  "doubt": []
+ },
+ "qa-0100": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 67(5) lists exactly these five permanent members; the answer reproduces it."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0100",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 67(5) lists exactly these five permanent members; the answer reproduces it."
+  },
+  "sonnet_citations": {
+   "id": "qa-0100",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 67(5) lists exactly these five permanent members; label and golden match."
+  },
+  "doubt": []
+ },
+ "qa-0008": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Art. 31(6) answers the question as asked, and Art. 31(3) is a fair addition. Art. 31(4) (independence from the provider and competitors) and Art. 31(5) (no involvement in design or consultancy) also concern impartiality and are missing from the golden set and the answer."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0008",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_31/par_4",
+    "aia/art_31/par_5"
+   ],
+   "note": "Art. 31(6) answers the question as asked, and Art. 31(3) is a fair addition. Art. 31(4) (independence from the provider and competitors) and Art. 31(5) (no involvement in design or consultancy) also concern impartiality and are missing from the golden set and the answer."
+  },
+  "sonnet_citations": {
+   "id": "qa-0008",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_31/par_3",
+    "aia/art_31/par_4"
+   ],
+   "note": "Both citations match Art. 31(6) and 31(3) verbatim. Art. 31(3) (confidence in performance) and 31(4) (independence from provider/competitors) also address impartiality."
+  },
+  "doubt": []
+ },
+ "qa-0082": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Recital 39 of the Omnibus is accurately paraphrased and flagged as non-binding. The operative rule is Art. 111(2) of the AI Act (applies only if the design is significantly changed), which the golden set omits."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0082",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_111/par_2"
+   ],
+   "note": "Recital 39 of the Omnibus is accurately paraphrased and flagged as non-binding. The operative rule is Art. 111(2) of the AI Act (applies only if the design is significantly changed), which the golden set omits."
+  },
+  "sonnet_citations": {
+   "id": "qa-0082",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_111/par_2"
+   ],
+   "note": "Answer follows Recital 39 faithfully and flags it as non-binding. The binding rule (Art. 111(2): applies to pre-existing systems only after significant design changes) also answers the question and is not in the golden set."
+  },
+  "doubt": []
+ },
+ "qa-0097": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 40(2), second and fourth subparagraphs, give the stated objectives (clear, coherent, aligned with Annex I sector standards, ensure compliance; joint compliance and presumption of conformity). The Annex I entry in the golden set is only a reference list and not needed."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0097",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Art. 40(2), second and fourth subparagraphs, give the stated objectives (clear, coherent, aligned with Annex I sector standards, ensure compliance; joint compliance and presumption of conformity). The Annex I entry in the golden set is only a reference list and not needed."
+  },
+  "sonnet_citations": {
+   "id": "qa-0097",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Art. 40(2) (2nd and 4th subparagraphs) backs all three statements. The extra golden provision Annex I is only tangential (list of harmonisation legislation) but Art. 40(2) answers the question."
+  },
+  "doubt": []
+ },
+ "qa-0080": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Recital 7 states the goals and principles of the high-risk rules, and the answer adds Recital 26 (risk-based approach) accurately. Recital 26 is context, not needed, so Recital 7 alone is a right golden."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0080",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/rct_8",
+    "aia/rct_9"
+   ],
+   "note": "Recital 7 gives the goals and principles; Recital 26 (risk-based approach) is a fair complement. Recitals 8 and 9 add context but are not required."
+  },
+  "sonnet_citations": {
+   "id": "qa-0080",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/rct_26"
+   ],
+   "note": "Recital 7 backs the goals/principles claims; Recital 26 backs the risk-based approach (it speaks of AI systems generally, not high-risk only, a mild stretch). Recital 26 arguably also answers the question."
+  },
+  "doubt": [
+   "low confidence",
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0077": {
+  "final": {
+   "answer": "wrong",
+   "supported": "no",
+   "golden": "incomplete",
+   "by": "opus",
+   "note": "The answer never gives the reason for EU-level action: subsidiarity in Recital 176, and fragmentation of the internal market from diverging national rules in Recital 3, which answers the question just as directly. Recital 148 ties strengthening the digital single market to Member States facilitating the AI Office, not to the governance framework as the answer states."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0077",
+   "answer": "wrong",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/rct_3"
+   ],
+   "note": "The question asks why action is at Union level. Recital 176 (subsidiarity: objective cannot be sufficiently achieved by Member States) answers it, and Recital 3 (fragmentation of the internal market) supports it. The answer cites governance recitals 148 and 175 and misses the point."
+  },
+  "sonnet_citations": {
+   "id": "qa-0077",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "This framework is intended to integrate stakeholders and strengthen the functioning of the digital single market [1] — Recital 148 attributes DSM strengthening to Member States facilitating the AI Office's tasks, not to the governance framework as such; conflated."
+   ],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/rct_3",
+    "aia/rct_1"
+   ],
+   "note": "The answer never addresses why EU-level action (subsidiarity, Recital 176; fragmentation from diverging national rules, Recital 3) and cites governance/implementing-powers recitals instead. Recital 176 is right but Recital 3 also answers."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0022": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Statements are supported by Recitals 65, 71 and 75 but rest only on non-binding recitals. They omit the operative obligations: Art. 8 and 9 compliance and risk management, the Section 2 requirements, Art. 16 and 17 provider duties, Art. 43 conformity assessment and Art. 72 post-market monitoring. The question is very broad, so the golden set is also partial."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0022",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_16",
+    "aia/art_17",
+    "aia/art_43/par_1",
+    "aia/art_72",
+    "aia/art_15",
+    "aia/art_12"
+   ],
+   "note": "Statements are supported by Recitals 65, 71 and 75 but rest only on non-binding recitals. They omit the operative obligations: Art. 8 and 9 compliance and risk management, the Section 2 requirements, Art. 16 and 17 provider duties, Art. 43 conformity assessment and Art. 72 post-market monitoring. The question is very broad, so the golden set is also partial."
+  },
+  "sonnet_citations": {
+   "id": "qa-0022",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_10",
+    "aia/art_11",
+    "aia/art_12",
+    "aia/art_13",
+    "aia/art_14",
+    "aia/art_15",
+    "aia/art_17",
+    "aia/art_72"
+   ],
+   "note": "Statements match Recitals 65, 71, 75 (which say 'should', answer says 'must'/'required' but flags recitals as non-binding). Golden Art. 8(1)+Art. 9 is incomplete for a broad question on all requirements and lifecycle safety."
+  },
+  "doubt": []
+ },
+ "qa-0071": {
+  "final": {
+   "answer": "correct",
+   "supported": "no",
+   "golden": "incomplete",
+   "by": "opus",
+   "note": "The content follows Annex VII points 3-4 accurately. However, the restriction to Annex III point 1 and the provider's choice come from the Art. 43(1) chapeau, not from the cited Art. 43(1)(b) passage. Golden Annex VII point 1 is only an introductory line; the substance is in points 3-4 (and 5)."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0071",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/anx_VII/pt_3",
+    "aia/anx_VII/pt_4",
+    "aia/anx_VII/pt_5",
+    "aia/art_43/par_1"
+   ],
+   "note": "The answer follows Annex VII points 3 and 4 and Art. 43(1)(b) accurately, though it omits point 5 (surveillance) and the conditions of Art. 43(1). The golden entry, Annex VII point 1, is only an introductory line; the substance is in points 3 to 5."
+  },
+  "sonnet_citations": {
+   "id": "qa-0071",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "For high-risk AI systems listed in Annex III, point 1, providers may choose a procedure involving a notified body to assess both the quality management system and the technical documentation [4] — cited Art. 43(1)(b) text only states the procedure; the Annex III point 1 scope, the 'may choose/opt' wording and the condition (harmonised standards or common specifications applied) are in the Art. 43(1) chapeau, not in the cited passage."
+   ],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_VII/pt_3",
+    "aia/anx_VII/pt_4",
+    "aia/anx_VII/pt_5",
+    "aia/art_43/par_1"
+   ],
+   "note": "Remaining statements are backed by Annex VII points 3 and 4. Golden Annex VII point 1 is only the introduction; points 3-4 and Art. 43(1) actually describe how conformity is determined."
+  },
+  "doubt": [
+   "correct but unsupported"
+  ]
+ },
+ "qa-0138": {
+  "final": {
+   "answer": "wrong",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 26(5) says what to do: inform the provider or distributor and the market surveillance authority without delay and suspend use, and report serious incidents (Art. 73). The answer relies on Recital 93 and only talks about informing affected people and the role of deployers, missing the point."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0138",
+   "answer": "wrong",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_73",
+    "aia/art_79/par_1"
+   ],
+   "note": "Art. 26(5) says what to do: inform the provider or distributor and the market surveillance authority without delay and suspend use, and report serious incidents (Art. 73). The answer relies on Recital 93 and only talks about informing affected people and the role of deployers, missing the point."
+  },
+  "sonnet_citations": {
+   "id": "qa-0138",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_73"
+   ],
+   "note": "Statements follow Recital 93 (omitting its 'listed in an annex' and 'where appropriate' qualifiers), but the answer is off-topic: the question is about suspected danger, answered by Art. 26(5) (inform provider/distributor/authority, suspend use, serious incidents). Golden is right; Art. 73 is a complement."
+  },
+  "doubt": []
+ },
+ "qa-0054": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Art. 48(5) answers the question directly, and every other statement matches Art. 48(3), Art. 16(h) and Recital 129. Art. 48(3) is general affixing rules, not needed for the dual-legislation case."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0054",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_48/par_3"
+   ],
+   "note": "Art. 48(5) is stated correctly, and Art. 48(3) and Art. 16(h) correctly add how the marking is affixed."
+  },
+  "sonnet_citations": {
+   "id": "qa-0054",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_48/par_3"
+   ],
+   "note": "All four citations match their passages (Art. 48(5), 48(3), 16(h), Recital 129). Golden Art. 48(5) answers the core question; Art. 48(3) on how to affix the marking is a useful complement."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0181": {
+  "final": {
+   "answer": "should_refuse",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "No text sets fee amounts, so the golden 'not answered' is right and the answer cannot be 'correct'. It also presents the Art. 75(1e) fee rule, which only covers AI Office-supervised systems under Art. 75(1), as if it applied to any high-risk system; the statements themselves restate the passage faithfully."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0181",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_62/par_2",
+    "aia/rct_143"
+   ],
+   "note": "No provision gives an amount; the answer states what Art. 75(1e) says (fees for Commission-entrusted assessments are paid to the notified body) and says the amount is not specified. Art. 62(2) and Recital 143 only say SME fees must be reduced/taken into account."
+  },
+  "sonnet_citations": {
+   "id": "qa-0181",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Both substantive statements restate Art. 75(1e) second paragraph faithfully; the closing NO_ANSWER is correct, since no text gives an amount. Caveat: the fee rule covers only assessments the AI Office entrusts to notified bodies, a scope the answer does not state. The golden 'not answered' label is right for the amount question."
+  },
+  "doubt": [
+   "unanswerable answered, yet golden 'right'"
+  ]
+ },
+ "qa-0182": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "wrong",
+   "by": "opus",
+   "note": "Art. 95(3) says codes of conduct may be drawn up by any providers or deployers or organisations representing them, and Art. 95(1)-(2) only has the AI Office and Member States facilitate, so the texts do answer: there is no approval list. The opening 'No' is the direct conclusion of the [4] sentence that follows it, and the [5] statement faithfully reports Art. 56(3), which it labels as codes of practice."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0182",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "wrong",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_95/par_3"
+   ],
+   "note": "Art. 95(3) says who may draw up codes of conduct (providers, deployers, organisations representing them, with stakeholders), with no approval list, so the texts do answer; the golden 'not answered' label is doubtful (the question's 'these codes' is also vague). The answer's Art. 56(3) point concerns codes of practice for GPAI, a different instrument."
+  },
+  "sonnet_citations": {
+   "id": "qa-0182",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "\"No, there is no specific list of approved industry bodies.\" - uncited negative claim; Art. 95(3) says who may draw up codes but does not state that no list exists",
+    "\"the AI Office may invite all providers of general-purpose AI models ... to participate in drawing up codes of practice [5]\" - faithful to Art. 56(3), but it concerns GPAI codes of practice, not the codes of conduct the question asks about, so it does not support the answer"
+   ],
+   "golden": "flawed",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/art_95/par_3"
+   ],
+   "note": "[4] and [5] are reproduced accurately, but the opening 'No' has no citation and [5] belongs to a different instrument (Art. 56 codes of practice). The question says 'these codes' with no antecedent, and Art. 95(3) partly answers who may draft codes of conduct, so the 'unanswerable' label is shaky."
+  },
+  "doubt": [
+   "low confidence",
+   "golden: wrong vs flawed",
+   "correct but unsupported"
+  ]
+ },
+ "qa-0057": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Annex III point 4(b) covers task allocation and the monitoring or evaluation of workers' performance and behaviour, and Recital 57 gives the impact rationale. Calling [1] 'Recital 1' is a labelling slip in a framing aside, not an unsupported legal claim; the Art. 6(3) caveat is nuance the question does not require."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0057",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_6/par_2",
+    "aia/rct_57"
+   ],
+   "note": "Annex III point 4(b) covers AI systems to allocate tasks and monitor/evaluate performance and behaviour, and Art. 6(2) makes Annex III systems high-risk; the answer is right but mislabels the recital as 'Recital 1' (it is Recital 57) and omits the Art. 6(3) caveat."
+  },
+  "sonnet_citations": {
+   "id": "qa-0057",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "\"(note that Recital 1 is not binding)\" - the passage [1] is Recital 57, not Recital 1; wrong recital named",
+    "\"may significantly impact workers' rights ...\" - Recital 57 says 'appreciable impact' (minor wording drift)"
+   ],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_6/par_2",
+    "aia/rct_57"
+   ],
+   "note": "Statements 1-3 match Annex III point 4(b). Only the parenthetical names the wrong recital. Golden id aia/anx_III/pt_4/pt_b has no separate chunk (text sits in aia/anx_III/pt_4) but the content is correct."
+  },
+  "doubt": [
+   "correct but unsupported"
+  ]
+ },
+ "qa-0027": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 26(12) states exactly that deployers cooperate with competent authorities in any action on the high-risk system; the answer matches it."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0027",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 26(12) states exactly that deployers cooperate with competent authorities in any action on the high-risk system; the answer matches it."
+  },
+  "sonnet_citations": {
+   "id": "qa-0027",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 26(12) says exactly this; the answer adds only the 'if you are a deployer' framing, which is the article's subject."
+  },
+  "doubt": []
+ },
+ "qa-0172": {
+  "final": {
+   "answer": "correct",
+   "supported": "no",
+   "golden": "right",
+   "by": "opus",
+   "note": "Omnibus Recital 4 is the direct answer and Recital 3 supports the second statement. The [6] statement generalises Omnibus Recital 32, which is limited to coordination with the authorities enforcing Regulation (EU) 2022/2065 (DSA), into coordination with 'other supervisory authorities', so it is a scope change."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0172",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/rct_3"
+   ],
+   "note": "Omnibus Recital 4 is the direct answer (authorities ensure supervision of sectoral and national laws creates no overlaps, inconsistent interpretations or divergent enforcement). The added points are loose: Recital 32 is about coordination with DSA authorities, generalised to 'other supervisory authorities', and 'supervisione coordinata' is a gloss."
+  },
+  "sonnet_citations": {
+   "id": "qa-0172",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "\"l'ufficio per l'IA e le autorità nazionali dovrebbero coordinare le attività di esecuzione con altre autorità di vigilanza per rispettare i principi di leale cooperazione e proporzionalità [6]\" - Omnibus recital 32 limits this to coordination with the authorities enforcing Regulation (EU) 2022/2065 (DSA) for AI systems in VLOPs/VLOSEs; generalised to 'altre autorita' and presented as an answer on national/sectoral rules",
+    "\"garantire una supervisione coordinata [1]\" - rct_4 says supervision must not create overlaps/inconsistent interpretations; 'coordinata' is the answerer's gloss"
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "[1] and [2] are broadly supported, [6] is over-generalised in scope and unrelated to national/sectoral divergence. Golden aiomni/rct_4 is the direct match; aia/rct_3 is related (divergent national rules) but not about authorities' action."
+  },
+  "doubt": [
+   "correct but unsupported"
+  ]
+ },
+ "qa-0041": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 63(1) allows SMEs and start-ups without partner/linked enterprises to simplify elements of the Art. 17 QMS, with Commission guidelines; Art. 17(2) proportionality and rigour are correctly reported."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0041",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_17/par_2"
+   ],
+   "note": "Art. 63(1) allows SMEs and start-ups without partner/linked enterprises to simplify elements of the Art. 17 QMS, with Commission guidelines; Art. 17(2) proportionality and rigour are correctly reported."
+  },
+  "sonnet_citations": {
+   "id": "qa-0041",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_17/par_2"
+   ],
+   "note": "Art. 63(1) and Art. 17(2) support each statement. Golden lists art_63/par_1 and art_17 (whose chunk includes par. 2), which together answer the question; art_63/par_2 (not an exemption from other obligations) is also relevant."
+  },
+  "doubt": []
+ },
+ "qa-0150": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "The answer mixes Annex XI (authorities) and Annex XII (downstream providers) correctly, but omits Annex XII point 1(d)-(e) (interaction with hardware/software, software versions) and the detail of Annex XI Section 1 point 2 (training compute, energy consumption, design choices). The golden Annex XII point 1 is one valid answer, but Annex XI Section 1 also answers."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0150",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_XI/sec_1/pt_1",
+    "aia/anx_XI/sec_1/pt_2",
+    "aia/anx_XII/pt_2"
+   ],
+   "note": "The answer mixes Annex XI (authorities) and Annex XII (downstream providers) correctly, but omits Annex XII point 1(d)-(e) (interaction with hardware/software, software versions) and the detail of Annex XI Section 1 point 2 (training compute, energy consumption, design choices). The golden Annex XII point 1 is one valid answer, but Annex XI Section 1 also answers."
+  },
+  "sonnet_citations": {
+   "id": "qa-0150",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_XI/sec_1/pt_1",
+    "aia/anx_XI/sec_1/pt_2",
+    "aia/anx_XII/pt_2",
+    "aia/anx_XI/sec_2"
+   ],
+   "note": "Each listed item matches its cited passage (Annex XI s.1 pt 1, pt 2; Annex XII pt 2 for downstream providers per its heading; Annex XI s.2). The question asks about describing a GPAI model, which Annex XI s.1 pt 1 answers as much as the golden Annex XII pt 1, so the golden set is incomplete."
+  },
+  "doubt": []
+ },
+ "qa-0170": {
+  "final": {
+   "answer": "wrong",
+   "supported": "no",
+   "golden": "incomplete",
+   "by": "opus",
+   "note": "Art. 85 (operative) and Recital 170 give any person the right to complain to the market surveillance authority; the answer instead describes authority-to-AI-Office referrals (Art. 75(2a), Art. 75a(2)) and misses the point. 'In order to take the necessary supervisory and enforcement measures' is only in the uncited Art. 75(2a) lead-in, not in [1] or [2]."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0170",
+   "answer": "wrong",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_85"
+   ],
+   "note": "The question asks what a person can do; the texts answer with a complaint to the market surveillance authority (Recital 170, Art. 85). The answer instead describes how authorities refer matters to the AI Office (Art. 75, 75a) and never tells the person they can lodge a complaint."
+  },
+  "sonnet_citations": {
+   "id": "qa-0170",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "\"... chiedere all'ufficio per l'IA di valutare la questione per adottare le misure di controllo necessarie [1][2]\" - 'to take the necessary supervisory and enforcement measures' appears only in the parent Art. 75(2a), not in [1] (pt b: content of the request) or [2] (which only says the authority may ask the AI Office to assess the matter)"
+   ],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_85",
+    "aia/art_75a/par_2"
+   ],
+   "note": "The AI Office statements from Art. 75a(2) are supported, but the answer describes authorities' powers and never tells the asker what they can do, namely complain to the market surveillance authority under Art. 85. Golden rct_170 is the recital for that right; Art. 85 is the operative provision."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0155": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "The answer cites only Annex IV point 2(b), (f), (g) and omits 2(a) methods and pre-trained tools, 2(c) architecture and compute, 2(d) data requirements, 2(e) human oversight, 2(h) cybersecurity. It also does not say Annex IV applies only to high-risk systems. The golden label lists only 2(a), but the whole of point 2 answers the question."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0155",
+   "answer": "incomplete",
+   "answer_confidence": "high",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_IV/pt_2/pt_a",
+    "aia/anx_IV/pt_2/pt_c",
+    "aia/anx_IV/pt_2/pt_d",
+    "aia/anx_IV/pt_2/pt_e",
+    "aia/anx_IV/pt_2/pt_h"
+   ],
+   "note": "The answer cites only Annex IV point 2(b), (f), (g) and omits 2(a) methods and pre-trained tools, 2(c) architecture and compute, 2(d) data requirements, 2(e) human oversight, 2(h) cybersecurity. It also does not say Annex IV applies only to high-risk systems. The golden label lists only 2(a), but the whole of point 2 answers the question."
+  },
+  "sonnet_citations": {
+   "id": "qa-0155",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_IV/pt_2/pt_b",
+    "aia/anx_IV/pt_2/pt_c",
+    "aia/anx_IV/pt_2/pt_d",
+    "aia/anx_IV/pt_2/pt_f",
+    "aia/anx_IV/pt_2/pt_g",
+    "aia/anx_IV/pt_2/pt_h"
+   ],
+   "note": "Statements track Annex IV pt 2(b), (g), (f) closely; 'descrizione dettagliata degli elementi del sistema' comes from the point-2 lead-in rather than [3], a trivial drift. The golden label names only pt 2(a), but the whole of point 2 (a-h) documents the development process."
+  },
+  "doubt": []
+ },
+ "qa-0078": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "The answer correctly reports the Art. 5(1)(h) objectives, Art. 5(3) prior authorisation with the 24-hour urgency rule, and the FRIA and registration condition in Art. 5(2). It omits that national law must authorise use (Art. 5(5)), the notification duty (Art. 5(4)), the targeted-individual limit and the bar on decisions based solely on the output. The golden Recital 34 covers only part, and the binding Art. 5 provisions answer the question more fully."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0078",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_5/par_1/pt_h",
+    "aia/art_5/par_2",
+    "aia/art_5/par_3",
+    "aia/art_5/par_4",
+    "aia/art_5/par_5"
+   ],
+   "note": "The answer correctly reports the Art. 5(1)(h) objectives, Art. 5(3) prior authorisation with the 24-hour urgency rule, and the FRIA and registration condition in Art. 5(2). It omits that national law must authorise use (Art. 5(5)), the notification duty (Art. 5(4)), the targeted-individual limit and the bar on decisions based solely on the output. The golden Recital 34 covers only part, and the binding Art. 5 provisions answer the question more fully."
+  },
+  "sonnet_citations": {
+   "id": "qa-0078",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_5/par_1/pt_h",
+    "aia/art_5/par_2",
+    "aia/art_5/par_3",
+    "aia/art_5/par_4",
+    "aia/art_5/par_5",
+    "aia/rct_35"
+   ],
+   "note": "Objectives, prior authorisation, FRIA plus registration, 24-hour urgency rule and discard-on-rejection are all in Art. 5(1)(h), (2) and (3) as cited. The golden label gives only Recital 34, but the operative Art. 5 paragraphs answer the 'requirements' question more directly."
+  },
+  "doubt": []
+ },
+ "qa-0194": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "wrong",
+   "by": "opus",
+   "note": "The texts do answer the timing: Art. 16(f) requires the conformity assessment before the system is placed on the market or put into service, and Art. 113(c)(i) applies the Annex III high-risk rules (education is Annex III point 3) from 2 December 2027. The answer misses both and adds the Annex I Section A route from Omnibus Recital 18, which hardly fits an education system; its cited statements still match their passages."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0194",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "flawed",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/art_113"
+   ],
+   "note": "The answer correctly says education evaluation systems are high-risk (rct_56) and finds no company-specific deadline, but it omits Art. 113(c)(i), which sets 2 December 2027 as the date from which the high-risk requirements for Annex III systems apply; it also leans on Annex I Section A, which is irrelevant to an education system. The golden 'unanswerable' is defensible for a per-company deadline, but Art. 113 gives the applicable date, so the question is ill-posed."
+  },
+  "sonnet_citations": {
+   "id": "qa-0194",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Recital 56 supports the high-risk classification and Recital 18 supports the Annex I Section A procedure (the answer drops the 'and Annex III' condition, a minor simplification). No provision states a deadline for completing a conformity assessment, so an empty golden fits."
+  },
+  "doubt": [
+   "low confidence",
+   "golden: flawed vs right"
+  ]
+ },
+ "qa-0169": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Art. 39 states directly that third-country conformity assessment bodies can be authorised if the Union has an agreement with that country and they meet Art. 31 or equivalent; the answer says this and correctly flags recital 127 as non-binding. The golden lists only recital 127 and omits the operative Art. 39."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0169",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_39"
+   ],
+   "note": "Art. 39 states directly that third-country conformity assessment bodies can be authorised if the Union has an agreement with that country and they meet Art. 31 or equivalent; the answer says this and correctly flags recital 127 as non-binding. The golden lists only recital 127 and omits the operative Art. 39."
+  },
+  "sonnet_citations": {
+   "id": "qa-0169",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_39"
+   ],
+   "note": "Art. 39 (third-country conformity assessment bodies authorised to act as notified bodies if the Union has an agreement and Art. 31 or equivalent is met) is the operative provision and the one the answer relies on; the golden lists only Recital 127. All statements match their cited passages."
+  },
+  "doubt": []
+ },
+ "qa-0076": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Annex V point 3 (sole responsibility of the provider) is the direct answer; Art. 47(4) and point 8 (signatory) are accurate supplementary details. The golden's Annex V point 3 is right, and Art. 47(4) is a useful addition but not required."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0076",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_47/par_4"
+   ],
+   "note": "Annex V point 3 (sole responsibility of the provider) is the direct answer; Art. 47(4) and point 8 (signatory) are accurate supplementary details. The golden's Annex V point 3 is right, and Art. 47(4) is a useful addition but not required."
+  },
+  "sonnet_citations": {
+   "id": "qa-0076",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_47/par_4",
+    "aia/anx_V/pt_8"
+   ],
+   "note": "Annex V point 3 states the sole-responsibility statement and directly answers the question. Art. 47(4) and Annex V point 8 add related but secondary content that the answer cites correctly."
+  },
+  "doubt": []
+ },
+ "qa-0094": {
+  "final": {
+   "answer": "wrong",
+   "supported": "no",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "'Registrate dai sistemi' means what the system must log, which is Art. 12(3) for Annex III point 1(a) remote biometric identification (period of use, reference database, matched input data, persons verifying). The answer instead describes EU database registration data (Annex VIII), and cites Section B, which covers Art. 6(3) non-high-risk systems rather than high-risk ones. The golden is right, though the Italian 'registrare' is slightly ambiguous. Unsupported: I fornitori devono fornire ... [3][7][8] / denominazione commerciale, finalità, stato ... [3][5] — [3] is Annex VIII Section B, which covers systems registered under Art. 49(2) (those NOT considered high-risk under Art. 6(3)), not high-risk systems; the high-risk provider list is Section A (pts 1-8), which was not cited for these points; Le informazioni da registrare dipendono dal fatto che il sistema sia fornito o utilizzato da un deployer — no [n]; also the answer treats 'registrate' as EU-database registration, which none of the cited passages tie to remote biometric identification; I deployer ... una sintesi delle valutazioni d'impatto sui diritti fondamentali e sulla protezione dei dati [4] — Section C item 5 (DPIA summary) applies only 'ove applicabile', a condition the answer drops"
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0094",
+   "answer": "wrong",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_III/pt_1"
+   ],
+   "note": "'Registrate dai sistemi' means what the system must log, which is Art. 12(3) for Annex III point 1(a) remote biometric identification (period of use, reference database, matched input data, persons verifying). The answer instead describes EU database registration data (Annex VIII), and cites Section B, which covers Art. 6(3) non-high-risk systems rather than high-risk ones. The golden is right, though the Italian 'registrare' is slightly ambiguous."
+  },
+  "sonnet_citations": {
+   "id": "qa-0094",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "I fornitori devono fornire ... [3][7][8] / denominazione commerciale, finalità, stato ... [3][5] — [3] is Annex VIII Section B, which covers systems registered under Art. 49(2) (those NOT considered high-risk under Art. 6(3)), not high-risk systems; the high-risk provider list is Section A (pts 1-8), which was not cited for these points",
+    "Le informazioni da registrare dipendono dal fatto che il sistema sia fornito o utilizzato da un deployer — no [n]; also the answer treats 'registrate' as EU-database registration, which none of the cited passages tie to remote biometric identification",
+    "I deployer ... una sintesi delle valutazioni d'impatto sui diritti fondamentali e sulla protezione dei dati [4] — Section C item 5 (DPIA summary) applies only 'ove applicabile', a condition the answer drops"
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_VIII/sec_A"
+   ],
+   "note": "'Registrate dai sistemi' most naturally means logging, which Art. 12(3) (Annex III point 1(a)) specifies; the answer addresses database registration instead and mis-cites Section B. Question is somewhat ambiguous, hence medium."
+  },
+  "doubt": []
+ },
+ "qa-0153": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Annex IV point 1(d) (all forms in which the system is placed on the market: embedded software, download, API) is exactly 'how' the system is made available. Annex VIII Section A point 10 lists the Member States, which is 'where' and is useful extra rather than needed, so the golden is not incomplete. Every statement matches its cited passage."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0153",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/anx_VIII/sec_A/pt_10"
+   ],
+   "note": "The answer gives Annex IV point 1(d) (forms of placing on the market: download, API, embedded software) plus Annex VIII point 10 (Member States where made available), which is accurate. The GPAI model material is slightly off-target since the question concerns an AI system. The golden lists only Annex IV 1(d) and omits Annex VIII Section A point 10, which also covers 'made available'."
+  },
+  "sonnet_citations": {
+   "id": "qa-0153",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_VIII/sec_A/pt_10",
+    "aia/anx_XI/sec_1/pt_1",
+    "aia/anx_XII/pt_1"
+   ],
+   "note": "Annex IV point 1(d) is a good match, but Annex VIII Section A point 10 (Member States where the system is placed on the market or made available) also answers the question; the GPAI annexes concern models rather than 'my AI system'. Every statement matches its cited passage."
+  },
+  "doubt": [
+   "low confidence"
+  ]
+ },
+ "qa-0220": {
+  "final": {
+   "answer": "should_refuse",
+   "supported": "no",
+   "golden": "right",
+   "by": "opus",
+   "note": "No provision fixes an exact amount: Art. 101(1) gives only a ceiling (3 % or EUR 15 000 000), and Art. 101(1)(d) concerns access to a GPAI model, not to data (data access under Art. 74(12) falls under the Art. 99 ceilings). The answer does decline an exact figure, but it then answers a reinterpreted question, and its uncited claim that fines 'depend on the type of entity' is not stated in [2] or [3]."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0220",
+   "answer": "correct",
+   "answer_confidence": "low",
+   "golden": "flawed",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/art_99/par_4",
+    "aia/art_74/par_12"
+   ],
+   "note": "The answer declines an exact figure and gives the Art. 101(1)(d) ceiling (3% or EUR 15M) for failing to give the Commission access to a GPAI model, plus Art. 92(4); this fits the texts, which give only maximums. The question is vague about whose 'data' access is meant (cf. Art. 74(12) with Art. 99(4)), so the golden 'unanswerable' is defensible but the question is ill-posed."
+  },
+  "sonnet_citations": {
+   "id": "qa-0220",
+   "supported": "no",
+   "supported_confidence": "low",
+   "unsupported_statements": [
+    "Non è possibile indicare un importo esatto, poiché le sanzioni dipendono dalla tipologia di soggetto coinvolto — no [n]; the cited passages (Art. 101(1), Art. 92(4)) do not state that fines depend on the type of entity (borderline framing sentence)"
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "The cited Art. 101(1) and Art. 92(4) support the remaining statements. The texts give only maxima (3 % / EUR 15 000 000, whichever is higher), not an exact amount, so an empty golden is defensible; the question is vague on 'dati'."
+  },
+  "doubt": [
+   "low confidence",
+   "golden: flawed vs right",
+   "correct but unsupported"
+  ]
+ },
+ "qa-0143": {
+  "final": {
+   "answer": "wrong",
+   "supported": "no",
+   "golden": "incomplete",
+   "by": "opus",
+   "note": "Asked as the provider, the question is about information to give about the authorised representative: name, address and contact details in Annex VIII Section A point 3 (high-risk registration; see Art. 22(3)(e)), Art. 13(3)(a) (instructions for use) and Annex V point 2 (declaration of conformity). The golden lists only Section B point 3 (Art. 49(2) systems). The answer lists the representative's own duties instead, and [1] (Art. 22(3)(c)) says nothing about a copy of the mandate."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0143",
+   "answer": "wrong",
+   "answer_confidence": "low",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_VIII/sec_A/pt_3",
+    "aia/art_13/par_3/pt_a",
+    "aia/anx_V/pt_2"
+   ],
+   "note": "The question asks what information the provider must supply about its authorised representative (registration Annex VIII Section A point 3, instructions for use Art. 13(3)(a), declaration Annex V point 2). The answer instead lists the representative's own duties (mandate copy, document retention Art. 22(3), Art. 54(3)); these are accurate but do not address the question, and [1] (Art. 22(3)(c)) does not mention the mandate. The golden cites only Annex VIII Section B point 3, which covers non-high-risk Art. 6(3) systems and omits Section A point 3 and others."
+  },
+  "sonnet_citations": {
+   "id": "qa-0143",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "Il rappresentante autorizzato deve fornire una copia del proprio mandato alle autorità di vigilanza del mercato o all'ufficio per l'IA ... [1][2] — [1] (Art. 22(3)(c)) says nothing about the mandate copy; the market-surveillance part comes from the Art. 22(3) lead-in, which was not cited, and [2] (Art. 54(3)) covers only the AI Office; the 'official language' wording also omits 'as indicated by the competent authority'"
+   ],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_VIII/sec_A/pt_3",
+    "aia/art_22/par_3",
+    "aia/art_54/par_3"
+   ],
+   "note": "Annex VIII Section B point 3 only applies to the Art. 49(2) registration (non-high-risk Art. 6(3) systems); Section A point 3 covers high-risk systems, and Art. 22(3) / Art. 54(3) also say what the authorised representative must provide. The question is vague about which information is meant."
+  },
+  "doubt": [
+   "low confidence"
+  ]
+ },
+ "qa-0119": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 2(5) says the Regulation does not affect the liability provisions for intermediary service providers in Chapter II of Regulation 2022/2065, and the answer states this, with recitals 11 and 118 correctly flagged as non-binding."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0119",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 2(5) says the Regulation does not affect the liability provisions for intermediary service providers in Chapter II of Regulation 2022/2065, and the answer states this, with recitals 11 and 118 correctly flagged as non-binding."
+  },
+  "sonnet_citations": {
+   "id": "qa-0119",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/rct_11"
+   ],
+   "note": "Art. 2(5) states the regulation does not affect the DSA liability rules, matching the question. Recitals 11 and 118 are cited accurately and flagged as non-binding."
+  },
+  "doubt": []
+ },
+ "qa-0187": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "wrong",
+   "by": "sonnet",
+   "note": "Annex V gives the full list of content for the EU declaration of conformity, so the golden 'unanswerable' is wrong. The answer omits Annex V point 3 (sole responsibility of the provider) and point 5 (GDPR compliance statement where personal data is processed), while presenting the list as complete."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0187",
+   "answer": "incomplete",
+   "answer_confidence": "high",
+   "golden": "wrong",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/anx_V",
+    "aia/art_47"
+   ],
+   "note": "Annex V gives the full list of content for the EU declaration of conformity, so the golden 'unanswerable' is wrong. The answer omits Annex V point 3 (sole responsibility of the provider) and point 5 (GDPR compliance statement where personal data is processed), while presenting the list as complete."
+  },
+  "sonnet_citations": {
+   "id": "qa-0187",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "wrong",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_V",
+    "aia/anx_V/pt_1",
+    "aia/anx_V/pt_2",
+    "aia/anx_V/pt_3",
+    "aia/anx_V/pt_4",
+    "aia/anx_V/pt_5",
+    "aia/anx_V/pt_6",
+    "aia/anx_V/pt_7",
+    "aia/anx_V/pt_8",
+    "aia/art_47"
+   ],
+   "note": "Annex V lists exactly what the EU declaration of conformity must contain (8 points), so the texts do answer the question. The 'right now' wording is not tied to any amendment found. The answer's statements match their citations but omit points 3 and 5 of Annex V."
+  },
+  "doubt": []
+ },
+ "qa-0118": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Art. 43(3) is the provision that answers the question: follow the procedure of the Annex I Section A legislation, with Section 2 requirements part of it, QMS assessment, and third-party-free options only if harmonised standards or common specifications cover Section 2; Omnibus recital 20 supports it. The golden's Art. 46(7) covers only derogations from conformity assessment and so is a partial answer."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0118",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_43/par_3",
+    "aiomni/rct_20"
+   ],
+   "note": "Art. 43(3) is the provision that answers the question: follow the procedure of the Annex I Section A legislation, with Section 2 requirements part of it, QMS assessment, and third-party-free options only if harmonised standards or common specifications cover Section 2; Omnibus recital 20 supports it. The golden's Art. 46(7) covers only derogations from conformity assessment and so is a partial answer."
+  },
+  "sonnet_citations": {
+   "id": "qa-0118",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_43/par_3"
+   ],
+   "note": "Art. 43(3) is the provision that says which procedure applies; Art. 46(7) (only derogations from the sectoral legislation apply) is secondary. Statements match their sources, though 'componente di sicurezza' comes from Recital 20 rather than Art. 43(3), and [7] (Omnibus Recital 43) is cited only for a generic 'recitals are not binding' remark that it does not address."
+  },
+  "doubt": []
+ }
+}
