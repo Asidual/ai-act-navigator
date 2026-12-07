@@ -77,6 +77,21 @@ The golden set is small, so each number comes with its 95 % interval: Wilson for
 | dev-gemma4-26b-c50-grade vs dev-gemma4-26b-c50 | 63 | 1 | 4 | 0.375 |
 | test-gemma4-26b-c50-filter vs test-gemma4-26b-c50 | 158 | 1 | 6 | 0.125 |
 
+## Answer review
+
+Answers of one run labelled on a review sheet (`navigator eval review-sheet`): every answer citing none of the expected provisions, every answered unanswerable question, and a seeded sample of other answers as controls, shuffled. The columns count the labels: is the answer right, is each statement supported by the passage it cites, and is the golden-set label right (when not: incomplete, wrong or flawed). The sheets are in `eval/review/`; each says who labelled it.
+
+`test-gemma4-26b-c50.claude.md`, answers of `test-gemma4-26b-c50`; labelled by: Claude agents: two Sonnet reviewers per answer, doubtful items decided by Opus; not a person.
+
+| group | n | correct | incomplete | wrong | should refuse | unsupported | golden incomplete | golden wrong | golden flawed |
+|---|---|---|---|---|---|---|---|---|---|
+| control | 20 | 18 | 2 | 0 | 0 | 1 | 7 | 0 | 0 |
+| cites none of the expected | 14 | 2 | 6 | 6 | 0 | 5 | 11 | 0 | 0 |
+| unanswerable, answered | 6 | 1 | 2 | 0 | 3 | 2 | 0 | 3 | 0 |
+| all | 40 | 21 | 10 | 6 | 3 | 8 | 18 | 3 | 0 |
+| all, en | 18 | 10 | 6 | 1 | 1 | 2 | 7 | 3 | 0 |
+| all, it | 22 | 11 | 4 | 5 | 2 | 6 | 11 | 0 | 0 |
+
 ## Notes
 
 ### Lexical ranking (dev, 2026-12-03)
@@ -235,3 +250,31 @@ The report now gives each number its 95 % interval and compares paired runs item
 From now on an adoption rule asks for an interval of the difference that excludes 0
 (or McNemar p < 0.05), not only "does not drop". On sets this small that is a high bar:
 it is the reason for a larger golden set (roadmap, phase B).
+
+## Answer review of the `test` run (2026-12-07)
+
+The 40 answers on `eval/review/test-gemma4-26b-c50.md` (the 14 that cite none of the
+expected provisions, the 6 answered unanswerable questions, 20 seeded controls) were
+labelled by Claude agents, not by a person: for each answer one Sonnet reviewer judged
+the answer and the provisions that answer the question, a second checked each statement
+against the passage its `[n]` cites; the 17 items with low confidence, disagreement or
+inconsistent labels were decided by Opus. Labels and every reviewer's reason are in
+`test-gemma4-26b-c50.claude.md` and `.claude.json`; the counts are in "Answer review"
+above. They are model labels: a second opinion on the local model, not ground truth.
+
+- When an answer cites an expected provision it is almost always right: 18 of 20
+  controls correct, 2 incomplete, none wrong.
+- Citing none of the expected provisions is a useful error signal: of those 14 answers,
+  6 are wrong and 6 incomplete; 5 of the 6 wrong ones are Italian, as is the retrieval
+  gap.
+- The golden set is often incomplete (18 of 40, 7 of them among the controls): it
+  expects a recital where articles answer too, or one point of a list. Citation
+  precision (0.517) is therefore a lower bound.
+- 3 of the 6 "unanswerable" questions the system answered are in fact answered by the
+  texts (qa-0182, qa-0187, qa-0194): the golden label is wrong, so the refusal rate is
+  measured against partly wrong labels.
+- 8 of 40 answers have a statement its cited passage does not back, usually one that
+  widens the passage's scope (another actor, any harmonisation law, any authority).
+
+Next: golden set v2 (roadmap, phase B) fixes these labels; since they were found on
+`test`, the fix is declared and every run is repeated.
