@@ -44,6 +44,8 @@ hold, so the default is back to `off`.
 
 Roadmap phase A, in progress: the report gives 95 % intervals and paired comparisons
 (Wilson, bootstrap, McNemar); the README reports precision and the per-language split.
+A2 done: 40 `test` answers labelled by Claude agents (not a person) on a review sheet;
+the report counts the labels per group (`eval/results/notes.md`, 2026-12-07).
 
 Next: the roadmap in `docs/ROADMAP.md` (measurement first, then golden set v2, multi-hop and Italian). Deferred review minors are listed in the final review notes of the branch.
 
