@@ -204,3 +204,46 @@ def write_sheet(
         raise FileExistsError(f"{out} exists and may hold review work; choose another name")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render_sheet(items, provision_text, name), encoding="utf-8", newline="\n")
+
+
+GROUPS = ("control", "cites none of the expected", "unanswerable, answered")
+COUNTS = ("n", "correct", "incomplete", "wrong", "should_refuse", "unsupported",
+          "golden_incomplete", "golden_wrong", "golden_flawed")  # fmt: skip
+_TITLE = re.compile(r"^# Answer review(?: \((.+?)\))?: ", re.M)
+
+
+def group_of(item: AnswerItemResult) -> str:
+    """Why an answer was put on the sheet (the sheet itself does not say)."""
+    if item.type == "unanswerable":
+        return GROUPS[2]
+    return GROUPS[0] if _cites_expected(item) else GROUPS[1]
+
+
+def labelled_by(sheet: str) -> str:
+    """Who ticked the boxes: what the title says in brackets, else a person."""
+    title = _TITLE.search(sheet)
+    return title.group(1) if title and title.group(1) else "a person"
+
+
+def review_summary(
+    labels: dict[str, dict[str, str] | None], items: list[AnswerItemResult]
+) -> dict[str, dict[str, int]]:
+    """Label counts per group, then for all items and per language. Every item of the
+    sheet must be labelled."""
+    if missing := [i for i, v in labels.items() if not v]:
+        raise ValueError(f"not reviewed yet: {', '.join(missing)}")
+    by_id = {i.id: i for i in items}
+    rows: dict[str, dict[str, int]] = {}
+    langs = sorted({by_id[i].lang for i in labels})
+    for name in (*GROUPS, "all", *(f"all, {lang}" for lang in langs)):
+        rows[name] = dict.fromkeys(COUNTS, 0)
+    for id_, lab in labels.items():
+        item = by_id[id_]
+        for name in (group_of(item), "all", f"all, {item.lang}"):
+            row = rows[name]
+            row["n"] += 1
+            row[lab["answer"]] += 1
+            row["unsupported"] += lab["supported"] == "no"
+            if lab["golden"] != "right":
+                row[f"golden_{lab['golden']}"] += 1
+    return {name: row for name, row in rows.items() if row["n"]}
