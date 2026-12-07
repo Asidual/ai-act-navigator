@@ -182,3 +182,26 @@ above. They are model labels: a second opinion on the local model, not ground tr
 
 Next: golden set v2 (roadmap, phase B) fixes these labels; since they were found on
 `test`, the fix is declared and every run is repeated.
+
+## Answer judge: not validated (test, 2026-12-08)
+
+`navigator eval judge` asks `qwen3:30b-a3b-instruct-2507` (thinking off, temperature 0,
+16k context; not gemma4, which wrote the answers) the two questions of the review sheet:
+is the answer right against the golden set's reference answer and the cited passages,
+and is each sentence backed by the passage it cites. The rule, fixed before the first
+run: its numbers are reported only if Cohen's kappa against a labelled review sheet is
+at least 0.6 on both yes/no outcomes; if not, the prompts are improved on `dev`, never on
+the 40 `test` items of the sheet.
+
+Run on the 40 labelled answers (labels by Claude agents, see above): agreement 0.75 on
+"right or incomplete" (kappa 0.15) and 0.80 on "every sentence supported" (kappa 0.31).
+Not validated; the report withholds its numbers. The judge is lenient: of the 9 answers
+labelled wrong or "should have refused" it flags 2 (it calls 7 "incomplete"); of the 8
+with an unsupported sentence it flags 3. The first run read 8 of the 40 sentence replies
+as unreadable, a bug in our parser (the model wrote the cited passage in the `n` field);
+after the fix the replies all read and the kappas went from 0.05 / 0.24 to 0.15 / 0.31,
+the correctness prompt and its replies unchanged.
+
+Next for the judge: label a `dev` sheet the same way and work on `dev` (thinking on, a
+stricter rubric that asks for the missing or contradicted point before the verdict, or
+another local model), then measure once more on the `test` sheet.

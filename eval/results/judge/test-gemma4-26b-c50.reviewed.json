@@ -1,0 +1,1474 @@
+{
+  "meta": {
+    "run": "test-gemma4-26b-c50",
+    "model": "ollama_chat/qwen3:30b-a3b-instruct-2507-q4_K_M",
+    "only_reviewed": true,
+    "golden_sha256": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
+    "prompt_sha": "33c159de89f3",
+    "git_sha": "8595b1f08129401853f849c974ded7e42920819a-dirty",
+    "created": "2026-12-07T23:37:32.225961+00:00"
+  },
+  "metrics": {
+    "n": 40.0,
+    "unreadable": 0.0,
+    "correct": 0.7353,
+    "correct_or_incomplete": 0.9412,
+    "faithful_answers": 0.85,
+    "faithful_sentences": 0.9478
+  },
+  "items": [
+    {
+      "id": "qa-0008",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all required elements and proper citation.",
+      "sentences": [
+        {
+          "text": "Notified bodies must be organized and operated to protect the independence, objectivity, and impartiality of their activities [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "They are required to document and implement specific structures and procedures to promote and apply these principles of impartiality across their entire organization, personnel, and assessment activities [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, their organizational structure, reporting lines, and allocation of responsibilities must be designed to ensure confidence in their performance and assessment results [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0022",
+      "lang": "en",
+      "type": "multi_hop",
+      "answer": "incomplete",
+      "reason": "The answer omits the requirement to regularly review and update the risk-management system and to document and justify significant decisions, which are key parts of the reference answer.",
+      "sentences": [
+        {
+          "text": "To ensure a high-risk AI system meets requirements and remains safe, providers must implement a risk-management system that is a continuous, iterative process run throughout the entire lifecycle of the system [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This process should identify and mitigate risks to health, safety, and fundamental rights, including risks from foreseeable misuse or interactions with the environment [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Technical robustness is also required, meaning systems should be resilient against errors or unexpected situations through measures like fail-safe plans [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, providers must maintain technical documentation and keep records, such as automatic logs of events, to enable traceability and monitoring throughout the system's lifetime [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that some of these descriptions are based on recitals, which are not binding [1][2][4].",
+          "cites": [
+            1,
+            2,
+            4
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0027",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, correctly stating the obligation to cooperate with competent authorities as required by Article 26(12).",
+      "sentences": [
+        {
+          "text": "If you are a deployer of a high-risk AI system, you must cooperate with the relevant competent authorities in any action they take regarding that system to implement this Regulation [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0041",
+      "lang": "en",
+      "type": "multi_hop",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all key conditions and requirements.",
+      "sentences": [
+        {
+          "text": "Yes, SMEs, including start-ups, may comply with certain elements of the required quality management system in a simplified manner [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This is possible provided that the company does not have partner or linked enterprises [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The implementation of these aspects must remain proportionate to the size of the organization [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "However, providers must always respect the necessary level of protection and rigour required to ensure their high-risk AI systems comply with the Regulation [1][5].",
+          "cites": [
+            1,
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The Commission is responsible for developing guidelines on which elements may be simplified to meet the needs of SMEs [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0050",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and correctly cites the relevant passages, including the requirement for different competent persons to make notification decisions than those who conducted the assessment.",
+      "sentences": [
+        {
+          "text": "Each Member State must designate or establish at least one notifying authority responsible for the assessment, designation, notification, and monitoring of conformity assessment bodies [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These notifying authorities must be organized and operated to safeguard the objectivity and impartiality of their activities and to ensure no conflict of interest arises with conformity assessment bodies [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "To prevent conflicts, the authorities must be organized so that the people making decisions about notifying these bodies are different from the people who carried out the assessment of those bodies [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0054",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and correctly cites the relevant passages, including the requirement that the CE marking indicate compliance with both the AI Act and other applicable EU laws.",
+      "sentences": [
+        {
+          "text": "If your high-risk AI system is subject to other Union laws that also require a CE marking, the marking must indicate that the system fulfills the requirements of that other law [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "High-risk AI systems should bear the CE marking to show they comply with this Regulation so they can move freely within the internal market [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "For high-risk AI systems, the marking must be affixed visibly, legibly, and indelibly [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If affixing it directly is not possible or warranted due to the nature of the system, it should be placed on the packaging or the accompanying documentation [3][8].",
+          "cites": [
+            3,
+            8
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0057",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, correctly identifying that AI systems for employment management, task allocation based on personal traits, and performance monitoring are classified as high-risk under the AI Act.",
+      "sentences": [
+        {
+          "text": "Yes, AI systems used for employment, workers' management, and access to self-employment are classified as high-risk [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This includes systems intended to make decisions affecting the terms of work-related relationships, such as promotion or termination, or to allocate tasks based on individual behavior or traits [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, AI systems used to monitor and evaluate the performance and behavior of persons in such work-related relationships are also considered high-risk [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These systems are classified as high-risk because they may significantly impact workers' rights, livelihoods, and future career prospects [1] (note that Recital 1 is not binding).",
+          "cites": [
+            1
+          ],
+          "verdict": "no"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0067",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the passages, correctly stating that AI tools for administrative and logistical campaign management are excluded from high-risk classification because their output is not directly exposed to natural persons.",
+      "sentences": [
+        {
+          "text": "No, the law does not classify AI systems used to organize, optimize, or structure political campaigns from an administrative or logistical point of view as high-risk [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These specific tools are excluded from the high-risk classification for AI systems intended to influence election outcomes or voting behavior [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0071",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and is fully supported by the cited passages, correctly describing the conformity assessment procedure involving both quality management system and technical documentation evaluation by a notified body.",
+      "sentences": [
+        {
+          "text": "For high-risk AI systems listed in Annex III, point 1, providers may choose a procedure involving a notified body to assess both the quality management system and the technical documentation [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "A notified body assesses the quality management system to see if it meets specific requirements and notifies the provider of its decision [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The provider must also lodge an application with a notified body of their choice to assess the technical documentation [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "During this examination, the notified body may require more evidence, perform its own tests, or, if necessary after other means fail, access the AI system's training and trained models [3][7].",
+          "cites": [
+            3,
+            7
+          ],
+          "verdict": "no"
+        },
+        {
+          "text": "If the AI system complies with the required standards, the notified body issues a Union technical documentation assessment certificate [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "no"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0076",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all required elements: sole responsibility of the provider, the provider's assumed responsibility for compliance, and the required details about the signer.",
+      "sentences": [
+        {
+          "text": "The EU declaration of conformity must include a statement that it is issued under the sole responsibility of the provider [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "By creating this declaration, the provider assumes responsibility for complying with the requirements set out in Section 2 [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, the declaration must include the name and function of the person who signed it, along with an indication of for whom they signed [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0077",
+      "lang": "en",
+      "type": "recital",
+      "answer": "incomplete",
+      "reason": "The answer misses the key point from the reference that the goals of improving the internal market and protecting health, safety, and fundamental rights cannot be fully met by Member States alone, which is central to justifying EU-level action.",
+      "sentences": [
+        {
+          "text": "The Regulation aims to establish a governance framework that coordinates and supports application at the national level while building capabilities and expertise at the Union level [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This framework is intended to integrate stakeholders and strengthen the functioning of the digital single market [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "To ensure uniform conditions for the implementation of the Regulation, implementing powers should be conferred on the Commission [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that these points are based on recitals, which are not binding [1][3].",
+          "cites": [
+            1,
+            3
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0078",
+      "lang": "en",
+      "type": "recital",
+      "answer": "correct",
+      "reason": "The answer accurately reflects all key requirements from the reference and the cited passages, including necessity, prior authorization, fundamental rights impact assessment, registration, urgency exceptions, and data deletion upon rejection.",
+      "sentences": [
+        {
+          "text": "To use real-time remote biometric identification systems in publicly accessible spaces for law enforcement, the use must be strictly necessary for specific objectives, such as searching for victims, preventing imminent threats, or locating suspects of serious crimes [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The use must be authorized in advance by a binding decision from a judicial or independent administrative authority of the Member State [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Before use, the law enforcement authority must complete a fundamental rights impact assessment and register the system in the EU database [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "In duly justified cases of urgency, use may begin without prior authorization or registration, but authorization must be requested without undue delay and at the latest within 24 hours [1][4].",
+          "cites": [
+            1,
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If such an authorization is later rejected, the use must stop immediately and all related data and results must be deleted [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0080",
+      "lang": "en",
+      "type": "recital",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and passages, including the additional note about recitals not being binding, which is consistent with the passage.",
+      "sentences": [
+        {
+          "text": "The rules for high-risk AI systems aim to ensure a consistent and high level of protection for public interests regarding health, safety, and fundamental rights [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "To achieve this, the rules follow a risk-based approach that tailors the type and content of requirements to the intensity and scope of the risks generated by AI systems [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These rules should be non-discriminatory, consistent with the Charter, and in line with the Union's international trade commitments [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, the rules should take into account the European Declaration on Digital Rights and Principles for the Digital Decade and the Ethics guidelines for trustworthy AI [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that the mentions of these guidelines and declarations are contained in recitals, which are not binding [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0082",
+      "lang": "en",
+      "type": "recital",
+      "answer": "wrong",
+      "reason": "The answer incorrectly states that Recital 39 is not binding, which contradicts the reference and the passages, as the reference and passages do not suggest that the recital is non-binding; the answer misrepresents the legal status of the recital.",
+      "sentences": [
+        {
+          "text": "Yes, if at least one individual unit of a high-risk AI system has been lawfully placed on the market or put into service before the specified date, other units of the same type and model may continue to be sold [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These additional units are subject to a grace period and may be made available on the Union market without additional obligations or certification, provided the design of the high-risk AI system remains unchanged [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The decisive factor for this grace period is the date on which the very first unit of that specific type and model was placed on the market or put into service [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that this explanation is based on Recital 39, which is not binding [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0094",
+      "lang": "it",
+      "type": "multi_hop",
+      "answer": "incomplete",
+      "reason": "The answer omits the requirement to record the start and end times of each use and the input data that generated a match, which is a key part of the reference answer and explicitly mentioned in the reference text.",
+      "sentences": [
+        {
+          "text": "Le informazioni da registrare dipendono dal fatto che il sistema sia fornito o utilizzato da un deployer.",
+          "cites": [],
+          "verdict": "no_claim"
+        },
+        {
+          "text": "I fornitori devono fornire il nome, l'indirizzo e i dati di contatto, insieme a quelli di eventuali rappresentanti autorizzati o persone che trasmettono informazioni per loro conto [3][7][8].",
+          "cites": [
+            3,
+            7,
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Devono inoltre indicare la denominazione commerciale del sistema, la sua finalità, lo stato del sistema (ad esempio se è sul mercato) e, se applicabile, i dettagli del certificato rilasciato dall'organismo notificato [3][5].",
+          "cites": [
+            3,
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "I deployer devono invece registrare i propri dati di contatto, l'indirizzo internet dell'inserimento del sistema nella banca dati dell'UE e una sintesi delle valutazioni d'impatto sui diritti fondamentali e sulla protezione dei dati [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0095",
+      "lang": "it",
+      "type": "factual",
+      "answer": "wrong",
+      "reason": "The answer refers to experts and reviewers for monitoring compliance, not to entities tasked with testing AI systems, which is the focus of the reference answer.",
+      "sentences": [
+        {
+          "text": "L'ufficio per l'IA può nominare esperti e revisori esterni indipendenti, oltre a esperti, squadre investigative e revisori delle autorità competenti degli Stati membri, previo accordo con l'autorità interessata, per ricevere assistenza nel monitoraggio della conformità [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, la Commissione può decidere di nominare esperti indipendenti incaricati di effettuare valutazioni per proprio conto [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0096",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including all necessary conditions and legal basis.",
+      "sentences": [
+        {
+          "text": "Sì, la Commissione e gli Stati membri possono scambiare informazioni riservate con le autorità di regolamentazione di paesi terzi [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Questo scambio è possibile solo se necessario e nel rispetto delle disposizioni degli accordi internazionali e commerciali vigenti [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, devono essere conclusi accordi di riservatezza, bilaterali o multilaterali, che garantiscano un livello di riservatezza adeguato [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0097",
+      "lang": "it",
+      "type": "multi_hop",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including all key points about clarity, coherence, alignment with existing harmonized standards, and the goal of ensuring compliance with regulatory requirements.",
+      "sentences": [
+        {
+          "text": "La Commissione specifica che le norme devono essere chiare, coerenti e allineate con le norme degli altri settori disciplinati dalla normativa di armonizzazione dell'Unione [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Queste norme devono mirare a garantire che i sistemi di IA ad alto rischio o i modelli di IA per finalità generale immessi sul mercato o messi in servizio nell'Unione soddisfino i relativi requisiti o obblighi previsti dal regolamento [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, la Commissione richiede prodotti della normazione che possano agevolare la conformità congiunta e la presunzione di conformità ai requisiti e agli obblighi stabiliti [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0099",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all key points about national and joint spaces, participation in existing spaces, additional regional/local spaces, resource allocation, and stakeholder involvement.",
+      "sentences": [
+        {
+          "text": "Gli Stati membri devono assicurare che le loro autorità competenti istituiscano almeno uno spazio di sperimentazione normativa per l'IA a livello nazionale, operativo entro il 2 agosto 2027 [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tale obbligo può essere soddisfatto partecipando a uno spazio di sperimentazione già esistente, purché garantisca un livello di copertura nazionale equivalente [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "È inoltre possibile istituire spazi di sperimentazione aggiuntivi a livello regionale o locale, oppure in modo congiunto con le autorità di altri Stati membri [2][5].",
+          "cites": [
+            2,
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Le autorità competenti devono assegnare risorse sufficienti per operare in modo efficace e possono consentire il coinvolgimento di altri attori dell'ecosistema dell'IA [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0100",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including all permanent members and their correct names.",
+      "sentences": [
+        {
+          "text": "Gli enti che sono membri permanenti del forum consultivo sono l'Agenzia per i diritti fondamentali, l'ENISA, il Comitato europeo di normazione (CEN), il Comitato europeo di normazione elettrotecnica (CENELEC) e l'Istituto europeo per le norme di telecomunicazione (ETSI) [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0118",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and is fully supported by the passages, including key details about following the harmonization legislation, integrating AI requirements, and the possibility of using harmonized standards without third-party involvement.",
+      "sentences": [
+        {
+          "text": "Se il tuo sistema di IA ad alto rischio è un componente di sicurezza di un prodotto disciplinato dalla normativa di armonizzazione dell'Unione elencata nell'allegato I, sezione A, devi seguire la procedura di valutazione della conformità prevista da tale normativa [1][4].",
+          "cites": [
+            1,
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "I requisiti previsti per i sistemi di IA ad alto rischio fanno parte di tale valutazione [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Se la normativa di settore permette di scegliere una procedura basata su norme armonizzate, questa possibilità rimane valida anche per i prodotti che integrano un sistema di IA ad alto rischio [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, se la normativa consente al fabbricante di non coinvolgere terzi, egli può farlo purché applichi le norme armonizzate o le specifiche comuni che coprano tutti i requisiti richiesti [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Si precisa che i considerando, che forniscono ulteriori spiegazioni, non sono vincolanti [2][5][7][8].",
+          "cites": [
+            2,
+            5,
+            7,
+            8
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0119",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer misses the key point from the reference that the existing rules on liability for intermediary service providers remain valid, which is a central part of the reference answer.",
+      "sentences": [
+        {
+          "text": "Il presente regolamento non pregiudica l'applicazione delle disposizioni sulla responsabilità dei prestatori di servizi intermediari previste dal regolamento (UE) 2022/2065 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Le disposizioni relative alla responsabilità dei prestatori intermediari di tale regolamento non dovrebbero essere pregiudicate [2] (si precisa che i considerando non sono vincolanti).",
+          "cites": [
+            2
+          ],
+          "verdict": "no_claim"
+        },
+        {
+          "text": "Il regolamento integra gli obblighi per i prestatori di servizi intermediari che incorporano sistemi o modelli di IA nei loro servizi [3] (anche questo punto si basa su un considerando non vincolante).",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0127",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects all key tasks outlined in the reference and supported by the cited passages, without introducing contradictions or omitting essential points.",
+      "sentences": [
+        {
+          "text": "Il rappresentante autorizzato è una persona fisica o giuridica stabilita nell'Unione che agisce in base a un mandato scritto per eseguire gli obblighi del regolamento per conto del fornitore [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per i sistemi di IA ad alto rischio, deve verificare la redazione della documentazione tecnica e della dichiarazione di conformità UE [4], oltre a tenere a disposizione delle autorità i dati di contatto del fornitore e la documentazione tecnica per 10 anni [7].",
+          "cites": [
+            4,
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Il rappresentante deve inoltre fornire su richiesta tutte le informazioni necessarie per dimostrare la conformità [6] e può fungere da interlocutore con le autorità competenti [1].",
+          "cites": [
+            6,
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Infine, deve cooperare con le autorità in merito a qualsiasi azione intrapresa in relazione al sistema di IA [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0138",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer misses the critical requirement to stop using the system and notify the provider, distributor, and supervisory authority immediately upon suspecting risks, as stated in the reference answer.",
+      "sentences": [
+        {
+          "text": "Se utilizzate un sistema di IA ad alto rischio, i deployer svolgono un ruolo fondamentale nel garantire la tutela dei diritti fondamentali [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Poiché i deployer hanno una conoscenza più puntuale del contesto di utilizzo, possono individuare potenziali rischi significativi che potrebbero non essere stati previsti durante la fase di sviluppo [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "È inoltre importante che i deployer informino le persone fisiche che sono soggette all'uso del sistema, includendo informazioni sulla finalità prevista e sul tipo di decisioni adottate [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0143",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the requirement to provide the name and address of the authorized representative, which is explicitly stated in the reference answer and implied by the obligations in the cited passages.",
+      "sentences": [
+        {
+          "text": "Il rappresentante autorizzato deve fornire una copia del proprio mandato alle autorità di vigilanza del mercato o all'ufficio per l'IA, su richiesta, in una delle lingue ufficiali delle istituzioni dell'Unione [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "no"
+        },
+        {
+          "text": "Per i sistemi di IA ad alto rischio, il rappresentante deve inoltre tenere a disposizione delle autorità competenti i dati di contatto del fornitore che lo ha nominato per un periodo di 10 anni dalla data di immissione sul mercato o di messa in servizio [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per i modelli di IA per finalità generali, il rappresentante deve conservare i dati di contatto del fornitore e una copia della documentazione tecnica per 10 anni dalla data di immissione sul mercato [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0150",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and all cited passages, including all required elements and additional details from the annexes.",
+      "sentences": [
+        {
+          "text": "La documentazione tecnica per i fornitori di modelli di IA per finalità generali deve includere una descrizione generale che specifichi i compiti del modello, le politiche di utilizzo accettabili, la data di pubblicazione, i metodi di distribuzione, l'architettura, il numero di parametri, la licenza e la modalità e il formato degli input e degli output [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "È inoltre necessaria una descrizione dettagliata degli elementi del modello e del relativo processo di sviluppo [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per i fornitori a valle che integrano il modello, le informazioni devono includere i mezzi tecnici per l'integrazione, la dimensione massima degli input e degli output e i dati utilizzati per l'addestramento, la prova e la convalida [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "no"
+        },
+        {
+          "text": "Se il modello presenta un rischio sistemico, occorre aggiungere informazioni sulle strategie di valutazione, sulle misure di test contraddittorio (come il red teaming) e sull'architettura del sistema [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0153",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and is fully supported by the cited passages, including all required information about distribution methods, additional details for high-risk systems, and specific requirements for general-purpose AI models and member states.",
+      "sentences": [
+        {
+          "text": "Per quanto riguarda la distribuzione o la messa a disposizione del sistema di IA, le informazioni da fornire dipendono dalla tipologia di sistema:",
+          "cites": [],
+          "verdict": "no_claim"
+        },
+        {
+          "text": "- Se si tratta di un sistema di IA ad alto rischio, la documentazione tecnica deve includere una descrizione di tutte le forme in cui il sistema viene immesso sul mercato o messo in servizio, come ad esempio download, API o pacchetti software incorporati nell'hardware [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "- Per i modelli di IA per finalità generali, è necessario indicare la data di pubblicazione e i metodi di distribuzione [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "- Inoltre, per i sistemi di IA ad alto rischio, occorre specificare gli eventuali Stati membri dell'Unione in cui il sistema è stato immesso sul mercato, messo in servizio o reso disponibile [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0154",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the requirements from the reference and the cited passages, including all necessary elements such as tasks, integration types, and technical means for integration.",
+      "sentences": [
+        {
+          "text": "In base alla documentazione tecnica, devi fornire una descrizione generale del modello che includa i compiti che esso è destinato a eseguire [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Questa descrizione deve inoltre specificare il tipo e la natura dei sistemi di intelligenza artificiale in cui il modello può essere integrato [1][4].",
+          "cites": [
+            1,
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Se fornisci informazioni ai fornitori a valle, devi includere anche i mezzi tecnici necessari per integrare il modello nei loro sistemi di IA [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "no"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0155",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and cites the relevant passages, covering all required aspects without contradiction.",
+      "sentences": [
+        {
+          "text": "Per documentare il processo di sviluppo del sistema di IA, è necessario fornire una descrizione dettagliata degli elementi del sistema e delle specifiche di progettazione, inclusa la logica generale e degli algoritmi [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Occorre inoltre indicare le principali scelte di progettazione, le motivazioni e le ipotesi formulate, specialmente riguardo ai gruppi di persone destinatari del sistema [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Devono essere incluse le procedure di convalida e di prova utilizzate, con informazioni sui dati impiegati e sulle metriche per misurare accuratezza, robustezza e impatti discriminatori [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Infine, è necessario documentare eventuali modifiche predeterminate del sistema e le relative soluzioni tecniche per garantirne la conformità [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0162",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and cites the relevant passages, including all required information about training resources, duration, and other pertinent details.",
+      "sentences": [
+        {
+          "text": "I fornitori di modelli di IA per finalità generali devono redigere e mantenere aggiornata una documentazione tecnica che includa informazioni sul processo di addestramento e i risultati della sua valutazione [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Questa documentazione deve contenere le specifiche di progettazione, le metodologie e le tecniche di addestramento, oltre alle scelte progettuali e alle motivazioni formulate [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "È necessario fornire dettagli sulle risorse computazionali utilizzate, come il tempo di addestramento e il numero di operazioni in virgola mobile [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, occorre descrivere i dati usati per l'addestramento, la prova e la convalida, specificando il tipo, la provenienza, le metodologie di organizzazione e i metodi per rilevare distorsioni o fonti inadeguate [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Se il consumo energetico non è noto, può essere basato sulle informazioni relative alle risorse computazionali utilizzate [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0164",
+      "lang": "it",
+      "type": "recital",
+      "answer": "correct",
+      "reason": "The answer accurately reflects all the factors mentioned in the reference and the cited passages, without contradicting any information.",
+      "sentences": [
+        {
+          "text": "Per decidere se applicare una multa e stabilirne l'importo, vengono valutate tutte le circostanze specifiche del caso [1][2][3][4][5][6][7][8].",
+          "cites": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tra i fattori considerati ci sono la natura, la gravità, la durata della violazione e le sue conseguenze, insieme alla finalità del sistema di IA e al danno subito dalle persone [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Si tiene conto anche del carattere doloso o colposo dell'infrazione [2], del grado di cooperazione con le autorità [8] e di come queste siano venute a conoscenza della violazione [6].",
+          "cites": [
+            2,
+            8,
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Vengono inoltre analizzate le dimensioni e il fatturato dell'operatore [5], eventuali benefici finanziari ottenuti [1] e se siano già state applicate sanzioni per la stessa o altre violazioni [4][7].",
+          "cites": [
+            5,
+            1,
+            4,
+            7
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0169",
+      "lang": "it",
+      "type": "recital",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including the conditions for recognition and the role of mutual recognition agreements, while correctly noting the non-binding nature of the recital.",
+      "sentences": [
+        {
+          "text": "Sì, gli organismi di valutazione della conformità stabiliti in un paese terzo possono essere autorizzati a svolgere le attività degli organismi notificati, a condizione che l'Unione abbia concluso un accordo con tale paese [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per poter operare, questi enti devono soddisfare i requisiti stabiliti dall'articolo 31 o garantire un livello di conformità equivalente [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "In linea con gli impegni dell'Unione, si mira a facilitare il riconoscimento reciproco dei risultati della valutazione prodotti da organismi competenti, indipendentemente da dove siano stabiliti [4] (si precisa che i considerando, come il numero 127, non sono vincolanti).",
+          "cites": [
+            4
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0170",
+      "lang": "it",
+      "type": "recital",
+      "answer": "incomplete",
+      "reason": "The answer omits the key point that individuals can file a complaint, which is explicitly stated in the reference answer and supported by the passages.",
+      "sentences": [
+        {
+          "text": "Se si sospetta che un fornitore o un deployer abbia violato il regolamento, un'autorità di vigilanza del mercato può chiedere all'ufficio per l'IA di valutare la questione per adottare le misure di controllo necessarie [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "no"
+        },
+        {
+          "text": "L'ufficio per l'IA può decidere di avviare un'indagine su tale non conformità e deve notificare l'avvio dell'indagine all'operatore del sistema di IA interessato [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, l'ufficio per l'IA può esercitare i suoi poteri anche a seguito di un reclamo ricevuto [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0172",
+      "lang": "it",
+      "type": "recital",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including the key points about coordinated supervision, uniform obligations, and coordination between authorities, while correctly noting that the sources are non-binding considerations.",
+      "sentences": [
+        {
+          "text": "Per evitare che le normative nazionali e settoriali creino sovrapposizioni, interpretazioni incoerenti o applicazioni divergenti, la Commissione e le autorità competenti degli Stati membri devono garantire una supervisione coordinata [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "È importante stabilire obblighi uniformi per gli operatori e garantire una tutela costante dei diritti e degli interessi pubblici in tutta l'Unione, evitando divergenze che ostacolino l'innovazione e la libera circolazione dei sistemi di IA [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, l'ufficio per l'IA e le autorità nazionali dovrebbero coordinare le attività di esecuzione con altre autorità di vigilanza per rispettare i principi di leale cooperazione e proporzionalità [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Si precisa che queste indicazioni derivano da considerandi, i quali non sono disposizioni vincolanti [1][2][6].",
+          "cites": [
+            1,
+            2,
+            6
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0181",
+      "lang": "en",
+      "type": "unanswerable",
+      "answer": "should_refuse",
+      "reason": "The reference answer states that the official texts do not answer this question, but the response attempts to answer it by implying that the amount is unspecified, which goes against the instruction to refuse when the texts do not provide the answer.",
+      "sentences": [
+        {
+          "text": "The fees for testing and assessment activities are levied on the provider of a high-risk AI system who has applied for a third-party conformity assessment to the Commission [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The provider must pay the costs related to the services that the Commission entrusts to notified bodies directly to the notified body [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The provided passages do not specify the exact amount or a specific budget for these fees [NO_ANSWER].",
+          "cites": [],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0182",
+      "lang": "en",
+      "type": "unanswerable",
+      "answer": "should_refuse",
+      "reason": "The reference states that the official texts do not answer this question, but the answer provides a response anyway.",
+      "sentences": [
+        {
+          "text": "No, there is no specific list of approved industry bodies.",
+          "cites": [],
+          "verdict": "no_claim"
+        },
+        {
+          "text": "Codes of conduct may be drawn up by individual providers or deployers of AI systems, or by organisations representing them, or by both [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These processes may also involve the participation of interested stakeholders and their representative organisations, such as civil society organisations and academia [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, the AI Office may invite all providers of general-purpose AI models and relevant national competent authorities to participate in drawing up codes of practice [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0187",
+      "lang": "en",
+      "type": "unanswerable",
+      "answer": "should_refuse",
+      "reason": "The reference answer states that the official texts do not answer this question, but the provided answer gives a detailed response based on the passages, which contradicts the reference.",
+      "sentences": [
+        {
+          "text": "The EU declaration of conformity must include the name, type, and any additional unambiguous reference that allows for the identification and traceability of the AI system [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "It must also contain the name and address of the provider or their authorised representative [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "You must include a statement that the AI system conforms to this Regulation and, if applicable, any other relevant Union law [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, the declaration must list references to any relevant harmonised standards or common specifications used [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If applicable, it must include the name and identification number of the notified body, a description of the conformity assessment procedure, and the certificate's identification [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Finally, it must state the place and date of issue, the name and function of the signer, an indication of whom they signed for, and a signature [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0194",
+      "lang": "en",
+      "type": "unanswerable",
+      "answer": "correct",
+      "reason": "The answer accurately reflects that the reference answer states the official texts do not provide a specific deadline, and the passages cited do not contain such information.",
+      "sentences": [
+        {
+          "text": "AI systems used for evaluating learning outcomes are classified as high-risk AI systems [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "For high-risk AI systems that are also covered by Union harmonisation legislation listed in Section A of Annex I, the provider should follow the relevant conformity assessment procedure required under that specific legislation [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The provided passages do not state a specific deadline for a company to complete a conformity assessment for such a system.",
+          "cites": [],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0202",
+      "lang": "it",
+      "type": "unanswerable",
+      "answer": "incomplete",
+      "reason": "The answer omits that the reference explicitly states the official texts do not answer the question, which is a critical point required by the reference.",
+      "sentences": [
+        {
+          "text": "La domanda di notifica deve essere accompagnata da una descrizione delle attività di valutazione della conformità, dei moduli utilizzati e dei tipi di sistemi di IA per i quali l'organismo dichiara di essere competente [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "È inoltre necessario allegare un certificato di accreditamento rilasciato da un organismo nazionale, se disponibile [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Se non è possibile fornire tale certificato, l'organismo deve fornire all'autorità di notifica tutte le prove documentali necessarie per verificare la sua conformità ai requisiti [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Devono essere aggiunti anche i documenti validi relativi alle designazioni già esistenti dell'organismo ai sensi di altre normative di armonizzazione dell'Unione [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per gli organismi già designati secondo tali normative, è disponibile una procedura di domanda unica e di valutazione unificata, a condizione che la normativa pertinente lo preveda [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0220",
+      "lang": "it",
+      "type": "unanswerable",
+      "answer": "incomplete",
+      "reason": "The answer fails to state that the official texts do not specify the exact amount of the fine, as required by the reference answer.",
+      "sentences": [
+        {
+          "text": "Non è possibile indicare un importo esatto, poiché le sanzioni dipendono dalla tipologia di soggetto coinvolto.",
+          "cites": [],
+          "verdict": "no_claim"
+        },
+        {
+          "text": "Per i fornitori di modelli di IA per finalità generali, la Commissione può infliggere sanzioni non superiori al 3% del fatturato mondiale annuo totale dell'esercizio precedente o a 15.000.000 EUR, se l'importo superiore è maggiore [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "In caso di mancata fornitura dell'accesso richiesto per una valutazione, la richiesta stessa deve specificare le sanzioni pecuniarie previste dall'articolo 101 [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Nel determinare l'importo, si devono considerare la natura, la gravità e la durata della violazione, rispettando i principi di proporzionalità e adeguatezza [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    }
+  ]
+}

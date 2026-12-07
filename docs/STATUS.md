@@ -46,6 +46,8 @@ Roadmap phase A, in progress: the report gives 95 % intervals and paired compari
 (Wilson, bootstrap, McNemar); the README reports precision and the per-language split.
 A2 done: 40 `test` answers labelled by Claude agents (not a person) on a review sheet;
 the report counts the labels per group (`eval/results/notes.md`, 2026-12-07).
+A3: an answer judge (`eval judge`, qwen3) is built; against those labels it is not
+validated (kappa 0.15 / 0.31, bar 0.6), so its numbers are withheld (notes, 2026-12-08).
 
 Next: the roadmap in `docs/ROADMAP.md` (measurement first, then golden set v2, multi-hop and Italian). Deferred review minors are listed in the final review notes of the branch.
 
