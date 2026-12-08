@@ -4,7 +4,7 @@
     "fast": false,
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3",
-    "golden_sha256": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
+    "golden_sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base",
@@ -17,58 +17,52 @@
       8
     ],
     "date": "2026-12-03T10:34:41+00:00",
-    "git_sha": "c764f82e7472e2be4b3d7a3907b8a18acef14b5a-dirty"
+    "git_sha": "c764f82e7472e2be4b3d7a3907b8a18acef14b5a-dirty",
+    "rescored_from_golden": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
+    "not_retrieved": []
   },
   "metrics": {
-    "n": 50.0,
-    "recall@1": 0.47,
-    "recall@3": 0.73,
-    "recall@5": 0.77,
-    "recall@8": 0.79,
-    "mrr": 0.609
+    "n": 45.0,
+    "recall@1": 0.4222,
+    "recall@3": 0.7296,
+    "recall@5": 0.7852,
+    "recall@8": 0.8074,
+    "mrr": 0.5959
   },
   "by_lang": {
     "en": {
-      "n": 27.0,
-      "recall@1": 0.4444,
-      "recall@3": 0.7407,
-      "recall@5": 0.8148,
-      "recall@8": 0.8519,
-      "mrr": 0.6031
+      "n": 24.0,
+      "recall@1": 0.375,
+      "recall@3": 0.7847,
+      "recall@5": 0.8889,
+      "recall@8": 0.8889,
+      "mrr": 0.6174
     },
     "it": {
-      "n": 23.0,
-      "recall@1": 0.5,
-      "recall@3": 0.7174,
-      "recall@5": 0.7174,
-      "recall@8": 0.7174,
-      "mrr": 0.6159
+      "n": 21.0,
+      "recall@1": 0.4762,
+      "recall@3": 0.6667,
+      "recall@5": 0.6667,
+      "recall@8": 0.7143,
+      "mrr": 0.5714
     }
   },
   "by_type": {
     "factual": {
-      "n": 43.0,
-      "recall@1": 0.4651,
-      "recall@3": 0.7674,
-      "recall@5": 0.814,
-      "recall@8": 0.814,
-      "mrr": 0.6112
+      "n": 44.0,
+      "recall@1": 0.4091,
+      "recall@3": 0.7235,
+      "recall@5": 0.7803,
+      "recall@8": 0.803,
+      "mrr": 0.5867
     },
     "multi_hop": {
       "n": 1.0,
-      "recall@1": 0.5,
-      "recall@3": 0.5,
-      "recall@5": 0.5,
-      "recall@8": 0.5,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@8": 1.0,
       "mrr": 1.0
-    },
-    "recital": {
-      "n": 6.0,
-      "recall@1": 0.5,
-      "recall@3": 0.5,
-      "recall@5": 0.5,
-      "recall@8": 0.6667,
-      "mrr": 0.5278
     }
   },
   "latency_ms": {
@@ -706,7 +700,9 @@
       "lang": "en",
       "type": "factual",
       "expected": [
-        "aia/art_43/par_2"
+        "aia/art_43/par_1",
+        "aia/art_43/par_2",
+        "aia/art_43/par_3"
       ],
       "hits": [
         "aia/rct_125",
@@ -728,63 +724,20 @@
         false,
         false
       ],
-      "first_rank": null,
+      "first_rank": 2,
       "recall": {
         "recall@1": 0.0,
-        "recall@3": 0.0,
-        "recall@5": 0.0,
-        "recall@8": 0.0
+        "recall@3": 0.3333333333333333,
+        "recall@5": 0.3333333333333333,
+        "recall@8": 0.3333333333333333
       },
-      "rr": 0.0,
+      "rr": 0.5,
       "timings_ms": {
         "embed": 22.96,
         "dense": 5.91,
         "lexical": 22.29,
         "fuse": 0.05,
         "rerank": 4873.14
-      }
-    },
-    {
-      "id": "qa-0055",
-      "lang": "en",
-      "type": "factual",
-      "expected": [
-        "aia/anx_VIII/sec_A/pt_3"
-      ],
-      "hits": [
-        "aia/art_54/par_3",
-        "aia/art_22/par_3/pt_b",
-        "aia/art_13/par_3/pt_a",
-        "aia/anx_VIII/sec_A/pt_3",
-        "aia/rct_82",
-        "aia/anx_VIII/sec_B",
-        "aia/art_22/par_3/pt_c",
-        "aia/art_22/par_3/pt_e"
-      ],
-      "partial": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "first_rank": 4,
-      "recall": {
-        "recall@1": 0.0,
-        "recall@3": 0.0,
-        "recall@5": 1.0,
-        "recall@8": 1.0
-      },
-      "rr": 0.25,
-      "timings_ms": {
-        "embed": 20.62,
-        "dense": 5.8,
-        "lexical": 7.53,
-        "fuse": 0.06,
-        "rerank": 4944.52
       }
     },
     {
@@ -835,7 +788,8 @@
       "lang": "en",
       "type": "factual",
       "expected": [
-        "aia/anx_XIV/pt_1"
+        "aia/art_43/par_1",
+        "aia/art_43/par_2"
       ],
       "hits": [
         "aia/rct_125",
@@ -857,14 +811,14 @@
         false,
         false
       ],
-      "first_rank": null,
+      "first_rank": 5,
       "recall": {
         "recall@1": 0.0,
         "recall@3": 0.0,
-        "recall@5": 0.0,
-        "recall@8": 0.0
+        "recall@5": 0.5,
+        "recall@8": 0.5
       },
-      "rr": 0.0,
+      "rr": 0.2,
       "timings_ms": {
         "embed": 22.1,
         "dense": 5.82,
@@ -1003,49 +957,6 @@
       }
     },
     {
-      "id": "qa-0073",
-      "lang": "en",
-      "type": "factual",
-      "expected": [
-        "aia/anx_VII/pt_3/pt_a"
-      ],
-      "hits": [
-        "aia/anx_VII/pt_3/pt_a",
-        "aia/art_13/par_3/pt_a",
-        "aia/anx_VII/pt_4/pt_a",
-        "aia/anx_VIII/sec_B",
-        "aia/anx_VIII/sec_A/pt_2",
-        "aia/anx_VIII/sec_C",
-        "aia/anx_VIII/sec_A/pt_1",
-        "aia/anx_VIII/sec_A/pt_3"
-      ],
-      "partial": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "first_rank": 1,
-      "recall": {
-        "recall@1": 1.0,
-        "recall@3": 1.0,
-        "recall@5": 1.0,
-        "recall@8": 1.0
-      },
-      "rr": 1.0,
-      "timings_ms": {
-        "embed": 19.0,
-        "dense": 5.65,
-        "lexical": 5.78,
-        "fuse": 0.05,
-        "rerank": 4644.31
-      }
-    },
-    {
       "id": "qa-0074",
       "lang": "en",
       "type": "factual",
@@ -1091,9 +1002,10 @@
     {
       "id": "qa-0084",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "expected": [
-        "aia/rct_67"
+        "aia/art_10/par_3",
+        "aia/art_10/par_2"
       ],
       "hits": [
         "aia/rct_67",
@@ -1115,14 +1027,14 @@
         false,
         false
       ],
-      "first_rank": 1,
+      "first_rank": 2,
       "recall": {
-        "recall@1": 1.0,
-        "recall@3": 1.0,
-        "recall@5": 1.0,
-        "recall@8": 1.0
+        "recall@1": 0.0,
+        "recall@3": 0.5,
+        "recall@5": 0.5,
+        "recall@8": 0.5
       },
-      "rr": 1.0,
+      "rr": 0.5,
       "timings_ms": {
         "embed": 23.33,
         "dense": 5.73,
@@ -1132,54 +1044,11 @@
       }
     },
     {
-      "id": "qa-0086",
-      "lang": "en",
-      "type": "recital",
-      "expected": [
-        "aia/rct_6"
-      ],
-      "hits": [
-        "aia/rct_27",
-        "aia/rct_165",
-        "aia/rct_7",
-        "aia/art_96/par_1/pt_g",
-        "aia/art_96/par_1",
-        "aia/rct_6",
-        "aia/rct_25",
-        "aia/art_96/par_1/pt_f"
-      ],
-      "partial": [
-        true,
-        true,
-        false,
-        false,
-        true,
-        false,
-        true,
-        false
-      ],
-      "first_rank": 6,
-      "recall": {
-        "recall@1": 0.0,
-        "recall@3": 0.0,
-        "recall@5": 0.0,
-        "recall@8": 1.0
-      },
-      "rr": 0.16666666666666666,
-      "timings_ms": {
-        "embed": 18.22,
-        "dense": 5.94,
-        "lexical": 13.39,
-        "fuse": 0.06,
-        "rerank": 4329.82
-      }
-    },
-    {
       "id": "qa-0088",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "expected": [
-        "aia/rct_29"
+        "aia/art_5/par_1/pt_a"
       ],
       "hits": [
         "aia/rct_29",
@@ -1201,14 +1070,14 @@
         false,
         false
       ],
-      "first_rank": 1,
+      "first_rank": 2,
       "recall": {
-        "recall@1": 1.0,
+        "recall@1": 0.0,
         "recall@3": 1.0,
         "recall@5": 1.0,
         "recall@8": 1.0
       },
-      "rr": 1.0,
+      "rr": 0.5,
       "timings_ms": {
         "embed": 25.21,
         "dense": 7.93,
@@ -1220,9 +1089,9 @@
     {
       "id": "qa-0089",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "expected": [
-        "aia/rct_117"
+        "aia/art_53/par_4"
       ],
       "hits": [
         "aia/art_52/par_1",
@@ -1244,14 +1113,14 @@
         true,
         false
       ],
-      "first_rank": null,
+      "first_rank": 4,
       "recall": {
         "recall@1": 0.0,
         "recall@3": 0.0,
-        "recall@5": 0.0,
-        "recall@8": 0.0
+        "recall@5": 1.0,
+        "recall@8": 1.0
       },
-      "rr": 0.0,
+      "rr": 0.25,
       "timings_ms": {
         "embed": 23.48,
         "dense": 6.1,
@@ -1265,7 +1134,7 @@
       "lang": "it",
       "type": "factual",
       "expected": [
-        "aia/art_77/par_4"
+        "aia/art_78/par_1"
       ],
       "hits": [
         "aiomni/rct_36",
@@ -1287,14 +1156,14 @@
         false,
         false
       ],
-      "first_rank": 3,
+      "first_rank": null,
       "recall": {
         "recall@1": 0.0,
-        "recall@3": 1.0,
-        "recall@5": 1.0,
-        "recall@8": 1.0
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
       },
-      "rr": 0.3333333333333333,
+      "rr": 0.0,
       "timings_ms": {
         "embed": 22.94,
         "dense": 6.02,
@@ -1394,6 +1263,7 @@
       "lang": "it",
       "type": "factual",
       "expected": [
+        "aia/art_9/par_2",
         "aia/art_9/par_9"
       ],
       "hits": [
@@ -1430,49 +1300,6 @@
         "lexical": 16.31,
         "fuse": 0.06,
         "rerank": 5096.94
-      }
-    },
-    {
-      "id": "qa-0111",
-      "lang": "it",
-      "type": "factual",
-      "expected": [
-        "aia/art_33/par_3"
-      ],
-      "hits": [
-        "aia/art_33/par_3",
-        "aia/art_5/par_1/pt_a",
-        "aia/art_5/par_1/pt_b",
-        "aia/art_69/par_1",
-        "aia/rct_130",
-        "aia/rct_58",
-        "aia/art_75b",
-        "aia/rct_29"
-      ],
-      "partial": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        true,
-        false,
-        true
-      ],
-      "first_rank": 1,
-      "recall": {
-        "recall@1": 1.0,
-        "recall@3": 1.0,
-        "recall@5": 1.0,
-        "recall@8": 1.0
-      },
-      "rr": 1.0,
-      "timings_ms": {
-        "embed": 24.7,
-        "dense": 7.29,
-        "lexical": 8.81,
-        "fuse": 0.05,
-        "rerank": 4887.83
       }
     },
     {
@@ -1523,7 +1350,7 @@
       "lang": "it",
       "type": "factual",
       "expected": [
-        "aia/art_80/par_6"
+        "aia/art_79/par_5"
       ],
       "hits": [
         "aia/art_44/par_3",
@@ -1545,14 +1372,14 @@
         false,
         false
       ],
-      "first_rank": 2,
+      "first_rank": null,
       "recall": {
         "recall@1": 0.0,
-        "recall@3": 1.0,
-        "recall@5": 1.0,
-        "recall@8": 1.0
+        "recall@3": 0.0,
+        "recall@5": 0.0,
+        "recall@8": 0.0
       },
-      "rr": 0.5,
+      "rr": 0.0,
       "timings_ms": {
         "embed": 30.03,
         "dense": 6.03,
@@ -1738,8 +1565,7 @@
       "lang": "it",
       "type": "multi_hop",
       "expected": [
-        "aia/art_60/par_2",
-        "aia/anx_I/sec_A"
+        "aia/art_60/par_2"
       ],
       "hits": [
         "aia/art_60/par_2",
@@ -1763,10 +1589,10 @@
       ],
       "first_rank": 1,
       "recall": {
-        "recall@1": 0.5,
-        "recall@3": 0.5,
-        "recall@5": 0.5,
-        "recall@8": 0.5
+        "recall@1": 1.0,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
       },
       "rr": 1.0,
       "timings_ms": {
@@ -1907,49 +1733,6 @@
       }
     },
     {
-      "id": "qa-0146",
-      "lang": "it",
-      "type": "factual",
-      "expected": [
-        "aia/anx_XII/pt_1/pt_d"
-      ],
-      "hits": [
-        "aia/rct_88",
-        "aia/rct_101",
-        "aia/anx_XII/pt_1",
-        "aia/anx_XII/pt_2",
-        "aia/rct_100",
-        "aia/anx_XI/sec_1/pt_2/pt_a",
-        "aia/anx_XI/sec_2",
-        "aia/art_3/pt_66"
-      ],
-      "partial": [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "first_rank": 3,
-      "recall": {
-        "recall@1": 0.0,
-        "recall@3": 1.0,
-        "recall@5": 1.0,
-        "recall@8": 1.0
-      },
-      "rr": 0.3333333333333333,
-      "timings_ms": {
-        "embed": 23.88,
-        "dense": 7.31,
-        "lexical": 13.95,
-        "fuse": 0.05,
-        "rerank": 6013.3
-      }
-    },
-    {
       "id": "qa-0148",
       "lang": "it",
       "type": "factual",
@@ -1997,7 +1780,7 @@
       "lang": "it",
       "type": "factual",
       "expected": [
-        "aia/anx_VIII/sec_B/pt_6"
+        "aia/art_6/par_3"
       ],
       "hits": [
         "aia/rct_51",
@@ -2019,14 +1802,14 @@
         true,
         true
       ],
-      "first_rank": null,
+      "first_rank": 3,
       "recall": {
         "recall@1": 0.0,
-        "recall@3": 0.0,
-        "recall@5": 0.0,
-        "recall@8": 0.0
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
       },
-      "rr": 0.0,
+      "rr": 0.3333333333333333,
       "timings_ms": {
         "embed": 22.56,
         "dense": 6.97,
@@ -2126,7 +1909,7 @@
       "lang": "it",
       "type": "factual",
       "expected": [
-        "aia/anx_VIII/sec_B/pt_8"
+        "aia/anx_VIII/sec_A/pt_7"
       ],
       "hits": [
         "aia/rct_130",
@@ -2167,9 +1950,9 @@
     {
       "id": "qa-0173",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "expected": [
-        "aiomni/rct_27"
+        "aia/art_60/par_1"
       ],
       "hits": [
         "aia/art_60/par_4/pt_k",
@@ -2191,14 +1974,14 @@
         false,
         false
       ],
-      "first_rank": null,
+      "first_rank": 2,
       "recall": {
         "recall@1": 0.0,
-        "recall@3": 0.0,
-        "recall@5": 0.0,
-        "recall@8": 0.0
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@8": 1.0
       },
-      "rr": 0.0,
+      "rr": 0.5,
       "timings_ms": {
         "embed": 24.6,
         "dense": 7.46,
@@ -2210,9 +1993,9 @@
     {
       "id": "qa-0175",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "expected": [
-        "aia/rct_66"
+        "aia/art_16"
       ],
       "hits": [
         "aia/rct_66",
@@ -2234,14 +2017,14 @@
         true,
         false
       ],
-      "first_rank": 1,
+      "first_rank": 6,
       "recall": {
-        "recall@1": 1.0,
-        "recall@3": 1.0,
-        "recall@5": 1.0,
+        "recall@1": 0.0,
+        "recall@3": 0.0,
+        "recall@5": 0.0,
         "recall@8": 1.0
       },
-      "rr": 1.0,
+      "rr": 0.16666666666666666,
       "timings_ms": {
         "embed": 25.16,
         "dense": 7.62,

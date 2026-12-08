@@ -77,19 +77,19 @@ Changes are judged by numbers, not by impressions: the test set is fixed before 
 
 ### Results so far
 
-On the reporting split (`test`, 158 questions in English and Italian; 126 answerable, 32 with no answer in the texts). The test set is synthetic: written and judged by local models, not reviewed by a person.
+On the reporting split (`test`, 148 questions in English and Italian; 130 answerable, 18 with no answer in the texts). The test set is synthetic: written and judged by local models, not reviewed by a person; its version 2 was then audited item by item by Claude agents (not a person), which fixed labels, rejected 10 flawed `test` questions and added provisions that also answer a question ([eval/golden/audit-v2.jsonl](eval/golden/audit-v2.jsonl)).
 
 | | |
 |---|---|
-| Right provision among the first 5 passages (recall@5) | 0.857 (95 % interval 0.80–0.91); English 0.929, Italian 0.786; multi-hop questions 0.50 |
-| Answerable questions answered | 125 of 126 |
-| Questions without an answer in the texts, refused | 26 of 32 (95 % interval 0.65–0.91) |
+| Right provision among the first 5 passages (recall@5) | 0.854 (95 % interval 0.79–0.91); English 0.906, Italian 0.800; multi-hop questions 0.55 (on 122 answerable questions: 8 that became answerable in version 2 were not in the stored run) |
+| Answerable questions answered | 125 of 130 |
+| Questions without an answer in the texts, refused | 17 of 18 (95 % interval 0.74–0.99) |
 | Citations pointing to a passage actually shown | 100 % |
-| Expected provisions cited (citation recall) | 0.852 |
-| Cited provisions that are among the expected ones (citation precision) | 0.517 |
+| Expected provisions cited (citation recall) | 0.851 |
+| Cited provisions that are among the expected or acceptable ones (citation precision) | 0.673 |
 | Time per answer, median, on a laptop CPU/iGPU | 19 s |
 
-An LLM check of the passages before the answer looked better on the tuning split and worse on this one (it refused multi-hop questions whose passages each cover only part of the answer), so it is off by default; item by item, neither difference is statistically significant (McNemar p = 1.0 and 0.125). Every number comes from [eval/results/](eval/results/README.md), with the notes on each decision.
+An LLM check of the passages before the answer looked better on the tuning split when it was decided (version 1 labels; even with version 2) and worse on this one (it refused multi-hop questions whose passages each cover only part of the answer), so it is off by default; item by item, neither difference is statistically significant (McNemar p = 1.0 and 0.22). Every number comes from [eval/results/](eval/results/README.md), with the notes on each decision.
 
 ### Built with
 
