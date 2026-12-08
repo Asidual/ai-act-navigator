@@ -3,11 +3,13 @@ from navigator.golden.schema import GoldenItem
 from navigator.retrieval.search import Hit, SearchResult
 
 
-def item(n: int, lang="en", type_="factual", status="approved", expected=None, fast=False):
+def item(
+    n: int, lang="en", type_="factual", status="approved", expected=None, fast=False, pair=None
+):
     return GoldenItem(
         id=f"qa-{n:04d}", lang=lang, question=f"question {n}", type=type_,
         expected_provisions=[] if type_ == "unanswerable" else (expected or ["aia/art_6/par_2"]),
-        origin="hand", status=status, split="test", fast=fast,
+        origin="hand", status=status, split="test", fast=fast, pair=pair,
     )  # fmt: skip
 
 
@@ -18,13 +20,15 @@ class FakeRetriever:
         self.answers = answers
         self.calls = []
 
-    def search(self, query, lang, mode="hybrid_rerank", k=8, candidates=50):
+    def search(self, query, lang, mode="hybrid_rerank", k=8, candidates=50, **options):
         self.calls.append((query, lang, mode, k, candidates))
+        self.options = options
         pids = self.answers.get(query, [])[:k]
         hits = [
-            Hit(chunk_id=f"{p}#{lang}", provision_id=p, heading="", text="", score=1.0, rank=i)
+            Hit(chunk_id=f"{p}#{lang}", provision_id=p, heading="", text="", score=1.0, rank=i,
+                passage="x" * (10 * i))
             for i, p in enumerate(pids, start=1)
-        ]
+        ]  # fmt: skip
         return SearchResult(hits=hits, timings_ms={"embed": 10.0, "dense": 5.0})
 
 
@@ -123,3 +127,99 @@ def test_rescore_uses_stored_hits_with_the_labels_of_a_new_golden_set():
     assert new.meta["not_retrieved"] == ["qa-0004"]  # answerable in v2, never searched
     assert new.meta["golden_sha256"] == "new" and new.meta["rescored_from_golden"] == "old"
     assert new.latency_ms == run.latency_ms
+
+
+TWO = ["aia/art_6/par_2", "aia/anx_III"]
+
+
+def test_select_items_by_language():
+    items = [item(1, lang="en"), item(2, lang="it")]
+    assert [i.id for i in select_items(items, "test", fast=False, lang="en")] == ["qa-0001"]
+    assert len(select_items(items, "test", fast=False)) == 2
+
+
+def test_by_pair_groups_multi_hop_items_with_old_ones_as_v1():
+    items = [
+        item(1),
+        item(2, type_="multi_hop", expected=TWO),
+        item(3, type_="multi_hop", expected=TWO, pair="same_article"),
+    ]
+    retriever = FakeRetriever({"question 2": TWO, "question 3": ["aia/anx_III"]})
+    result = run_retrieval_eval(items, retriever, "hybrid", ks=(1, 3))
+    assert set(result.by_pair) == {"v1", "same_article"}
+    assert result.by_pair["v1"]["recall@3"] == 1.0
+    assert result.by_pair["same_article"]["recall@3"] == 0.5
+    assert result.items[2].pair == "same_article"
+
+
+def test_chars_at_5_is_the_mean_passage_length():
+    retriever = FakeRetriever({"question 1": ["a", "b"], "question 2": ["a", "b", "c", "d"]})
+    result = run_retrieval_eval([item(1), item(2)], retriever, "hybrid", ks=(1, 5))
+    assert [r.chars5 for r in result.items] == [15.0, 25.0]
+    assert result.metrics["chars@5"] == 20.0
+
+
+def test_options_are_recorded_in_meta_and_passed_on():
+    from navigator.retrieval.expand import Expand
+
+    retriever = FakeRetriever({})
+    x = Expand(top=3, placement="pin")
+    result = run_retrieval_eval(
+        [item(1)], retriever, "hybrid_rerank", ks=(1,), meta={"lang": "en"}, expand=x, parent=True
+    )
+    assert result.meta["expand"] == {"top": 3, "max_added": 20, "placement": "pin"}
+    assert result.meta["parent"] is True and result.meta["lang"] == "en"
+    assert retriever.options == {"expand": x, "parent": True}
+    plain = run_retrieval_eval([item(1)], FakeRetriever({}), "hybrid", ks=(1,))
+    assert plain.meta["expand"] is None and plain.meta["parent"] is False
+
+
+def test_an_old_run_file_without_the_new_fields_loads():
+    from navigator.eval.retrieval import EvalRun
+
+    old = (
+        '{"meta": {}, "metrics": {"n": 1}, "items": [{"id": "qa-0001", "lang": "en", '
+        '"type": "factual", "expected": ["a"], "hits": ["a"], "first_rank": 1, '
+        '"recall": {"recall@1": 1.0}, "rr": 1.0, "timings_ms": {}}]}'
+    )
+    run = EvalRun.model_validate_json(old)
+    assert run.by_pair == {} and run.items[0].pair is None and run.items[0].chars5 is None
+
+
+def test_rescore_fills_pair_and_by_pair_and_leaves_chars_out_when_unknown():
+    from navigator.eval.retrieval import EvalRun, rescore
+
+    old = EvalRun.model_validate_json(
+        '{"meta": {"split": "test", "lang": "en"}, "items": [{"id": "qa-0002", "lang": "en", '
+        '"type": "multi_hop", "expected": ["aia/anx_III"], "hits": ["aia/anx_III"], '
+        '"first_rank": 1, "recall": {"recall@1": 1.0}, "rr": 1.0, "timings_ms": {}}]}'
+    )
+    golden = [
+        item(2, type_="multi_hop", expected=TWO, pair="xref"),
+        item(3, lang="it"),
+        item(4),
+    ]
+    new = rescore(old, golden, "v3")
+    assert new.items[0].pair == "xref"
+    assert new.by_pair["xref"]["recall@1"] == 0.5
+    assert "chars@5" not in new.metrics
+    assert new.meta["not_retrieved"] == ["qa-0004"]  # the Italian item is not this run's
+
+
+def test_paired_change_counts_lost_and_gained_items_on_shared_ids():
+    from navigator.eval.retrieval import paired_change
+
+    items = [item(n, type_="multi_hop", expected=TWO, pair="xref") for n in (1, 2, 3)]
+    a = run_retrieval_eval(
+        items, FakeRetriever({"question 1": TWO, "question 2": TWO}), "hybrid", ks=(5,)
+    )
+    b = run_retrieval_eval(
+        items, FakeRetriever({"question 1": TWO, "question 3": TWO}), "hybrid", ks=(5,)
+    )
+    change = paired_change(a, b, type="multi_hop", pair="xref")
+    assert change["n"] == 3
+    assert change["a"] == round(2 / 3, 4) and change["b"] == round(2 / 3, 4)
+    assert change["change"] == 0.0
+    assert change["lost"] == 1 and change["gained"] == 1
+    lo, hi = change["ci"]
+    assert lo <= 0.0 <= hi

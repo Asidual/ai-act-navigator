@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from navigator.config import REPO_ROOT
 from navigator.eval.metrics import recall_at_k, reciprocal_rank
+from navigator.eval.stats import paired_bootstrap_diff
 from navigator.golden.schema import GoldenItem
 
 
@@ -25,6 +26,8 @@ class ItemResult(BaseModel):
     recall: dict[str, float]  # "recall@k" -> value
     rr: float
     timings_ms: dict[str, float]
+    pair: str | None = None  # golden v3 multi-hop pair kind
+    chars5: float | None = None  # mean characters of the top 5 passages (None: not recorded)
 
 
 class EvalRun(BaseModel):
@@ -32,6 +35,8 @@ class EvalRun(BaseModel):
     metrics: dict[str, float] = Field(default_factory=dict)  # n, recall@k, mrr
     by_lang: dict[str, dict[str, float]] = Field(default_factory=dict)
     by_type: dict[str, dict[str, float]] = Field(default_factory=dict)
+    # multi-hop items by pair kind; items of golden v1/v2 (no pair) are "v1"
+    by_pair: dict[str, dict[str, float]] = Field(default_factory=dict)
     latency_ms: dict[str, dict[str, float]] = Field(default_factory=dict)  # key -> p50, p95
     contested: list[str] = Field(default_factory=list)
     items: list[ItemResult] = Field(default_factory=list)
@@ -58,10 +63,13 @@ def is_dirty(porcelain: str) -> bool:
     return any(not path.startswith("eval/results/") for path in paths)
 
 
-def select_items(items: Iterable[GoldenItem], split: str, fast: bool) -> list[GoldenItem]:
+def select_items(
+    items: Iterable[GoldenItem], split: str, fast: bool, lang: str | None = None
+) -> list[GoldenItem]:
     return [
         i for i in items
         if i.status == "approved" and i.split == split and (i.fast or not fast)
+        and (lang is None or i.lang == lang)
     ]  # fmt: skip
 
 
@@ -72,7 +80,49 @@ def _aggregate(results: list[ItemResult], ks: tuple[int, ...]) -> dict[str, floa
     for k in ks:
         out[f"recall@{k}"] = round(float(np.mean([r.recall[f"recall@{k}"] for r in results])), 4)
     out["mrr"] = round(float(np.mean([r.rr for r in results])), 4)
+    if all(r.chars5 is not None for r in results):
+        out["chars@5"] = round(float(np.mean([r.chars5 for r in results])), 1)
     return out
+
+
+def _by_pair(results: list[ItemResult], ks: tuple[int, ...]) -> dict[str, dict[str, float]]:
+    groups: dict[str, list[ItemResult]] = {}
+    for r in results:
+        if r.type == "multi_hop":
+            groups.setdefault(r.pair or "v1", []).append(r)
+    return {key: _aggregate(rs, ks) for key, rs in sorted(groups.items())}
+
+
+def paired_change(
+    a: "EvalRun",
+    b: "EvalRun",
+    key: str = "recall@5",
+    type: str | None = None,
+    pair: str | None = None,
+) -> dict[str, Any]:
+    """`b` against `a` on the items both runs scored (optionally one type, one pair kind):
+    the means, the change b - a with its paired-bootstrap 95 % interval, and how many items
+    fell (`lost`) or rose (`gained`)."""
+    first = {r.id: r for r in a.items}
+    shared = [
+        (first[r.id].recall[key], r.recall[key])
+        for r in b.items
+        if r.id in first
+        and (type is None or r.type == type)
+        and (pair is None or (r.pair or "v1") == pair)
+    ]
+    if not shared:
+        return {"n": 0}
+    xs, ys = [x for x, _ in shared], [y for _, y in shared]
+    return {
+        "n": len(shared),
+        "a": round(float(np.mean(xs)), 4),
+        "b": round(float(np.mean(ys)), 4),
+        "change": round(float(np.mean(ys) - np.mean(xs)), 4),
+        "ci": paired_bootstrap_diff(ys, xs),
+        "lost": sum(y < x for x, y in shared),
+        "gained": sum(y > x for x, y in shared),
+    }
 
 
 def _latency(results: list[ItemResult]) -> dict[str, dict[str, float]]:
@@ -98,19 +148,27 @@ def run_retrieval_eval(
     candidates: int = 50,
     meta: dict[str, Any] | None = None,
     partial: set[str] | None = None,
+    expand=None,
+    parent: bool = False,
 ) -> EvalRun:
     """Score approved, answerable items; contested items are listed, never scored.
 
     `partial`: chunk ids that do not hold their provision's whole text (see
-    `metrics.partial_chunk_ids`); they match only their own provision or its ancestors."""
+    `metrics.partial_chunk_ids`); they match only their own provision or its ancestors.
+    `expand` (`retrieval.expand.Expand`) and `parent` are passed to the search when set."""
     partial = partial or set()
     scored = [i for i in items if i.status == "approved" and i.type != "unanswerable"]
     contested = [i.id for i in items if i.status == "contested"]
     k_max = max(ks)
+    options: dict[str, Any] = {}
+    if expand is not None:
+        options["expand"] = expand
+    if parent:
+        options["parent"] = True
     results: list[ItemResult] = []
     for item in scored:
         found = retriever.search(
-            item.question, item.lang, mode=mode, k=k_max, candidates=candidates
+            item.question, item.lang, mode=mode, k=k_max, candidates=candidates, **options
         )
         pids = [h.provision_id for h in found.hits]
         flags = [h.chunk_id in partial for h in found.hits]
@@ -130,6 +188,10 @@ def run_retrieval_eval(
                 },
                 rr=rr,
                 timings_ms=found.timings_ms,
+                pair=item.pair,
+                chars5=float(np.mean([len(h.passage) for h in found.hits[:5]]))
+                if found.hits
+                else 0.0,
             )
         )
     groups: dict[str, dict[str, list[ItemResult]]] = {"lang": {}, "type": {}}
@@ -141,6 +203,8 @@ def run_retrieval_eval(
             **(meta or {}),
             "mode": mode,
             "candidates": candidates,
+            "expand": expand.model_dump() if expand is not None else None,
+            "parent": parent,
             "ks": list(ks),
             "date": datetime.now(UTC).isoformat(timespec="seconds"),
             "git_sha": git_sha(),
@@ -148,6 +212,7 @@ def run_retrieval_eval(
         metrics=_aggregate(results, ks),
         by_lang={key: _aggregate(rs, ks) for key, rs in sorted(groups["lang"].items())},
         by_type={key: _aggregate(rs, ks) for key, rs in sorted(groups["type"].items())},
+        by_pair=_by_pair(results, ks),
         latency_ms=_latency(results),
         contested=contested,
         items=results,
@@ -171,6 +236,7 @@ def rescore(run: EvalRun, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
             r.model_copy(
                 update={
                     "type": g.type,
+                    "pair": g.pair,
                     "expected": g.expected_provisions,
                     "first_rank": round(1 / rr) if rr else None,
                     "recall": recall,
@@ -186,10 +252,11 @@ def rescore(run: EvalRun, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
     split = (
         {run.meta["split"]} if run.meta.get("split") else {g.split for g in golden if g.id in seen}
     )
-    fast = bool(run.meta.get("fast"))
+    fast, lang = bool(run.meta.get("fast")), run.meta.get("lang")
     not_retrieved = sorted(
         i for i, g in scored.items()
         if i not in seen and g.split in split and (g.fast or not fast)
+        and (not lang or g.lang == lang)
     )  # fmt: skip
     meta = {
         **run.meta,
@@ -203,6 +270,7 @@ def rescore(run: EvalRun, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
             "metrics": _aggregate(results, ks),
             "by_lang": {key: _aggregate(rs, ks) for key, rs in sorted(groups["lang"].items())},
             "by_type": {key: _aggregate(rs, ks) for key, rs in sorted(groups["type"].items())},
+            "by_pair": _by_pair(results, ks),
             "contested": [g.id for g in golden if g.status == "contested" and g.id in seen],
             "items": results,
         }
