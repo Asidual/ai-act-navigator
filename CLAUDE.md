@@ -91,6 +91,9 @@ uv run navigator index build --embedder e5-base --contexts ../corpus/contexts/<m
 uv run navigator search "question" --lang en --mode hybrid_rerank
 uv run navigator golden generate          # ~1-2 h; needs Ollama and the index
 uv run navigator golden validate && uv run navigator golden freeze
+uv run navigator golden apply-audit --audit ../eval/golden/audit-v2.jsonl  # v1 -> v2 (v1 kept in eval/golden/v1/)
+uv run navigator golden freeze --version 2 --audit eval/golden/audit-v2.jsonl
+uv run navigator eval rescore             # stored runs on the current golden set, no model calls
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
 uv run navigator eval retrieval --split dev --contextual           # the '+ctx' index
 uv run navigator eval report              # regenerates eval/results/README.md

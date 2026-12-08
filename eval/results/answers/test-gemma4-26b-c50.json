@@ -7,182 +7,183 @@
     "reranker": "bge-reranker-v2-m3",
     "candidates": 50,
     "grade": "off",
-    "golden_sha256": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
+    "golden_sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "git_sha": "9778573f06d8cbe865847b6a867e7b481fecf46a",
-    "created": "2026-12-04T10:35:01.459120+00:00"
+    "created": "2026-12-04T10:35:01.459120+00:00",
+    "rescored_from_golden": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1"
   },
   "threshold": 0.0,
   "metrics": {
     "threshold": 0.0,
-    "n": 158.0,
-    "n_unanswerable": 32.0,
-    "n_answerable": 126.0,
+    "n": 148.0,
+    "n_unanswerable": 18.0,
+    "n_answerable": 130.0,
     "n_answered": 125.0,
-    "abstain_on_unanswerable": 0.8125,
-    "answer_on_answerable": 0.9921,
-    "balanced": 0.9023,
-    "abstain_or_partial_on_unanswerable": 0.8125,
+    "abstain_on_unanswerable": 0.9444,
+    "answer_on_answerable": 0.9615,
+    "balanced": 0.9529,
+    "abstain_or_partial_on_unanswerable": 0.9444,
     "partial_on_answerable": 0.0,
     "citation_valid_rate": 1.0,
-    "citation_precision": 0.5171,
-    "citation_recall": 0.852,
-    "latency_p50_ms": 18954.0,
-    "latency_p95_ms": 22385.8
+    "citation_precision": 0.6731,
+    "citation_recall": 0.8513,
+    "latency_p50_ms": 19037.1,
+    "latency_p95_ms": 22468.8
   },
   "sweep": [
     {
       "threshold": 0.0,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
       "n_answered": 125.0,
-      "abstain_on_unanswerable": 0.8125,
-      "answer_on_answerable": 0.9921,
-      "balanced": 0.9023,
-      "abstain_or_partial_on_unanswerable": 0.8125,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.9615,
+      "balanced": 0.9529,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.5171,
-      "citation_recall": 0.852,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.6731,
+      "citation_recall": 0.8513,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     },
     {
       "threshold": 0.01,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
       "n_answered": 125.0,
-      "abstain_on_unanswerable": 0.8125,
-      "answer_on_answerable": 0.9921,
-      "balanced": 0.9023,
-      "abstain_or_partial_on_unanswerable": 0.8125,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.9615,
+      "balanced": 0.9529,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.5171,
-      "citation_recall": 0.852,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.6731,
+      "citation_recall": 0.8513,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     },
     {
       "threshold": 0.02,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
       "n_answered": 124.0,
-      "abstain_on_unanswerable": 0.8125,
-      "answer_on_answerable": 0.9841,
-      "balanced": 0.8983,
-      "abstain_or_partial_on_unanswerable": 0.8125,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.9538,
+      "balanced": 0.9491,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.5173,
-      "citation_recall": 0.8508,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.6704,
+      "citation_recall": 0.8501,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     },
     {
       "threshold": 0.05,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
       "n_answered": 122.0,
-      "abstain_on_unanswerable": 0.8125,
-      "answer_on_answerable": 0.9683,
-      "balanced": 0.8904,
-      "abstain_or_partial_on_unanswerable": 0.8125,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.9385,
+      "balanced": 0.9415,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.5121,
-      "citation_recall": 0.8525,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.6678,
+      "citation_recall": 0.8518,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     },
     {
       "threshold": 0.1,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
-      "n_answered": 121.0,
-      "abstain_on_unanswerable": 0.8125,
-      "answer_on_answerable": 0.9603,
-      "balanced": 0.8864,
-      "abstain_or_partial_on_unanswerable": 0.8125,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
+      "n_answered": 122.0,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.9385,
+      "balanced": 0.9415,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.5081,
-      "citation_recall": 0.8512,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.6678,
+      "citation_recall": 0.8518,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     },
     {
       "threshold": 0.2,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
-      "n_answered": 120.0,
-      "abstain_on_unanswerable": 0.8125,
-      "answer_on_answerable": 0.9524,
-      "balanced": 0.8824,
-      "abstain_or_partial_on_unanswerable": 0.8125,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
+      "n_answered": 121.0,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.9308,
+      "balanced": 0.9376,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.504,
-      "citation_recall": 0.85,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.665,
+      "citation_recall": 0.8506,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     },
     {
       "threshold": 0.3,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
       "n_answered": 118.0,
-      "abstain_on_unanswerable": 0.8438,
-      "answer_on_answerable": 0.9365,
-      "balanced": 0.8901,
-      "abstain_or_partial_on_unanswerable": 0.8438,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.9077,
+      "balanced": 0.9261,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.504,
-      "citation_recall": 0.8475,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.6692,
+      "citation_recall": 0.8468,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     },
     {
       "threshold": 0.5,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
-      "n_answered": 115.0,
-      "abstain_on_unanswerable": 0.9062,
-      "answer_on_answerable": 0.9127,
-      "balanced": 0.9094,
-      "abstain_or_partial_on_unanswerable": 0.9062,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
+      "n_answered": 113.0,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.8692,
+      "balanced": 0.9068,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.5121,
-      "citation_recall": 0.8522,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.6752,
+      "citation_recall": 0.8577,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     },
     {
       "threshold": 0.7,
-      "n": 158.0,
-      "n_unanswerable": 32.0,
-      "n_answerable": 126.0,
-      "n_answered": 112.0,
-      "abstain_on_unanswerable": 0.9062,
-      "answer_on_answerable": 0.8889,
-      "balanced": 0.8976,
-      "abstain_or_partial_on_unanswerable": 0.9062,
+      "n": 148.0,
+      "n_unanswerable": 18.0,
+      "n_answerable": 130.0,
+      "n_answered": 110.0,
+      "abstain_on_unanswerable": 0.9444,
+      "answer_on_answerable": 0.8462,
+      "balanced": 0.8953,
+      "abstain_or_partial_on_unanswerable": 0.9444,
       "partial_on_answerable": 0.0,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.5139,
-      "citation_recall": 0.8571,
-      "latency_p50_ms": 18954.0,
-      "latency_p95_ms": 22385.8
+      "citation_precision": 0.6785,
+      "citation_recall": 0.8629,
+      "latency_p50_ms": 19037.1,
+      "latency_p95_ms": 22468.8
     }
   ],
   "items": [
@@ -192,7 +193,8 @@
       "type": "multi_hop",
       "question": "What are the requirements for law enforcement agencies to use real-time remote biometric identification in public areas?",
       "expected": [
-        "aia/art_5/par_5",
+        "aia/art_5/par_1/pt_h",
+        "aia/art_5/par_2",
         "aia/art_5/par_3"
       ],
       "answer": "To use real-time remote biometric identification systems in publicly accessible spaces for law enforcement, agencies must obtain prior authorisation from a judicial authority or an independent administrative authority of the Member State whose decision is binding [4]. This authorisation is issued upon a reasoned request and must follow detailed national rules [4]. Additionally, the use must comply with necessary and proportionate safeguards regarding temporal, geographic, and personal limitations [1]. The law enforcement authority must also complete a fundamental rights impact assessment and register the system in the EU database [1]. In duly justified cases of urgency, the system may be used without prior authorisation or registration, provided that the authorisation is requested without undue delay, at the latest within 24 hours, and registration is completed without undue delay [1][4]. If an urgent authorisation is rejected, the use must stop immediately and all data and results must be deleted [4].",
@@ -213,7 +215,11 @@
         "cosine": 2.03,
         "generate": 9472.06
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_5/par_4",
+        "aia/art_5/par_5"
+      ]
     },
     {
       "id": "qa-0002",
@@ -241,7 +247,10 @@
         "cosine": 1.21,
         "generate": 7612.39
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_20/par_2"
+      ]
     },
     {
       "id": "qa-0003",
@@ -273,7 +282,10 @@
         "cosine": 1.14,
         "generate": 7661.86
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_101/par_5"
+      ]
     },
     {
       "id": "qa-0006",
@@ -301,7 +313,8 @@
         "cosine": 1.14,
         "generate": 6895.31
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0007",
@@ -328,7 +341,10 @@
         "cosine": 1.13,
         "generate": 7693.32
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_45/par_3"
+      ]
     },
     {
       "id": "qa-0008",
@@ -356,7 +372,11 @@
         "cosine": 1.33,
         "generate": 6435.31
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_31/par_4",
+        "aia/art_31/par_5"
+      ]
     },
     {
       "id": "qa-0009",
@@ -383,7 +403,10 @@
         "cosine": 1.17,
         "generate": 6847.24
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_52/par_2"
+      ]
     },
     {
       "id": "qa-0010",
@@ -391,8 +414,10 @@
       "type": "multi_hop",
       "question": "What are the requirements for law enforcement to use real-time remote biometric identification in public areas?",
       "expected": [
-        "aia/art_5/par_4",
-        "aia/art_5/par_3"
+        "aia/art_5/par_1/pt_h",
+        "aia/art_5/par_2",
+        "aia/art_5/par_3",
+        "aia/art_5/par_4"
       ],
       "answer": "To use real-time remote biometric identification systems in publicly accessible spaces for law enforcement, the use must be strictly necessary for specific objectives, such as searching for victims, preventing imminent threats, or locating suspects of serious crimes [8]. The use must be authorized in advance by a binding decision from a judicial or independent administrative authority of the Member State [4]. Before use, the law enforcement authority must complete a fundamental rights impact assessment and register the system in the EU database [1]. In duly justified cases of urgency, the system may be used without prior authorization or registration, provided that the authorization is requested without undue delay and at the latest within 24 hours [1][4]. If an authorization is rejected, the use must stop immediately and all related data and results must be deleted [4].",
       "abstained": false,
@@ -413,7 +438,10 @@
         "cosine": 1.11,
         "generate": 9226.26
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_5/par_5"
+      ]
     },
     {
       "id": "qa-0011",
@@ -440,7 +468,8 @@
         "cosine": 1.03,
         "generate": 8035.27
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0012",
@@ -472,7 +501,10 @@
         "cosine": 0.99,
         "generate": 8474.7
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_95/par_1"
+      ]
     },
     {
       "id": "qa-0014",
@@ -500,7 +532,10 @@
         "cosine": 1.75,
         "generate": 7435.72
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_76/par_1"
+      ]
     },
     {
       "id": "qa-0015",
@@ -529,7 +564,10 @@
         "cosine": 1.14,
         "generate": 9093.09
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_113"
+      ]
     },
     {
       "id": "qa-0016",
@@ -560,7 +598,12 @@
         "cosine": 1.59,
         "generate": 8610.8
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_73/par_2",
+        "aia/art_73/par_6",
+        "aia/art_26/par_5"
+      ]
     },
     {
       "id": "qa-0018",
@@ -588,7 +631,10 @@
         "cosine": 1.24,
         "generate": 7601.85
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_7/par_3"
+      ]
     },
     {
       "id": "qa-0019",
@@ -616,7 +662,8 @@
         "cosine": 0.99,
         "generate": 6791.88
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0020",
@@ -643,7 +690,8 @@
         "cosine": 1.07,
         "generate": 7815.17
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0022",
@@ -652,7 +700,7 @@
       "question": "What do we need to do to ensure our high-risk AI system meets all necessary requirements and stays safe throughout its life?",
       "expected": [
         "aia/art_8/par_1",
-        "aia/art_9"
+        "aia/art_9/par_2"
       ],
       "answer": "To ensure a high-risk AI system meets requirements and remains safe, providers must implement a risk-management system that is a continuous, iterative process run throughout the entire lifecycle of the system [4]. This process should identify and mitigate risks to health, safety, and fundamental rights, including risks from foreseeable misuse or interactions with the environment [4]. Technical robustness is also required, meaning systems should be resilient against errors or unexpected situations through measures like fail-safe plans [2]. Additionally, providers must maintain technical documentation and keep records, such as automatic logs of events, to enable traceability and monitoring throughout the system's lifetime [1]. Note that some of these descriptions are based on recitals, which are not binding [1][2][4].",
       "abstained": false,
@@ -673,7 +721,12 @@
         "cosine": 1.06,
         "generate": 8370.32
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_9/par_1",
+        "aia/art_16/pt_a",
+        "aia/art_72/par_1"
+      ]
     },
     {
       "id": "qa-0025",
@@ -700,7 +753,8 @@
         "cosine": 1.14,
         "generate": 6550.07
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0027",
@@ -727,7 +781,8 @@
         "cosine": 0.99,
         "generate": 6221.64
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0028",
@@ -757,7 +812,10 @@
         "cosine": 1.12,
         "generate": 7234.18
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_72/par_1"
+      ]
     },
     {
       "id": "qa-0029",
@@ -790,7 +848,10 @@
         "cosine": 1.17,
         "generate": 8096.67
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_11/par_1"
+      ]
     },
     {
       "id": "qa-0032",
@@ -819,34 +880,8 @@
         "cosine": 1.13,
         "generate": 7031.13
       },
-      "coverage": null
-    },
-    {
-      "id": "qa-0033",
-      "lang": "en",
-      "type": "factual",
-      "question": "How will we be able to find out which public authorities are subject to these rules in different EU countries?",
-      "expected": [
-        "aia/art_77/par_2"
-      ],
-      "answer": "By 2 November 2024, each Member State must identify the public authorities or bodies referred to in Article 77, paragraph 1, and make a list of them publicly available [3]. Member States are also required to notify this list to the Commission and to other Member States, and they must keep the list up to date [3].",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.07599899917840958,
-      "cited": [
-        "aia/art_77/par_2"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 24.95,
-        "dense": 7.04,
-        "lexical": 12.99,
-        "fuse": 0.09,
-        "rerank": 12209.11,
-        "cosine": 1.2,
-        "generate": 6594.82
-      },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0034",
@@ -854,7 +889,8 @@
       "type": "factual",
       "question": "What rules must we follow when applying the CE marking to our products?",
       "expected": [
-        "aia/art_48/par_1"
+        "aia/art_48/par_1",
+        "aia/art_48/par_3"
       ],
       "answer": "For high-risk AI systems, the CE marking must be affixed visibly, legibly, and indelibly [4]. If this is not possible or appropriate due to the nature of the system, the marking should be placed on the packaging or the accompanying documentation [4]. When applicable, the CE marking must be followed by the identification number of the notified body responsible for the conformity assessment [2]. This identification number must also be included in any promotional material that states the high-risk AI system meets CE marking requirements [2]. For systems provided digitally, a digital CE marking may be used if it is easily accessible via the interface, a machine-readable code, or other electronic means [6]. Finally, the CE marking is subject to the general principles established in Article 30 of Regulation (EC) No 765/2008 [1].",
       "abstained": false,
@@ -876,7 +912,12 @@
         "cosine": 1.01,
         "generate": 7663.54
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_48/par_2",
+        "aia/art_48/par_4",
+        "aia/art_48/par_5"
+      ]
     },
     {
       "id": "qa-0035",
@@ -903,7 +944,10 @@
         "cosine": 1.03,
         "generate": 6459.82
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_62/par_1"
+      ]
     },
     {
       "id": "qa-0036",
@@ -911,6 +955,7 @@
       "type": "factual",
       "question": "What should our authorized representative do if they believe we are not following the rules of the AI Act?",
       "expected": [
+        "aia/art_22/par_4",
         "aia/art_54/par_5"
       ],
       "answer": "If the authorised representative considers or has reason to consider that the provider is acting contrary to its obligations under this Regulation, they must terminate the mandate [1][2]. For providers of high-risk AI systems, the representative must immediately inform the relevant market surveillance authority and, if applicable, the relevant notified body about the termination and the reasons for it [2]. For providers of general-purpose AI models, the representative must immediately inform the AI Office about the termination and the reasons for it [1].",
@@ -931,7 +976,8 @@
         "cosine": 1.03,
         "generate": 6981.84
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0037",
@@ -959,7 +1005,8 @@
         "cosine": 0.94,
         "generate": 8196.57
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0039",
@@ -992,7 +1039,11 @@
         "cosine": 1.1,
         "generate": 7726.17
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_99/par_6",
+        "aia/art_99/par_7"
+      ]
     },
     {
       "id": "qa-0040",
@@ -1000,6 +1051,7 @@
       "type": "factual",
       "question": "What is my company's responsibility if we need to fix an AI system we have already released in the EU market?",
       "expected": [
+        "aia/art_20/par_1",
         "aia/art_79/par_4"
       ],
       "answer": "The provisions retrieved do not answer this question.",
@@ -1017,7 +1069,11 @@
         "cosine": 1.02,
         "generate": 5987.49
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_79/par_2",
+        "aia/art_16/pt_j"
+      ]
     },
     {
       "id": "qa-0041",
@@ -1025,8 +1081,7 @@
       "type": "multi_hop",
       "question": "As a small company or start-up, can we use a simplified version of the required quality management system for our high-risk AI systems?",
       "expected": [
-        "aia/art_63/par_1",
-        "aia/art_17"
+        "aia/art_63/par_1"
       ],
       "answer": "Yes, SMEs, including start-ups, may comply with certain elements of the required quality management system in a simplified manner [1]. This is possible provided that the company does not have partner or linked enterprises [1]. The implementation of these aspects must remain proportionate to the size of the organization [5]. However, providers must always respect the necessary level of protection and rigour required to ensure their high-risk AI systems comply with the Regulation [1][5]. The Commission is responsible for developing guidelines on which elements may be simplified to meet the needs of SMEs [1].",
       "abstained": false,
@@ -1046,7 +1101,11 @@
         "cosine": 1.04,
         "generate": 7392.79
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_17/par_2",
+        "aia/art_63/par_2"
+      ]
     },
     {
       "id": "qa-0043",
@@ -1074,7 +1133,8 @@
         "cosine": 0.97,
         "generate": 7142.14
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0045",
@@ -1101,7 +1161,8 @@
         "cosine": 1.12,
         "generate": 6802.98
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0046",
@@ -1129,7 +1190,10 @@
         "cosine": 1.19,
         "generate": 7830.5
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_85"
+      ]
     },
     {
       "id": "qa-0047",
@@ -1159,7 +1223,10 @@
         "cosine": 1.1,
         "generate": 7722.11
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_139"
+      ]
     },
     {
       "id": "qa-0049",
@@ -1186,7 +1253,8 @@
         "cosine": 1.17,
         "generate": 6794.51
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0050",
@@ -1215,7 +1283,11 @@
         "cosine": 1.17,
         "generate": 6991.24
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_28/par_3",
+        "aia/art_28/par_5"
+      ]
     },
     {
       "id": "qa-0052",
@@ -1244,7 +1316,10 @@
         "cosine": 1.1,
         "generate": 8355.42
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_63/par_1"
+      ]
     },
     {
       "id": "qa-0053",
@@ -1272,7 +1347,8 @@
         "cosine": 1.0,
         "generate": 6986.72
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0054",
@@ -1302,7 +1378,8 @@
         "cosine": 1.32,
         "generate": 6892.5
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0056",
@@ -1330,7 +1407,8 @@
         "cosine": 0.99,
         "generate": 6595.68
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0057",
@@ -1358,7 +1436,10 @@
         "cosine": 1.06,
         "generate": 7894.93
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_6/par_2"
+      ]
     },
     {
       "id": "qa-0058",
@@ -1386,7 +1467,10 @@
         "cosine": 1.06,
         "generate": 7080.21
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_6/par_2"
+      ]
     },
     {
       "id": "qa-0059",
@@ -1414,7 +1498,10 @@
         "cosine": 1.04,
         "generate": 7507.56
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_6/par_2"
+      ]
     },
     {
       "id": "qa-0061",
@@ -1442,7 +1529,11 @@
         "cosine": 1.13,
         "generate": 7426.88
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_6/par_2",
+        "aia/rct_58"
+      ]
     },
     {
       "id": "qa-0062",
@@ -1472,7 +1563,10 @@
         "cosine": 1.08,
         "generate": 7066.08
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_VIII/sec_B/pt_8"
+      ]
     },
     {
       "id": "qa-0064",
@@ -1500,7 +1594,10 @@
         "cosine": 1.02,
         "generate": 6900.05
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_6/par_2"
+      ]
     },
     {
       "id": "qa-0065",
@@ -1531,7 +1628,11 @@
         "cosine": 1.04,
         "generate": 7961.92
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_IV/pt_2/pt_g",
+        "aia/art_13/par_3/pt_b/pt_ii"
+      ]
     },
     {
       "id": "qa-0067",
@@ -1559,7 +1660,10 @@
         "cosine": 0.86,
         "generate": 6663.4
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_62"
+      ]
     },
     {
       "id": "qa-0069",
@@ -1588,7 +1692,12 @@
         "cosine": 1.06,
         "generate": 8333.21
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_VII/pt_3",
+        "aia/anx_VII/pt_4",
+        "aia/anx_VII/pt_5"
+      ]
     },
     {
       "id": "qa-0071",
@@ -1618,7 +1727,10 @@
         "cosine": 1.14,
         "generate": 8623.06
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_VII/pt_2"
+      ]
     },
     {
       "id": "qa-0072",
@@ -1650,7 +1762,11 @@
         "cosine": 1.2,
         "generate": 8023.74
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_5/par_1/pt_d",
+        "aia/art_6/par_2"
+      ]
     },
     {
       "id": "qa-0075",
@@ -1679,7 +1795,10 @@
         "cosine": 1.23,
         "generate": 7853.34
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_IV/pt_1/pt_b"
+      ]
     },
     {
       "id": "qa-0076",
@@ -1708,7 +1827,10 @@
         "cosine": 1.11,
         "generate": 5881.87
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_47/par_4"
+      ]
     },
     {
       "id": "qa-0077",
@@ -1736,15 +1858,17 @@
         "cosine": 1.08,
         "generate": 6994.13
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0078",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "question": "What are the requirements for law enforcement to use real-time biometric identification in public areas?",
       "expected": [
-        "aia/rct_34"
+        "aia/art_5/par_2",
+        "aia/art_5/par_3"
       ],
       "answer": "To use real-time remote biometric identification systems in publicly accessible spaces for law enforcement, the use must be strictly necessary for specific objectives, such as searching for victims, preventing imminent threats, or locating suspects of serious crimes [8]. The use must be authorized in advance by a binding decision from a judicial or independent administrative authority of the Member State [4]. Before use, the law enforcement authority must complete a fundamental rights impact assessment and register the system in the EU database [1]. In duly justified cases of urgency, use may begin without prior authorization or registration, but authorization must be requested without undue delay and at the latest within 24 hours [1][4]. If such an authorization is later rejected, the use must stop immediately and all related data and results must be deleted [4].",
       "abstained": false,
@@ -1765,15 +1889,21 @@
         "cosine": 1.08,
         "generate": 8620.3
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_34",
+        "aia/rct_35",
+        "aia/art_5/par_1/pt_h",
+        "aia/art_5/par_4"
+      ]
     },
     {
       "id": "qa-0079",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "question": "Does this new law change the existing rules about how intermediary service providers are held responsible for their actions?",
       "expected": [
-        "aia/rct_11"
+        "aia/art_2/par_5"
       ],
       "answer": "No, this Regulation does not affect the application of the provisions regarding the liability of providers of intermediary services as set out in Chapter II of Regulation (EU) 2022/2065 [2]. This is also noted in the recitals, which are not binding [1]. The Regulation is intended to complement the obligations for providers of intermediary services that embed AI systems or models into their services [3].",
       "abstained": false,
@@ -1794,7 +1924,10 @@
         "cosine": 1.0,
         "generate": 6872.13
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_11"
+      ]
     },
     {
       "id": "qa-0080",
@@ -1822,7 +1955,10 @@
         "cosine": 1.03,
         "generate": 7929.82
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_66"
+      ]
     },
     {
       "id": "qa-0081",
@@ -1849,7 +1985,8 @@
         "cosine": 1.09,
         "generate": 6732.13
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0082",
@@ -1876,15 +2013,19 @@
         "cosine": 1.01,
         "generate": 8131.18
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_111/par_2"
+      ]
     },
     {
       "id": "qa-0083",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "question": "What steps must we take to ensure our high-risk AI system can be properly supervised by humans?",
       "expected": [
-        "aia/rct_73"
+        "aia/art_14/par_3",
+        "aia/art_14/par_4"
       ],
       "answer": "High-risk AI systems must be designed and developed so they can be effectively overseen by natural persons during their use, including through the use of appropriate human-machine interface tools [3]. To achieve this, oversight measures must be commensurate with the system's risks, level of autonomy, and context of use [5]. These measures can be built directly into the system by the provider or identified by the provider to be implemented by the deployer [5]. Additionally, non-binding recitals suggest that such measures should include in-built operational constraints that the system cannot override and mechanisms to guide the human to make informed decisions or stop the system [1]. Finally, the natural persons assigned to oversight must have the necessary competence, training, and authority to perform their roles [1][2].",
       "abstained": false,
@@ -1906,7 +2047,11 @@
         "cosine": 1.06,
         "generate": 7964.37
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_73",
+        "aia/art_14/par_1"
+      ]
     },
     {
       "id": "qa-0085",
@@ -1934,7 +2079,8 @@
         "cosine": 1.12,
         "generate": 7606.67
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0087",
@@ -1964,15 +2110,21 @@
         "cosine": 1.15,
         "generate": 7620.25
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_3/pt_36",
+        "aia/art_3/pt_41",
+        "aia/anx_III/pt_1/pt_a"
+      ]
     },
     {
       "id": "qa-0090",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "question": "What kind of performance standards should our high-risk AI system meet, and how should we share this information with our users?",
       "expected": [
-        "aia/rct_74"
+        "aia/art_15/par_1",
+        "aia/art_15/par_3"
       ],
       "answer": "High-risk AI systems should perform consistently throughout their lifecycle and meet an appropriate level of accuracy, robustness, and cybersecurity based on their intended purpose and the current state of the art [1]. You must provide information regarding the characteristics, capabilities, and performance limitations of the system, including the expected level of accuracy, its metrics, robustness, and cybersecurity against which it was tested and validated [5]. This information should also include any known or foreseeable circumstances that might impact these expected performance levels [5]. To share this with users, you should provide appropriate instructions of use that communicate this information in a clear, understandable way that is free of misunderstandings [1][2].",
       "abstained": false,
@@ -1993,7 +2145,12 @@
         "cosine": 1.12,
         "generate": 8046.71
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_74",
+        "aia/art_13/par_2",
+        "aia/art_13/par_3/pt_b/pt_ii"
+      ]
     },
     {
       "id": "qa-0091",
@@ -2021,7 +2178,11 @@
         "cosine": 1.13,
         "generate": 8236.12
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_21/par_1",
+        "aia/art_21/par_2"
+      ]
     },
     {
       "id": "qa-0092",
@@ -2054,7 +2215,11 @@
         "cosine": 1.2,
         "generate": 9117.17
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_100/par_2",
+        "aia/art_100/par_3"
+      ]
     },
     {
       "id": "qa-0093",
@@ -2062,7 +2227,7 @@
       "type": "factual",
       "question": "Come devono comportarsi gli Stati membri per garantire che le autorità che controllano l'intelligenza artificiale possano lavorare bene?",
       "expected": [
-        "aia/art_57/par_4"
+        "aia/art_70/par_3"
       ],
       "answer": "Gli Stati membri devono garantire che le autorità nazionali competenti dispongano di risorse tecniche, finanziarie e umane adeguate, incluse le infrastrutture necessarie [3]. In particolare, queste autorità devono avere personale permanentemente disponibile con competenze approfondite su tecnologie, dati, cybersicurezza, diritti fondamentali e rischi per la salute e la sicurezza [3]. Per quanto riguarda gli spazi di sperimentazione normativa, gli Stati membri devono assicurare che le autorità competenti assegnino risorse sufficienti per operare in modo efficace e tempestivo [1]. Inoltre, gli Stati membri devono garantire un livello adeguato di cooperazione tra le autorità che controllano altri spazi di sperimentazione e le autorità nazionali competenti [1].",
       "abstained": false,
@@ -2082,7 +2247,12 @@
         "cosine": 1.03,
         "generate": 8300.67
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_70/par_1",
+        "aia/art_70/par_6",
+        "aia/art_57/par_4"
+      ]
     },
     {
       "id": "qa-0094",
@@ -2114,7 +2284,8 @@
         "cosine": 1.01,
         "generate": 9198.81
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0095",
@@ -2142,7 +2313,8 @@
         "cosine": 1.01,
         "generate": 7016.76
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0096",
@@ -2169,7 +2341,8 @@
         "cosine": 0.99,
         "generate": 7544.4
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0097",
@@ -2177,8 +2350,7 @@
       "type": "multi_hop",
       "question": "Quali sono gli obiettivi delle norme che la Commissione chiede di sviluppare per garantire che i sistemi di IA ad alto rischio o i modelli per finalità generali rispettino le regole dell'Unione?",
       "expected": [
-        "aia/art_40/par_2",
-        "aia/anx_I"
+        "aia/art_40/par_2"
       ],
       "answer": "La Commissione specifica che le norme devono essere chiare, coerenti e allineate con le norme degli altri settori disciplinati dalla normativa di armonizzazione dell'Unione [1]. Queste norme devono mirare a garantire che i sistemi di IA ad alto rischio o i modelli di IA per finalità generale immessi sul mercato o messi in servizio nell'Unione soddisfino i relativi requisiti o obblighi previsti dal regolamento [1]. Inoltre, la Commissione richiede prodotti della normazione che possano agevolare la conformità congiunta e la presunzione di conformità ai requisiti e agli obblighi stabiliti [1].",
       "abstained": false,
@@ -2197,7 +2369,8 @@
         "cosine": 0.94,
         "generate": 8372.08
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0098",
@@ -2205,8 +2378,7 @@
       "type": "multi_hop",
       "question": "Cosa può fare la Commissione se i codici di buone pratiche non sono sufficienti per garantire che i contenuti creati o modificati dall'IA siano correttamente identificati e segnalati?",
       "expected": [
-        "aia/art_50/par_7",
-        "aia/art_98/par_2"
+        "aia/art_50/par_7"
       ],
       "answer": "Se la Commissione ritiene che i codici di buone pratiche non siano adeguati a garantire il rispetto degli obblighi di rilevazione, marcatura e etichettatura dei contenuti generati o manipolati artificialmente, può adottare un atto di esecuzione che specifichi norme comuni per l'attuazione di tali obblighi [1]. Questa decisione può essere presa seguendo la procedura d'esame prevista dal regolamento [1]. I codici di buone pratiche dovrebbero essere pronti al più tardi entro il 2 maggio 2025 [5]. Qualora entro il 2 agosto 2025 un codice non sia stato completato o sia ritenuto inadeguato, la Commissione può comunque stabilire norme comuni tramite atti di esecuzione [5].",
       "abstained": false,
@@ -2226,7 +2398,12 @@
         "cosine": 1.16,
         "generate": 8820.55
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_98/par_2",
+        "aia/rct_135",
+        "aiomni/rct_41"
+      ]
     },
     {
       "id": "qa-0099",
@@ -2255,7 +2432,10 @@
         "cosine": 0.97,
         "generate": 8194.54
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_57/par_2"
+      ]
     },
     {
       "id": "qa-0100",
@@ -2282,7 +2462,10 @@
         "cosine": 1.03,
         "generate": 5862.2
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_150"
+      ]
     },
     {
       "id": "qa-0101",
@@ -2310,7 +2493,10 @@
         "cosine": 1.16,
         "generate": 7582.18
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_99/par_1"
+      ]
     },
     {
       "id": "qa-0103",
@@ -2337,7 +2523,8 @@
         "cosine": 1.08,
         "generate": 8081.1
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0104",
@@ -2364,7 +2551,8 @@
         "cosine": 1.21,
         "generate": 6853.12
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0105",
@@ -2393,7 +2581,13 @@
         "cosine": 0.97,
         "generate": 9364.05
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_85",
+        "aia/rct_171",
+        "aia/art_86/par_2",
+        "aia/art_86/par_3"
+      ]
     },
     {
       "id": "qa-0106",
@@ -2420,7 +2614,10 @@
         "cosine": 0.88,
         "generate": 7145.25
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_99/par_6"
+      ]
     },
     {
       "id": "qa-0109",
@@ -2428,8 +2625,8 @@
       "type": "multi_hop",
       "question": "Possiamo utilizzare dati personali già raccolti per altri scopi all'interno di uno spazio di sperimentazione normativa per l'IA, ad esempio per scopi di pubblica sicurezza o tutela ambientale?",
       "expected": [
-        "aia/art_59/par_2",
-        "aia/art_59/par_1"
+        "aia/art_59/par_1/pt_a",
+        "aia/art_59/par_1/pt_b"
       ],
       "answer": "Sì, i dati personali legalmente raccolti per altre finalità possono essere trattati nello spazio di sperimentazione normativa per lo sviluppo, l'addestramento e le prove di determinati sistemi di IA [1][2][3][4][5][6][7][8]. Questo è possibile se i sistemi sono sviluppati per salvaguardare un interesse pubblico rilevante in settori come la sicurezza pubblica o la tutela dell'ambiente [1]. Tuttavia, devono essere soddisfatte diverse condizioni, tra cui l'uso di un ambiente di trattamento separato e protetto [2] e l'adozione di misure tecniche e organizzative adeguate [4]. Inoltre, il trattamento non deve avere ripercussioni sugli interessati né incidere sui loro diritti di protezione dei dati [6].",
       "abstained": false,
@@ -2455,7 +2652,15 @@
         "cosine": 1.13,
         "generate": 8427.77
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_59/par_1/pt_c",
+        "aia/art_59/par_1/pt_d",
+        "aia/art_59/par_1/pt_e",
+        "aia/art_59/par_1/pt_f",
+        "aia/art_59/par_1/pt_g",
+        "aia/art_59/par_2"
+      ]
     },
     {
       "id": "qa-0113",
@@ -2463,8 +2668,7 @@
       "type": "multi_hop",
       "question": "Cosa rischia la mia azienda se le autorità decidono che il nostro sistema di intelligenza artificiale non è conforme alle regole e noi non interveniamo tempestivamente per risolvere il problema?",
       "expected": [
-        "aia/art_79/par_5",
-        "aia/art_79/par_2"
+        "aia/art_79/par_5"
       ],
       "answer": "Se l'autorità di vigilanza del mercato rileva che il sistema di IA non è conforme, chiederà all'operatore di adottare misure correttive, ritirare il sistema dal mercato o richiamarlo entro un termine stabilito [1]. Se l'operatore non adotta le misure correttive adeguate nel periodo richiesto, l'autorità di vigilanza del mercato può adottare misure provvisorie per vietare o limitare la messa a disposizione o la messa in servizio del sistema sul mercato nazionale [5]. Inoltre, l'autorità può procedere al ritiro del prodotto o del sistema di IA autonomo dal mercato o al suo richiamo [5].",
       "abstained": false,
@@ -2484,7 +2688,12 @@
         "cosine": 1.13,
         "generate": 8457.65
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_79/par_2",
+        "aia/art_79/par_9",
+        "aia/art_99/par_4"
+      ]
     },
     {
       "id": "qa-0114",
@@ -2514,7 +2723,11 @@
         "cosine": 1.03,
         "generate": 7629.86
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_28/par_4",
+        "aia/art_28/par_5"
+      ]
     },
     {
       "id": "qa-0118",
@@ -2522,7 +2735,7 @@
       "type": "factual",
       "question": "Se il mio sistema di intelligenza artificiale ad alto rischio riguarda un prodotto già regolamentato da norme UE specifiche, quali procedure devo seguire per la valutazione della conformità?",
       "expected": [
-        "aia/art_46/par_7"
+        "aia/art_43/par_3"
       ],
       "answer": "Se il tuo sistema di IA ad alto rischio è un componente di sicurezza di un prodotto disciplinato dalla normativa di armonizzazione dell'Unione elencata nell'allegato I, sezione A, devi seguire la procedura di valutazione della conformità prevista da tale normativa [1][4]. I requisiti previsti per i sistemi di IA ad alto rischio fanno parte di tale valutazione [1]. Se la normativa di settore permette di scegliere una procedura basata su norme armonizzate, questa possibilità rimane valida anche per i prodotti che integrano un sistema di IA ad alto rischio [2]. Inoltre, se la normativa consente al fabbricante di non coinvolgere terzi, egli può farlo purché applichi le norme armonizzate o le specifiche comuni che coprano tutti i requisiti richiesti [4]. Si precisa che i considerando, che forniscono ulteriori spiegazioni, non sono vincolanti [2][5][7][8].",
       "abstained": false,
@@ -2546,7 +2759,10 @@
         "cosine": 0.99,
         "generate": 9522.83
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_46/par_7"
+      ]
     },
     {
       "id": "qa-0119",
@@ -2575,7 +2791,10 @@
         "cosine": 0.95,
         "generate": 7864.02
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_11"
+      ]
     },
     {
       "id": "qa-0120",
@@ -2605,7 +2824,10 @@
         "cosine": 1.05,
         "generate": 8572.66
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_57/par_7"
+      ]
     },
     {
       "id": "qa-0121",
@@ -2633,7 +2855,8 @@
         "cosine": 1.08,
         "generate": 8644.8
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0123",
@@ -2661,7 +2884,8 @@
         "cosine": 1.07,
         "generate": 7698.45
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0125",
@@ -2690,7 +2914,10 @@
         "cosine": 1.14,
         "generate": 7620.13
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_41/par_1"
+      ]
     },
     {
       "id": "qa-0126",
@@ -2698,7 +2925,7 @@
       "type": "factual",
       "question": "Come vengono gestite le informazioni riservate e i segreti commerciali che ci vengono comunicati?",
       "expected": [
-        "aia/art_55/par_3"
+        "aia/art_78/par_1"
       ],
       "answer": "La Commissione, le autorità di vigilanza, gli organismi notificati e le altre persone coinvolte nell'applicazione del regolamento devono garantire la riservatezza delle informazioni e dei dati ottenuti durante i loro compiti [1]. Questa protezione deve tutelare, tra le altre cose, i diritti di proprietà intellettuale, i segreti commerciali e le informazioni commerciali riservate, inclusi i codici sorgente [1]. Anche le informazioni o la documentazione ottenute dai fornitori di modelli di IA per finalità generali con rischio sistemico devono essere trattate secondo questi stessi obblighi di riservatezza [7]. Inoltre, la Commissione e gli Stati membri possono scambiare informazioni riservate con le autorità di paesi terzi, purché esistano accordi di riservatezza che garantiscano un livello di protezione adeguato [8].",
       "abstained": false,
@@ -2719,39 +2946,14 @@
         "cosine": 1.08,
         "generate": 8131.4
       },
-      "coverage": null
-    },
-    {
-      "id": "qa-0127",
-      "lang": "it",
-      "type": "factual",
-      "question": "Quali sono i compiti principali che il nostro rappresentante autorizzato deve svolgere per conto della nostra azienda?",
-      "expected": [
-        "aia/art_54/par_3"
-      ],
-      "answer": "Il rappresentante autorizzato è una persona fisica o giuridica stabilita nell'Unione che agisce in base a un mandato scritto per eseguire gli obblighi del regolamento per conto del fornitore [8]. Per i sistemi di IA ad alto rischio, deve verificare la redazione della documentazione tecnica e della dichiarazione di conformità UE [4], oltre a tenere a disposizione delle autorità i dati di contatto del fornitore e la documentazione tecnica per 10 anni [7]. Il rappresentante deve inoltre fornire su richiesta tutte le informazioni necessarie per dimostrare la conformità [6] e può fungere da interlocutore con le autorità competenti [1]. Infine, deve cooperare con le autorità in merito a qualsiasi azione intrapresa in relazione al sistema di IA [3].",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.948996365070343,
-      "cited": [
-        "aia/art_3/pt_5",
-        "aia/art_22/par_3/pt_a",
-        "aia/art_22/par_3/pt_b",
-        "aia/art_22/par_3/pt_c",
-        "aia/art_22/par_3",
-        "aia/art_22/par_3/pt_d"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 23.54,
-        "dense": 7.19,
-        "lexical": 10.72,
-        "fuse": 0.09,
-        "rerank": 11210.14,
-        "cosine": 1.11,
-        "generate": 8553.77
-      },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_55/par_3",
+        "aia/art_78/par_2",
+        "aia/art_74/par_14",
+        "aia/art_77/par_4",
+        "aia/art_70/par_5"
+      ]
     },
     {
       "id": "qa-0129",
@@ -2781,7 +2983,10 @@
         "cosine": 0.99,
         "generate": 8051.42
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_60/par_6"
+      ]
     },
     {
       "id": "qa-0130",
@@ -2808,7 +3013,8 @@
         "cosine": 1.16,
         "generate": 8132.78
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0131",
@@ -2836,7 +3042,10 @@
         "cosine": 1.0,
         "generate": 6770.31
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_78/par_2"
+      ]
     },
     {
       "id": "qa-0134",
@@ -2845,7 +3054,7 @@
       "question": "Se la mia azienda sviluppa un sistema di intelligenza artificiale che non è classificato ad alto rischio, quali sono i nostri obblighi di registrazione e cosa deve contenere la banca dati dell'UE?",
       "expected": [
         "aia/art_49/par_2",
-        "aia/art_71"
+        "aia/anx_VIII/sec_B"
       ],
       "answer": "Se la vostra azienda ha concluso che il sistema di IA non è ad alto rischio ai sensi dell'articolo 6, paragrafo 3, il fornitore o il suo rappresentante autorizzato deve registrarlo nella banca dati dell'UE prima di immetterlo sul mercato o metterlo in servizio [8]. È inoltre obbligatorio documentare la valutazione prima dell'immissione sul mercato e le autorità nazionali competenti possono richiederla [1]. La banca dati dell'UE contiene informazioni relative ai sistemi di IA che non sono considerati ad alto rischio [4]. Per quanto riguarda i dati personali, la banca dati contiene solo i nomi e i dati di contatto delle persone fisiche responsabili della registrazione che hanno l'autorità legale di rappresentare il fornitore o il deployer [3]. Si precisa che le informazioni contenute nei considerando non sono vincolanti [1].",
       "abstained": false,
@@ -2867,7 +3076,12 @@
         "cosine": 1.16,
         "generate": 9144.7
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_6/par_4",
+        "aia/art_71/par_2",
+        "aia/art_71/par_5"
+      ]
     },
     {
       "id": "qa-0135",
@@ -2894,7 +3108,8 @@
         "cosine": 1.03,
         "generate": 7105.56
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0136",
@@ -2921,7 +3136,10 @@
         "cosine": 1.03,
         "generate": 6431.38
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_65/par_2"
+      ]
     },
     {
       "id": "qa-0137",
@@ -2950,7 +3168,8 @@
         "cosine": 1.13,
         "generate": 8265.95
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0138",
@@ -2977,7 +3196,8 @@
         "cosine": 1.14,
         "generate": 8108.12
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0139",
@@ -3005,7 +3225,8 @@
         "cosine": 0.99,
         "generate": 7570.54
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0140",
@@ -3040,7 +3261,8 @@
         "cosine": 1.03,
         "generate": 9080.34
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0141",
@@ -3067,7 +3289,8 @@
         "cosine": 1.11,
         "generate": 6402.82
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0142",
@@ -3095,36 +3318,12 @@
         "cosine": 1.07,
         "generate": 8095.6
       },
-      "coverage": null
-    },
-    {
-      "id": "qa-0143",
-      "lang": "it",
-      "type": "factual",
-      "question": "Quali informazioni devo fornire riguardo al mio rappresentante autorizzato?",
-      "expected": [
-        "aia/anx_VIII/sec_B/pt_3"
-      ],
-      "answer": "Il rappresentante autorizzato deve fornire una copia del proprio mandato alle autorità di vigilanza del mercato o all'ufficio per l'IA, su richiesta, in una delle lingue ufficiali delle istituzioni dell'Unione [1][2]. Per i sistemi di IA ad alto rischio, il rappresentante deve inoltre tenere a disposizione delle autorità competenti i dati di contatto del fornitore che lo ha nominato per un periodo di 10 anni dalla data di immissione sul mercato o di messa in servizio [3]. Per i modelli di IA per finalità generali, il rappresentante deve conservare i dati di contatto del fornitore e una copia della documentazione tecnica per 10 anni dalla data di immissione sul mercato [2].",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.9529737830162048,
-      "cited": [
-        "aia/art_22/par_3/pt_c",
-        "aia/art_54/par_3",
-        "aia/art_22/par_3/pt_b"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 23.6,
-        "dense": 5.81,
-        "lexical": 6.78,
-        "fuse": 0.11,
-        "rerank": 9930.49,
-        "cosine": 1.02,
-        "generate": 8314.54
-      },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_60a/par_1",
+        "aia/art_60a/par_3",
+        "aia/art_60a/par_5"
+      ]
     },
     {
       "id": "qa-0144",
@@ -3132,7 +3331,7 @@
       "type": "factual",
       "question": "Di cosa deve contenere un'attestazione per dimostrare che il nostro sistema di intelligenza artificiale rispetta le regole europee?",
       "expected": [
-        "aia/anx_V/pt_4"
+        "aia/anx_V"
       ],
       "answer": "La dichiarazione di conformità UE deve contenere un'attestazione secondo cui il sistema di IA è conforme al regolamento e, se applicabile, a qualsiasi altra disposizione pertinente del diritto dell'Unione che preveda il rilascio di una simile dichiarazione [1]. Inoltre, se il sistema di IA comporta il trattamento di dati personali, deve includere una dichiarazione che attesti la conformità ai regolamenti (UE) 2016/679 e (UE) 2018/1725 e alla direttiva (UE) 2016/680 [2].",
       "abstained": false,
@@ -3152,7 +3351,10 @@
         "cosine": 1.08,
         "generate": 7858.82
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_47/par_2"
+      ]
     },
     {
       "id": "qa-0147",
@@ -3179,7 +3381,8 @@
         "cosine": 1.22,
         "generate": 8334.59
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0149",
@@ -3206,7 +3409,11 @@
         "cosine": 1.17,
         "generate": 8360.25
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_X/pt_5/pt_b",
+        "aia/art_111/par_1"
+      ]
     },
     {
       "id": "qa-0150",
@@ -3236,7 +3443,10 @@
         "cosine": 1.06,
         "generate": 9089.22
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_XI/sec_1/pt_1"
+      ]
     },
     {
       "id": "qa-0151",
@@ -3266,7 +3476,10 @@
         "cosine": 1.09,
         "generate": 8079.78
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_IV/pt_2/pt_g"
+      ]
     },
     {
       "id": "qa-0152",
@@ -3293,7 +3506,8 @@
         "cosine": 1.14,
         "generate": 6953.58
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0153",
@@ -3323,7 +3537,8 @@
         "cosine": 0.95,
         "generate": 8749.97
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0154",
@@ -3352,7 +3567,10 @@
         "cosine": 1.12,
         "generate": 7532.44
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_XII/pt_1/pt_a"
+      ]
     },
     {
       "id": "qa-0155",
@@ -3381,37 +3599,8 @@
         "cosine": 1.06,
         "generate": 8102.74
       },
-      "coverage": null
-    },
-    {
-      "id": "qa-0157",
-      "lang": "it",
-      "type": "factual",
-      "question": "Quali informazioni relative al fornitore devono essere indicate nella domanda?",
-      "expected": [
-        "aia/anx_VII/pt_3/pt_a"
-      ],
-      "answer": "Nella domanda relativa al sistema di gestione della qualità, il fornitore deve indicare il proprio nome e indirizzo [1], e se la domanda è presentata da un rappresentante autorizzato, anche il nome e l'indirizzo di quest'ultimo [1]. Per la valutazione della documentazione tecnica presso un organismo notificato, la domanda deve includere il nome e l'indirizzo del fornitore [2]. In caso di registrazione di sistemi di IA ad alto rischio, devono essere forniti il nome, l'indirizzo e i dati di contatto del fornitore [3][4]. Se le informazioni sono trasmesse da un'altra persona per conto del fornitore, occorre indicare il nome, l'indirizzo e i dati di contatto di tale persona [3], oltre a quelli del rappresentante autorizzato, se applicabile [3].",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.9284715056419373,
-      "cited": [
-        "aia/anx_VII/pt_3/pt_a",
-        "aia/anx_VII/pt_4/pt_a",
-        "aia/anx_VIII/sec_B",
-        "aia/anx_VIII/sec_A/pt_1"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 21.3,
-        "dense": 7.52,
-        "lexical": 13.93,
-        "fuse": 0.11,
-        "rerank": 10007.74,
-        "cosine": 1.08,
-        "generate": 7980.78
-      },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0160",
@@ -3441,7 +3630,10 @@
         "cosine": 1.09,
         "generate": 8154.81
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_VIII/sec_B/pt_4"
+      ]
     },
     {
       "id": "qa-0162",
@@ -3472,7 +3664,12 @@
         "cosine": 1.18,
         "generate": 8605.09
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_XI/sec_1/pt_2/pt_b",
+        "aia/anx_XI/sec_1/pt_2/pt_c",
+        "aia/anx_XII/pt_2/pt_c"
+      ]
     },
     {
       "id": "qa-0163",
@@ -3501,15 +3698,19 @@
         "cosine": 1.1,
         "generate": 8647.08
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_1",
+        "aia/art_1/par_1"
+      ]
     },
     {
       "id": "qa-0164",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "Quali fattori vengono considerati quando si decide l'entità di una multa per la violazione delle regole?",
       "expected": [
-        "aia/rct_168"
+        "aia/art_99/par_7"
       ],
       "answer": "Per decidere se applicare una multa e stabilirne l'importo, vengono valutate tutte le circostanze specifiche del caso [1][2][3][4][5][6][7][8]. Tra i fattori considerati ci sono la natura, la gravità, la durata della violazione e le sue conseguenze, insieme alla finalità del sistema di IA e al danno subito dalle persone [3]. Si tiene conto anche del carattere doloso o colposo dell'infrazione [2], del grado di cooperazione con le autorità [8] e di come queste siano venute a conoscenza della violazione [6]. Vengono inoltre analizzate le dimensioni e il fatturato dell'operatore [5], eventuali benefici finanziari ottenuti [1] e se siano già state applicate sanzioni per la stessa o altre violazioni [4][7].",
       "abstained": false,
@@ -3535,15 +3736,18 @@
         "cosine": 1.04,
         "generate": 8656.94
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_168"
+      ]
     },
     {
       "id": "qa-0165",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "Se apportiamo dei cambiamenti al nostro sistema di intelligenza artificiale ad alto rischio, dobbiamo rifare tutta la procedura di valutazione della conformità?",
       "expected": [
-        "aia/rct_128"
+        "aia/art_43/par_4"
       ],
       "answer": "I sistemi di IA ad alto rischio devono essere sottoposti a una nuova procedura di valutazione della conformità nel caso in cui venga apportata una modifica sostanziale [1]. Una modifica è considerata sostanziale quando può incidere sulla conformità del sistema, come ad esempio la modifica del sistema operativo, dell'architettura del software o della finalità prevista [2]. Tuttavia, i cambiamenti alle prestazioni e all'algoritmo di sistemi che continuano ad apprendere non sono considerati modifiche sostanziali, se tali cambiamenti erano stati predeterminati dal fornitore e inclusi nella documentazione tecnica al momento della valutazione iniziale [1][2]. Si precisa che i considerando, come il numero 128, non sono vincolanti [2].",
       "abstained": false,
@@ -3563,15 +3767,20 @@
         "cosine": 0.99,
         "generate": 8747.33
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_128",
+        "aia/art_3/pt_23",
+        "aia/anx_VII/pt_4"
+      ]
     },
     {
       "id": "qa-0166",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "Quali sono le procedure che l'ufficio per l'IA deve seguire quando le autorità nazionali richiedono interventi di controllo sui sistemi di intelligenza artificiale?",
       "expected": [
-        "aiomni/rct_34"
+        "aia/art_75/par_2a"
       ],
       "answer": "Quando le autorità nazionali di vigilanza del mercato chiedono all'ufficio per l'IA di adottare misure di controllo e di esecuzione, l'ufficio deve informare il punto di contatto unico della sua intenzione di esercitare tali poteri, o dei motivi per cui non lo farà, entro quattro mesi dal ricevimento della richiesta [1]. Se decide di procedere, l'ufficio deve inoltre informare il punto di contatto unico sugli sviluppi intermedi rilevanti e sull'esito finale dei procedimenti, inclusa la decisione di avviare un procedimento, imporre sanzioni o ritirare il sistema dal mercato [1]. Si precisa che tali indicazioni sono contenute in un considerando, che non è vincolante [1].",
       "abstained": false,
@@ -3590,7 +3799,10 @@
         "cosine": 1.13,
         "generate": 8886.2
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aiomni/rct_34"
+      ]
     },
     {
       "id": "qa-0167",
@@ -3617,15 +3829,17 @@
         "cosine": 1.02,
         "generate": 7149.67
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0168",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "Chi si occupa di controllare che i produttori di modelli di intelligenza artificiale generica rispettino le regole e come vengono gestite le segnalazioni?",
       "expected": [
-        "aia/rct_162"
+        "aia/art_88/par_1",
+        "aia/art_89/par_2"
       ],
       "answer": "I poteri di controllo e di esecuzione degli obblighi dei fornitori di modelli di IA per finalità generali sono di competenza della Commissione [1]. L'ufficio per l'IA dovrebbe svolgere le attività necessarie per monitorare l'attuazione del regolamento e può condurre indagini su eventuali violazioni, sia di propria iniziativa che su richiesta delle autorità di vigilanza del mercato [1]. Per sostenere questo monitoraggio, i fornitori a valle dovrebbero avere la possibilità di presentare reclami riguardanti possibili violazioni delle norme applicabili ai fornitori di modelli e sistemi di IA per finalità generali [1]. Si precisa che tali indicazioni sono contenute in considerandi, che non sono disposizioni vincolanti [1].",
       "abstained": false,
@@ -3644,15 +3858,20 @@
         "cosine": 1.07,
         "generate": 8708.16
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_89/par_1",
+        "aia/art_88/par_2",
+        "aia/rct_162"
+      ]
     },
     {
       "id": "qa-0169",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "La nostra azienda può beneficiare di certificazioni ottenute tramite enti di valutazione situati fuori dall'Unione Europea?",
       "expected": [
-        "aia/rct_127"
+        "aia/art_39"
       ],
       "answer": "Sì, gli organismi di valutazione della conformità stabiliti in un paese terzo possono essere autorizzati a svolgere le attività degli organismi notificati, a condizione che l'Unione abbia concluso un accordo con tale paese [1]. Per poter operare, questi enti devono soddisfare i requisiti stabiliti dall'articolo 31 o garantire un livello di conformità equivalente [1]. In linea con gli impegni dell'Unione, si mira a facilitare il riconoscimento reciproco dei risultati della valutazione prodotti da organismi competenti, indipendentemente da dove siano stabiliti [4] (si precisa che i considerando, come il numero 127, non sono vincolanti).",
       "abstained": false,
@@ -3672,15 +3891,18 @@
         "cosine": 1.09,
         "generate": 8631.22
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_127"
+      ]
     },
     {
       "id": "qa-0170",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "Cosa posso fare se ritengo che l'uso di un sistema di intelligenza artificiale abbia violato le norme previste dal regolamento?",
       "expected": [
-        "aia/rct_170"
+        "aia/art_85"
       ],
       "answer": "Se si sospetta che un fornitore o un deployer abbia violato il regolamento, un'autorità di vigilanza del mercato può chiedere all'ufficio per l'IA di valutare la questione per adottare le misure di controllo necessarie [1][2]. L'ufficio per l'IA può decidere di avviare un'indagine su tale non conformità e deve notificare l'avvio dell'indagine all'operatore del sistema di IA interessato [2]. Inoltre, l'ufficio per l'IA può esercitare i suoi poteri anche a seguito di un reclamo ricevuto [2].",
       "abstained": false,
@@ -3700,7 +3922,10 @@
         "cosine": 0.98,
         "generate": 8399.7
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_170"
+      ]
     },
     {
       "id": "qa-0171",
@@ -3731,7 +3956,8 @@
         "cosine": 0.96,
         "generate": 8465.23
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0172",
@@ -3760,15 +3986,17 @@
         "cosine": 1.09,
         "generate": 9206.24
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0174",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "L'applicazione di questo regolamento sui sistemi di IA ad alto rischio può annullare o modificare le leggi esistenti sulla protezione dei dati o sui diritti dei lavoratori?",
       "expected": [
-        "aia/rct_9"
+        "aia/art_2/par_7",
+        "aia/art_2/par_11"
       ],
       "answer": "No, il presente regolamento è complementare al diritto dell'Unione esistente e non deve pregiudicare le norme vigenti in materia di protezione dei dati, tutela dei consumatori, diritti fondamentali, occupazione e protezione dei lavoratori [1]. Restano pertanto pienamente applicabili tutti i diritti e i mezzi di ricorso previsti dalle disposizioni di diritto dell'Unione a favore delle persone colpite dai sistemi di IA [1]. Inoltre, il regolamento non deve essere interpretato come un fondamento giuridico per il trattamento dei dati personali [2]. Per quanto riguarda i lavoratori, il regolamento lascia impregiudicati gli obblighi dei datori di lavoro di informare o consultare i rappresentanti dei lavoratori secondo il diritto dell'Unione o nazionale [3]. (Si precisa che i considerando citati non sono vincolanti).",
       "abstained": false,
@@ -3789,15 +4017,20 @@
         "cosine": 1.1,
         "generate": 9226.16
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_9",
+        "aia/rct_10",
+        "aia/art_2/par_9"
+      ]
     },
     {
       "id": "qa-0176",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "Se la nostra azienda utilizza un sistema di intelligenza artificiale ad alto rischio per prendere decisioni che influenzano la vita delle persone, queste hanno il diritto di sapere come è stata presa tale decisione?",
       "expected": [
-        "aia/rct_171"
+        "aia/art_86/par_1"
       ],
       "answer": "Sì, le persone interessate hanno il diritto di ottenere spiegazioni chiare e significative sul ruolo del sistema di IA nel processo decisionale e sui principali elementi della decisione adottata [2]. Questo diritto si applica quando la decisione è presa da un deployer sulla base dell'output di un sistema di IA ad alto rischio (ad eccezione di quelli elencati al punto 2 dell'allegato III) e produce effetti giuridici o incide significativamente sulla persona in modo da avere un impatto negativo sulla sua salute, sicurezza o diritti fondamentali [2]. Inoltre, il deployer dovrebbe informare le persone fisiche del loro diritto a ricevere tale spiegazione [3]. Si precisa che i considerando, come il numero 171, non sono vincolanti [1].",
       "abstained": false,
@@ -3818,7 +4051,12 @@
         "cosine": 1.11,
         "generate": 8536.33
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_86/par_2",
+        "aia/art_86/par_3",
+        "aia/rct_171"
+      ]
     },
     {
       "id": "qa-0177",
@@ -3841,7 +4079,8 @@
         "cosine": 1.05,
         "generate": 6091.38
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0178",
@@ -3864,7 +4103,8 @@
         "cosine": 1.06,
         "generate": 5241.95
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0179",
@@ -3887,7 +4127,8 @@
         "cosine": 1.07,
         "generate": 5779.87
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0180",
@@ -3910,7 +4151,8 @@
         "cosine": 1.05,
         "generate": 5613.58
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0181",
@@ -3935,14 +4177,17 @@
         "cosine": 1.14,
         "generate": 7333.34
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0182",
       "lang": "en",
-      "type": "unanswerable",
+      "type": "factual",
       "question": "Is there a specific list of approved industry bodies that are authorized to draft these codes of conduct?",
-      "expected": [],
+      "expected": [
+        "aia/art_95/par_3"
+      ],
       "answer": "No, there is no specific list of approved industry bodies. Codes of conduct may be drawn up by individual providers or deployers of AI systems, or by organisations representing them, or by both [4]. These processes may also involve the participation of interested stakeholders and their representative organisations, such as civil society organisations and academia [4]. Additionally, the AI Office may invite all providers of general-purpose AI models and relevant national competent authorities to participate in drawing up codes of practice [5].",
       "abstained": false,
       "reason": "answered",
@@ -3961,7 +4206,8 @@
         "cosine": 1.05,
         "generate": 6791.15
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0183",
@@ -3984,7 +4230,8 @@
         "cosine": 1.19,
         "generate": 5867.0
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0184",
@@ -4007,7 +4254,8 @@
         "cosine": 1.05,
         "generate": 5765.25
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0185",
@@ -4030,7 +4278,8 @@
         "cosine": 1.11,
         "generate": 4907.94
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0186",
@@ -4053,14 +4302,17 @@
         "cosine": 1.09,
         "generate": 4967.93
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0187",
       "lang": "en",
-      "type": "unanswerable",
+      "type": "factual",
       "question": "What is the exact list of technical elements that must be included in our EU declaration of conformity right now?",
-      "expected": [],
+      "expected": [
+        "aia/anx_V"
+      ],
       "answer": "The EU declaration of conformity must include the name, type, and any additional unambiguous reference that allows for the identification and traceability of the AI system [6]. It must also contain the name and address of the provider or their authorised representative [3]. You must include a statement that the AI system conforms to this Regulation and, if applicable, any other relevant Union law [8]. Additionally, the declaration must list references to any relevant harmonised standards or common specifications used [4]. If applicable, it must include the name and identification number of the notified body, a description of the conformity assessment procedure, and the certificate's identification [2]. Finally, it must state the place and date of issue, the name and function of the signer, an indication of whom they signed for, and a signature [1].",
       "abstained": false,
       "reason": "answered",
@@ -4083,7 +4335,10 @@
         "cosine": 1.05,
         "generate": 7412.62
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_47/par_2"
+      ]
     },
     {
       "id": "qa-0191",
@@ -4106,14 +4361,19 @@
         "cosine": 1.04,
         "generate": 5630.45
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0194",
       "lang": "en",
-      "type": "unanswerable",
+      "type": "multi_hop",
       "question": "What is the specific deadline for our company to complete the conformity assessment if we develop an AI system for evaluating student learning outcomes?",
-      "expected": [],
+      "expected": [
+        "aia/anx_III/pt_3/pt_b",
+        "aia/art_16/pt_f",
+        "aia/art_113/pt_c/pt_i"
+      ],
       "answer": "AI systems used for evaluating learning outcomes are classified as high-risk AI systems [8]. For high-risk AI systems that are also covered by Union harmonisation legislation listed in Section A of Annex I, the provider should follow the relevant conformity assessment procedure required under that specific legislation [1]. The provided passages do not state a specific deadline for a company to complete a conformity assessment for such a system.",
       "abstained": false,
       "reason": "answered",
@@ -4132,37 +4392,20 @@
         "cosine": 1.12,
         "generate": 6992.85
       },
-      "coverage": null
-    },
-    {
-      "id": "qa-0195",
-      "lang": "en",
-      "type": "unanswerable",
-      "question": "What is the specific deadline for when these sectoral amendments will be officially published?",
-      "expected": [],
-      "answer": "The provisions retrieved do not answer this question.",
-      "abstained": true,
-      "reason": "model",
-      "top_relevance": 0.005869741551578045,
-      "cited": [],
-      "retried": false,
-      "timings_ms": {
-        "embed": 22.83,
-        "dense": 7.18,
-        "lexical": 5.25,
-        "fuse": 0.12,
-        "rerank": 11324.11,
-        "cosine": 1.01,
-        "generate": 5611.18
-      },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_43/par_2"
+      ]
     },
     {
       "id": "qa-0196",
       "lang": "en",
-      "type": "unanswerable",
+      "type": "factual",
       "question": "What is the specific application process and the exact fee required to join a national AI regulatory sandbox?",
-      "expected": [],
+      "expected": [
+        "aia/art_58/par_1/pt_b",
+        "aia/art_58/par_2/pt_d"
+      ],
       "answer": "The provisions retrieved do not answer this question.",
       "abstained": true,
       "reason": "model",
@@ -4178,14 +4421,19 @@
         "cosine": 1.11,
         "generate": 5667.36
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_58/par_2/pt_a"
+      ]
     },
     {
       "id": "qa-0197",
       "lang": "en",
-      "type": "unanswerable",
+      "type": "factual",
       "question": "If a market surveillance authority decides to suspend our real-world testing, what is the specific formal procedure and timeline we must follow to appeal this decision?",
-      "expected": [],
+      "expected": [
+        "aia/art_76/par_4"
+      ],
       "answer": "The provisions retrieved do not answer this question.",
       "abstained": true,
       "reason": "model",
@@ -4201,30 +4449,10 @@
         "cosine": 1.16,
         "generate": 5272.52
       },
-      "coverage": null
-    },
-    {
-      "id": "qa-0198",
-      "lang": "it",
-      "type": "unanswerable",
-      "question": "Qual è la procedura esatta e il modulo da compilare per notificare formalmente l'adozione di un atto delegato alle autorità competenti?",
-      "expected": [],
-      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
-      "abstained": true,
-      "reason": "model",
-      "top_relevance": 0.6243882775306702,
-      "cited": [],
-      "retried": false,
-      "timings_ms": {
-        "embed": 29.82,
-        "dense": 6.04,
-        "lexical": 11.59,
-        "fuse": 0.1,
-        "rerank": 12452.51,
-        "cosine": 1.06,
-        "generate": 5415.31
-      },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_76/par_3/pt_a"
+      ]
     },
     {
       "id": "qa-0201",
@@ -4247,14 +4475,18 @@
         "cosine": 1.12,
         "generate": 5484.28
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0202",
       "lang": "it",
-      "type": "unanswerable",
+      "type": "factual",
       "question": "Qual è la procedura pratica e i moduli da compilare per richiedere l'accreditamento come organismo di valutazione della conformità?",
-      "expected": [],
+      "expected": [
+        "aia/art_29/par_1",
+        "aia/art_29/par_2"
+      ],
       "answer": "La domanda di notifica deve essere accompagnata da una descrizione delle attività di valutazione della conformità, dei moduli utilizzati e dei tipi di sistemi di IA per i quali l'organismo dichiara di essere competente [1]. È inoltre necessario allegare un certificato di accreditamento rilasciato da un organismo nazionale, se disponibile [1]. Se non è possibile fornire tale certificato, l'organismo deve fornire all'autorità di notifica tutte le prove documentali necessarie per verificare la sua conformità ai requisiti [7]. Devono essere aggiunti anche i documenti validi relativi alle designazioni già esistenti dell'organismo ai sensi di altre normative di armonizzazione dell'Unione [1]. Per gli organismi già designati secondo tali normative, è disponibile una procedura di domanda unica e di valutazione unificata, a condizione che la normativa pertinente lo preveda [3].",
       "abstained": false,
       "reason": "answered",
@@ -4274,7 +4506,11 @@
         "cosine": 1.06,
         "generate": 8996.16
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_29/par_3",
+        "aia/art_30/par_2"
+      ]
     },
     {
       "id": "qa-0206",
@@ -4297,7 +4533,8 @@
         "cosine": 1.13,
         "generate": 5706.04
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0208",
@@ -4320,7 +4557,8 @@
         "cosine": 1.03,
         "generate": 5731.38
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0209",
@@ -4343,7 +4581,8 @@
         "cosine": 1.06,
         "generate": 5673.77
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0211",
@@ -4366,7 +4605,8 @@
         "cosine": 1.05,
         "generate": 5835.63
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0212",
@@ -4389,14 +4629,18 @@
         "cosine": 1.03,
         "generate": 5980.26
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0213",
       "lang": "it",
-      "type": "unanswerable",
+      "type": "multi_hop",
       "question": "Qual è la procedura esatta per notificare ufficialmente i dati di contatto del nostro rappresentante autorizzato alle autorità competenti?",
-      "expected": [],
+      "expected": [
+        "aia/art_49/par_1",
+        "aia/anx_VIII/sec_A/pt_3"
+      ],
       "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
       "abstained": true,
       "reason": "model",
@@ -4412,76 +4656,10 @@
         "cosine": 1.02,
         "generate": 6021.75
       },
-      "coverage": null
-    },
-    {
-      "id": "qa-0215",
-      "lang": "it",
-      "type": "unanswerable",
-      "question": "Qual è la procedura esatta da seguire per richiedere l'autorizzazione all'uso di un sistema di IA per l'assistenza giudiziaria?",
-      "expected": [],
-      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
-      "abstained": true,
-      "reason": "model",
-      "top_relevance": 0.9370161294937134,
-      "cited": [],
-      "retried": false,
-      "timings_ms": {
-        "embed": 28.52,
-        "dense": 6.21,
-        "lexical": 17.23,
-        "fuse": 0.11,
-        "rerank": 13612.72,
-        "cosine": 1.11,
-        "generate": 6299.21
-      },
-      "coverage": null
-    },
-    {
-      "id": "qa-0216",
-      "lang": "it",
-      "type": "unanswerable",
-      "question": "Qual è la procedura esatta per inviare questa dichiarazione scritta e a quale indirizzo email o portale specifico dobbiamo inoltrarla?",
-      "expected": [],
-      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
-      "abstained": true,
-      "reason": "model",
-      "top_relevance": 0.00929876510053873,
-      "cited": [],
-      "retried": false,
-      "timings_ms": {
-        "embed": 25.68,
-        "dense": 7.62,
-        "lexical": 10.31,
-        "fuse": 0.11,
-        "rerank": 10374.49,
-        "cosine": 1.05,
-        "generate": 5442.53
-      },
-      "coverage": null
-    },
-    {
-      "id": "qa-0217",
-      "lang": "it",
-      "type": "unanswerable",
-      "question": "Qual è il modulo specifico da compilare per comunicare i dati di contatto del rappresentante incaricato di trasmettere queste informazioni?",
-      "expected": [],
-      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
-      "abstained": true,
-      "reason": "model",
-      "top_relevance": 0.2034599483013153,
-      "cited": [],
-      "retried": false,
-      "timings_ms": {
-        "embed": 28.38,
-        "dense": 7.91,
-        "lexical": 12.45,
-        "fuse": 0.1,
-        "rerank": 11877.29,
-        "cosine": 1.05,
-        "generate": 5692.7
-      },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_71/par_2"
+      ]
     },
     {
       "id": "qa-0218",
@@ -4504,7 +4682,8 @@
         "cosine": 0.95,
         "generate": 6420.39
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0219",
@@ -4527,40 +4706,17 @@
         "cosine": 0.99,
         "generate": 5935.32
       },
-      "coverage": null
-    },
-    {
-      "id": "qa-0220",
-      "lang": "it",
-      "type": "unanswerable",
-      "question": "Qual è l'importo esatto della sanzione pecuniaria in caso di mancata fornitura dell'accesso ai dati?",
-      "expected": [],
-      "answer": "Non è possibile indicare un importo esatto, poiché le sanzioni dipendono dalla tipologia di soggetto coinvolto. Per i fornitori di modelli di IA per finalità generali, la Commissione può infliggere sanzioni non superiori al 3% del fatturato mondiale annuo totale dell'esercizio precedente o a 15.000.000 EUR, se l'importo superiore è maggiore [2]. In caso di mancata fornitura dell'accesso richiesto per una valutazione, la richiesta stessa deve specificare le sanzioni pecuniarie previste dall'articolo 101 [3]. Nel determinare l'importo, si devono considerare la natura, la gravità e la durata della violazione, rispettando i principi di proporzionalità e adeguatezza [2].",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.7656725645065308,
-      "cited": [
-        "aia/art_101/par_1",
-        "aia/art_92/par_4"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 41.91,
-        "dense": 5.98,
-        "lexical": 8.85,
-        "fuse": 0.09,
-        "rerank": 10444.23,
-        "cosine": 0.96,
-        "generate": 8679.97
-      },
-      "coverage": null
+      "coverage": null,
+      "acceptable": []
     },
     {
       "id": "qa-0221",
       "lang": "it",
-      "type": "unanswerable",
+      "type": "factual",
       "question": "Quali sono i tempi massimi previsti per completare la registrazione del nostro sistema nella banca dati dell'UE una volta che abbiamo deciso di immetterlo sul mercato?",
-      "expected": [],
+      "expected": [
+        "aia/art_49/par_1"
+      ],
       "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
       "abstained": true,
       "reason": "model",
@@ -4576,7 +4732,10 @@
         "cosine": 1.08,
         "generate": 6106.0
       },
-      "coverage": null
+      "coverage": null,
+      "acceptable": [
+        "aia/art_49/par_2"
+      ]
     }
   ]
 }

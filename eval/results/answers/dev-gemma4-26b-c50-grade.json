@@ -7,182 +7,183 @@
     "reranker": "bge-reranker-v2-m3",
     "candidates": 50,
     "grade": true,
-    "golden_sha256": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
+    "golden_sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "git_sha": "027753f27cd33ecf018e423f3c002a175d0ee85f-dirty",
-    "created": "2026-12-03T16:19:17.035409+00:00"
+    "created": "2026-12-03T16:19:17.035409+00:00",
+    "rescored_from_golden": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1"
   },
   "threshold": 0.0,
   "metrics": {
     "threshold": 0.0,
-    "n": 63.0,
-    "n_unanswerable": 13.0,
-    "n_answerable": 50.0,
-    "n_answered": 49.0,
-    "abstain_on_unanswerable": 0.6154,
-    "answer_on_answerable": 0.98,
-    "balanced": 0.7977,
+    "n": 57.0,
+    "n_unanswerable": 12.0,
+    "n_answerable": 45.0,
+    "n_answered": 44.0,
+    "abstain_on_unanswerable": 0.6667,
+    "answer_on_answerable": 0.9778,
+    "balanced": 0.8222,
     "abstain_or_partial_on_unanswerable": 1.0,
-    "partial_on_answerable": 0.2245,
+    "partial_on_answerable": 0.1818,
     "citation_valid_rate": 1.0,
-    "citation_precision": 0.4786,
-    "citation_recall": 0.7449,
-    "latency_p50_ms": 20464.6,
-    "latency_p95_ms": 27610.5
+    "citation_precision": 0.7572,
+    "citation_recall": 0.8712,
+    "latency_p50_ms": 21011.8,
+    "latency_p95_ms": 27861.4
   },
   "sweep": [
     {
       "threshold": 0.0,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 49.0,
-      "abstain_on_unanswerable": 0.6154,
-      "answer_on_answerable": 0.98,
-      "balanced": 0.7977,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 44.0,
+      "abstain_on_unanswerable": 0.6667,
+      "answer_on_answerable": 0.9778,
+      "balanced": 0.8222,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2245,
+      "partial_on_answerable": 0.1818,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4786,
-      "citation_recall": 0.7449,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7572,
+      "citation_recall": 0.8712,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     },
     {
       "threshold": 0.01,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 48.0,
-      "abstain_on_unanswerable": 0.6154,
-      "answer_on_answerable": 0.96,
-      "balanced": 0.7877,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 44.0,
+      "abstain_on_unanswerable": 0.6667,
+      "answer_on_answerable": 0.9778,
+      "balanced": 0.8222,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2292,
+      "partial_on_answerable": 0.1818,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4677,
-      "citation_recall": 0.7396,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7572,
+      "citation_recall": 0.8712,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     },
     {
       "threshold": 0.02,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 48.0,
-      "abstain_on_unanswerable": 0.6154,
-      "answer_on_answerable": 0.96,
-      "balanced": 0.7877,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 44.0,
+      "abstain_on_unanswerable": 0.6667,
+      "answer_on_answerable": 0.9778,
+      "balanced": 0.8222,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2292,
+      "partial_on_answerable": 0.1818,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4677,
-      "citation_recall": 0.7396,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7572,
+      "citation_recall": 0.8712,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     },
     {
       "threshold": 0.05,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 48.0,
-      "abstain_on_unanswerable": 0.6923,
-      "answer_on_answerable": 0.96,
-      "balanced": 0.8261,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 44.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9778,
+      "balanced": 0.8639,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2292,
+      "partial_on_answerable": 0.1818,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4677,
-      "citation_recall": 0.7396,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7572,
+      "citation_recall": 0.8712,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     },
     {
       "threshold": 0.1,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 48.0,
-      "abstain_on_unanswerable": 0.6923,
-      "answer_on_answerable": 0.96,
-      "balanced": 0.8261,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 44.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9778,
+      "balanced": 0.8639,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2292,
+      "partial_on_answerable": 0.1818,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4677,
-      "citation_recall": 0.7396,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7572,
+      "citation_recall": 0.8712,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     },
     {
       "threshold": 0.2,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 48.0,
-      "abstain_on_unanswerable": 0.6923,
-      "answer_on_answerable": 0.96,
-      "balanced": 0.8261,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 44.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9778,
+      "balanced": 0.8639,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2292,
+      "partial_on_answerable": 0.1818,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4677,
-      "citation_recall": 0.7396,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7572,
+      "citation_recall": 0.8712,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     },
     {
       "threshold": 0.3,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 47.0,
-      "abstain_on_unanswerable": 0.6923,
-      "answer_on_answerable": 0.94,
-      "balanced": 0.8161,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 44.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9778,
+      "balanced": 0.8639,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2128,
+      "partial_on_answerable": 0.1818,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4723,
-      "citation_recall": 0.734,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7572,
+      "citation_recall": 0.8712,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     },
     {
       "threshold": 0.5,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 44.0,
-      "abstain_on_unanswerable": 0.8462,
-      "answer_on_answerable": 0.88,
-      "balanced": 0.8631,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 42.0,
+      "abstain_on_unanswerable": 0.8333,
+      "answer_on_answerable": 0.9333,
+      "balanced": 0.8833,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2045,
+      "partial_on_answerable": 0.1905,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4761,
-      "citation_recall": 0.7159,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7516,
+      "citation_recall": 0.8651,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     },
     {
       "threshold": 0.7,
-      "n": 63.0,
-      "n_unanswerable": 13.0,
-      "n_answerable": 50.0,
-      "n_answered": 42.0,
-      "abstain_on_unanswerable": 0.9231,
-      "answer_on_answerable": 0.84,
-      "balanced": 0.8816,
+      "n": 57.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 45.0,
+      "n_answered": 40.0,
+      "abstain_on_unanswerable": 0.9167,
+      "answer_on_answerable": 0.8889,
+      "balanced": 0.9028,
       "abstain_or_partial_on_unanswerable": 1.0,
-      "partial_on_answerable": 0.2143,
+      "partial_on_answerable": 0.2,
       "citation_valid_rate": 1.0,
-      "citation_precision": 0.4512,
-      "citation_recall": 0.7024,
-      "latency_p50_ms": 20464.6,
-      "latency_p95_ms": 27610.5
+      "citation_precision": 0.7392,
+      "citation_recall": 0.8583,
+      "latency_p50_ms": 21011.8,
+      "latency_p95_ms": 27861.4
     }
   ],
   "items": [
@@ -212,7 +213,8 @@
         "grade": 7077.86,
         "generate": 4822.81
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": []
     },
     {
       "id": "qa-0005",
@@ -240,7 +242,8 @@
         "grade": 5053.64,
         "generate": 859.3
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0013",
@@ -269,7 +272,10 @@
         "grade": 5689.71,
         "generate": 1576.28
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_100/par_6"
+      ]
     },
     {
       "id": "qa-0017",
@@ -299,7 +305,11 @@
         "grade": 6928.31,
         "generate": 4144.88
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": [
+        "aia/art_26/par_8",
+        "aia/art_27/par_1"
+      ]
     },
     {
       "id": "qa-0021",
@@ -327,7 +337,11 @@
         "grade": 5982.07,
         "generate": 1853.15
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_80/par_6",
+        "aia/art_83/par_2"
+      ]
     },
     {
       "id": "qa-0023",
@@ -356,7 +370,10 @@
         "grade": 5555.32,
         "generate": 2081.66
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_24/par_2"
+      ]
     },
     {
       "id": "qa-0024",
@@ -384,7 +401,8 @@
         "grade": 5955.01,
         "generate": 1490.49
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0026",
@@ -413,7 +431,10 @@
         "grade": 5994.67,
         "generate": 2667.89
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_58/par_2"
+      ]
     },
     {
       "id": "qa-0030",
@@ -444,7 +465,10 @@
         "grade": 5814.32,
         "generate": 3001.33
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_56/par_6"
+      ]
     },
     {
       "id": "qa-0031",
@@ -474,7 +498,8 @@
         "grade": 5874.05,
         "generate": 2433.97
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0038",
@@ -504,7 +529,10 @@
         "grade": 6195.73,
         "generate": 3411.84
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_26/par_11"
+      ]
     },
     {
       "id": "qa-0042",
@@ -534,7 +562,13 @@
         "grade": 5924.15,
         "generate": 3723.45
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_36/par_4",
+        "aia/art_36/par_6",
+        "aia/art_36/par_7",
+        "aia/art_36/par_9"
+      ]
     },
     {
       "id": "qa-0044",
@@ -562,7 +596,8 @@
         "grade": 6288.58,
         "generate": 1559.8
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0048",
@@ -591,7 +626,10 @@
         "grade": 5480.36,
         "generate": 2070.0
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_22/par_3/pt_c"
+      ]
     },
     {
       "id": "qa-0051",
@@ -599,7 +637,9 @@
       "type": "factual",
       "question": "If we are developing a high-risk AI system, do we need to involve an external third-party organization to certify it?",
       "expected": [
-        "aia/art_43/par_2"
+        "aia/art_43/par_1",
+        "aia/art_43/par_2",
+        "aia/art_43/par_3"
       ],
       "answer": "As a general rule, the conformity assessment of high-risk AI systems should be carried out by the provider under its own responsibility [1]. However, the provided passages do not state the specific exceptions or conditions that would mandate a third-party assessment, such as for biometric systems [1]. For high-risk AI systems that are safety components of products covered by specific Union harmonisation legislation, manufacturers are not required to choose a third-party assessment procedure just because the product includes a high-risk AI system [2]. If the relevant Union legislation allows for a conformity assessment based on harmonised standards without a third party, that option remains available even if a high-risk AI system is embedded in the product [2][3]. Note that Recital 1 and Recital 3 are not binding [1][3].",
       "abstained": false,
@@ -621,38 +661,8 @@
         "grade": 6734.21,
         "generate": 3707.25
       },
-      "coverage": "partial"
-    },
-    {
-      "id": "qa-0055",
-      "lang": "en",
-      "type": "factual",
-      "question": "What information do I need to provide regarding my appointed representative?",
-      "expected": [
-        "aia/anx_VIII/sec_A/pt_3"
-      ],
-      "answer": "When providing instructions for use, you must include the identity and contact details of your authorised representative, if applicable [3]. For the EU declaration of conformity, you must include the name and address of the authorised representative, where applicable [6]. If you are registering a high-risk AI system, you must provide the name, address, and contact details of the authorised representative, where applicable [4][7]. The provided passages do not state the specific tasks or the documentation the representative must keep or provide to authorities.",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.21345996856689453,
-      "cited": [
-        "aia/art_13/par_3/pt_a",
-        "aia/anx_V/pt_2",
-        "aia/anx_VIII/sec_A/pt_3",
-        "aia/anx_VIII/sec_B"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 26.42,
-        "dense": 7.14,
-        "lexical": 8.54,
-        "fuse": 0.08,
-        "rerank": 10065.12,
-        "cosine": 3.36,
-        "grade": 6149.42,
-        "generate": 2080.11
-      },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": []
     },
     {
       "id": "qa-0060",
@@ -684,7 +694,10 @@
         "grade": 6058.84,
         "generate": 2404.62
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_29/par_2"
+      ]
     },
     {
       "id": "qa-0063",
@@ -692,7 +705,8 @@
       "type": "factual",
       "question": "Do we need to use an external organization to check if our high-risk AI system complies with the rules?",
       "expected": [
-        "aia/anx_XIV/pt_1"
+        "aia/art_43/par_1",
+        "aia/art_43/par_2"
       ],
       "answer": "As a general rule, the conformity assessment of high-risk AI systems should be carried out by the provider under their own responsibility, except for AI systems intended for biometrics [1]. However, the provided passages do not specify which particular high-risk AI systems are subject to a third-party assessment or which can be assessed by the provider themselves. For systems that do require a third-party conformity assessment, notified bodies are responsible for verifying conformity [5]. In certain cases, the AI Office is responsible for these assessments and may entrust the tasks to notified bodies [2]. The provider must pay the fees for these testing and assessment activities [2].",
       "abstained": false,
@@ -714,7 +728,10 @@
         "grade": 6529.99,
         "generate": 2943.39
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": [
+        "aia/anx_XIV/pt_1"
+      ]
     },
     {
       "id": "qa-0066",
@@ -739,7 +756,8 @@
         "cosine": 1.16,
         "grade": 6387.28
       },
-      "coverage": "none"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0068",
@@ -768,7 +786,8 @@
         "grade": 7219.68,
         "generate": 4231.87
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": []
     },
     {
       "id": "qa-0070",
@@ -797,36 +816,10 @@
         "grade": 5841.64,
         "generate": 2261.04
       },
-      "coverage": "full"
-    },
-    {
-      "id": "qa-0073",
-      "lang": "en",
-      "type": "factual",
-      "question": "What contact information must be included in the application?",
-      "expected": [
-        "aia/anx_VII/pt_3/pt_a"
-      ],
-      "answer": "The application must include the name and address of the provider [1][3]. If an authorised representative lodges the application, their name and address must also be included [1]. The provided passages do not specify any other contact details required for the application.",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.3489072620868683,
-      "cited": [
-        "aia/anx_VII/pt_3/pt_a",
-        "aia/anx_VII/pt_4/pt_a"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 22.29,
-        "dense": 7.0,
-        "lexical": 7.58,
-        "fuse": 0.09,
-        "rerank": 10242.81,
-        "cosine": 1.0,
-        "grade": 5974.01,
-        "generate": 1226.02
-      },
-      "coverage": "partial"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_6/par_2"
+      ]
     },
     {
       "id": "qa-0074",
@@ -854,15 +847,17 @@
         "grade": 6267.22,
         "generate": 1361.48
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0084",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "question": "What standards must we follow when choosing and managing the datasets used to train and test our high-risk AI systems?",
       "expected": [
-        "aia/rct_67"
+        "aia/art_10/par_3",
+        "aia/art_10/par_2"
       ],
       "answer": "For high-risk AI systems, training, validation, and testing datasets must be subject to data governance and management practices that are appropriate for the system's intended purpose [2][3][4][5][6][7][8]. These practices must specifically address data collection processes and their origins, including the original purpose of collection for personal data [8]. You must also assess the availability, quantity, and suitability of the necessary datasets [4], while identifying and addressing any data gaps or shortcomings [2]. Furthermore, the management practices should include relevant design choices [3], the formulation of assumptions regarding what the data represents [6], and data-preparation operations like cleaning, labeling, and aggregation [7]. Finally, you must implement measures to detect, prevent, and mitigate possible biases [5].",
       "abstained": false,
@@ -888,44 +883,20 @@
         "grade": 5537.64,
         "generate": 3816.04
       },
-      "coverage": "full"
-    },
-    {
-      "id": "qa-0086",
-      "lang": "en",
-      "type": "recital",
-      "question": "What core principles should guide the development of AI technology according to these guidelines?",
-      "expected": [
-        "aia/rct_6"
-      ],
-      "answer": "According to the AI HLEG guidelines, which are non-binding, there are seven ethical principles intended to help ensure AI is trustworthy and ethically sound [1]. These principles include human agency and oversight, technical robustness and safety, privacy and data governance, and transparency [1]. Additionally, they encompass diversity, non-discrimination and fairness, as well as societal and environmental well-being and accountability [1]. These principles should be translated into the design and use of AI models whenever possible [3].",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.95884108543396,
-      "cited": [
-        "aia/rct_27",
-        "aia/rct_27"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 27.13,
-        "dense": 7.06,
-        "lexical": 18.38,
-        "fuse": 0.1,
-        "rerank": 9732.89,
-        "cosine": 1.04,
-        "grade": 5803.83,
-        "generate": 2168.18
-      },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/rct_67",
+        "aia/art_10/par_1",
+        "aia/art_10/par_4"
+      ]
     },
     {
       "id": "qa-0088",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "question": "Are there any AI systems that are banned because they use deceptive methods to influence people's behavior?",
       "expected": [
-        "aia/rct_29"
+        "aia/art_5/par_1/pt_a"
       ],
       "answer": "Yes, certain AI practices are prohibited [2]. Specifically, it is banned to place on the market, put into service, or use an AI system that uses subliminal techniques beyond a person's consciousness or purposefully manipulative or deceptive techniques [2]. These techniques are banned if they aim to, or result in, materially distorting the behavior of a person or group by impairing their ability to make an informed decision [2]. This prohibition applies when such distortion causes, or is likely to cause, significant harm to a person or group [2].",
       "abstained": false,
@@ -945,15 +916,19 @@
         "grade": 6282.47,
         "generate": 2312.33
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_5/par_1/pt_b",
+        "aia/rct_29"
+      ]
     },
     {
       "id": "qa-0089",
       "lang": "en",
-      "type": "recital",
+      "type": "factual",
       "question": "How can my company prove that our general-purpose AI model meets the required legal standards?",
       "expected": [
-        "aia/rct_117"
+        "aia/art_53/par_4"
       ],
       "answer": "Your company can demonstrate compliance with certain obligations by relying on approved codes of practice until a harmonised standard is published [4]. If a European harmonised standard is published and covers the relevant obligations, complying with it grants your company a presumption of conformity [4]. If you do not follow an approved code of practice or a harmonised standard, you must demonstrate alternative adequate means of compliance for the Commission to assess [4]. Note that recitals are not binding, but they suggest that codes of practice are a central tool for compliance and that providers should be able to use alternative adequate means if codes or standards are unavailable [5].",
       "abstained": false,
@@ -974,7 +949,11 @@
         "grade": 6009.61,
         "generate": 2485.38
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/rct_117",
+        "aia/art_55/par_2"
+      ]
     },
     {
       "id": "qa-0102",
@@ -982,7 +961,7 @@
       "type": "factual",
       "question": "Come vengono gestite le informazioni e i documenti che le autorità pubbliche ricevono secondo queste regole?",
       "expected": [
-        "aia/art_77/par_4"
+        "aia/art_78/par_1"
       ],
       "answer": "Le autorità pubbliche che si occupano dei diritti fondamentali possono richiedere o accedere a informazioni e documenti creati dall'autorità di vigilanza del mercato, se necessario per i loro compiti [2]. Qualsiasi informazione ottenuta in questo modo deve essere trattata nel rispetto degli obblighi di riservatezza [3]. Le autorità devono richiedere solo i dati strettamente necessari per valutare i rischi dei sistemi di IA e per esercitare i propri poteri [7]. Inoltre, devono adottare misure di cibersicurezza adeguate e cancellare i dati non appena non sono più necessari [7]. La gestione deve garantire la riservatezza per tutelare, tra l'altro, la proprietà intellettuale, i segreti commerciali, la sicurezza nazionale e l'integrità dei procedimenti penali o amministrativi [8].",
       "abstained": false,
@@ -1005,7 +984,12 @@
         "grade": 6354.99,
         "generate": 4123.34
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_77/par_4",
+        "aia/art_78/par_2",
+        "aia/art_70/par_5"
+      ]
     },
     {
       "id": "qa-0107",
@@ -1033,7 +1017,8 @@
         "grade": 5781.64,
         "generate": 1355.78
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0108",
@@ -1062,7 +1047,10 @@
         "grade": 6255.44,
         "generate": 2128.01
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_57/par_14"
+      ]
     },
     {
       "id": "qa-0110",
@@ -1070,6 +1058,7 @@
       "type": "factual",
       "question": "Cosa dobbiamo considerare quando gestiamo i rischi legati a un sistema di intelligenza artificiale ad alto rischio?",
       "expected": [
+        "aia/art_9/par_2",
         "aia/art_9/par_9"
       ],
       "answer": "Per gestire i rischi di un sistema di IA ad alto rischio, occorre eliminare o ridurre i pericoli individuati attraverso una progettazione e una fabbricazione adeguate [1]. Quando i rischi non possono essere eliminati, si devono attuare misure di attenuazione e di controllo, fornendo le informazioni necessarie e, se opportuno, la formazione ai deployer [1]. È fondamentale che i rischi residui, sia quelli legati a singoli pericoli che quelli complessivi, siano considerati accettabili [1]. Nel definire queste misure, bisogna tenere conto delle conoscenze tecniche, dell'esperienza e della formazione del deployer, oltre che del contesto in cui il sistema sarà usato [1]. Il processo deve inoltre includere l'identificazione e la valutazione dei rischi per la salute, la sicurezza e i diritti fondamentali, sia per l'uso previsto che per quello improprio ragionevolmente prevedibile [4].",
@@ -1091,35 +1080,14 @@
         "grade": 6647.41,
         "generate": 4185.05
       },
-      "coverage": "full"
-    },
-    {
-      "id": "qa-0111",
-      "lang": "it",
-      "type": "factual",
-      "question": "Posso affidare i lavori a un'altra azienda o a una società del mio gruppo senza chiedere nulla?",
-      "expected": [
-        "aia/art_33/par_3"
-      ],
-      "answer": "No, non puoi affidare le attività a un'altra azienda o a una società del tuo gruppo senza chiedere nulla [1]. Le attività possono essere subappaltate o eseguite da un'affiliata solo se hai fornito il tuo consenso [1]. Gli organismi notificati devono rendere pubblico un elenco delle loro affiliate [1].",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.004329610150307417,
-      "cited": [
-        "aia/art_33/par_3"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 27.11,
-        "dense": 5.83,
-        "lexical": 6.22,
-        "fuse": 0.11,
-        "rerank": 11860.35,
-        "cosine": 1.03,
-        "grade": 5360.74,
-        "generate": 1640.57
-      },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_9/par_3",
+        "aia/art_9/par_4",
+        "aia/art_9/par_5",
+        "aia/art_9/par_6",
+        "aia/art_9/par_8"
+      ]
     },
     {
       "id": "qa-0112",
@@ -1147,7 +1115,10 @@
         "grade": 6266.21,
         "generate": 1656.9
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_28/par_2"
+      ]
     },
     {
       "id": "qa-0115",
@@ -1155,7 +1126,7 @@
       "type": "factual",
       "question": "Cosa succede se un fornitore di sistemi di intelligenza artificiale non interviene correttamente per correggere un problema entro i tempi stabiliti?",
       "expected": [
-        "aia/art_80/par_6"
+        "aia/art_79/par_5"
       ],
       "answer": "Se un fornitore di sistemi di IA classificati come non ad alto rischio non rende il sistema conforme entro i termini stabiliti, può essere soggetto a sanzioni pecuniarie [1]. Se il fornitore non adotta misure correttive adeguate entro il periodo previsto, l'autorità di vigilanza del mercato può adottare misure provvisorie per vietare o limitare la messa a disposizione del sistema, oppure per ritirarlo o richiamarlo dal mercato [3][4]. Inoltre, i fornitori di sistemi ad alto rischio che ritengono che il proprio sistema non sia conforme devono adottare immediatamente le misure necessarie per renderlo conforme, ritirarlo, disabilitarlo o richiamarlo [8].",
       "abstained": false,
@@ -1178,7 +1149,13 @@
         "grade": 6042.89,
         "generate": 3406.69
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_80/par_6",
+        "aia/art_80/par_4",
+        "aia/art_79/par_2",
+        "aia/art_79/par_9"
+      ]
     },
     {
       "id": "qa-0116",
@@ -1206,7 +1183,11 @@
         "grade": 5783.76,
         "generate": 2180.27
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_23/par_5",
+        "aia/art_23/par_7"
+      ]
     },
     {
       "id": "qa-0117",
@@ -1234,7 +1215,8 @@
         "grade": 6767.22,
         "generate": 1602.88
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0122",
@@ -1267,7 +1249,10 @@
         "grade": 7579.31,
         "generate": 9136.03
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_54/par_3"
+      ]
     },
     {
       "id": "qa-0124",
@@ -1295,7 +1280,8 @@
         "grade": 5739.41,
         "generate": 2059.71
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0128",
@@ -1303,8 +1289,7 @@
       "type": "multi_hop",
       "question": "Possiamo testare i nostri sistemi di intelligenza artificiale ad alto rischio in condizioni reali prima di venderli o metterli in funzione?",
       "expected": [
-        "aia/art_60/par_2",
-        "aia/anx_I/sec_A"
+        "aia/art_60/par_2"
       ],
       "answer": "Sì, i fornitori o i potenziali fornitori possono effettuare prove dei sistemi di IA ad alto rischio in condizioni reali in qualsiasi momento prima della loro immissione sul mercato o della messa in servizio [1]. Queste prove possono essere condotte da soli o in collaborazione con uno o più utilizzatori (deployer) [1]. Tali test possono avvenire in qualsiasi momento dell'intero processo di sviluppo [6]. Le prove devono essere effettuate sulla base di metriche e soglie probabilistiche definite in precedenza e adeguate alla finalità del sistema [6].",
       "abstained": false,
@@ -1325,7 +1310,12 @@
         "grade": 6241.29,
         "generate": 2407.9
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/anx_I/sec_A",
+        "aia/art_60/par_4",
+        "aia/art_60/par_1"
+      ]
     },
     {
       "id": "qa-0132",
@@ -1354,7 +1344,13 @@
         "grade": 6549.26,
         "generate": 2709.22
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": [
+        "aia/art_62/par_3",
+        "aia/art_56/par_8",
+        "aia/art_27/par_5",
+        "aia/art_95/par_1"
+      ]
     },
     {
       "id": "qa-0133",
@@ -1382,7 +1378,8 @@
         "grade": 6824.14,
         "generate": 2696.06
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0145",
@@ -1413,38 +1410,12 @@
         "grade": 7767.29,
         "generate": 8164.5
       },
-      "coverage": "full"
-    },
-    {
-      "id": "qa-0146",
-      "lang": "it",
-      "type": "factual",
-      "question": "Come viene descritta l'integrazione del modello con altri sistemi tecnologici?",
-      "expected": [
-        "aia/anx_XII/pt_1/pt_d"
-      ],
-      "answer": "La documentazione deve includere i mezzi tecnici, come istruzioni per l'uso, infrastrutture o strumenti, necessari per integrare il modello di IA per finalità generali nei sistemi di IA [4][6]. Le informazioni devono inoltre descrivere come il modello interagisce o può essere utilizzato per interagire con hardware o software che non fanno parte del modello stesso [3]. Per i modelli con rischio sistemico, è richiesta una descrizione dettagliata dell'architettura del sistema che spieghi come i componenti software si integrano e si basano l'uno sull'altro [8]. Le disposizioni non spiegano il modo specifico in cui avviene tale interazione con hardware o software esterni, né forniscono i dettagli sull'architettura del sistema per i modelli a rischio sistemico.",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.7057788372039795,
-      "cited": [
+      "coverage": "full",
+      "acceptable": [
         "aia/anx_XII/pt_2",
-        "aia/anx_XI/sec_1/pt_2/pt_a",
-        "aia/anx_XII/pt_1",
-        "aia/anx_XI/sec_2"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 37.45,
-        "dense": 8.15,
-        "lexical": 15.32,
-        "fuse": 0.12,
-        "rerank": 14153.26,
-        "cosine": 1.01,
-        "grade": 7261.98,
-        "generate": 6042.97
-      },
-      "coverage": "partial"
+        "aia/anx_XI/sec_1/pt_1",
+        "aia/art_53/par_1/pt_a"
+      ]
     },
     {
       "id": "qa-0148",
@@ -1474,7 +1445,10 @@
         "grade": 6994.69,
         "generate": 3228.28
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/anx_IV/pt_2/pt_f"
+      ]
     },
     {
       "id": "qa-0156",
@@ -1482,7 +1456,7 @@
       "type": "factual",
       "question": "Quali sono i criteri che permettono di stabilire se un sistema di intelligenza artificiale non deve essere considerato ad alto rischio?",
       "expected": [
-        "aia/anx_VIII/sec_B/pt_6"
+        "aia/art_6/par_3"
       ],
       "answer": "Un sistema di IA elencato nell'allegato III non è considerato ad alto rischio se non presenta un rischio significativo di danno per la salute, la sicurezza o i diritti fondamentali delle persone fisiche, anche senza influenzare materialmente il risultato di un processo decisionale [3]. Ciò accade se il sistema svolge un compito procedurale limitato, migliora un'attività umana già completata, rileva schemi decisionali senza sostituire la valutazione umana senza revisione, o esegue compiti preparatori [3]. Tuttavia, un sistema è sempre considerato ad alto rischio se effettua la profilazione di persone fisiche [3]. Si precisa che i considerando non sono vincolanti [5].",
       "abstained": false,
@@ -1503,7 +1477,10 @@
         "grade": 7560.96,
         "generate": 6406.11
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_6/par_1a"
+      ]
     },
     {
       "id": "qa-0158",
@@ -1532,7 +1509,10 @@
         "grade": 6312.15,
         "generate": 1816.57
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/anx_VII/pt_3/pt_f"
+      ]
     },
     {
       "id": "qa-0159",
@@ -1560,7 +1540,8 @@
         "grade": 6989.43,
         "generate": 3666.56
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": []
     },
     {
       "id": "qa-0161",
@@ -1568,7 +1549,7 @@
       "type": "factual",
       "question": "Quali sono le diverse situazioni possibili riguardo alla presenza di un sistema di intelligenza artificiale sul mercato?",
       "expected": [
-        "aia/anx_VIII/sec_B/pt_8"
+        "aia/anx_VIII/sec_A/pt_7"
       ],
       "answer": "I passaggi indicano che i sistemi di IA possono essere immessi sul mercato, messi in servizio o utilizzati [1][2][6][7][8]. In casi eccezionali di pubblica sicurezza, salute, ambiente o protezione di infrastrutture, le autorità di vigilanza possono autorizzare l'immissione sul mercato di sistemi che non hanno ancora completato la valutazione della conformità [1]. Inoltre, i sistemi di IA sviluppati per scopi militari, di difesa o di sicurezza nazionale rientrano nel regolamento se vengono usati per altri scopi, come quelli civili o di contrasto [6]. I passaggi non forniscono dettagli specifici su come un sistema venga definito tecnicamente \"sul mercato\" o sulle procedure amministrative per raggiungere tale stato.",
       "abstained": false,
@@ -1592,15 +1573,18 @@
         "grade": 7650.79,
         "generate": 7452.12
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": [
+        "aia/anx_VIII/sec_B/pt_8"
+      ]
     },
     {
       "id": "qa-0173",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "Come possono essere effettuate delle prove in contesti reali per i nostri sistemi di intelligenza artificiale ad alto rischio?",
       "expected": [
-        "aiomni/rct_27"
+        "aia/art_60/par_1"
       ],
       "answer": "I fornitori o potenziali fornitori di sistemi di IA ad alto rischio possono effettuare prove in condizioni reali, rispettando i divieti dell'articolo 5 e seguendo un piano di prova specifico [2]. Per procedere, è necessario che il fornitore presenti un piano di prova all'autorità di vigilanza del mercato dello Stato membro interessato [4]. Tale autorità deve approvare sia le prove che il piano, a meno che il diritto nazionale non preveda un'approvazione tacita dopo 30 giorni [7]. Inoltre, le prove devono essere supervisionate da persone qualificate [3], i soggetti coinvolti devono dare il proprio consenso informato [5] e le decisioni del sistema devono poter essere efficacemente ribaltate o ignorate [1]. Qualora si collabori con dei deployer, questi devono essere informati e deve essere stipulato un accordo che ne specifichi ruoli e responsabilità [8].",
       "abstained": false,
@@ -1626,15 +1610,23 @@
         "grade": 6631.82,
         "generate": 5482.2
       },
-      "coverage": "full"
+      "coverage": "full",
+      "acceptable": [
+        "aia/art_60/par_4",
+        "aia/art_60a/par_1",
+        "aia/art_60a/par_2",
+        "aia/art_60a/par_6",
+        "aiomni/rct_27",
+        "aia/rct_141"
+      ]
     },
     {
       "id": "qa-0175",
       "lang": "it",
-      "type": "recital",
+      "type": "factual",
       "question": "Quali sono gli obblighi principali che la nostra azienda deve rispettare se sviluppiamo un sistema di intelligenza artificiale ad alto rischio?",
       "expected": [
-        "aia/rct_66"
+        "aia/art_16"
       ],
       "answer": "Se la vostra azienda sviluppa un sistema di IA ad alto rischio, deve garantire che il sistema sia sottoposto alla corretta procedura di valutazione della conformità prima di essere immesso sul mercato o messo in servizio [4]. I sistemi devono inoltre essere progettati e sviluppati in modo da essere sufficientemente trasparenti, permettendo a chi li utilizza di interpretare i risultati e usarli correttamente [8]. Le disposizioni fornite non indicano gli altri obblighi specifici relativi alla gestione dei rischi, alla qualità dei dati, alla documentazione tecnica, alla registrazione o alla conformità dettagliata.",
       "abstained": false,
@@ -1655,7 +1647,11 @@
         "grade": 7079.26,
         "generate": 4602.07
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": [
+        "aia/rct_66",
+        "aia/art_8/par_1"
+      ]
     },
     {
       "id": "qa-0188",
@@ -1678,7 +1674,8 @@
         "cosine": 0.96,
         "grade": 6133.15
       },
-      "coverage": "none"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0189",
@@ -1701,7 +1698,8 @@
         "cosine": 1.14,
         "grade": 6868.68
       },
-      "coverage": "none"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0190",
@@ -1724,7 +1722,8 @@
         "cosine": 1.17,
         "grade": 6659.88
       },
-      "coverage": "none"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0192",
@@ -1747,7 +1746,8 @@
         "cosine": 1.05,
         "grade": 6236.38
       },
-      "coverage": "none"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0193",
@@ -1773,7 +1773,8 @@
         "grade": 5956.6,
         "generate": 1827.99
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": []
     },
     {
       "id": "qa-0199",
@@ -1796,34 +1797,8 @@
         "cosine": 0.95,
         "grade": 6606.73
       },
-      "coverage": "none"
-    },
-    {
-      "id": "qa-0200",
-      "lang": "it",
-      "type": "unanswerable",
-      "question": "Qual è la procedura esatta e il modulo specifico da compilare per inviare la notifica alle autorità competenti?",
-      "expected": [],
-      "answer": "La notifica deve includere tutti i dettagli sulle attività di valutazione della conformità, i moduli utilizzati, i tipi di sistemi di IA interessati e la relativa attestazione di competenza [1]. Se la notifica non si basa su un certificato di accreditamento, l'autorità deve fornire prove documentali della competenza dell'organismo e le misure per il suo monitoraggio [1]. Per i sistemi ad alto rischio, il deployer deve notificare i risultati della valutazione d'impatto sui diritti fondamentali all'autorità di vigilanza del mercato, presentando un modello compilato [3]. Tuttavia, i passaggi forniti non indicano la procedura esatta né il modulo specifico da compilare.",
-      "abstained": false,
-      "reason": "answered",
-      "top_relevance": 0.4951472878456116,
-      "cited": [
-        "aia/art_30/par_3",
-        "aia/art_27/par_3"
-      ],
-      "retried": false,
-      "timings_ms": {
-        "embed": 30.37,
-        "dense": 7.26,
-        "lexical": 13.76,
-        "fuse": 0.09,
-        "rerank": 12615.08,
-        "cosine": 1.31,
-        "grade": 5971.26,
-        "generate": 3227.75
-      },
-      "coverage": "partial"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0203",
@@ -1849,7 +1824,8 @@
         "grade": 6368.85,
         "generate": 2242.24
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": []
     },
     {
       "id": "qa-0204",
@@ -1872,7 +1848,8 @@
         "cosine": 1.04,
         "grade": 7033.67
       },
-      "coverage": "none"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0205",
@@ -1898,7 +1875,8 @@
         "grade": 6168.44,
         "generate": 2000.14
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": []
     },
     {
       "id": "qa-0207",
@@ -1921,7 +1899,8 @@
         "cosine": 1.02,
         "grade": 6697.68
       },
-      "coverage": "none"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0210",
@@ -1944,7 +1923,8 @@
         "cosine": 1.15,
         "grade": 6353.46
       },
-      "coverage": "none"
+      "coverage": "none",
+      "acceptable": []
     },
     {
       "id": "qa-0214",
@@ -1970,7 +1950,8 @@
         "grade": 7306.4,
         "generate": 4421.54
       },
-      "coverage": "partial"
+      "coverage": "partial",
+      "acceptable": []
     }
   ]
 }

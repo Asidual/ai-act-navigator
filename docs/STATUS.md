@@ -48,8 +48,16 @@ A2 done: 40 `test` answers labelled by Claude agents (not a person) on a review 
 the report counts the labels per group (`eval/results/notes.md`, 2026-12-07).
 A3: an answer judge (`eval judge`, qwen3) is built; against those labels it is not
 validated (kappa 0.15 / 0.31, bar 0.6), so its numbers are withheld (notes, 2026-12-08).
+Golden set v2 (roadmap phase B, first step): all 221 items audited by Claude agents (two
+Sonnet per item, Opus on 71 doubtful ones; not a person), decisions in
+`eval/golden/audit-v2.jsonl`, built with `golden apply-audit`, v1 kept in `eval/golden/v1/`.
+205 approved, 16 rejected, 8 unanswerable items became answerable; new field
+`acceptable_provisions` counts for citation precision. Stored runs rescored without new
+model calls (`eval rescore`, originals in `eval/results/golden-v1/`): `test` recall@5
+0.854, citation precision 0.673 (was 0.517), unanswerable refused 17 of 18. The `test`
+retrieval run lacks the 8 newly answerable items; a new run would cover them.
 
-Next: the roadmap in `docs/ROADMAP.md` (measurement first, then golden set v2, multi-hop and Italian). Deferred review minors are listed in the final review notes of the branch.
+Next: the roadmap in `docs/ROADMAP.md` (a fresh `test` retrieval run on v2, the judge on `dev`, then multi-hop and Italian). Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
 

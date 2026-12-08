@@ -205,3 +205,61 @@ the correctness prompt and its replies unchanged.
 Next for the judge: label a `dev` sheet the same way and work on `dev` (thinking on, a
 stricter rubric that asks for the missing or contradicted point before the verdict, or
 another local model), then measure once more on the `test` sheet.
+
+## Golden set v2: every item audited by Claude agents (2026-12-08)
+
+The review of the `test` answers found golden labels incomplete or wrong in 21 of 40
+items, so every one of the 221 items was audited, not only those 40: fixing only the
+items where the system failed would have biased the numbers upward. The audit is by
+models, not by a person, and the set stays marked synthetic.
+
+How: for each item one Claude Sonnet agent checked the question and the reference answer
+against the official texts, a second one listed the provisions a correct answer needs
+(`expected_provisions`, used for recall) and those that also answer it
+(`acceptable_provisions`, new: citing them counts for precision, not for recall). Where
+they agreed and were sure the decision was automatic (150 items); the other 71 (low
+confidence, disagreement, a question flagged as flawed, a change of type, a reference
+resting on provisions outside the lists) were decided by Claude Opus. Every decision and
+both auditors' reasons are in `eval/golden/audit-v2.jsonl`; `navigator golden apply-audit`
+builds the set from it. v1 is kept unchanged in `eval/golden/v1/`.
+
+What changed: 16 questions rejected (not self-contained, ambiguous or with a false
+premise: 10 `test`, 6 `dev`); 8 "unanswerable" questions are answered by the texts and
+became answerable (qa-0182, 0187, 0194, 0196, 0197, 0202, 0213, 0221); 17 `recital`
+questions that ask for a rule now require the article and became `factual` (the recital
+is acceptable); 50 items have new required provisions, 128 got acceptable ones, 57 a
+corrected reference answer; 76 are unchanged. `test` was audited with the rest, so it is
+"already seen" in the same sense as after the answer review; this is declared here.
+
+The stored runs were rescored on v2 (`navigator eval rescore`) without calling any model:
+retrieval runs keep their hits, answer runs their answers, so the change below is the
+change of labels only. The runs as first scored are in `golden-v1/`; their `commit`
+column still names the code that produced the hits and answers.
+
+| `test` | golden v1 | golden v2 |
+|---|---|---|
+| retrieval items (hybrid_rerank c50) | 126 | 122 (+8 never searched, see below) |
+| recall@5 | 0.857 | 0.854 |
+| MRR | 0.702 | 0.702 |
+| answer items (unanswerable) | 158 (32) | 148 (18) |
+| unanswerable refused | 26 of 32 | 17 of 18 |
+| answerable answered | 125 of 126 | 125 of 130 |
+| citation recall | 0.852 | 0.851 |
+| citation precision | 0.517 | 0.673 |
+
+- Retrieval barely moves: the audit added required provisions about as often as it moved
+  one to acceptable (33 items each way).
+- Most of the low citation precision was the labels: answers cited provisions that also
+  answer the question. With acceptable provisions it is 0.67 (0.75 with the source
+  filter).
+- Most missed refusals were labels too: of the 6 "unanswerable" questions the model
+  answered, 4 are answered by the texts (qa-0182, 0187, 0194, 0202) and 1 was rejected
+  (qa-0220); only qa-0181 remains, so it refuses 17 of 18. The other side moves the
+  opposite way: 4 of the 5 answerable questions it does not answer are ones that changed
+  type (qa-0196, 0197, 0213, 0221; the fifth, qa-0040, was already missed on v1).
+- The 8 questions that became answerable were never searched in the stored `test`
+  retrieval run (unanswerable items are not scored), so its v2 numbers cover 122 of 130
+  answerable items; a new retrieval run on `test` would cover all 130.
+- On `dev` the reranked runs gain recall@5 (0.81 to 0.85 without contextual retrieval);
+  contextual retrieval stays off (reranked: -0.04, interval -0.11 to 0.00).
+- The answer judge was run with v1 reference answers; it is not validated either way.
