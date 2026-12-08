@@ -99,7 +99,7 @@ uv run navigator eval retrieval --split dev --contextual           # the '+ctx' 
 uv run navigator eval report              # regenerates eval/results/README.md
 uv run navigator eval review-sheet --run ../eval/results/answers/X.json --out ../eval/review/X.md
 uv run navigator eval review-status --sheet ../eval/review/X.md   # a person ticks the boxes
-uv run navigator eval judge --run ../eval/results/answers/X.json [--only-reviewed ../eval/review/X.md]  # qwen3; resumable
+uv run navigator eval judge --run ../eval/results/answers/X.json [--only-reviewed ../eval/review/X.md] [--rubric v1|v2|v3]  # qwen3; resumable
 uv run navigator ask "question" --lang en  # cited answer or abstention (Ollama running)
 uv run navigator eval answers --split dev  # ~20 min -> eval/results/answers/*.json (--grade off|filter|partial); resumable
 uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50.json

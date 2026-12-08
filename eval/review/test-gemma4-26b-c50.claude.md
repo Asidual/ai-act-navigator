@@ -1099,8 +1099,8 @@ Note: [sonnet] Statements are supported by Recitals 65, 71 and 75 but rest only 
 
 **Is every statement supported by the passage it cites?**
 
-- [ ] yes
-- [x] no, a sentence says something its cited passage does not
+- [x] yes
+- [ ] no, a sentence says something its cited passage does not
 
 **Is the golden-set label right (the expected provisions, or 'not answered')?**
 
@@ -1109,7 +1109,7 @@ Note: [sonnet] Statements are supported by Recitals 65, 71 and 75 but rest only 
 - [ ] wrong: the expected provisions do not answer it, or the texts do answer a question marked as not answered
 - [ ] the question itself is unclear or flawed
 
-Note: [opus] The content follows Annex VII points 3-4 accurately. However, the restriction to Annex III point 1 and the provider's choice come from the Art. 43(1) chapeau, not from the cited Art. 43(1)(b) passage. Golden Annex VII point 1 is only an introductory line; the substance is in points 3-4 (and 5).
+Note: [opus] The content follows Annex VII points 3-4 accurately. However, the restriction to Annex III point 1 and the provider's choice come from the Art. 43(1) chapeau, not from the cited Art. 43(1)(b) passage. Golden Annex VII point 1 is only an introductory line; the substance is in points 3-4 (and 5). [opus recheck, passages as the model saw them] The Art. 43(1)(b) passage as the model saw it carried the paragraph 1 lead-in ('For high-risk AI systems listed in point 1 of Annex III ... the provider shall opt for one of the following ...'), which backs both the Annex III point 1 restriction and the choice; the other statements match Annex VII points 3.2, 4.1 and 4.4-4.6.
 
 ---
 
@@ -2228,8 +2228,8 @@ Note: [opus] No provision fixes an exact amount: Art. 101(1) gives only a ceilin
 
 **Is every statement supported by the passage it cites?**
 
-- [ ] yes
-- [x] no, a sentence says something its cited passage does not
+- [x] yes
+- [ ] no, a sentence says something its cited passage does not
 
 **Is the golden-set label right (the expected provisions, or 'not answered')?**
 
@@ -2238,7 +2238,7 @@ Note: [opus] No provision fixes an exact amount: Art. 101(1) gives only a ceilin
 - [ ] wrong: the expected provisions do not answer it, or the texts do answer a question marked as not answered
 - [ ] the question itself is unclear or flawed
 
-Note: [opus] Asked as the provider, the question is about information to give about the authorised representative: name, address and contact details in Annex VIII Section A point 3 (high-risk registration; see Art. 22(3)(e)), Art. 13(3)(a) (instructions for use) and Annex V point 2 (declaration of conformity). The golden lists only Section B point 3 (Art. 49(2) systems). The answer lists the representative's own duties instead, and [1] (Art. 22(3)(c)) says nothing about a copy of the mandate.
+Note: [opus] Asked as the provider, the question is about information to give about the authorised representative: name, address and contact details in Annex VIII Section A point 3 (high-risk registration; see Art. 22(3)(e)), Art. 13(3)(a) (instructions for use) and Annex V point 2 (declaration of conformity). The golden lists only Section B point 3 (Art. 49(2) systems). The answer lists the representative's own duties instead, and [1] (Art. 22(3)(c)) says nothing about a copy of the mandate. [opus recheck, passages as the model saw them] The Art. 22(3)(c) passage carried the paragraph 3 lead-in ('Fornisce una copia del mandato alle autorità di vigilanza del mercato, su richiesta, in una delle lingue ufficiali ...'), and Art. 54(3) carries the same for the AI Office, so the mandate statement is backed; the 10-year retention statements match Art. 22(3)(b) and Art. 54(3)(b).
 
 ---
 

@@ -81,18 +81,29 @@ The golden set is small, so each number comes with its 95 % interval: Wilson for
 
 ## Answer review
 
-Answers of one run labelled on a review sheet (`navigator eval review-sheet`): every answer citing none of the expected provisions, every answered unanswerable question, and a seeded sample of other answers as controls, shuffled. The columns count the labels: is the answer right, is each statement supported by the passage it cites, and is the golden-set label right (when not: incomplete, wrong or flawed). The sheets are in `eval/review/`; each says who labelled it. A run later rescored on a new version of the golden set is counted here from its archived copy, as reviewed.
+Answers of one run labelled on a review sheet (`navigator eval review-sheet`): every answer citing none of the expected provisions, every answered unanswerable question, and a seeded sample of other answers as controls, shuffled. The columns count the labels: is the answer right, is each statement supported by the passage it cites, and is the golden-set label right (when not: incomplete, wrong or flawed). The sheets are in `eval/review/`; each says who labelled it. Each sheet is counted against the run as reviewed: the run scored on the golden set the sheet records, or, for a sheet made before a rescore, the run's archived copy.
+
+`dev-gemma4-26b-c50.claude.md`, answers of `dev-gemma4-26b-c50`; labelled by: Claude agents: two Sonnet reviewers per answer, doubtful items decided by Opus; not a person.
+
+| group | n | correct | incomplete | wrong | should refuse | unsupported | golden incomplete | golden wrong | golden flawed |
+|---|---|---|---|---|---|---|---|---|---|
+| control | 41 | 30 | 10 | 1 | 0 | 3 | 3 | 0 | 0 |
+| cites none of the expected | 4 | 0 | 2 | 2 | 0 | 1 | 1 | 0 | 1 |
+| unanswerable, answered | 3 | 0 | 0 | 0 | 3 | 1 | 0 | 0 | 0 |
+| all | 48 | 30 | 12 | 3 | 3 | 5 | 4 | 0 | 1 |
+| all, en | 25 | 17 | 6 | 1 | 1 | 2 | 3 | 0 | 0 |
+| all, it | 23 | 13 | 6 | 2 | 2 | 3 | 1 | 0 | 1 |
 
 `test-gemma4-26b-c50.claude.md`, answers of `golden-v1/answers/test-gemma4-26b-c50`; labelled by: Claude agents: two Sonnet reviewers per answer, doubtful items decided by Opus; not a person.
 
 | group | n | correct | incomplete | wrong | should refuse | unsupported | golden incomplete | golden wrong | golden flawed |
 |---|---|---|---|---|---|---|---|---|---|
 | control | 20 | 18 | 2 | 0 | 0 | 1 | 7 | 0 | 0 |
-| cites none of the expected | 14 | 2 | 6 | 6 | 0 | 5 | 11 | 0 | 0 |
+| cites none of the expected | 14 | 2 | 6 | 6 | 0 | 3 | 11 | 0 | 0 |
 | unanswerable, answered | 6 | 1 | 2 | 0 | 3 | 2 | 0 | 3 | 0 |
-| all | 40 | 21 | 10 | 6 | 3 | 8 | 18 | 3 | 0 |
-| all, en | 18 | 10 | 6 | 1 | 1 | 2 | 7 | 3 | 0 |
-| all, it | 22 | 11 | 4 | 5 | 2 | 6 | 11 | 0 | 0 |
+| all | 40 | 21 | 10 | 6 | 3 | 6 | 18 | 3 | 0 |
+| all, en | 18 | 10 | 6 | 1 | 1 | 1 | 7 | 3 | 0 |
+| all, it | 22 | 11 | 4 | 5 | 2 | 5 | 11 | 0 | 0 |
 
 ## Answer judge
 
@@ -100,9 +111,12 @@ A local model judges every answer with the questions of the review sheet (`navig
 
 | judge run | review sheet | n | answer agree | answer κ | supported agree | supported κ | validated |
 |---|---|---|---|---|---|---|---|
-| test-gemma4-26b-c50.reviewed | test-gemma4-26b-c50.claude.md | 40 | 0.750 | 0.149 | 0.800 | 0.310 | no |
+| dev-gemma4-26b-c50.reviewed | dev-gemma4-26b-c50.claude.md | 48 | 0.917 | 0.467 | 0.938 | 0.633 | no |
+| dev-gemma4-26b-c50.reviewed.v2 | dev-gemma4-26b-c50.claude.md | 46 | 0.739 | 0.283 | 0.913 | 0.292 | no |
+| dev-gemma4-26b-c50.reviewed.v3 | dev-gemma4-26b-c50.claude.md | 46 | 0.870 | 0.330 | 0.935 | 0.631 | no |
+| test-gemma4-26b-c50.reviewed | test-gemma4-26b-c50.claude.md | 40 | 0.750 | 0.149 | 0.750 | 0.020 | no |
 
-Numbers withheld for test-gemma4-26b-c50.reviewed: the judge is not validated (kappa below the bar, or no labelled review sheet of the run).
+Numbers withheld for dev-gemma4-26b-c50.reviewed, dev-gemma4-26b-c50.reviewed.v2, dev-gemma4-26b-c50.reviewed.v3, test-gemma4-26b-c50.reviewed: the judge is not validated (kappa below the bar, or no labelled review sheet of the run).
 
 ## Notes
 

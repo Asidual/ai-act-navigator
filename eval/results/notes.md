@@ -179,6 +179,8 @@ above. They are model labels: a second opinion on the local model, not ground tr
   measured against partly wrong labels.
 - 8 of 40 answers have a statement its cited passage does not back, usually one that
   widens the passage's scope (another actor, any harmonisation law, any authority).
+  Corrected to 6 on 2026-12-08: the reviewers had been shown the cited points without
+  the lead-in the answer model saw (see "Answer judge on `dev`" below).
 
 Next: golden set v2 (roadmap, phase B) fixes these labels; since they were found on
 `test`, the fix is declared and every run is repeated.
@@ -204,7 +206,8 @@ the correctness prompt and its replies unchanged.
 
 Next for the judge: label a `dev` sheet the same way and work on `dev` (thinking on, a
 stricter rubric that asks for the missing or contradicted point before the verdict, or
-another local model), then measure once more on the `test` sheet.
+another local model), then measure once more on the `test` sheet. (Done, below; against
+the corrected `test` labels this run's kappas are 0.15 and 0.02.)
 
 ## Golden set v2: every item audited by Claude agents (2026-12-08)
 
@@ -266,3 +269,50 @@ column still names the code that produced the hits and answers.
 - On `dev` the reranked runs gain recall@5 (0.81 to 0.85 without contextual retrieval);
   contextual retrieval stays off (reranked: -0.04, interval -0.11 to 0.00).
 - The answer judge was run with v1 reference answers; it is not validated either way.
+
+## Answer judge on `dev`: still not validated (2026-12-08)
+
+A `dev` review sheet, labelled the same way as the `test` one (two Claude Sonnet reviewers
+per answer, Opus on the 18 doubtful items; not a person), holds all 48 answers the system
+gave on `dev` (golden set v2), not a sample: with few wrong answers, every one counts for
+the kappa. Labels: 30 correct, 12 incomplete, 3 wrong, 3 should have refused; 6 with a
+statement its passage does not back (5 after the recheck below). Sheet and reasons:
+`eval/review/dev-gemma4-26b-c50.claude.md` and `.claude.json`.
+
+A flaw found on the way, in the reviewers' input and in the judge's: both were shown a
+cited point as its bare text, while the answer model sees the indexed passage, with the
+heading and the parent's lead-in ("Training, validation and testing data sets shall be
+... Those practices shall concern in particular:" before point (h)). A sentence backed
+only by the lead-in then looks unsupported. Fixed in `provision_texts` (a provision that
+is its own chunk now reads as the answer model saw it), which the judge and new review
+sheets use. Opus rechecked every "unsupported" label of both sheets with the full
+passages: 3 of 14 changed to supported (`dev` qa-0084; `test` qa-0071, qa-0143), the
+other 11 widen or drop a scope, a qualifier or an actor. The `test` sheet was corrected
+for this reason only, and its JSON keeps the recheck. The first judge run on `test` had
+the same blind spot as its labels: against the corrected labels its "supported" kappa
+falls from 0.31 to 0.02, so part of the earlier agreement was the shared artefact.
+
+Then three rubrics on `dev` (qwen3, thinking off; `navigator eval judge --rubric`), all
+with the full passages:
+
+| rubric (`dev`, 48 answers) | answer agree | answer κ | supported agree | supported κ |
+|---|---|---|---|---|
+| v1, the prompts first measured on `test` | 0.917 | 0.467 | 0.938 | 0.633 |
+| v2: points and quoted evidence before each verdict | 0.739 | 0.283 | 0.913 | 0.292 |
+| v3: missing and changed claims listed first; v1 sentence check | 0.870 | 0.330 | 0.935 | 0.631 |
+
+- No rubric reaches kappa 0.6 on "answer right or incomplete", so by the rule fixed before
+  the first run the judge stays unvalidated, its numbers stay withheld, and the `test`
+  sheet was not used again. The rule chosen before the v3 run: the rubric with the best
+  lower kappa on `dev` would be measured once on `test`, only if it passed on `dev`.
+- v1 does not call an answerable question's answer "wrong" (the 3 wrong answers come out
+  "incomplete"). v2 swings the other way: it calls 11 right or incomplete answers wrong,
+  7 of them for the remark that recitals are not binding, which it reads as an added
+  claim. v3 exempts that remark but still swaps "incomplete" and "wrong" both ways.
+- The sentence check agrees with the labels once it sees the passages as the answer
+  model did (kappa 0.63 with v1's prompt, twice); the bare text was most of its earlier
+  problem. Kappa on 5 or 6 negatives is unstable: one item moves it by about 0.1.
+- Iterating further on these 48 answers would fit the prompt to their noise. What would
+  help: more negative examples (a sheet of deliberately wrong answers, or the next
+  `test` v2 run), a thinking model as judge, or splitting the validation by outcome,
+  which would need a new rule set before any further `test` measurement.

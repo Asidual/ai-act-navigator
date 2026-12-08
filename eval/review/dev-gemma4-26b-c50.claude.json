@@ -1,0 +1,1625 @@
+{
+ "qa-0063": {
+  "final": {
+   "answer": "wrong",
+   "supported": "no",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Art. 75(1e) applies only to AI systems under exclusive AI Office supervision (Art. 75(1)), yet the answer presents it as the general rule, and it never says that Art. 43(2) means internal control for Annex III points 2-8 or that Art. 43(3) requires the product-law procedure (often notified body) for Annex I Section A systems. The golden set omits Art. 43(3). Unsupported: For high-risk AI systems that are subject to such third-party assessments, the AI Office is responsible for the assessments and tests [2] — Art. 75(1e) applies only to AI systems referred to in Art. 75(1) (GPAI-based systems from the same provider, and systems integrated in VLOPs/VLOSEs); the answer generalises it to all high-risk systems needing third-party assessment.; The Commission may entrust these tasks to notified bodies [2] — the passage says the Commission 'shall entrust' them (obligation, not option), again only within the Art. 75(1) scope."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0063",
+   "answer": "wrong",
+   "answer_confidence": "high",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_43/par_3",
+    "aia/art_75/par_1"
+   ],
+   "note": "Art. 75(1e) applies only to AI systems under exclusive AI Office supervision (Art. 75(1)), yet the answer presents it as the general rule, and it never says that Art. 43(2) means internal control for Annex III points 2-8 or that Art. 43(3) requires the product-law procedure (often notified body) for Annex I Section A systems. The golden set omits Art. 43(3)."
+  },
+  "sonnet_citations": {
+   "id": "qa-0063",
+   "supported": "no",
+   "supported_confidence": "high",
+   "unsupported_statements": [
+    "For high-risk AI systems that are subject to such third-party assessments, the AI Office is responsible for the assessments and tests [2] — Art. 75(1e) applies only to AI systems referred to in Art. 75(1) (GPAI-based systems from the same provider, and systems integrated in VLOPs/VLOSEs); the answer generalises it to all high-risk systems needing third-party assessment.",
+    "The Commission may entrust these tasks to notified bodies [2] — the passage says the Commission 'shall entrust' them (obligation, not option), again only within the Art. 75(1) scope."
+   ],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_43/par_3",
+    "aia/rct_125"
+   ],
+   "note": "Art. 43(1)-(2) answer the Annex III cases, but Art. 43(3) (Annex I products follow the sectoral procedure, with possible third-party involvement) is also needed for a complete answer to whether an external body is required. The answer mixes the general rule with the narrow Art. 75(1e) AI Office scope."
+  },
+  "doubt": [],
+  "supported_recheck": {
+   "sheet": "dev",
+   "id": "qa-0063",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "For high-risk AI systems that are subject to such third-party assessments, the AI Office is responsible for the assessments and tests [2] — Art. 75(1e) covers only AI systems referred to in Art. 75(1); the answer extends it to every high-risk system needing third-party assessment.",
+    "The Commission may entrust these tasks to notified bodies [2] — Art. 75(1e) says the Commission 'shall entrust'; a duty is turned into an option."
+   ],
+   "note": "Art. 75(1e) as the model saw it has no lead-in that widens its scope beyond Art. 75(1) systems, and it uses 'shall entrust', so both earlier findings stand."
+  }
+ },
+ "qa-0214": {
+  "final": {
+   "answer": "should_refuse",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Art. 53(1)(a) and Art. 91(1),(4),(5) only say the GPAI documentation (Annex XI) is supplied upon request, with the request stating content and deadline; no exact submission procedure is laid down. The answer is faithful to its passages but answers a different question instead of saying the texts do not set a procedure."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0214",
+   "answer": "should_refuse",
+   "answer_confidence": "low",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_91/par_1"
+   ],
+   "note": "The texts only say the GPAI model documentation must be kept and provided on request (Art. 53(1)(a), Art. 91(1)); no 'exact procedure' for submission exists, so the question's premise is unanswered. The answer is faithful but does not say no procedure is given, hence a borderline refusal case."
+  },
+  "sonnet_citations": {
+   "id": "qa-0214",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Art. 53(1)(a) and recital 101 only say the GPAI model documentation (Annex XI content) must be provided on request to the AI Office and national authorities; no 'exact procedure' for submission is laid down, so 'not answered' is right. The answer is faithful to its passages, though it does not say explicitly that no exact procedure exists."
+  },
+  "doubt": [
+   "low confidence"
+  ]
+ },
+ "qa-0066": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Annex X point 7(a) gives the official title of Regulation (EU) 2019/817, which states its purpose (a framework for interoperability between EU information systems on borders and visa); the answer restates it faithfully."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0066",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Annex X point 7(a) gives the regulation's official title, which states its purpose (interoperability framework for EU borders and visa systems); the answer matches it."
+  },
+  "sonnet_citations": {
+   "id": "qa-0066",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "low",
+   "other_provisions": [],
+   "note": "The passage only lists the regulation by its title, which does state it establishes a framework for interoperability between EU information systems in borders and visa; the answer is a restatement of that title. The question is really about another regulation, so the golden label is only barely answerable from the AI Act (title only) and is arguably ill-posed."
+  },
+  "doubt": [
+   "low confidence"
+  ]
+ },
+ "qa-0021": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 79(5) states exactly these measures (provisional measures, withdrawal, recall, notification to Commission and Member States), and the answer reproduces them."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0021",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 79(5) states exactly these measures (provisional measures, withdrawal, recall, notification to Commission and Member States), and the answer reproduces them."
+  },
+  "sonnet_citations": {
+   "id": "qa-0021",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 79(5) backs all three statements; the answer softens 'shall take all appropriate provisional measures' into 'can/may', which fits the 'what can authorities do' question but slightly weakens the obligation. Golden label is correct, with Art. 80(6) and 83(2) as acceptable alternatives."
+  },
+  "doubt": []
+ },
+ "qa-0005": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 67(4): term of two years, extendable by up to no more than four years; the answer matches."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0005",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 67(4): term of two years, extendable by up to no more than four years; the answer matches."
+  },
+  "sonnet_citations": {
+   "id": "qa-0005",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 67(4) says two years, extendable by up to no more than four years; the answer matches it."
+  },
+  "doubt": []
+ },
+ "qa-0030": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Art. 56(5) (regular reporting with KPIs) and Art. 89(1) (AI Office monitoring of adherence to codes of practice) both answer directly; the answer uses both correctly, but the golden set lists only Art. 56(5)/(6). The closing recital remark is irrelevant but harmless."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0030",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_89/par_1"
+   ],
+   "note": "Art. 56(5) (regular reporting with KPIs) and Art. 89(1) (AI Office monitoring of adherence to codes of practice) both answer directly; the answer uses both correctly, but the golden set lists only Art. 56(5)/(6). The closing recital remark is irrelevant but harmless."
+  },
+  "sonnet_citations": {
+   "id": "qa-0030",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_89/par_1"
+   ],
+   "note": "Statements 1-3 match Art. 89(1) and Art. 56(5). The closing 'recitals are not binding [3][4][8]' is a generic caveat not stated in the cited recitals (minor; no substantive claim about the passages). Art. 89(1) (AI Office monitors compliance incl. adherence to approved codes of practice) directly answers the question and is missing from the golden expected set; Art. 56(6) is also relevant."
+  },
+  "doubt": []
+ },
+ "qa-0013": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 75c(7) and Art. 100(6) both say fines contribute to the Union's general budget. The texts say nothing about where Member State fines under Art. 99 go, so the answer cannot be more complete."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0013",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Art. 75c(7) and Art. 100(6) both say fines contribute to the Union's general budget. The texts say nothing about where Member State fines under Art. 99 go, so the answer cannot be more complete."
+  },
+  "sonnet_citations": {
+   "id": "qa-0013",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Art. 75c(7) and Art. 100(6) both state that collected funds go to the general budget of the Union; the answer matches both. Art. 100(6) is acceptable (not required) since it covers fines on Union institutions only, so the golden expected/acceptable split is reasonable."
+  },
+  "doubt": []
+ },
+ "qa-0108": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 57(10) (data protection authorities associated with and participating in the sandbox) and Art. 57(14) (cooperation via the Board) answer it, and the answer reproduces them. The Omnibus recital is only supporting."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0108",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 57(10) (data protection authorities associated with and participating in the sandbox) and Art. 57(14) (cooperation via the Board) answer it, and the answer reproduces them. The Omnibus recital is only supporting."
+  },
+  "sonnet_citations": {
+   "id": "qa-0108",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Statements are backed by Art. 57(10), Omnibus recital 25 and Art. 57(14); the answer drops the conditional 'se del caso / nell'ambito delle rispettive competenze' in the last sentence, a minor omission. Golden label (57(10) expected, 57(14) acceptable) fits the question about authority cooperation in sandboxes involving personal data."
+  },
+  "doubt": []
+ },
+ "qa-0175": {
+  "final": {
+   "answer": "wrong",
+   "supported": "no",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 23(1) is an importer obligation, yet it is cited as a provider duty, and appointing an authorised representative applies only to third-country providers (Art. 22(1)), not unconditionally. The answer also leaves out most of the Art. 16 list (quality management system, logs, CE marking, registration and so on). Unsupported: dovete redigere la documentazione tecnica e nominare un rappresentante autorizzato [7] — [7] is Art. 23(1), an obligation of importers to verify that the provider drew up the technical documentation and appointed an authorised representative; it is not stated there as a direct obligation of the provider."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0175",
+   "answer": "wrong",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_22/par_1",
+    "aia/art_11/par_1"
+   ],
+   "note": "Art. 23(1) is an importer obligation, yet it is cited as a provider duty, and appointing an authorised representative applies only to third-country providers (Art. 22(1)), not unconditionally. The answer also leaves out most of the Art. 16 list (quality management system, logs, CE marking, registration and so on)."
+  },
+  "sonnet_citations": {
+   "id": "qa-0175",
+   "supported": "no",
+   "supported_confidence": "high",
+   "unsupported_statements": [
+    "dovete redigere la documentazione tecnica e nominare un rappresentante autorizzato [7] — [7] is Art. 23(1), an obligation of importers to verify that the provider drew up the technical documentation and appointed an authorised representative; it is not stated there as a direct obligation of the provider."
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "The conformity assessment, transparency (Art. 13(1)) and recital 73 statements are supported, but the importer duty in Art. 23 is misattributed to the provider. Art. 16 lists the provider's main obligations, so the golden label is adequate for a broad 'main obligations' question (Arts. 8-15 requirements are acceptable additions)."
+  },
+  "doubt": [],
+  "supported_recheck": {
+   "sheet": "dev",
+   "id": "qa-0175",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "dovete redigere la documentazione tecnica e nominare un rappresentante autorizzato [7] — Art. 23(1) lead-in makes this an importer's duty to verify what the provider did, not a direct provider obligation; appointing a representative applies only under Art. 22(1)."
+   ],
+   "note": "The Art. 23(1) lead-in the model saw ('gli importatori garantiscono ... verificando che') confirms the earlier finding instead of curing it."
+  }
+ },
+ "qa-0128": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Art. 60(2) supports the 'yes', but the answer omits that it covers only Annex III / Annex I Section A systems and that testing is allowed only if all the Art. 60(4) conditions are met (plan, authority approval, registration, consent...). Applying Art. 9(8) to real-world testing is backed, since Art. 9(7) makes real-world testing part of the testing procedures, and dropping the notification condition of Art. 60(4)(f) is an omission, not an addition."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0128",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_60/par_1"
+   ],
+   "note": "Art. 60(2) and 60(4)(f) support the core yes and the six-month limit, but the answer omits the conditions of Art. 60(4) (real-world testing plan submitted and approved by the market surveillance authority, and so on). Art. 9(8) concerns testing in general, not real-world testing."
+  },
+  "sonnet_citations": {
+   "id": "qa-0128",
+   "supported": "no",
+   "supported_confidence": "low",
+   "unsupported_statements": [
+    "Le prove devono essere effettuate sulla base di metriche e soglie probabilistiche definite in precedenza e adeguate alla finalità del sistema [6] — Art. 9(8) concerns testing within the risk management system generally, not testing in real world conditions under Art. 60, to which the answer applies it.",
+    "non possono superare i sei mesi, salvo una possibile proroga di altri sei mesi [8] — omits that the extension requires prior notification to the market surveillance authority with a justification."
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "The core claim (providers may test in real world conditions before placing on the market, alone or with deployers) is backed by Art. 60(2), but the answer ignores the Annex III / Annex I Section A scope limit and the Art. 60(4) conditions, and blends Art. 9(8) into real-world testing. Golden label with Art. 60(2) expected and 60(1)/(4) acceptable is reasonable."
+  },
+  "doubt": [
+   "low confidence"
+  ]
+ },
+ "qa-0031": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 90(1) lists exactly the two grounds (concrete identifiable Union-level risk; meeting Art. 51 conditions); Recital 163 adds only the follow-up context."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0031",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 90(1) lists exactly the two grounds (concrete identifiable Union-level risk; meeting Art. 51 conditions); Recital 163 adds only the follow-up context."
+  },
+  "sonnet_citations": {
+   "id": "qa-0031",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 90(1) and Recital 163 back every substantive claim. The trailing 'Recital 163 is not binding' is a generic disclaimer the passage does not state, not counted as a substantive claim."
+  },
+  "doubt": []
+ },
+ "qa-0116": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 23(6) is restated faithfully: information and documentation on request, in a language the authority understands, technical documentation made available."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0116",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 23(6) is restated faithfully: information and documentation on request, in a language the authority understands, technical documentation made available."
+  },
+  "sonnet_citations": {
+   "id": "qa-0116",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Answer closely paraphrases Art. 23(6) (info/documentation, language easily understood, technical documentation made available). Omits 'reasoned request' but adds nothing unsupported."
+  },
+  "doubt": []
+ },
+ "qa-0038": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "no",
+   "golden": "right",
+   "by": "opus",
+   "note": "Art. 86(1) [3] says 'on the basis of the output'; the qualifier 'mainly' comes from Recital 171 and is wrongly attributed to [3]. The duty to inform persons that they are subject to the system is binding under Art. 26(11), but the answer gives it only as recital guidance ('should')."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0038",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_26/par_11",
+    "aia/art_86/par_2",
+    "aia/art_86/par_3"
+   ],
+   "note": "Art. 86(1) is correctly rendered, but the duty to inform persons is sourced from non-binding Recital 93 instead of Art. 26(11), and 'mainly' and 'intended purpose and type of decisions' come from recitals, not the binding text; Art. 86(2)-(3) limits are omitted."
+  },
+  "sonnet_citations": {
+   "id": "qa-0038",
+   "supported": "no",
+   "supported_confidence": "low",
+   "unsupported_statements": [
+    "a decision based mainly on the output from certain high-risk AI systems ... [3] - Art. 86(1) says 'on the basis of the output' and does not say 'mainly' (that wording comes from Recital 171, cited as [2]); it also omits that the person must consider the effect adverse."
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Art. 86(1) is the core answer; Art. 26(11) (information to persons) is already acceptable. Support problem is minor, a qualifier borrowed from the recital and attributed to the article."
+  },
+  "doubt": [
+   "low confidence"
+  ],
+  "supported_recheck": {
+   "sheet": "dev",
+   "id": "qa-0038",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "If a deployer makes a decision based mainly on the output ... [3] — Art. 86(1) says 'on the basis of the output'; 'mainly' comes from Recital 171 and adds a narrowing condition attributed to [3].",
+    "They must also inform the individuals about their right to an explanation [1] — Recital 93 says 'should'; the answer states it as 'must'."
+   ],
+   "note": "Art. 86(1) has no heading or lead-in that adds 'mainly', so the added qualifier attributed to [3] remains unsupported."
+  }
+ },
+ "qa-0112": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 28(1) (notifying authority) answers the question; the answer paraphrases it accurately. Art. 28(2) (accreditation body alternative) is a minor addition."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0112",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 28(1) (notifying authority) answers the question; the answer paraphrases it accurately. Art. 28(2) (accreditation body alternative) is a minor addition."
+  },
+  "sonnet_citations": {
+   "id": "qa-0112",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Faithful paraphrase of Art. 28(1) (notifying authority, procedures for assessment, designation, notification and monitoring, cooperation among Member States)."
+  },
+  "doubt": []
+ },
+ "qa-0110": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "The statements correctly map to Art. 9(5) and 9(2), with paraphrase only, but the answer leaves out Art. 9(9), which says what providers must consider: the impact on minors and vulnerable groups. Art. 9(9) is an expected provision and the question asks exactly what to consider."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0110",
+   "answer": "incomplete",
+   "answer_confidence": "low",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_9/par_9",
+    "aia/art_9/par_3",
+    "aia/art_9/par_4"
+   ],
+   "note": "Answer accurately covers Art. 9(2) and 9(5) but omits what Art. 9(9) (minors and vulnerable groups), 9(3) (only reasonably mitigable risks) and 9(4) (interaction of requirements) say should be considered; the question is broad, so this is borderline."
+  },
+  "sonnet_citations": {
+   "id": "qa-0110",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_9/par_5"
+   ],
+   "note": "Statements map to Art. 9(5) and 9(2); the 'where technically possible' qualifier is dropped but nothing is added. Golden expected 9(2) and 9(9) fit the question; 9(5), which the answer relies on, is not expected or acceptable but 9(3)-9(8) are acceptable, so expected is adequate."
+  },
+  "doubt": [
+   "low confidence"
+  ]
+ },
+ "qa-0173": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "no",
+   "golden": "right",
+   "by": "opus",
+   "note": "Art. 60(4)(b) makes the AI Act's own 30-day tacit approval the default, with authorisation only where national law has no tacit approval; the answer reverses this into 'approval unless national-law tacit approval applies' and drops the 30 days. It also omits other Art. 60(4) conditions (registration, duration, vulnerable groups, deployer agreement). Art. 60(4) is already acceptable, so the golden set is right."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0173",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/art_60/par_2",
+    "aia/art_60/par_5",
+    "aia/art_60/par_4/pt_c",
+    "aia/art_60/par_4/pt_f"
+   ],
+   "note": "Answer lists only five of the Art. 60(4) conditions (plan, approval, oversight, consent, reversibility) and omits registration, six-month limit, withdrawal (Art. 60(5)) and Art. 60a for Annex I Section B products; the tacit-approval sentence is slightly garbled. Golden expects only par. 1 though par. 4 is the core, listed only as acceptable."
+  },
+  "sonnet_citations": {
+   "id": "qa-0173",
+   "supported": "no",
+   "supported_confidence": "high",
+   "unsupported_statements": [
+    "Tale autorita deve approvare sia le prove che il piano, a meno che non si applichi il principio dell'approvazione tacita previsto dal diritto nazionale [7] - Art. 60(4)(b) says tests are deemed approved if the authority does not answer within 30 days, and that where national law does not provide tacit approval the tests remain subject to authorisation; the answer garbles/inverts this and omits the 30-day rule."
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_60/par_4"
+   ],
+   "note": "Other claims ([2],[4],[3],[1],[5]) are supported. Golden expected Art. 60(1) is thin for 'how', but the conditions in Art. 60(4) are already listed as acceptable."
+  },
+  "doubt": [
+   "low confidence",
+   "golden: incomplete vs right"
+  ],
+  "supported_recheck": {
+   "sheet": "dev",
+   "id": "qa-0173",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "Tale autorità deve approvare sia le prove che il piano, a meno che non si applichi il principio dell'approvazione tacita previsto dal diritto nazionale [7] — Art. 60(4)(b) makes 30-day tacit approval the default and requires authorisation only where national law does not provide for tacit approval; the answer reverses the rule and drops the 30 days."
+   ],
+   "note": "The Art. 60(4) lead-in ('solo se sono soddisfatte tutte le condizioni seguenti') does not cure the misstatement of point (b)."
+  }
+ },
+ "qa-0088": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 5(1)(a) is paraphrased faithfully (subliminal, manipulative or deceptive techniques, material distortion, significant harm); Recital 29 is properly flagged as non-binding."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0088",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 5(1)(a) is paraphrased faithfully (subliminal, manipulative or deceptive techniques, material distortion, significant harm); Recital 29 is properly flagged as non-binding."
+  },
+  "sonnet_citations": {
+   "id": "qa-0088",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 5(1)(a) and Recital 29 support every statement ('likely to cause' vs 'reasonably likely' is a harmless paraphrase)."
+  },
+  "doubt": []
+ },
+ "qa-0026": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 58(1) and 58(2)(g) support the answer, including common principles, streamlined procedures and mutual recognition; Recital 139 is correctly used only for the uniformity rationale."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0026",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 58(1) and 58(2)(g) support the answer, including common principles, streamlined procedures and mutual recognition; Recital 139 is correctly used only for the uniformity rationale."
+  },
+  "sonnet_citations": {
+   "id": "qa-0026",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/rct_139"
+   ],
+   "note": "Recital 139, Art. 58(1) and Art. 58(2)(g) each back their statements. Art. 58(2) is already acceptable; Recital 139 states the uniformity rationale but is not binding."
+  },
+  "doubt": []
+ },
+ "qa-0070": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "The passage the model saw for Annex III point 7(c) carries the Annex III heading ('High-risk AI systems referred to in Article 6(2)') and the point 7 lead-in ('in so far as their use is permitted under relevant Union or national law'), so the classification and the condition are both backed by [2]. The answer prompt adds the parent lead-in to each passage."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0070",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Annex III point 7(c) covers asylum, visa and residence-permit examination systems as high-risk; the 'permitted under Union or national law' qualifier is in the Annex III point 7 lead-in (not in the cited chunk), which is accurate."
+  },
+  "sonnet_citations": {
+   "id": "qa-0070",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "These systems are classified as high-risk, provided their use is permitted under relevant Union or national law [2] - Annex III point 7(c) as cited contains neither the high-risk classification nor the 'in so far as permitted' condition; those come from the Annex III/point 7 chapeau and Art. 6(2), which are not in the passage."
+   ],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "The description of the systems in 7(c) is accurate. The classification and permissibility statement is likely true from the chapeau but is not backed by the cited passage."
+  },
+  "doubt": [
+   "correct but unsupported"
+  ]
+ },
+ "qa-0017": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Art. 49(3), 26(8) and 26(7) are applied accurately. The passage behind [4] (Art. 27(1)(f)) includes the Art. 27(1) lead-in that requires public-law bodies to carry out a fundamental rights impact assessment before deploying Art. 6(2) systems (point 2 excepted), so 'may be required' is backed and fairly hedged. Art. 26(7) depends on use at the workplace and is not needed in the golden set."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0017",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_26/par_7"
+   ],
+   "note": "Art. 49(3), 26(8) and 26(7) are accurately applied; the fundamental rights impact assessment is hedged as 'may be required' and cited via Art. 27(1)(f) only, whereas Art. 27(1) makes it mandatory for public bodies. Golden omits Art. 26(7) (informing workers) as an acceptable provision."
+  },
+  "sonnet_citations": {
+   "id": "qa-0017",
+   "supported": "no",
+   "supported_confidence": "high",
+   "unsupported_statements": [
+    "you may be required to perform an assessment of the impact on fundamental rights prior to deployment [4] - [4] is Art. 27(1)(f) (measures if risks materialise, internal governance, complaint mechanisms); it does not state a FRIA duty or its timing (Recital 96 [2] does)."
+   ],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 49(3), 26(8) and 26(7) statements are supported. Golden Art. 49(3) is on point; Art. 26(8) and 27(1) are already acceptable."
+  },
+  "doubt": [
+   "golden: incomplete vs right",
+   "correct but unsupported"
+  ]
+ },
+ "qa-0048": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 21(2) requires providers to give logs on reasoned request, to the extent under their control; Art. 22(3)(c) covers the authorised representative; Art. 12(1) is accurate context."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0048",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_22/par_3/pt_c"
+   ],
+   "note": "Art. 21(2) requires providers to give logs on reasoned request, to the extent under their control; Art. 22(3)(c) covers the authorised representative; Art. 12(1) is accurate context."
+  },
+  "sonnet_citations": {
+   "id": "qa-0048",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 21(2) directly answers the question; Art. 22(3)(c) (acceptable) covers the authorised representative. 'Empowered' in the answer comes from the Art. 22(3) chapeau, not the cited point itself, but is accurate."
+  },
+  "doubt": []
+ },
+ "qa-0089": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 53(4) gives codes of practice, presumption of conformity via harmonised standards, and alternative adequate means; Recital 117 is correctly flagged as non-binding."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0089",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 53(4) gives codes of practice, presumption of conformity via harmonised standards, and alternative adequate means; Recital 117 is correctly flagged as non-binding."
+  },
+  "sonnet_citations": {
+   "id": "qa-0089",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "All four statements track Art. 53(4) and Recital 117 closely; the recital is correctly flagged as non-binding."
+  },
+  "doubt": []
+ },
+ "qa-0117": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 71(6) says the Commission is controller and provides technical and administrative support; the answer matches it."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0117",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 71(6) says the Commission is controller and provides technical and administrative support; the answer matches it."
+  },
+  "sonnet_citations": {
+   "id": "qa-0117",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Both statements are a near-verbatim rendering of Art. 71(6)."
+  },
+  "doubt": []
+ },
+ "qa-0068": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Annex X point 7(b) only gives the title of Reg. 2019/818 (interoperability framework for police/judicial cooperation, asylum, migration); the answer restates it faithfully, though it is a title, not a stated purpose."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0068",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Annex X point 7(b) only gives the title of Reg. 2019/818 (interoperability framework for police/judicial cooperation, asylum, migration); the answer restates it faithfully, though it is a title, not a stated purpose."
+  },
+  "sonnet_citations": {
+   "id": "qa-0068",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "The answer restates only the title of Regulation 2019/818 as listed in Annex X point 7(b); the AI Act says nothing more about its purpose, so the question is answerable only at title level."
+  },
+  "doubt": []
+ },
+ "qa-0148": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "sonnet",
+   "note": "Annex IV point 6 (changes over lifecycle) answers it; Art. 13(3)(c) (predetermined changes in instructions for use) and Annex IV 2(f) also answer; the answer's use of 2(g) test logs is supported by the text."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0148",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_13/par_3/pt_c",
+    "aia/anx_IV/pt_2/pt_f"
+   ],
+   "note": "Annex IV point 6 (changes over lifecycle) answers it; Art. 13(3)(c) (predetermined changes in instructions for use) and Annex IV 2(f) also answer; the answer's use of 2(g) test logs is supported by the text."
+  },
+  "sonnet_citations": {
+   "id": "qa-0148",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/anx_IV/pt_2/pt_f",
+    "aia/art_13/par_3/pt_c",
+    "aia/anx_IV/pt_2/pt_g"
+   ],
+   "note": "Cited passages back each statement (the 'technical documentation' and 'instructions for use' framing comes from the Annex IV and Art. 13(3) headings). Annex IV 2(f) and Art. 13(3)(c) on predetermined changes also answer the question, beyond the single expected Annex IV point 6."
+  },
+  "doubt": []
+ },
+ "qa-0132": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "The Art. 62(3)(a)-(c) and Art. 75c(3) statements match their passages; rendering 'shall' as 'may' softens the force but adds nothing. The answer misses the codes of practice (Art. 56(1), the expected provision) and the Art. 27(5) questionnaire template. Art. 62(3) is already acceptable, so the golden set is right."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0132",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_56/par_1",
+    "aia/art_27/par_5",
+    "aia/art_95/par_1",
+    "aia/art_56/par_8"
+   ],
+   "note": "Art. 62(3)(a)-(c) is cited correctly (but (d) omitted and 'shall' rendered as 'may'); it omits codes of practice (Art. 56(1)) and the Art. 27(5) questionnaire template, and the Art. 75c(3) structured dialogue is an enforcement step, not help to firms."
+  },
+  "sonnet_citations": {
+   "id": "qa-0132",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_62/par_3"
+   ],
+   "note": "Statements match Art. 62(3)(a)-(c) and Art. 75c(3), though the answer softens the binding 'intraprende' to 'puo' and omits the Board-request condition in (a). Art. 62(3) is the most direct answer and is only listed as acceptable; the expected Art. 56(1) (codes of practice) is a much weaker fit and the question is vague."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0159": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Annex X point 2 (headed 'Sistema di informazione visti') lists exactly Regulations 2021/1133 and 2021/1134 of 7 July 2021, which together are the VIS package; the answer only names them and their date as [1] gives them, and the 'riforma' wording comes from the question, so it is not an added claim."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0159",
+   "answer": "correct",
+   "answer_confidence": "low",
+   "golden": "right",
+   "golden_confidence": "low",
+   "other_provisions": [],
+   "note": "Annex X point 2 lists both Regs 2021/1133 and 2021/1134; only 1134 is literally 'for the purpose of reforming' the VIS while 1133 sets conditions for access to other systems, so the answer slightly overstates for 1133 but gives the right provision."
+  },
+  "sonnet_citations": {
+   "id": "qa-0159",
+   "supported": "no",
+   "supported_confidence": "low",
+   "unsupported_statements": [
+    "il Regolamento (UE) 2021/1133 ... [1] — the passage describes 2021/1133 as setting conditions of access to other EU information systems for the VIS; only 2021/1134 is described as 'ai fini della riforma del sistema di informazione visti'"
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Annex X point 2 lists both regulations, but only 2021/1134 is explicitly said to reform the VIS; calling 2021/1133 a 'reform' regulation goes beyond the passage (borderline). The golden provision does contain the answer."
+  },
+  "doubt": [
+   "low confidence",
+   "correct but unsupported"
+  ]
+ },
+ "qa-0074": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Annex X point 2(a) states Reg. 2021/1133 amends the listed regulations as regards conditions for accessing other EU information systems for the VIS; the answer matches."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0074",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Annex X point 2(a) states Reg. 2021/1133 amends the listed regulations as regards conditions for accessing other EU information systems for the VIS; the answer matches."
+  },
+  "sonnet_citations": {
+   "id": "qa-0074",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "The answer paraphrases the title in Annex X point 2(a); the AI Act gives no further description of this regulation's purpose, so the answer is title-level only."
+  },
+  "doubt": []
+ },
+ "qa-0145": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Annex XI Section 1 point 2 lists (a) technical means, (b) design specs, (c) data, (d) compute resources and training time, (e) energy consumption; the answer omits (d) and (e)."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0145",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Annex XI Section 1 point 2 lists (a) technical means, (b) design specs, (c) data, (d) compute resources and training time, (e) energy consumption; the answer omits (d) and (e)."
+  },
+  "sonnet_citations": {
+   "id": "qa-0145",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Each statement matches the cited Annex XI Section 1 point 2 and its sub-points (a), (b), (c)."
+  },
+  "doubt": []
+ },
+ "qa-0051": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "The answer relies on Recital 125 and says biometrics 'require' third-party assessment, but Art. 43(1) lets the provider choose internal control if harmonised standards are applied; it omits Art. 43(2) (Annex III points 2-8 use internal control) and that Annex I products follow sectoral legislation."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0051",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_43/par_2",
+    "aia/art_43/par_1"
+   ],
+   "note": "The answer relies on Recital 125 and says biometrics 'require' third-party assessment, but Art. 43(1) lets the provider choose internal control if harmonised standards are applied; it omits Art. 43(2) (Annex III points 2-8 use internal control) and that Annex I products follow sectoral legislation."
+  },
+  "sonnet_citations": {
+   "id": "qa-0051",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Statements match Recital 125, Art. 43(3) and Omnibus Recital 20. However the 'biometrics require third-party assessment' claim comes from Recital 125 and is stronger than the operative Art. 43(1), which lets providers opt for internal control when harmonised standards are applied; the answer never cites Art. 43(1)-(2)."
+  },
+  "doubt": []
+ },
+ "qa-0115": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Art. 79(5) (interim measures by the market surveillance authority) is the core consequence and the answer states it, with Art. 80(4) fines and Art. 44(3) as extra routes; 'può' for 'sospende'/'adotta' is a minor softening. Art. 44(3) is a separate notified-body certificate route, so a careful reader does not need it in the golden set, which already accepts Art. 79(2), 79(9), 80(4) and 80(6)."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0115",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_80/par_6"
+   ],
+   "note": "Art. 80(4) (fines), Art. 79(5) (interim measures) and Art. 44(3) all describe consequences of failing to correct; question is vague, and Art. 44(3) is a tangential notified-body scenario. Art. 80(6) linking to Art. 79(5)-(9) is acceptable."
+  },
+  "sonnet_citations": {
+   "id": "qa-0115",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_44/par_3"
+   ],
+   "note": "All three statements match their passages (the 'puo' for the notified body's 'sospende o ritira' is a minor softening). The question is vague about who acts and what the problem is; Art. 44(3) (certificate suspension/withdrawal if corrective measures are not taken in time) also fits and is missing from golden_expected/acceptable."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0024": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 55(2) answers fully: codes of practice until harmonised standard, else alternative adequate means assessed by the Commission."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0024",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 55(2) answers fully: codes of practice until harmonised standard, else alternative adequate means assessed by the Commission."
+  },
+  "sonnet_citations": {
+   "id": "qa-0024",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Both sentences paraphrase Art. 55(2) accurately. Art. 55(2) directly answers the question."
+  },
+  "doubt": []
+ },
+ "qa-0084": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Answer lists Art. 10(2)(a)-(e),(g),(h) but omits Art. 10(3) (datasets relevant, representative, error-free, complete, statistical properties), the core quality standard, and the bias examination in (2)(f). Unsupported: \"training, validation, and testing datasets must be subject to data governance and management practices that are appropriate for the system's intended purpose [2][3][4][5][6][7][8]\" — the cited points (a)-(h) are only list items; none contains the Art. 10(2) chapeau saying the data sets are subject to practices appropriate to the intended purpose [opus recheck] Every cited Art. 10(2) point carried the paragraph 2 lead-in ('Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose ...'), so the chapeau statement is backed; the point-by-point statements match (a)-(e), (g), (h)."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0084",
+   "answer": "incomplete",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_10/par_3",
+    "aia/art_10/par_2/pt_f"
+   ],
+   "note": "Answer lists Art. 10(2)(a)-(e),(g),(h) but omits Art. 10(3) (datasets relevant, representative, error-free, complete, statistical properties), the core quality standard, and the bias examination in (2)(f)."
+  },
+  "sonnet_citations": {
+   "id": "qa-0084",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "\"training, validation, and testing datasets must be subject to data governance and management practices that are appropriate for the system's intended purpose [2][3][4][5][6][7][8]\" — the cited points (a)-(h) are only list items; none contains the Art. 10(2) chapeau saying the data sets are subject to practices appropriate to the intended purpose"
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "The individual list-item statements ([2]-[8]) are each backed by their own point. Only the opening framing sentence depends on the Art. 10(2) chapeau, which is not among the cited passages. Golden (Art. 10(2) and 10(3)) fits the question."
+  },
+  "doubt": [],
+  "supported_recheck": {
+   "sheet": "dev",
+   "id": "qa-0084",
+   "supported": "yes",
+   "changed": true,
+   "unsupported_statements": [],
+   "note": "Every cited Art. 10(2) point carried the paragraph 2 lead-in ('Training, validation and testing data sets shall be subject to data governance and management practices appropriate for the intended purpose ...'), so the chapeau statement is backed; the point-by-point statements match (a)-(e), (g), (h)."
+  }
+ },
+ "qa-0124": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 73(4): immediately after causal link established or suspected, not later than 10 days; answer matches."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0124",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 73(4): immediately after causal link established or suspected, not later than 10 days; answer matches."
+  },
+  "sonnet_citations": {
+   "id": "qa-0124",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Both sentences restate Art. 73(4) almost verbatim, including the 10-day limit. Art. 73(4) is the provision that answers the question."
+  },
+  "doubt": []
+ },
+ "qa-0188": {
+  "final": {
+   "answer": "should_refuse",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Art. 27(3) requires notification 'once the assessment has been performed' and no paragraph of Art. 27 or Recital 96 sets a deadline, so the texts do not answer the question; the answer in effect abstains on the deadline. The closing note that Recital 96 is not binding is a framing sentence, and every other statement is backed by Art. 27(3) [5]."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0188",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_27/par_3"
+   ],
+   "note": "Art. 27(3) imposes notification once the FRIA is performed with no explicit deadline; the answer accurately says no timeframe is specified, so the empty golden label is reasonable."
+  },
+  "sonnet_citations": {
+   "id": "qa-0188",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "\"Recital 96 ... is not binding [7]\" — Recital 96 mentions notifying after the assessment, but its text says nothing about being non-binding; this is outside knowledge, not the cited passage"
+   ],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "The notification duty ([5]) and the absence of a deadline are correct; Art. 27(3) says only 'once the assessment has been performed' and no other Art. 27 paragraph or the recital sets a timeframe. Golden 'not answered' is correct."
+  },
+  "doubt": [
+   "unanswerable answered, yet golden 'right'",
+   "correct but unsupported"
+  ]
+ },
+ "qa-0158": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Annex VII 3(f) (QMS application) and 4(b) (technical documentation application) both require the written declaration of no parallel application; answer covers both."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0158",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/anx_VII/pt_3/pt_f"
+   ],
+   "note": "Annex VII 3(f) (QMS application) and 4(b) (technical documentation application) both require the written declaration of no parallel application; answer covers both."
+  },
+  "sonnet_citations": {
+   "id": "qa-0158",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Both passages carry the written declaration. The attribution to the QMS application (point 3) and the technical documentation application (point 4) comes from the provision headings in the corpus, not the passage text itself. Expected pt_4/pt_b plus acceptable pt_3/pt_f cover both."
+  },
+  "doubt": []
+ },
+ "qa-0122": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Answer covers Art. 22(3)(a)-(d) and the interlocutor role but omits (e) registration obligations and providing a copy of the mandate; Art. 54(3) covers GPAI-model representatives."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0122",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_54/par_3"
+   ],
+   "note": "Answer covers Art. 22(3)(a)-(d) and the interlocutor role but omits (e) registration obligations and providing a copy of the mandate; Art. 54(3) covers GPAI-model representatives."
+  },
+  "sonnet_citations": {
+   "id": "qa-0122",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Each statement matches its own passage. Minor looseness: 'redatte correttamente' adds 'correttamente' and omits the check that the provider ran a conformity assessment. Art. 22(3) is the right provision for the question."
+  },
+  "doubt": []
+ },
+ "qa-0023": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 24(1) and (3) are correct, but Art. 24(2) (do not make available a system believed non-conforming until brought into conformity) also bears directly on pre-sale steps and is omitted."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0023",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_24/par_2",
+    "aia/art_24/par_4"
+   ],
+   "note": "Art. 24(1) and (3) are correct, but Art. 24(2) (do not make available a system believed non-conforming until brought into conformity) also bears directly on pre-sale steps and is omitted."
+  },
+  "sonnet_citations": {
+   "id": "qa-0023",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "Statements match Art. 24(1) and 24(3). Art. 24(1) is the core answer; Art. 24(3) (storage/transport) is borderline relevant to 'steps before selling' but is not required."
+  },
+  "doubt": []
+ },
+ "qa-0107": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 26(3) preserves the deployer's freedom to organise its resources and activities and leaves other obligations unaffected; answer matches."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0107",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 26(3) preserves the deployer's freedom to organise its resources and activities and leaves other obligations unaffected; answer matches."
+  },
+  "sonnet_citations": {
+   "id": "qa-0107",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Both sentences restate Art. 26(3) accurately. It is the only provision that addresses the deployer's freedom to organise resources when implementing human oversight."
+  },
+  "doubt": []
+ },
+ "qa-0156": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "The three substantive statements reproduce Art. 6(3) (significant-risk test, conditions (a)-(d), profiling always high-risk) and cite it correctly; the closing 'considerando non vincolanti' line with padded recital citations is a framing sentence under the convention. Art. 6(4) is a documentation duty, not a criterion, so its omission does not make the answer incomplete."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0156",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_6/par_4"
+   ],
+   "note": "Art. 6(3) conditions (a)-(d) and the profiling exception are correctly reported; Art. 6(4) (document the assessment) is a minor omission. Art. 6(1a) in acceptable list is only marginally relevant."
+  },
+  "sonnet_citations": {
+   "id": "qa-0156",
+   "supported": "no",
+   "supported_confidence": "high",
+   "unsupported_statements": [
+    "\"Si precisa che i considerando non sono vincolanti [1][2][4][5][6][7][8]\" — none of those recitals states this; it is a general remark unrelated to the cited texts and the seven citations are padding"
+   ],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "The first three statements correctly summarise Art. 6(3) (conditions a-d, profiling exception). Art. 6(3) answers the question. The acceptable Art. 6(1a) (safety components) is only marginally relevant."
+  },
+  "doubt": [
+   "correct but unsupported"
+  ]
+ },
+ "qa-0044": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 2(11) says exactly this (more favourable laws and collective agreements); Recital 9 supports the labour-law point."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0044",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/rct_9"
+   ],
+   "note": "Art. 2(11) says exactly this (more favourable laws and collective agreements); Recital 9 supports the labour-law point."
+  },
+  "sonnet_citations": {
+   "id": "qa-0044",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 2(11) directly answers the question; the recital 9 statement is backed by [1]."
+  },
+  "doubt": []
+ },
+ "qa-0133": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "Art. 79(8): three months without objection makes the provisional measure justified, reduced to 30 days for Art. 5 prohibitions; the answer reproduces it."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0133",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 79(8): three months without objection makes the provisional measure justified, reduced to 30 days for Art. 5 prohibitions; the answer reproduces it."
+  },
+  "sonnet_citations": {
+   "id": "qa-0133",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Art. 79(8) states both the three-month rule and the 30-day reduction for Article 5 non-compliance; answer matches."
+  },
+  "doubt": []
+ },
+ "qa-0203": {
+  "final": {
+   "answer": "should_refuse",
+   "supported": "no",
+   "golden": "right",
+   "by": "sonnet",
+   "note": "The texts give no procedure to appeal supervisory decisions: Art. 85 covers complaints (not appeals), Art. 76(4) concerns real-world testing, Art. 99(10) only mentions effective judicial remedy; the answer blurs complaint with appeal. Unsupported: Si precisa che i considerando, come il numero 170, non sono vincolanti [3] — recital 170 does not say recitals are non-binding; Qualora un'autorità di vigilanza del mercato adotti una decisione o sollevi un'obiezione, deve indicare i motivi e spiegare come il fornitore possa contestare tale atto [6] — Art. 76(4) is limited to decisions under Art. 76(3) (testing in real world conditions) and objections under Art. 60(4)(b); the answer generalises it to any supervisory decision"
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0203",
+   "answer": "should_refuse",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "The texts give no procedure to appeal supervisory decisions: Art. 85 covers complaints (not appeals), Art. 76(4) concerns real-world testing, Art. 99(10) only mentions effective judicial remedy; the answer blurs complaint with appeal."
+  },
+  "sonnet_citations": {
+   "id": "qa-0203",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "Si precisa che i considerando, come il numero 170, non sono vincolanti [3] — recital 170 does not say recitals are non-binding",
+    "Qualora un'autorità di vigilanza del mercato adotti una decisione o sollevi un'obiezione, deve indicare i motivi e spiegare come il fornitore possa contestare tale atto [6] — Art. 76(4) is limited to decisions under Art. 76(3) (testing in real world conditions) and objections under Art. 60(4)(b); the answer generalises it to any supervisory decision"
+   ],
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [],
+   "note": "The texts give a complaint right (Art. 85) and, only for real-world testing, a duty to state how a decision can be challenged (Art. 76(4)); no procedure for a formal appeal is set out, so 'not answered' is defensible."
+  },
+  "doubt": [],
+  "supported_recheck": {
+   "sheet": "dev",
+   "id": "qa-0203",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "Qualora un'autorità di vigilanza del mercato adotti una decisione o sollevi un'obiezione, deve indicare i motivi e spiegare come il fornitore o potenziale fornitore possa contestare tale atto [6] — Art. 76(4) covers only decisions under Art. 76(3) and objections under Art. 60(4)(b) (real-world testing); the answer generalises it to any decision."
+   ],
+   "note": "The closing note on Recital 170 falls under the non-binding-recital convention, but the Art. 76(4) heading ('Controllo delle prove in condizioni reali') confirms the narrower scope, so the generalisation remains unsupported."
+  }
+ },
+ "qa-0004": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "The answer rests only on Omnibus Recital 5 and misses the operative Art. 2(13): the limitation covers only Arts. 9-15 and 17-25 for Art. 6(1) systems, must not reduce the overall level of protection, and works only through Commission delegated acts due by 2 August 2027, so you cannot simply skip requirements yourself. Its statements are backed by [8] and the non-binding note is framing; Art. 2(13) alone suffices as golden."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0004",
+   "answer": "incomplete",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "The answer is based only on the Omnibus recital and calls it non-binding, missing the operative Art. 2(13) (limits to Arts. 9-15 and 17-25, conditions, delegated acts by 2 August 2027); substance is consistent but not complete."
+  },
+  "sonnet_citations": {
+   "id": "qa-0004",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "Note that these points are based on recitals, which are not binding [8] — the passage (Omnibus recital 5) does not say this"
+   ],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aiomni/rct_5"
+   ],
+   "note": "Art. 2(13) is the operative provision, but Omnibus recital 5 (and rct_45) also explain the limitation mechanism; the answer's substantive statements are otherwise backed by [8]."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0042": {
+  "final": {
+   "answer": "incomplete",
+   "supported": "yes",
+   "golden": "incomplete",
+   "by": "opus",
+   "note": "Statements match Art. 36(4), 36(5), 36(7) and 37(4) (with 'may' softening 36(7)(c)'s 'shall'), but the answer omits what happens to the body's certificates: Art. 36(8) keeps them valid during a suspension or restriction under conditions and Art. 36(9) for nine months after a withdrawal. Art. 36(8), which governs exactly the suspension case, is missing from the golden set (36(9) is already acceptable); Art. 37(4) is about who suspends, not what follows."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0042",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_36/par_9",
+    "aia/art_36/par_6"
+   ],
+   "note": "Art. 36(4), (5), (7) and Art. 37(4) are cited accurately; the answer omits the certificate-validity rule of Art. 36(9) and file keeping in Art. 36(6), which the golden already lists as acceptable."
+  },
+  "sonnet_citations": {
+   "id": "qa-0042",
+   "supported": "yes",
+   "supported_confidence": "medium",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_37/par_4"
+   ],
+   "note": "Answer is backed, though 'may require' for unduly issued certificates softens Art. 36(7)(c) 'shall require', and 'can restrict' softens 'shall'. Art. 37(4) (Commission suspending a designation) also answers the question and is not in the golden set."
+  },
+  "doubt": [
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0161": {
+  "final": {
+   "answer": "wrong",
+   "supported": "yes",
+   "golden": "flawed",
+   "by": "opus",
+   "note": "The answer assembles unrelated recitals (130, 22, 44) instead of the status values in Annex VIII Section A point 7 / Section B point 8 (on the market or in service, no longer placed, recalled), so it misses the point; its statements are nonetheless backed by the recitals cited (e.g. Recital 1 and 44 literally name placing on the market, putting into service and use). The question is too vague to tie to registration status, since Art. 3 definitions of placing on the market, putting into service, recall and withdrawal fit it equally."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0161",
+   "answer": "wrong",
+   "answer_confidence": "high",
+   "golden": "flawed",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_3/pt_9",
+    "aia/art_3/pt_10",
+    "aia/art_3/pt_11",
+    "aia/art_3/pt_16",
+    "aia/art_3/pt_17"
+   ],
+   "note": "The question is vague; the answer pieces together unrelated recitals instead of the status values (on market, in service, withdrawn, recalled) of Annex VIII Section A point 7; the golden target is plausible but Art. 3 definitions also fit."
+  },
+  "sonnet_citations": {
+   "id": "qa-0161",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "In base ai considerando, che non sono vincolanti — the cited recitals do not state that recitals are non-binding",
+    "Un sistema di IA può essere immesso sul mercato, messo in servizio o utilizzato [2][5][6][7][8] — trivially true but the cited recitals (emotion recognition, military exclusion, manipulation) do not describe 'situations' of presence on the market"
+   ],
+   "golden": "flawed",
+   "golden_confidence": "low",
+   "other_provisions": [],
+   "note": "The question is vague; the only text listing statuses (on the market/in service, withdrawn, recalled) is Annex VIII Section A pt 7 (and the equivalent point in Section B), which the golden set picks, so it is plausible but the question does not signal registration data. The cited answer is off-target."
+  },
+  "doubt": [
+   "low confidence"
+  ]
+ },
+ "qa-0102": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "The answer accurately summarises Art. 77(4), Art. 78(2) and Art. 78(1), which together answer how information obtained by authorities is handled. Art. 78(3) covers only a niche case (high-risk systems under Annex III points 1, 6, 7 used by law-enforcement, border, migration or asylum authorities), so a careful reader does not need it."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0102",
+   "answer": "correct",
+   "answer_confidence": "medium",
+   "golden": "right",
+   "golden_confidence": "medium",
+   "other_provisions": [
+    "aia/art_78/par_3"
+   ],
+   "note": "Arts. 77(4), 78(1) and 78(2) are summarised accurately; Art. 78(3) on limits to disclosure of exchanged information is not mentioned but the question is broad."
+  },
+  "sonnet_citations": {
+   "id": "qa-0102",
+   "supported": "yes",
+   "supported_confidence": "high",
+   "unsupported_statements": [],
+   "golden": "incomplete",
+   "golden_confidence": "low",
+   "other_provisions": [
+    "aia/art_78/par_3"
+   ],
+   "note": "All statements match Art. 77(4), 78(2) and 78(1). The question is broad; Art. 78(3) (confidential exchange between authorities) also bears on how information is handled."
+  },
+  "doubt": [
+   "low confidence",
+   "golden: right vs incomplete"
+  ]
+ },
+ "qa-0060": {
+  "final": {
+   "answer": "correct",
+   "supported": "yes",
+   "golden": "right",
+   "by": "opus",
+   "note": "Annex XIV point 4 [5] and Art. 29(2) [3] back the core statements and the AIP/AIB/AIH description and the multi-dimensional typology match Omnibus Recital 43 [1][2]; 'according to non-binding recitals' is a framing phrase under the convention, not an unsupported claim."
+  },
+  "sonnet_answer_and_sources": {
+   "id": "qa-0060",
+   "answer": "correct",
+   "answer_confidence": "high",
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [
+    "aia/art_29/par_2"
+   ],
+   "note": "Annex XIV point 4 and Art. 29(2) are correctly used; the recital description of AIP/AIB/AIH codes is accurate (the same recital is cited twice)."
+  },
+  "sonnet_citations": {
+   "id": "qa-0060",
+   "supported": "no",
+   "supported_confidence": "medium",
+   "unsupported_statements": [
+    "According to non-binding recitals — Omnibus recital 43 does not say recitals are non-binding"
+   ],
+   "golden": "right",
+   "golden_confidence": "high",
+   "other_provisions": [],
+   "note": "Annex XIV pt 4 (expected) and Art. 29(2) (acceptable) answer the question; the substantive statements are all backed, the only defect is the non-binding disclaimer."
+  },
+  "doubt": [
+   "correct but unsupported"
+  ]
+ }
+}
