@@ -27,6 +27,17 @@ def retrieval(
     contextual: bool = typer.Option(
         False, "--contextual", help="Search the '<embedder>+ctx' index (contextual chunks)."
     ),
+    lang: str = typer.Option(None, help="Only items in this language (en, it)."),
+    expand_top: int = typer.Option(
+        None, help="Follow the cross-references of the top N hits (hybrid_rerank only)."
+    ),
+    expand_max: int = typer.Option(20, help="Chunks added by the expansion, at most."),
+    expand_placement: str = typer.Option(
+        "rerank", help="rerank: score added chunks; pin: put each after the hit citing it."
+    ),
+    parent: bool = typer.Option(
+        False, "--parent", help="Merge hits of one short article into the article."
+    ),
     out: Path = typer.Option(None, help="Run file (default eval/results/<split>-...json)."),
 ):
     """Run the approved golden items of one split through the retriever and save the run."""
@@ -34,10 +45,14 @@ def retrieval(
     from navigator.golden.schema import load_golden
     from navigator.index.db import connect
     from navigator.index.embed import get_embedder
+    from navigator.retrieval.expand import Expand
     from navigator.retrieval.rerank import get_reranker
     from navigator.retrieval.search import Retriever
 
     settings = get_settings()
+    expand = None
+    if expand_top is not None:
+        expand = Expand(top=expand_top, max_added=expand_max, placement=expand_placement)
     embedder = embedder or settings.embedder
     reranker = (reranker or settings.reranker) if mode == "hybrid_rerank" else "none"
     golden_path = settings.eval_dir / "golden" / "qa.jsonl"
@@ -46,10 +61,11 @@ def retrieval(
     frozen = frozen_path.exists() and json.loads(frozen_path.read_text())["sha256"] == golden_sha
     if not frozen:
         typer.echo("warning: the golden set is not frozen (or changed since); run is not final")
-    items = select_items(load_golden(golden_path), split, fast)
+    items = select_items(load_golden(golden_path), split, fast, lang)
     meta = {
         "split": split,
         "fast": fast,
+        "lang": lang,
         "embedder": embedder,
         "reranker": reranker,
         "golden_sha256": golden_sha,
@@ -61,16 +77,28 @@ def retrieval(
     from navigator.eval.metrics import partial_chunk_ids
 
     partial = partial_chunk_ids(load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl"))
+    articles = None
+    if parent:
+        from navigator.corpus.build import load_provisions
+        from navigator.retrieval.parent import article_texts
+
+        articles = article_texts(load_provisions(settings.corpus_dir))
     with connect(settings.database_url) as conn:
         retriever = Retriever(
-            conn, get_embedder(embedder), get_reranker(reranker), index_model=meta["index_model"]
-        )
+            conn, get_embedder(embedder), get_reranker(reranker),
+            index_model=meta["index_model"], articles=articles,
+        )  # fmt: skip
         run = run_retrieval_eval(
-            items, retriever, mode, candidates=candidates, meta=meta, partial=partial
-        )
+            items, retriever, mode, candidates=candidates, meta=meta, partial=partial,
+            expand=expand, parent=parent,
+        )  # fmt: skip
     if out is None:
         ctx = "+ctx" if contextual else ""
-        name = f"{split}{'-fast' if fast else ''}-{embedder}{ctx}-{mode}-c{candidates}.json"
+        name = (
+            f"{split}{'-fast' if fast else ''}{'-' + lang if lang else ''}-{embedder}{ctx}"
+            f"-{mode}-c{candidates}{'-' + expand.label if expand else ''}"
+            f"{'-parent' if parent else ''}.json"
+        )
         out = settings.eval_dir / "results" / name
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
@@ -225,6 +253,21 @@ def rescore(
             new = fn(run, golden, sha)
             path.write_text(new.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
             typer.echo(f"{path.relative_to(results)}: {json.dumps(new.metrics)}")
+
+
+@app.command()
+def compare(
+    a: Path = typer.Option(..., help="Baseline retrieval run."),
+    b: Path = typer.Option(..., help="Run compared with it, on the items both scored."),
+    key: str = typer.Option("recall@5"),
+    type: str = typer.Option(None, help="Only items of this type (e.g. multi_hop)."),
+    pair: str = typer.Option(None, help="Only multi-hop items of this pair kind (or v1)."),
+):
+    """Paired change of one metric between two retrieval runs, with its 95 % interval."""
+    from navigator.eval.retrieval import EvalRun, paired_change
+
+    runs = [EvalRun.model_validate_json(p.read_text(encoding="utf-8")) for p in (a, b)]
+    typer.echo(json.dumps(paired_change(*runs, key=key, type=type, pair=pair)))
 
 
 @app.command()

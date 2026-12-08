@@ -9,6 +9,15 @@ from pydantic import BaseModel
 
 from navigator.index.db import TS_CONFIG, has_embeddings
 from navigator.index.embed import Embedder
+from navigator.retrieval.expand import (
+    Expand,
+    added_chunks,
+    ancestors,
+    like_below,
+    pick_for_ref,
+    pin,
+)
+from navigator.retrieval.parent import ArticleText, merge_parents
 from navigator.retrieval.rerank import Reranker
 
 Mode = Literal["dense", "lexical", "hybrid", "hybrid_rerank"]
@@ -91,11 +100,15 @@ class Retriever:
         embedder: Embedder,
         reranker: Reranker | None = None,
         index_model: str | None = None,
+        articles: dict[tuple[str, str], ArticleText] | None = None,
     ):
+        """`articles`: whole texts of short articles (`parent.article_texts`), needed only
+        by `search(..., parent=True)`."""
         self.conn = conn
         self.embedder = embedder
         self.reranker = reranker
         self.index_model = index_model or embedder.name
+        self.articles = articles
 
     def has_index(self) -> bool:
         return has_embeddings(self.conn, self.index_model)
@@ -108,15 +121,25 @@ class Retriever:
         k: int = 8,
         candidates: int = 50,
         relevance: bool = False,
+        expand: Expand | None = None,
+        parent: bool = False,
     ) -> SearchResult:
         """Rank chunks for `query`. With `relevance`, the `k` shown hits also get their raw
         `cosine` in this index and, when a reranker exists, a cross-encoder `relevance`;
         neither reorders them. In `hybrid_rerank` the rerank score is the relevance anyway.
         The CrossEncoder applies a sigmoid for a single-label model such as
         bge-reranker-v2-m3, so relevance is 0-1. Without the flag (eval runs), nothing
-        beyond the ranking is computed."""
+        beyond the ranking is computed.
+
+        `expand` follows the cross-references of the top hits after the rerank (see
+        `retrieval/expand.py`); it needs `hybrid_rerank`. `parent` merges hits of one short
+        article into the article, last (see `retrieval/parent.py`)."""
+        if parent and self.articles is None:
+            raise ValueError("parent merging needs article texts (Retriever(articles=...))")
         if mode not in MODES:
             raise ValueError(f"unknown mode {mode!r}; expected one of {MODES}")
+        if expand is not None and mode != "hybrid_rerank":
+            raise ValueError("expansion needs mode 'hybrid_rerank'")
         if mode == "hybrid_rerank" and self.reranker is None:
             raise ValueError("mode 'hybrid_rerank' needs a reranker")
         timings: dict[str, float] = {}
@@ -146,7 +169,13 @@ class Retriever:
             texts = [rows[i][2] for i in ids]
             scores = timed("rerank", self.reranker.score, query, texts)
             scored = sorted(zip(ids, scores, strict=True), key=lambda x: -x[1])
-        shown = scored[: min(k, candidates)]  # rows were loaded for the top `candidates` only
+            if expand is not None:
+                start = time.perf_counter()
+                scored = self._expand(query, lang, scored, rows, expand, k)
+                timings["expand"] = (time.perf_counter() - start) * 1000
+            shown = scored[:k]
+        else:
+            shown = scored[: min(k, candidates)]  # rows were loaded for the top `candidates`
         relevances: list[float | None] = [None] * len(shown)
         if mode == "hybrid_rerank":
             relevances = [float(score) for _, score in shown]
@@ -170,7 +199,63 @@ class Retriever:
             )
             for rank, ((doc, score), rel) in enumerate(zip(shown, relevances, strict=True), 1)
         ]
+        if parent:
+            start = time.perf_counter()
+            later = [
+                Hit(
+                    chunk_id=doc, provision_id=rows[doc][0], heading=rows[doc][1],
+                    text=rows[doc][3], passage=rows[doc][2], score=float(score),
+                    rank=len(hits) + i, relevance=float(score) if mode == "hybrid_rerank" else None,
+                )
+                for i, (doc, score) in enumerate(scored[len(shown) :], 1)
+                if doc in rows
+            ]  # fmt: skip
+            hits = merge_parents(hits + later, self.articles, lang, k)
+            timings["parent"] = (time.perf_counter() - start) * 1000
         return SearchResult(hits=hits, timings_ms={key: round(v, 2) for key, v in timings.items()})
+
+    def _expand(
+        self,
+        query: str,
+        lang: str,
+        scored: list[tuple[str, float]],
+        rows: dict[str, tuple],
+        expand: Expand,
+        k: int,
+    ) -> list[tuple[str, float]]:
+        """The reranked list with the chunks the top hits refer to (rows of the added
+        chunks are loaded into `rows`)."""
+        sources = [(doc, rows[doc][4]) for doc, _ in scored[: expand.top]]
+        refs = sorted({r for _, rs in sources for r in rs})
+        if not refs:
+            return scored
+        found = self.conn.execute(
+            "SELECT id, provision_id FROM chunks WHERE lang = %s"
+            " AND (provision_id = ANY(%s) OR provision_id LIKE ANY(%s))",
+            (
+                lang,
+                sorted({a for r in refs for a in [r, *ancestors(r)]}),
+                [like_below(r) for r in refs],
+            ),
+        ).fetchall()
+        resolved = {r: pick_for_ref(r, found) for r in refs}
+        score = dict(scored)
+        exclude = set(score) if expand.placement == "rerank" else set()
+        added = added_chunks(sources, resolved.get, exclude, expand.max_added)
+        new = sorted({c for _, c in added} - set(score))
+        rows.update(self._rows(new))
+        if new:
+            score.update(
+                zip(new, self.reranker.score(query, [rows[c][2] for c in new]), strict=True)
+            )
+        if expand.placement == "rerank":
+            return sorted(score.items(), key=lambda x: -x[1])
+        best: dict[str, str] = {}
+        for source, chunk in added:
+            if source not in best or score[chunk] > score[best[source]]:
+                best[source] = chunk
+        order = pin([doc for doc, _ in scored], best, expand.top, max(k, len(scored)))
+        return [(doc, score[doc]) for doc in order]
 
     def _cosines(self, ids: list[str], query: str, qvec: np.ndarray | None) -> dict[str, float]:
         if qvec is None:
@@ -182,11 +267,13 @@ class Retriever:
         ).fetchall()
         return {r[0]: float(r[1]) for r in rows}
 
-    def _rows(self, ids: list[str]) -> dict[str, tuple[str, str, str, str]]:
+    def _rows(self, ids: list[str]) -> dict[str, tuple[str, str, str, str, list[str]]]:
+        """id -> (provision id, heading, embedded text, text, cross-references)."""
         if not ids:
             return {}
         rows = self.conn.execute(
-            "SELECT id, provision_id, heading, embed_text, text FROM chunks WHERE id = ANY(%s)",
+            "SELECT id, provision_id, heading, embed_text, text, cross_refs FROM chunks"
+            " WHERE id = ANY(%s)",
             (ids,),
         ).fetchall()
-        return {r[0]: (r[1], r[2], r[3], r[4]) for r in rows}
+        return {r[0]: (r[1], r[2], r[3], r[4], list(r[5])) for r in rows}

@@ -162,3 +162,73 @@ def test_hit_carries_the_indexed_passage(retriever):
     for hit in result.hits:
         assert hit.passage.startswith(hit.heading)
         assert hit.text.strip()[:40] in hit.passage
+
+
+@pytest.fixture
+def referring(db_conn):
+    """Article 5 chunks that all refer to Annex III point 8 (administration of justice)."""
+    provisions = parse_consolidated(
+        (FIXTURES / "cons_art5_en.xhtml").read_bytes(), "aia", "en", "v"
+    )
+    provisions += parse_consolidated(
+        (FIXTURES / "cons_anx3_en.xhtml").read_bytes(), "aia", "en", "v"
+    )
+    chunks = [
+        c.model_copy(update={"cross_refs": ["aia/anx_III/pt_8"]})
+        if c.provision_id.startswith("aia/art_5")
+        else c
+        for c in build_chunks(provisions)
+    ]
+    embedder = HashEmbedder()
+    build_index(db_conn, chunks, embedder)
+    return Retriever(db_conn, embedder, OverlapReranker())
+
+
+def test_expansion_needs_rerank_mode(retriever):
+    from navigator.retrieval.expand import Expand
+
+    with pytest.raises(ValueError, match="hybrid_rerank"):
+        retriever.search("subliminal techniques", "en", mode="hybrid", expand=Expand())
+
+
+def test_pinned_expansion_puts_the_referenced_chunk_after_the_top_hit(referring):
+    from navigator.retrieval.expand import Expand
+
+    query = "subliminal techniques beyond consciousness"
+    plain = referring.search(query, "en", k=3)
+    assert "aia/anx_III/pt_8" not in [h.provision_id for h in plain.hits]
+    pinned = referring.search(query, "en", k=3, expand=Expand(top=1, placement="pin"))
+    assert pinned.hits[0].chunk_id == plain.hits[0].chunk_id
+    assert pinned.hits[1].provision_id == "aia/anx_III/pt_8"
+    assert [h.rank for h in pinned.hits] == [1, 2, 3]
+    assert "expand" in pinned.timings_ms
+
+
+def test_reranked_expansion_keeps_an_off_topic_reference_out(referring):
+    from navigator.retrieval.expand import Expand
+
+    query = "subliminal techniques beyond consciousness"
+    result = referring.search(query, "en", k=3, expand=Expand(top=1, placement="rerank"))
+    assert "aia/anx_III/pt_8" not in [h.provision_id for h in result.hits]
+
+
+def test_parent_needs_article_texts(retriever):
+    with pytest.raises(ValueError, match="article texts"):
+        retriever.search("subliminal techniques", "en", parent=True)
+
+
+def test_parent_merges_paragraphs_of_one_article(db_conn):
+    from navigator.retrieval.parent import ArticleText
+
+    provisions = parse_consolidated(
+        (FIXTURES / "cons_art5_en.xhtml").read_bytes(), "aia", "en", "v"
+    )
+    embedder = HashEmbedder()
+    build_index(db_conn, build_chunks(provisions), embedder)
+    texts = {("en", "aia/art_5"): ArticleText(heading="AI Act › Article 5", text="All of it.")}
+    r = Retriever(db_conn, embedder, OverlapReranker(), articles=texts)
+    result = r.search("prohibited practices", "en", k=3, parent=True)
+    assert result.hits[0].provision_id == "aia/art_5"
+    assert result.hits[0].passage == "AI Act › Article 5\nAll of it."
+    assert len(result.hits) == 1  # every chunk is in Article 5
+    assert "parent" in result.timings_ms
