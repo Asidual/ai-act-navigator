@@ -302,6 +302,39 @@ def test_review_sheets_count_against_the_run_as_reviewed_when_it_was_rescored(tm
     assert "golden-v1" in text
 
 
+def test_a_sheet_that_names_its_golden_set_counts_against_the_run_scored_on_it(tmp_path):
+    from navigator.eval.answers import AnswerItemResult, AnswerRun
+    from navigator.eval.review import parse_sheet, render_sheet
+
+    def item(id, expected):
+        return AnswerItemResult(id=id, lang="en", type="factual", question="Q?",
+                                expected=[expected], answer="A [1].", abstained=False,
+                                reason="answered", top_relevance=0.9, cited=["aia/art_1"],
+                                retried=False, timings_ms={})  # fmt: skip
+
+    old = tmp_path / "results" / "golden-v1" / "answers"
+    old.mkdir(parents=True)
+    first = AnswerRun(meta={"golden_sha256": "v1sha"},
+                      items=[item("qa-1", "aia/art_1"), item("qa-2", "aia/art_1")])  # fmt: skip
+    (old / "dev-x.json").write_text(first.model_dump_json())
+    now = tmp_path / "results" / "answers"
+    now.mkdir(parents=True)
+    current = AnswerRun(meta={"golden_sha256": "v2sha"}, items=[item("qa-1", "aia/art_9")])
+    (now / "dev-x.json").write_text(current.model_dump_json())
+    review = tmp_path / "review"
+    review.mkdir()
+    # made after the rescore, from the run on the current golden set
+    sheet = render_sheet(current.items, lambda p, lang: "text", name="dev-x", golden_sha="v2sha")
+    assert "<!-- golden_sha256: v2sha -->" in sheet
+    for label in ("correct and complete", "yes", "right"):
+        sheet = sheet.replace(f"- [ ] {label}\n", f"- [x] {label}\n")
+    assert parse_sheet(sheet)["qa-1"]["answer"] == "correct"
+    (review / "dev-x.md").write_text(sheet, encoding="utf-8")
+    text = write_report(tmp_path / "results").read_text(encoding="utf-8")
+    assert "answers of `dev-x`" in text
+    assert "| cites none of the expected | 1 | 1 |" in text  # v2 labels: art_9 expected
+
+
 def test_write_report_says_which_golden_version_and_who_audited_it(tmp_path):
     (tmp_path / "golden").mkdir()
     (tmp_path / "golden" / "FROZEN.json").write_text(

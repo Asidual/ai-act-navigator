@@ -100,6 +100,23 @@ def test_provision_text_joins_the_chunks_under_a_provision_in_one_language():
     assert lookup("aia/art_5/par_1/pt_a/i", "en") == "(from aia/art_5/par_1/pt_a)\n(a) first"
 
 
+def test_a_provision_in_one_chunk_reads_as_the_answer_model_saw_it():
+    # the answer prompt shows the indexed passage: heading, the parent's lead-in, the
+    # text; a point judged without its lead-in looks unsupported when it is not
+    from navigator.corpus.chunk import Chunk
+    from navigator.eval.review import provision_texts
+
+    point = Chunk(id="aia/art_27/par_1/pt_f#en", provision_id="aia/art_27/par_1/pt_f",
+                  lang="en", version="v", kind="article", binding=True, sources=["x"],
+                  heading="AI Act > Article 27 > paragraph 1 > point (f)",
+                  text="(f) the measures to be taken",
+                  embed_text="AI Act > Article 27 > paragraph 1 > point (f)\n"
+                             "Prior to deploying, deployers shall perform an assessment:\n"
+                             "(f) the measures to be taken", cross_refs=[])  # fmt: skip
+    text = provision_texts([point])("aia/art_27/par_1/pt_f", "en")
+    assert text == point.embed_text
+
+
 def test_write_sheet_never_overwrites_a_sheet(tmp_path):
     from navigator.eval.review import write_sheet
 

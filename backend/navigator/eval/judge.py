@@ -65,6 +65,94 @@ For each sentence give one verdict:
 Reply with JSON only, one entry per sentence:
 {"sentences": [{"n": 1, "verdict": "yes" | "no" | "no_claim"}, ...]}"""
 
+# v2, tuned on `dev` after v1 proved lenient on `test`: the same verdicts, with the
+# definitions of the review sheet ("wrong" includes a claim the texts do not make), and the
+# points and evidence written out before the verdict.
+CORRECTNESS_V2 = """You check an answer to a question about the EU AI Act. You get the
+question, a reference answer written for the test (or a note that the official texts do
+not answer the question), the passages the answer cites, and the answer.
+
+Work in this order before the verdict:
+1. "points": the points of the reference answer that the question needs, and for each
+   whether the answer gives it.
+2. "extra_claims": every claim of the answer that neither the reference nor the
+   passages make, or that they contradict: another actor, a condition, a number, a
+   deadline, a wider or narrower scope, a duty stated as an option or the reverse.
+
+Then the verdict, as a careful reader of the AI Act would give it:
+- "correct": it gives every needed point and has no extra claim that changes what the
+  law says. Extra detail a passage states is fine.
+- "incomplete": no extra claim that changes what the law says, but it misses a needed
+  point.
+- "wrong": an extra claim changes what the law says (who must do what, when, under
+  which condition), or it misses the main point, or it answers a different question.
+- "should_refuse": the reference says the official texts do not answer this question,
+  and the answer answers it anyway instead of saying the texts do not settle it.
+
+Reply with JSON only:
+{"points": [{"point": "...", "given": true | false}], "extra_claims": ["..."],
+"verdict": "correct" | "incomplete" | "wrong" | "should_refuse", "reason": "one sentence"}"""
+
+FAITHFULNESS_V2 = """You check whether each sentence of an answer about the EU AI Act is
+backed by the passages it cites. The passages are numbered [n]; after each sentence, in
+brackets, are the passages it cites.
+
+For each sentence, first copy as "evidence" the words of the passages it cites that state
+it (empty if there are none), then give one verdict:
+- "yes": the evidence states the whole sentence: the same actor, condition, number,
+  deadline and scope (a paraphrase is fine).
+- "no": the evidence is empty, or the sentence says more than the evidence (another
+  actor, a condition, a number, a deadline, a wider scope, a duty where the passage has
+  an option), or the claim is only in a passage it does not cite, or it makes a legal
+  claim and cites nothing.
+- "no_claim": it makes no legal claim (an introduction, a heading, a note that recitals
+  are not binding).
+
+Reply with JSON only, one entry per sentence, in order:
+{"sentences": [{"n": 1, "evidence": "...", "verdict": "yes" | "no" | "no_claim"}, ...]}"""
+
+# v3, after v2 on `dev`: v2 called answers wrong for true remarks (that recitals are not
+# binding) and for details a passage states; the sentence check went back to v1, which
+# agreed with the labels once it saw the passages as the answer model did.
+CORRECTNESS_V3 = """You check an answer to a question about the EU AI Act. You get the
+question, a reference answer written for the test (or a note that the official texts do
+not answer the question), the passages the answer cites, and the answer.
+
+Before the verdict, write two lists:
+- "missing": the points of the reference answer that the question needs and the answer
+  does not give (empty if none).
+- "changed": the claims of the answer that change what the law says, compared with the
+  reference and the passages: a different actor, a condition added or dropped, another
+  number or deadline, a wider or narrower scope, a duty stated as an option or the
+  reverse (empty if none). Not a change: a paraphrase, a detail one of the passages
+  states, a remark that recitals are not binding (that is true).
+
+Then the verdict:
+- "correct": both lists are empty, or "missing" holds only minor detail.
+- "incomplete": "changed" is empty and the answer misses a point the question needs.
+- "wrong": "changed" is not empty, or the answer misses the main point of the reference,
+  or it answers a different question.
+- "should_refuse": the reference says the official texts do not answer this question,
+  and the answer answers it anyway instead of saying the texts do not settle it.
+
+Reply with JSON only:
+{"missing": ["..."], "changed": ["..."],
+"verdict": "correct" | "incomplete" | "wrong" | "should_refuse", "reason": "one sentence"}"""
+
+RUBRICS = {
+    "v1": (CORRECTNESS, FAITHFULNESS),
+    "v2": (CORRECTNESS_V2, FAITHFULNESS_V2),
+    "v3": (CORRECTNESS_V3, FAITHFULNESS),
+}
+DEFAULT_RUBRIC = "v1"
+
+
+def _rubric(rubric: str) -> tuple[str, str]:
+    if rubric not in RUBRICS:
+        raise ValueError(f"unknown judge rubric {rubric!r}; known: {', '.join(RUBRICS)}")
+    return RUBRICS[rubric]
+
+
 NOT_ANSWERED = "(none: the official texts do not answer this question)"
 _GROUP = re.compile(r"\[(\d+(?:\s*,\s*\d+)*)\]")
 _BOUNDARY = re.compile(r"(?<=[.!?])\s+(?=[A-ZÀ-Þ\"«(*\-])")
@@ -114,11 +202,14 @@ def _passages(item: AnswerItemResult, provision_text: Callable[[str, str], str])
 
 
 def build_correctness_prompt(
-    item: AnswerItemResult, reference: str | None, provision_text: Callable[[str, str], str]
+    item: AnswerItemResult,
+    reference: str | None,
+    provision_text: Callable[[str, str], str],
+    rubric: str = DEFAULT_RUBRIC,
 ) -> str:
     return "\n\n".join(
         [
-            CORRECTNESS,
+            _rubric(rubric)[0],
             f"Question: {item.question}",
             f"Reference answer: {reference or NOT_ANSWERED}",
             "Passages the answer cites:\n\n" + _passages(item, provision_text),
@@ -129,7 +220,7 @@ def build_correctness_prompt(
 
 
 def build_faithfulness_prompt(
-    item: AnswerItemResult, provision_text: Callable[[str, str], str]
+    item: AnswerItemResult, provision_text: Callable[[str, str], str], rubric: str = DEFAULT_RUBRIC
 ) -> str:
     lines = []
     for k, (text, cites) in enumerate(split_sentences(item.answer), start=1):
@@ -137,7 +228,7 @@ def build_faithfulness_prompt(
         lines.append(f"{k}. {text} (cites {cited})")
     return "\n\n".join(
         [
-            FAITHFULNESS,
+            _rubric(rubric)[1],
             "Passages:\n\n" + _passages(item, provision_text),
             "Sentences:\n" + "\n".join(lines),
             "JSON:",
@@ -170,13 +261,14 @@ def judge_item(
     reference: str | None,
     provision_text: Callable[[str, str], str],
     complete: Callable[[str], str],
+    rubric: str = DEFAULT_RUBRIC,
 ) -> JudgeItem:
     correctness = parse_correctness(
-        complete(build_correctness_prompt(item, reference, provision_text))
+        complete(build_correctness_prompt(item, reference, provision_text, rubric))
     )
     sentences = split_sentences(item.answer)
     verdicts = parse_faithfulness(
-        complete(build_faithfulness_prompt(item, provision_text)), len(sentences)
+        complete(build_faithfulness_prompt(item, provision_text, rubric)), len(sentences)
     )
     judged = [
         JudgedSentence(text=text, cites=cites, verdict=verdicts[k] if verdicts else None)
@@ -236,11 +328,12 @@ def judge_agreement(
     return out
 
 
-def prompt_sha() -> str:
+def prompt_sha(rubric: str = DEFAULT_RUBRIC) -> str:
     """Identifies the judge's instructions, so agreement is tied to the prompts measured."""
     import hashlib
 
-    return hashlib.sha256((CORRECTNESS + FAITHFULNESS).encode()).hexdigest()[:12]
+    correctness, faithfulness = _rubric(rubric)
+    return hashlib.sha256((correctness + faithfulness).encode()).hexdigest()[:12]
 
 
 def run_judge(
@@ -251,10 +344,11 @@ def run_judge(
     meta: dict[str, Any],
     checkpoint: Path | None = None,
     progress=None,
+    rubric: str = DEFAULT_RUBRIC,
 ) -> JudgeRun:
     """Judge every answered item (abstentions have nothing to judge). With `checkpoint`,
     each result is appended as soon as it is ready and an interrupted run resumes."""
-    key = {**meta, "prompt_sha": prompt_sha(), "git_sha": git_sha()}
+    key = {**meta, "rubric": rubric, "prompt_sha": prompt_sha(rubric), "git_sha": git_sha()}
     done: dict[str, JudgeItem] = {}
     if checkpoint and checkpoint.exists():
         lines = [x for x in checkpoint.read_text(encoding="utf-8").splitlines() if x.strip()]
@@ -274,7 +368,7 @@ def run_judge(
         if item.id in done:
             results.append(done[item.id])
             continue
-        results.append(judge_item(item, references.get(item.id), provision_text, complete))
+        results.append(judge_item(item, references.get(item.id), provision_text, complete, rubric))
         if checkpoint:
             with checkpoint.open("a", encoding="utf-8", newline="\n") as f:
                 f.write(results[-1].model_dump_json() + "\n")
