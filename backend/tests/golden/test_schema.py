@@ -130,3 +130,33 @@ def test_acceptable_provisions_are_checked_like_expected_ones():
     assert any("qa-0002" in e and "aia/art_999" in e for e in errors)
     assert any("qa-0003" in e and "both" in e for e in errors)
     assert any("qa-0004" in e and "acceptable" in e for e in errors)
+
+
+def test_mh_ids_split_half_and_half():
+    dev = sum(split_for(f"mh-{n:04d}") == "dev" for n in range(1, 401))
+    assert 170 <= dev <= 230
+    assert sum(split_for(f"qa-{n:04d}") == "dev" for n in range(1, 401)) < 150
+
+
+def test_an_item_line_without_pair_still_loads():
+    line = (
+        '{"id":"qa-0001","lang":"en","question":"q","type":"factual",'
+        '"expected_provisions":["aia/art_5"],"origin":"generated","status":"approved",'
+        '"split":"test"}'
+    )
+    assert GoldenItem.model_validate_json(line).pair is None
+
+
+def test_pair_only_on_multi_hop_items():
+    errors = validate_golden([item(1, pair="xref")], KNOWN)
+    assert any("pair on a factual item" in e for e in errors)
+
+
+def test_an_approved_new_multi_hop_item_needs_two_provisions():
+    one = item(1, type="multi_hop", pair="same_article")
+    two = item(
+        2, type="multi_hop", pair="xref", expected_provisions=["aia/art_5/par_1", "aia/anx_III"]
+    )
+    old = item(3, type="multi_hop")  # v2 kept a few with one provision after the audit
+    assert any("needs two provisions" in e for e in validate_golden([one], KNOWN))
+    assert validate_golden([two, old], KNOWN) == []
