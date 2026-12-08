@@ -173,3 +173,34 @@ def test_a_checkpoint_from_another_setup_is_refused(tmp_path, monkeypatch):
         run_answer_eval(_golden(3), None, {"grade": "filter"}, checkpoint=checkpoint)
     with pytest.raises(ValueError, match="checkpoint"):
         run_answer_eval(_golden(3), None, {"grade": "off"}, checkpoint=checkpoint)
+
+
+def test_citing_an_acceptable_provision_counts_for_precision_not_recall():
+    a = item("a", cited=("aia/art_27/par_1", "aia/art_26"))
+    b = a.model_copy(update={"acceptable": ["aia/art_26"]})
+    assert answer_metrics([a], 0.0)["citation_precision"] == pytest.approx(0.5)
+    assert answer_metrics([b], 0.0)["citation_precision"] == pytest.approx(1.0)
+    assert answer_metrics([b], 0.0)["citation_recall"] == pytest.approx(1.0)
+
+
+def test_rescore_takes_the_labels_of_a_new_golden_set_and_keeps_the_answers():
+    from navigator.eval.answers import AnswerRun, rescore
+    from navigator.golden.schema import GoldenItem
+
+    def golden(id, type="factual", expected=("aia/art_27/par_1",), status="approved", acc=()):
+        return GoldenItem(id=id, lang="en", question="q", type=type,
+                          expected_provisions=list(expected), acceptable_provisions=list(acc),
+                          origin="generated", status=status, split="test",
+                          reference_answer="r")  # fmt: skip
+
+    run = AnswerRun(meta={"golden_sha256": "old"}, items=ITEMS)
+    v2 = [golden("a1"), golden("a2", acc=("aia/rct_96",)), golden("a3", status="rejected"),
+          golden("a4"), golden("u1", type="unanswerable", expected=()),
+          golden("u2", expected=("aia/art_5",)), golden("c1")]  # fmt: skip
+    new = rescore(run, v2, "new")
+    assert [i.id for i in new.items] == ["a1", "a2", "a4", "u1", "u2", "c1"]  # a3 rejected
+    u2 = next(i for i in new.items if i.id == "u2")
+    assert u2.type == "factual" and u2.expected == ["aia/art_5"]
+    assert u2.answer == "a [1]"  # the model's answer is untouched
+    assert new.metrics["citation_precision"] == pytest.approx(1.0)  # a2's recital acceptable
+    assert new.meta["golden_sha256"] == "new" and new.meta["rescored_from_golden"] == "old"

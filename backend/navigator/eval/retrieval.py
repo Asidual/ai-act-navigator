@@ -59,7 +59,10 @@ def is_dirty(porcelain: str) -> bool:
 
 
 def select_items(items: Iterable[GoldenItem], split: str, fast: bool) -> list[GoldenItem]:
-    return [i for i in items if i.split == split and (i.fast or not fast)]
+    return [
+        i for i in items
+        if i.status == "approved" and i.split == split and (i.fast or not fast)
+    ]  # fmt: skip
 
 
 def _aggregate(results: list[ItemResult], ks: tuple[int, ...]) -> dict[str, float]:
@@ -148,4 +151,59 @@ def run_retrieval_eval(
         latency_ms=_latency(results),
         contested=contested,
         items=results,
+    )
+
+
+def rescore(run: EvalRun, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
+    """The stored hits of a run scored against another version of the golden set. Items the
+    new set no longer scores are dropped; items it newly scores were never searched in this
+    run and are listed in `meta.not_retrieved`, not invented."""
+    ks = tuple(run.meta.get("ks") or (1, 3, 5, 8))
+    scored = {g.id: g for g in golden if g.status == "approved" and g.type != "unanswerable"}
+    results: list[ItemResult] = []
+    for r in run.items:
+        if (g := scored.get(r.id)) is None:
+            continue
+        whole = [not p for p in r.partial] if r.partial else None
+        rr = reciprocal_rank(r.hits, g.expected_provisions, whole)
+        recall = {f"recall@{k}": recall_at_k(r.hits, g.expected_provisions, k, whole) for k in ks}
+        results.append(
+            r.model_copy(
+                update={
+                    "type": g.type,
+                    "expected": g.expected_provisions,
+                    "first_rank": round(1 / rr) if rr else None,
+                    "recall": recall,
+                    "rr": rr,
+                }
+            )
+        )
+    seen = {r.id for r in run.items}
+    groups: dict[str, dict[str, list[ItemResult]]] = {"lang": {}, "type": {}}
+    for r in results:
+        groups["lang"].setdefault(r.lang, []).append(r)
+        groups["type"].setdefault(r.type, []).append(r)
+    split = (
+        {run.meta["split"]} if run.meta.get("split") else {g.split for g in golden if g.id in seen}
+    )
+    fast = bool(run.meta.get("fast"))
+    not_retrieved = sorted(
+        i for i, g in scored.items()
+        if i not in seen and g.split in split and (g.fast or not fast)
+    )  # fmt: skip
+    meta = {
+        **run.meta,
+        "golden_sha256": golden_sha,
+        "rescored_from_golden": run.meta.get("golden_sha256"),
+        "not_retrieved": not_retrieved,
+    }
+    return run.model_copy(
+        update={
+            "meta": meta,
+            "metrics": _aggregate(results, ks),
+            "by_lang": {key: _aggregate(rs, ks) for key, rs in sorted(groups["lang"].items())},
+            "by_type": {key: _aggregate(rs, ks) for key, rs in sorted(groups["type"].items())},
+            "contested": [g.id for g in golden if g.status == "contested" and g.id in seen],
+            "items": results,
+        }
     )
