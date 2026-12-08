@@ -106,12 +106,24 @@ def numbered_citations(item: AnswerItemResult) -> list[tuple[int, str]]:
     return sorted(zip(numbers, item.cited, strict=True))
 
 
+_GOLDEN = re.compile(r"<!-- golden_sha256: (\w+) -->")
+
+
+def sheet_golden(sheet: str) -> str | None:
+    """The golden set the sheet's run was scored on, if the sheet records it."""
+    m = _GOLDEN.search(sheet)
+    return m.group(1) if m else None
+
+
 def render_sheet(
     items: list[AnswerItemResult],
     provision_text: Callable[[str, str], str],
     name: str = "answers",
+    golden_sha: str | None = None,
 ) -> str:
     parts = [HEADER.format(name=name)]
+    if golden_sha:
+        parts.append(f"<!-- golden_sha256: {golden_sha} -->\n\n")
     for k, item in enumerate(items, start=1):
         parts.append(f"---\n\n## {k}. {item.id} ({item.lang}, {item.type})\n\n")
         parts.append(f"<!-- id: {item.id} -->\n\n**Question:** {item.question}\n\n")
@@ -173,16 +185,20 @@ MAX_TEXT = 4000
 def provision_texts(chunks) -> Callable[[str, str], str]:
     """`text(provision_id, lang)`: the text of a provision in one language, joined from
     its chunks and those of the provisions under it (a paragraph's points), in corpus
-    order; capped at MAX_TEXT characters."""
+    order; capped at MAX_TEXT characters. A provision that is its own chunk reads as the
+    answer model saw it: heading, the parent's lead-in, then the text."""
     by_lang: dict[str, list] = {}
     for chunk in chunks:
         by_lang.setdefault(chunk.lang, []).append(chunk)
 
     def under(provision_id: str, lang: str) -> list[str]:
-        return [
-            c.text for c in by_lang.get(lang, [])
+        found = [
+            c for c in by_lang.get(lang, [])
             if c.provision_id == provision_id or c.provision_id.startswith(provision_id + "/")
         ]  # fmt: skip
+        if found and all(c.provision_id == provision_id for c in found):
+            return [found[0].embed_text] + [c.text for c in found[1:]]
+        return [c.text for c in found]
 
     def text(provision_id: str, lang: str) -> str:
         parts = under(provision_id, lang)
@@ -204,12 +220,14 @@ def write_sheet(
     provision_text: Callable[[str, str], str],
     out,
     name: str = "answers",
+    golden_sha: str | None = None,
 ) -> None:
     """Write a new sheet; never overwrite one, which may hold a reviewer's work."""
     if out.exists():
         raise FileExistsError(f"{out} exists and may hold review work; choose another name")
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(render_sheet(items, provision_text, name), encoding="utf-8", newline="\n")
+    text = render_sheet(items, provision_text, name, golden_sha)
+    out.write_text(text, encoding="utf-8", newline="\n")
 
 
 GROUPS = ("control", "cites none of the expected", "unanswerable, answered")

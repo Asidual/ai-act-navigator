@@ -13,6 +13,7 @@ from navigator.eval.judge import (
     judge_metrics,
     parse_correctness,
     parse_faithfulness,
+    prompt_sha,
     run_judge,
     split_sentences,
 )
@@ -166,3 +167,53 @@ def test_abstained_answers_are_not_judged_and_a_run_resumes(tmp_path):
     assert again.calls == []  # everything came from the checkpoint
     with pytest.raises(ValueError):
         run_judge(items, {}, texts, again, {"m": 2}, checkpoint)  # another setup
+
+
+def test_rubric_v1_keeps_the_prompts_measured_on_test():
+    # the agreement on the test sheet was measured with these prompts
+    assert prompt_sha("v1") == "33c159de89f3"
+
+
+def test_rubric_v2_asks_for_the_points_and_the_evidence_before_the_verdict():
+    correctness = build_correctness_prompt(item(), "The reference answer.", texts, rubric="v2")
+    faithfulness = build_faithfulness_prompt(item(), texts, rubric="v2")
+    assert '"points"' in correctness and '"extra_claims"' in correctness
+    assert correctness.index('"points"') < correctness.index('"verdict"')
+    assert '"evidence"' in faithfulness
+    assert faithfulness.index('"evidence"') < faithfulness.index('"verdict"')
+    assert "1. Providers must do X [1]. (cites [1])" in faithfulness
+    assert prompt_sha("v2") != prompt_sha("v1")
+    with pytest.raises(ValueError):
+        prompt_sha("v9")
+
+
+def test_v2_replies_with_points_and_evidence_are_read():
+    reply = json.dumps({"points": [{"point": "X", "given": True}], "extra_claims": ["Z"],
+                        "verdict": "wrong", "reason": "adds Z"})  # fmt: skip
+    assert parse_correctness(reply) == ("wrong", "adds Z")
+    sentences = json.dumps({"sentences": [{"n": 1, "evidence": "must do X", "verdict": "yes"},
+                                          {"n": 2, "evidence": "", "verdict": "no"}]})  # fmt: skip
+    assert parse_faithfulness(sentences, 2) == ["yes", "no"]
+
+
+def test_a_run_records_its_rubric_and_does_not_resume_from_another(tmp_path):
+    items = [item("qa-1")]
+    checkpoint = tmp_path / "j.partial.jsonl"
+    model = fake_model()
+    run = run_judge(items, {"qa-1": "R"}, texts, model, {"m": 1}, checkpoint, rubric="v2")
+    assert run.meta["rubric"] == "v2" and run.meta["prompt_sha"] == prompt_sha("v2")
+    assert '"points"' in model.calls[0]
+    checkpoint.write_text(checkpoint.read_text(encoding="utf-8"), encoding="utf-8")
+    with pytest.raises(ValueError):
+        run_judge(items, {"qa-1": "R"}, texts, fake_model(), {"m": 1}, checkpoint, rubric="v1")
+
+
+def test_rubric_v3_lists_missing_and_changed_claims_and_keeps_the_v1_sentence_check():
+    correctness = build_correctness_prompt(item(), "The reference answer.", texts, rubric="v3")
+    assert '"missing"' in correctness and '"changed"' in correctness
+    assert correctness.index('"changed"') < correctness.index('"verdict"')
+    assert "recitals are not binding" in correctness  # a true note, not a change
+    assert build_faithfulness_prompt(item(), texts, rubric="v3") == build_faithfulness_prompt(
+        item(), texts, rubric="v1"
+    )
+    assert len({prompt_sha("v1"), prompt_sha("v2"), prompt_sha("v3")}) == 3

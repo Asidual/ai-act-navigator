@@ -12,7 +12,13 @@ import numpy as np
 from navigator.eval.answers import AnswerRun, answer_outcomes
 from navigator.eval.judge import KAPPA, JudgeRun, judge_agreement
 from navigator.eval.retrieval import EvalRun
-from navigator.eval.review import COUNTS, labelled_by, parse_sheet, review_summary
+from navigator.eval.review import (
+    COUNTS,
+    labelled_by,
+    parse_sheet,
+    review_summary,
+    sheet_golden,
+)
 from navigator.eval.stats import bootstrap_ci, mcnemar, paired_bootstrap_diff, wilson
 
 SYNTHETIC_NOTE = (
@@ -235,8 +241,9 @@ REVIEW = (
     "and a seeded sample of other answers as controls, shuffled. The columns count the "
     "labels: is the answer right, is each statement supported by the passage it cites, "
     "and is the golden-set label right (when not: incomplete, wrong or flawed). The "
-    "sheets are in `eval/review/`; each says who labelled it. A run later rescored on a "
-    "new version of the golden set is counted here from its archived copy, as reviewed.\n"
+    "sheets are in `eval/review/`; each says who labelled it. Each sheet is counted "
+    "against the run as reviewed: the run scored on the golden set the sheet records, or, "
+    "for a sheet made before a rescore, the run's archived copy.\n"
 )
 
 
@@ -261,7 +268,9 @@ def read_reviews(
     """Every fully labelled sheet whose run is among the answer runs; a sheet
     `<run>.md` or `<run>.<anything>.md` belongs to the run `<run>`. A run rescored on a
     later golden set is counted as it was reviewed: from its archived copy
-    (`archived`: run -> (folder, run)), with the labels it was reviewed with."""
+    (`archived`: run -> (folder, run)), with the labels it was reviewed with. A sheet
+    that records its golden set counts against the run scored on that set; one that does
+    not predates the rescore, so its run is the archived copy."""
     archived = archived or {}
     out = []
     for path in sorted(review_dir.glob("*.md")):
@@ -271,7 +280,8 @@ def read_reviews(
         if run not in answers or not labels or not all(labels.values()):
             continue
         name, items = run, answers[run].items
-        if run in archived:
+        golden = sheet_golden(sheet)
+        if run in archived and (golden is None or golden != answers[run].meta.get("golden_sha256")):
             folder, first = archived[run]
             name, items = f"{folder}/{run}", first.items
         out.append((path.name, name, labelled_by(sheet), review_summary(labels, items)))

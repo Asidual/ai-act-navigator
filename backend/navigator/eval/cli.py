@@ -277,7 +277,8 @@ def review_sheet(
     answer_run = AnswerRun.model_validate_json(run.read_text(encoding="utf-8"))
     chunks = load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl")
     chosen = select_for_review(answer_run.items, controls=controls)
-    write_sheet(chosen, provision_texts(chunks), out, name=run.stem)
+    golden = answer_run.meta.get("golden_sha256")
+    write_sheet(chosen, provision_texts(chunks), out, name=run.stem, golden_sha=golden)
     typer.echo(f"{len(chosen)} answers -> {out}")
 
 
@@ -287,6 +288,7 @@ def judge(
     only_reviewed: Path = typer.Option(
         None, help="Judge only the items of this review sheet, and report agreement with it."
     ),
+    rubric: str = typer.Option("v1", help="Judge prompts: v1, v2 or v3 (see eval/judge.py)."),
 ):
     """Judge the answers of a run with a local model: answer right, sentences supported.
     Resumable; -> eval/results/judge/<run>[.reviewed].json"""
@@ -307,7 +309,8 @@ def judge(
     references = {g.id: g.reference_answer for g in golden}
     chunks = load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl")
     out = settings.eval_dir / "results" / "judge" / (
-        run.stem + (".reviewed" if only_reviewed else "") + ".json"
+        run.stem + (".reviewed" if only_reviewed else "")
+        + ("" if rubric == "v1" else f".{rubric}") + ".json"
     )  # fmt: skip
     checkpoint = out.with_name(out.stem + ".partial.jsonl")
     if checkpoint.exists():
@@ -321,7 +324,7 @@ def judge(
     complete = ollama_complete(settings.judge_model, JUDGE_CTX)
     result = run_judge(
         items, references, provision_texts(chunks), complete, meta,
-        checkpoint=checkpoint, progress=progress,
+        checkpoint=checkpoint, progress=progress, rubric=rubric,
     )  # fmt: skip
     out.write_text(result.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
     checkpoint.unlink(missing_ok=True)
