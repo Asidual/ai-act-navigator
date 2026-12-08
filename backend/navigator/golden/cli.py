@@ -1,6 +1,7 @@
 import json
 from collections import Counter
 from datetime import UTC, datetime
+from pathlib import Path
 
 import typer
 
@@ -128,8 +129,36 @@ def validate():
     raise typer.Exit(1 if errors else 0)
 
 
+@app.command("apply-audit")
+def apply_audit_cmd(
+    audit: Path = typer.Option(..., help="One audit decision per item (JSONL)."),
+    archive: str = typer.Option("v1", help="Folder, next to the set, that keeps the old one."),
+):
+    """Build the next version of the set from an audit; the old set and its FROZEN.json are
+    kept in eval/golden/<archive>/. Run `golden validate` and `golden freeze` after it."""
+    import shutil
+
+    from navigator.golden.audit import apply_audit, load_audit
+    from navigator.golden.schema import load_golden, save_golden
+
+    path = _golden_path()
+    old = path.parent / archive
+    if old.exists():
+        raise typer.BadParameter(f"{old} exists: the old set is archived already")
+    old.mkdir()
+    for name in (path.name, "FROZEN.json"):
+        if (path.parent / name).exists():
+            shutil.copy2(path.parent / name, old / name)
+    items = apply_audit(load_golden(path), load_audit(audit))
+    save_golden(path, items)
+    typer.echo(f"{len(items)} items written to {path}; the old set is in {old}")
+
+
 @app.command()
-def freeze():
+def freeze(
+    version: int = typer.Option(1, help="Version of the set, recorded in FROZEN.json."),
+    audit: str = typer.Option(None, help="The audit the set was built from (repo path)."),
+):
     """Mark the CI fast subset, then record the set's sha256 and counts in FROZEN.json."""
     from navigator.golden.schema import (
         AUTO_NOTE,
@@ -145,6 +174,7 @@ def freeze():
     approved = [i for i in items if i.status == "approved"]
     summary = {
         "file": "eval/golden/qa.jsonl",
+        "version": version,
         "sha256": golden_sha256(path),
         "frozen_on": datetime.now(UTC).date().isoformat(),
         "items": len(items),
@@ -157,6 +187,9 @@ def freeze():
         "by_origin": dict(Counter(i.origin for i in approved)),
         "human_reviewed": not any(AUTO_NOTE in i.notes for i in approved),
     }
+    if audit:
+        summary["audit"] = audit
+        summary["audited_by"] = "Claude agents (Sonnet, Opus on doubtful items); not a person"
     out = path.with_name("FROZEN.json")
     out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8", newline="\n")
     typer.echo(json.dumps(summary, indent=2))

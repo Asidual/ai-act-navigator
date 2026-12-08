@@ -1,0 +1,67 @@
+"""Golden set v2: the audit of every v1 item, applied as one decision per item.
+
+Each v1 item was audited by two Claude Sonnet agents (one on the question and the
+reference answer, one on the provisions that answer it); items where they disagreed, were
+unsure or found a flaw were decided by Claude Opus. The decisions, with every auditor's
+reason, are committed next to the set (`eval/golden/audit-v2.jsonl`); `apply_audit`
+turns v1 into v2 from them, so the change is reproducible and reviewable item by item.
+The audit is by models, not by a person.
+"""
+
+from pathlib import Path
+from typing import Literal
+
+from pydantic import BaseModel, Field
+
+from navigator.golden.generate import ABSTAIN
+from navigator.golden.schema import GoldenItem
+
+
+class AuditDecision(BaseModel):
+    id: str
+    status: Literal["approved", "rejected"]  # rejected: the question itself is flawed
+    type: Literal["factual", "multi_hop", "unanswerable", "recital"]
+    expected_provisions: list[str]
+    acceptable_provisions: list[str] = Field(default_factory=list)
+    reference_answer: str | None = None  # None: keep v1's (or the fixed statement)
+    decided_by: Literal["sonnet", "opus"]
+    changes: list[str] = Field(default_factory=list)  # what differs from v1, for the notes
+    note: str = ""
+    reviews: dict = Field(default_factory=dict)  # every auditor's output, kept for review
+
+
+def load_audit(path: Path) -> dict[str, AuditDecision]:
+    out: dict[str, AuditDecision] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.strip():
+            d = AuditDecision.model_validate_json(line)
+            if d.id in out:
+                raise ValueError(f"two audit decisions for {d.id}")
+            out[d.id] = d
+    return out
+
+
+def apply_audit(items: list[GoldenItem], decisions: dict[str, AuditDecision]) -> list[GoldenItem]:
+    if missing := [i.id for i in items if i.id not in decisions]:
+        raise ValueError(f"no audit decision for {', '.join(missing)}")
+    out = []
+    for item in items:
+        d = decisions[item.id]
+        if d.type == "unanswerable":
+            reference = ABSTAIN[item.lang]
+        else:
+            reference = d.reference_answer or item.reference_answer
+        what = ", ".join(d.changes) if d.changes else "no change"
+        out.append(
+            item.model_copy(
+                update={
+                    "status": d.status,
+                    "type": d.type,
+                    "expected_provisions": d.expected_provisions,
+                    "acceptable_provisions": d.acceptable_provisions,
+                    "reference_answer": reference,
+                    "notes": f"{item.notes}; audit v2 by Claude agents ({d.decided_by}): {what}",
+                }
+            )
+        )
+    return out
