@@ -36,6 +36,7 @@ class AnswerItemResult(BaseModel):
     retried: bool
     timings_ms: dict[str, float]
     coverage: str | None = None  # the source grader's verdict; None when not graded
+    acceptable: list[str] = Field(default_factory=list)  # also right to cite (golden v2)
 
 
 class AnswerRun(BaseModel):
@@ -94,7 +95,8 @@ def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str,
     )
     partial_a = _mean([float(i.coverage == "partial") for i in answered])
     precision = [
-        sum(any(covers(c, e) for e in i.expected) for c in i.cited) / len(i.cited) for i in answered
+        sum(any(covers(c, e) for e in i.expected + i.acceptable) for c in i.cited) / len(i.cited)
+        for i in answered
     ]
     recall = list(outcomes["citation_recall"].values())
     totals = [sum(i.timings_ms.values()) for i in items]
@@ -186,6 +188,7 @@ def run_answer_eval(
                 retried=result.retried,
                 timings_ms=result.timings_ms,
                 coverage=result.coverage,
+                acceptable=golden.acceptable_provisions,
             )  # fmt: skip
         )
         if checkpoint:
@@ -202,3 +205,29 @@ def apply_threshold(run: AnswerRun, threshold: float) -> AnswerRun:
     """The run reported at `threshold`: its metrics become that row of the sweep."""
     (row,) = [r for r in run.sweep if r["threshold"] == threshold]
     return run.model_copy(update={"threshold": threshold, "metrics": row})
+
+
+def rescore(run: AnswerRun, golden: list[GoldenItem], golden_sha: str) -> AnswerRun:
+    """The same answers scored against another version of the golden set: each item takes
+    the new type and provisions; items the new set rejects or lacks are dropped. The model
+    is not called again, so the comparison isolates the change of labels."""
+    by_id = {g.id: g for g in golden if g.status == "approved"}
+    items = [
+        i.model_copy(
+            update={
+                "type": by_id[i.id].type,
+                "expected": by_id[i.id].expected_provisions,
+                "acceptable": by_id[i.id].acceptable_provisions,
+            }
+        )
+        for i in run.items
+        if i.id in by_id
+    ]
+    rows = sweep(items, THRESHOLDS)
+    meta = {
+        **run.meta,
+        "golden_sha256": golden_sha,
+        "rescored_from_golden": run.meta.get("golden_sha256"),
+    }
+    metrics = next((r for r in rows if r["threshold"] == run.threshold), rows[0])
+    return AnswerRun(meta=meta, threshold=run.threshold, metrics=metrics, sweep=rows, items=items)

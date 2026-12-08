@@ -96,3 +96,30 @@ def test_rewritten_result_files_do_not_mark_a_run_dirty():
     assert is_dirty("") is False
     assert is_dirty(" M eval/results/dev-x.json\n M eval/results/README.md\n") is False
     assert is_dirty(" M eval/results/dev-x.json\n M backend/navigator/eval/answers.py\n") is True
+
+
+def test_select_items_leaves_out_rejected_items():
+    items = [item(1), item(2)]
+    items[1] = items[1].model_copy(update={"status": "rejected"})
+    assert [i.id for i in select_items(items, "test", fast=False)] == ["qa-0001"]
+
+
+def test_rescore_uses_stored_hits_with_the_labels_of_a_new_golden_set():
+    from navigator.eval.retrieval import rescore
+
+    v1 = [item(1), item(2), item(3), item(4, type_="unanswerable")]
+    retriever = FakeRetriever({
+        "question 1": ["aia/art_6/par_2"],
+        "question 2": ["aia/art_9", "aia/art_6/par_2"],
+        "question 3": ["aia/art_6/par_2"],
+    })  # fmt: skip
+    run = run_retrieval_eval(v1, retriever, "hybrid", ks=(1, 3), meta={"golden_sha256": "old"})
+    v2 = [item(1), item(2, expected=["aia/art_9"]), item(3, status="rejected"),
+          item(4, expected=["aia/anx_V"])]  # fmt: skip
+    new = rescore(run, v2, "new")
+    assert [r.id for r in new.items] == ["qa-0001", "qa-0002"]
+    assert new.items[1].expected == ["aia/art_9"] and new.items[1].first_rank == 1
+    assert new.metrics["n"] == 2 and new.metrics["recall@1"] == 1.0
+    assert new.meta["not_retrieved"] == ["qa-0004"]  # answerable in v2, never searched
+    assert new.meta["golden_sha256"] == "new" and new.meta["rescored_from_golden"] == "old"
+    assert new.latency_ms == run.latency_ms

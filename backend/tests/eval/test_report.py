@@ -271,3 +271,44 @@ def test_report_withholds_the_judge_numbers_when_it_disagrees(tmp_path):
     assert "| no |" in text
     assert "| test-x | qwen3:30b |" not in text
     assert "withheld" in text
+
+
+def test_review_sheets_count_against_the_run_as_reviewed_when_it_was_rescored(tmp_path):
+    from navigator.eval.answers import AnswerItemResult, AnswerRun
+    from navigator.eval.review import render_sheet
+
+    def item(id, expected):
+        return AnswerItemResult(id=id, lang="en", type="factual", question="Q?",
+                                expected=[expected], answer="A [1].", abstained=False,
+                                reason="answered", top_relevance=0.9, cited=["aia/art_1"],
+                                retried=False, timings_ms={})  # fmt: skip
+
+    reviewed = [item("qa-1", "aia/art_1"), item("qa-2", "aia/art_1")]
+    old = tmp_path / "results" / "golden-v1" / "answers"
+    old.mkdir(parents=True)
+    (old / "test-x.json").write_text(AnswerRun(items=reviewed).model_dump_json())
+    now = tmp_path / "results" / "answers"
+    now.mkdir(parents=True)
+    rescored = AnswerRun(meta={"rescored_from_golden": "v1sha"}, items=[item("qa-1", "aia/art_9")])
+    (now / "test-x.json").write_text(rescored.model_dump_json())  # qa-2 rejected in v2
+    review = tmp_path / "review"
+    review.mkdir()
+    sheet = render_sheet(reviewed, lambda p, lang: "text", name="test-x")
+    for label in ("correct and complete", "yes", "right"):
+        sheet = sheet.replace(f"- [ ] {label}\n", f"- [x] {label}\n")
+    (review / "test-x.md").write_text(sheet, encoding="utf-8")
+    text = write_report(tmp_path / "results").read_text(encoding="utf-8")
+    assert "| control | 2 | 2 |" in text
+    assert "golden-v1" in text
+
+
+def test_write_report_says_which_golden_version_and_who_audited_it(tmp_path):
+    (tmp_path / "golden").mkdir()
+    (tmp_path / "golden" / "FROZEN.json").write_text(
+        '{"human_reviewed": false, "version": 2, "audit": "eval/golden/audit-v2.jsonl",'
+        ' "audited_by": "Claude agents; not a person"}'
+    )
+    text = write_report(tmp_path / "results").read_text(encoding="utf-8")
+    assert SYNTHETIC_NOTE in text
+    assert "Golden set v2, audited item by item by Claude agents; not a person" in text
+    assert "`eval/golden/audit-v2.jsonl`" in text

@@ -189,6 +189,45 @@ def tune_gate(
 
 
 @app.command()
+def rescore(
+    archive: str = typer.Option(
+        "golden-v1", help="Folder in eval/results that keeps the runs as first scored."
+    ),
+):
+    """Score every stored run against the current golden set, without calling any model:
+    retrieval runs keep their hits, answer runs their answers. Runs scored on another
+    version of the set are first copied, unchanged, to eval/results/<archive>/."""
+    import shutil
+
+    from navigator.eval.answers import AnswerRun
+    from navigator.eval.answers import rescore as rescore_answers
+    from navigator.eval.retrieval import EvalRun
+    from navigator.eval.retrieval import rescore as rescore_retrieval
+    from navigator.golden.schema import load_golden
+
+    settings = get_settings()
+    golden_path = settings.eval_dir / "golden" / "qa.jsonl"
+    golden, sha = load_golden(golden_path), _sha256(golden_path)
+    results = settings.eval_dir / "results"
+    kinds = [
+        (results, EvalRun, rescore_retrieval),
+        (results / "answers", AnswerRun, rescore_answers),
+    ]
+    for folder, model, fn in kinds:
+        for path in sorted(folder.glob("*.json")):
+            run = model.model_validate_json(path.read_text(encoding="utf-8"))
+            if run.meta.get("golden_sha256") == sha:
+                continue
+            keep = results / archive / path.relative_to(results)
+            keep.parent.mkdir(parents=True, exist_ok=True)
+            if not keep.exists():
+                shutil.copy2(path, keep)
+            new = fn(run, golden, sha)
+            path.write_text(new.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+            typer.echo(f"{path.relative_to(results)}: {json.dumps(new.metrics)}")
+
+
+@app.command()
 def report():
     """Regenerate eval/results/README.md from the run files."""
     from navigator.eval.report import write_report

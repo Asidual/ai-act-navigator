@@ -235,7 +235,8 @@ REVIEW = (
     "and a seeded sample of other answers as controls, shuffled. The columns count the "
     "labels: is the answer right, is each statement supported by the passage it cites, "
     "and is the golden-set label right (when not: incomplete, wrong or flawed). The "
-    "sheets are in `eval/review/`; each says who labelled it.\n"
+    "sheets are in `eval/review/`; each says who labelled it. A run later rescored on a "
+    "new version of the golden set is counted here from its archived copy, as reviewed.\n"
 )
 
 
@@ -252,9 +253,16 @@ def _review(reviews: list[tuple[str, str, str, dict[str, dict[str, int]]]]) -> s
     return "".join(parts)
 
 
-def read_reviews(review_dir: Path, answers: dict[str, AnswerRun]):
+def read_reviews(
+    review_dir: Path,
+    answers: dict[str, AnswerRun],
+    archived: dict[str, tuple[str, AnswerRun]] | None = None,
+):
     """Every fully labelled sheet whose run is among the answer runs; a sheet
-    `<run>.md` or `<run>.<anything>.md` belongs to the run `<run>`."""
+    `<run>.md` or `<run>.<anything>.md` belongs to the run `<run>`. A run rescored on a
+    later golden set is counted as it was reviewed: from its archived copy
+    (`archived`: run -> (folder, run)), with the labels it was reviewed with."""
+    archived = archived or {}
     out = []
     for path in sorted(review_dir.glob("*.md")):
         run = path.name.split(".")[0]
@@ -262,8 +270,11 @@ def read_reviews(review_dir: Path, answers: dict[str, AnswerRun]):
         labels = parse_sheet(sheet)
         if run not in answers or not labels or not all(labels.values()):
             continue
-        summary = review_summary(labels, answers[run].items)
-        out.append((path.name, run, labelled_by(sheet), summary))
+        name, items = run, answers[run].items
+        if run in archived:
+            folder, first = archived[run]
+            name, items = f"{folder}/{run}", first.items
+        out.append((path.name, name, labelled_by(sheet), review_summary(labels, items)))
     return out
 
 
@@ -348,10 +359,17 @@ def render_report(
     answers: dict[str, AnswerRun] | None = None,
     reviews: list | None = None,
     judges: tuple[dict[str, JudgeRun], list] | None = None,
+    frozen: dict | None = None,
 ) -> str:
     parts = [HEADER]
     if synthetic:
         parts.append(f"\n> {SYNTHETIC_NOTE}\n")
+    if frozen and frozen.get("audited_by"):
+        parts.append(
+            f"\n> Golden set v{frozen.get('version', '?')}, audited item by item by "
+            f"{frozen['audited_by']}: `{frozen.get('audit', '?')}` holds every decision "
+            "and the auditors' reasons.\n"
+        )
     if not runs:
         parts.append("\nNo runs yet: retrieval is measured once the golden set is frozen.\n")
     for split in ("dev", "test"):
@@ -399,8 +417,13 @@ def write_report(results_dir: Path) -> Path:
     }
     out = results_dir / "README.md"
     synthetic = frozen.get("human_reviewed") is False
-    reviews = read_reviews(results_dir.parent / "review", answers)
+    archived: dict[str, tuple[str, AnswerRun]] = {}
+    for folder in sorted(results_dir.glob("golden-v*/answers")):
+        for path in sorted(folder.glob("*.json")):
+            run = AnswerRun.model_validate_json(path.read_text(encoding="utf-8"))
+            archived.setdefault(path.stem, (folder.relative_to(results_dir).as_posix(), run))
+    reviews = read_reviews(results_dir.parent / "review", answers, archived)
     judges = read_judges(results_dir, results_dir.parent / "review")
-    text = render_report(runs, notes, synthetic, answers, reviews, judges)
+    text = render_report(runs, notes, synthetic, answers, reviews, judges, frozen)
     out.write_text(text, encoding="utf-8", newline="\n")
     return out
