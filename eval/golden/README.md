@@ -39,3 +39,26 @@ the command can be re-run with another `--seed` to top the set up.
   sha256, the counts and `human_reviewed: false`.
 - The set is frozen and committed before any tuning. The eval gate refuses to compare runs
   made on a different set.
+
+## Version 2: audited by Claude agents
+
+`qa.jsonl` is version 2 (`FROZEN.json`: `version`, `audit`, `audited_by`). Every item of
+version 1 was audited by Claude agents, not by a person: one Sonnet agent checked the
+question and the reference answer against the official texts, a second listed the
+provisions that answer it; items where they disagreed or were unsure were decided by
+Opus. `audit-v2.jsonl` holds one decision per item with every auditor's reason, and
+`navigator golden apply-audit --audit ../eval/golden/audit-v2.jsonl` builds the set from
+version 1 (kept unchanged in `v1/`).
+
+- `expected_provisions`: what a correct answer needs; retrieval recall and citation
+  recall count these.
+- `acceptable_provisions` (new): other provisions that also answer the question; citing
+  them counts as right for citation precision, not for recall.
+- `status: rejected`: a flawed question (not self-contained, ambiguous, false premise);
+  kept in the file, never scored.
+- The `notes` of each item end with what the audit changed.
+
+`test` was audited with the rest, after its answers had been reviewed, so it is no
+longer unseen; the results notes say so. Runs scored on version 1 are rescored with
+`navigator eval rescore` (no model is called; the originals move to
+`eval/results/golden-v1/`).

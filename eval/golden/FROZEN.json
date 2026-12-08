@@ -1,28 +1,32 @@
 {
   "file": "eval/golden/qa.jsonl",
-  "sha256": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
-  "frozen_on": "2026-12-02",
+  "version": 2,
+  "sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+  "frozen_on": "2026-12-08",
   "items": 221,
   "by_status": {
-    "approved": 221
+    "approved": 205,
+    "rejected": 16
   },
   "by_lang_type": {
-    "en/multi_hop": 5,
-    "en/factual": 71,
-    "en/recital": 14,
-    "it/factual": 62,
-    "it/multi_hop": 10,
-    "it/recital": 14,
-    "en/unanswerable": 21,
-    "it/unanswerable": 24
+    "en/multi_hop": 6,
+    "en/factual": 79,
+    "en/recital": 6,
+    "it/factual": 69,
+    "it/multi_hop": 11,
+    "it/recital": 4,
+    "en/unanswerable": 15,
+    "it/unanswerable": 15
   },
   "by_split": {
-    "test": 158,
-    "dev": 63
+    "test": 148,
+    "dev": 57
   },
   "fast": 40,
   "by_origin": {
-    "generated": 221
+    "generated": 205
   },
-  "human_reviewed": false
+  "human_reviewed": false,
+  "audit": "eval/golden/audit-v2.jsonl",
+  "audited_by": "Claude agents (Sonnet, Opus on doubtful items); not a person"
 }
