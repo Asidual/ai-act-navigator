@@ -238,17 +238,19 @@ column still names the code that produced the hits and answers.
 
 | `test` | golden v1 | golden v2 |
 |---|---|---|
-| retrieval items (hybrid_rerank c50) | 126 | 122 (+8 never searched, see below) |
-| recall@5 | 0.857 | 0.854 |
-| MRR | 0.702 | 0.702 |
+| retrieval items (hybrid_rerank c50) | 126 | 130 |
+| recall@5 | 0.857 | 0.840 |
+| MRR | 0.702 | 0.690 |
 | answer items (unanswerable) | 158 (32) | 148 (18) |
 | unanswerable refused | 26 of 32 | 17 of 18 |
 | answerable answered | 125 of 126 | 125 of 130 |
 | citation recall | 0.852 | 0.851 |
 | citation precision | 0.517 | 0.673 |
 
-- Retrieval barely moves: the audit added required provisions about as often as it moved
-  one to acceptable (33 items each way).
+- Retrieval barely moves on the items both versions score (122: recall@5 0.857 on v1,
+  0.854 on v2): the audit added required provisions about as often as it moved one to
+  acceptable (33 items each way). The total drops to 0.840 because of the 8 questions
+  that became answerable: two multi-hop ones (qa-0194, qa-0213) are not found at all.
 - Most of the low citation precision was the labels: answers cited provisions that also
   answer the question. With acceptable provisions it is 0.67 (0.75 with the source
   filter).
@@ -258,8 +260,9 @@ column still names the code that produced the hits and answers.
   opposite way: 4 of the 5 answerable questions it does not answer are ones that changed
   type (qa-0196, 0197, 0213, 0221; the fifth, qa-0040, was already missed on v1).
 - The 8 questions that became answerable were never searched in the stored `test`
-  retrieval run (unanswerable items are not scored), so its v2 numbers cover 122 of 130
-  answerable items; a new retrieval run on `test` would cover all 130.
+  retrieval run (unanswerable items are not scored), so `test` retrieval was run again
+  on v2, same configuration: 130 items, recall@5 0.840 (interval 0.78-0.89), MRR 0.690;
+  the hits of the 122 items already searched are identical to the first run.
 - On `dev` the reranked runs gain recall@5 (0.81 to 0.85 without contextual retrieval);
   contextual retrieval stays off (reranked: -0.04, interval -0.11 to 0.00).
 - The answer judge was run with v1 reference answers; it is not validated either way.

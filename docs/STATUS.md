@@ -53,11 +53,11 @@ Sonnet per item, Opus on 71 doubtful ones; not a person), decisions in
 `eval/golden/audit-v2.jsonl`, built with `golden apply-audit`, v1 kept in `eval/golden/v1/`.
 205 approved, 16 rejected, 8 unanswerable items became answerable; new field
 `acceptable_provisions` counts for citation precision. Stored runs rescored without new
-model calls (`eval rescore`, originals in `eval/results/golden-v1/`): `test` recall@5
-0.854, citation precision 0.673 (was 0.517), unanswerable refused 17 of 18. The `test`
-retrieval run lacks the 8 newly answerable items; a new run would cover them.
+model calls (`eval rescore`, originals in `eval/results/golden-v1/`), then `test`
+retrieval run again on v2 (130 items, same hits on the 122 already searched): recall@5
+0.840, MRR 0.690; citation precision 0.673 (was 0.517), unanswerable refused 17 of 18.
 
-Next: the roadmap in `docs/ROADMAP.md` (a fresh `test` retrieval run on v2, the judge on `dev`, then multi-hop and Italian). Deferred review minors are listed in the final review notes of the branch.
+Next: the roadmap in `docs/ROADMAP.md` (the judge on `dev`, then multi-hop and Italian). Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
 
