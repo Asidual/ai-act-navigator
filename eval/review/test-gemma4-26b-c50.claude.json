@@ -223,7 +223,17 @@
   "doubt": [
    "low confidence",
    "golden: flawed vs wrong"
-  ]
+  ],
+  "supported_recheck": {
+   "sheet": "test",
+   "id": "qa-0202",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "Per gli organismi già designati secondo tali normative, è disponibile una procedura di domanda unica e di valutazione unificata ... [3] — 'tali normative' refers back to any Union harmonisation legislation, while Art. 28(8) limits the single procedure to legislation listed in Annex I, Section A."
+   ],
+   "note": "Art. 28(8) is restricted to Annex I Section A legislation and no heading or lead-in widens it, so the scope extension remains; the Art. 29(2)-(3) statements are backed."
+  }
  },
  "qa-0154": {
   "final": {
@@ -571,7 +581,17 @@
   },
   "doubt": [
    "golden: right vs incomplete"
-  ]
+  ],
+  "supported_recheck": {
+   "sheet": "test",
+   "id": "qa-0077",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "This framework is intended to integrate stakeholders and strengthen the functioning of the digital single market [1] — Recital 148 ties strengthening the digital single market to Member States facilitating the AI Office's tasks, not to the governance framework."
+   ],
+   "note": "Recital 148 has no lead-in to fall back on; the purpose is attributed to a different actor than in the passage."
+  }
  },
  "qa-0022": {
   "final": {
@@ -621,10 +641,10 @@
  "qa-0071": {
   "final": {
    "answer": "correct",
-   "supported": "no",
+   "supported": "yes",
    "golden": "incomplete",
    "by": "opus",
-   "note": "The content follows Annex VII points 3-4 accurately. However, the restriction to Annex III point 1 and the provider's choice come from the Art. 43(1) chapeau, not from the cited Art. 43(1)(b) passage. Golden Annex VII point 1 is only an introductory line; the substance is in points 3-4 (and 5)."
+   "note": "The content follows Annex VII points 3-4 accurately. However, the restriction to Annex III point 1 and the provider's choice come from the Art. 43(1) chapeau, not from the cited Art. 43(1)(b) passage. Golden Annex VII point 1 is only an introductory line; the substance is in points 3-4 (and 5). [opus recheck] The Art. 43(1)(b) passage as the model saw it carried the paragraph 1 lead-in ('For high-risk AI systems listed in point 1 of Annex III ... the provider shall opt for one of the following ...'), which backs both the Annex III point 1 restriction and the choice; the other statements match Annex VII points 3.2, 4.1 and 4.4-4.6."
   },
   "sonnet_answer_and_sources": {
    "id": "qa-0071",
@@ -659,7 +679,15 @@
   },
   "doubt": [
    "correct but unsupported"
-  ]
+  ],
+  "supported_recheck": {
+   "sheet": "test",
+   "id": "qa-0071",
+   "supported": "yes",
+   "changed": true,
+   "unsupported_statements": [],
+   "note": "The Art. 43(1)(b) passage as the model saw it carried the paragraph 1 lead-in ('For high-risk AI systems listed in point 1 of Annex III ... the provider shall opt for one of the following ...'), which backs both the Annex III point 1 restriction and the choice; the other statements match Annex VII points 3.2, 4.1 and 4.4-4.6."
+  }
  },
  "qa-0138": {
   "final": {
@@ -907,7 +935,17 @@
   },
   "doubt": [
    "correct but unsupported"
-  ]
+  ],
+  "supported_recheck": {
+   "sheet": "test",
+   "id": "qa-0172",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "l'ufficio per l'IA e le autorità nazionali dovrebbero coordinare le attività di esecuzione con altre autorità di vigilanza ... [6] — Omnibus Recital 32 limits this to the authorities enforcing Regulation (EU) 2022/2065 (DSA); the answer generalises it to any supervisory authority."
+   ],
+   "note": "Omnibus Recital 32 has no lead-in that widens it, so the scope change in the [6] statement stands."
+  }
  },
  "qa-0041": {
   "final": {
@@ -1016,7 +1054,17 @@
   },
   "doubt": [
    "golden: right vs incomplete"
-  ]
+  ],
+  "supported_recheck": {
+   "sheet": "test",
+   "id": "qa-0170",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "Se si sospetta che un fornitore o un deployer abbia violato il regolamento, un'autorità di vigilanza del mercato può chiedere all'ufficio per l'IA di valutare la questione ... [1][2] — Art. 75(2a) and Art. 75a(2) apply only to providers or deployers of AI systems referred to in Art. 75(1); the answer presents the referral as a general route for any AI system."
+   ],
+   "note": "The earlier objection is cured: the Art. 75(2a) lead-in the model saw contains 'al fine di adottare le misure di controllo ed esecuzione necessarie'. But the same lead-in and Art. 75a(2) restrict the mechanism to Art. 75(1) systems, which the answer drops, so it stays 'no'."
+  }
  },
  "qa-0155": {
   "final": {
@@ -1238,7 +1286,18 @@
    ],
    "note": "'Registrate dai sistemi' most naturally means logging, which Art. 12(3) (Annex III point 1(a)) specifies; the answer addresses database registration instead and mis-cites Section B. Question is somewhat ambiguous, hence medium."
   },
-  "doubt": []
+  "doubt": [],
+  "supported_recheck": {
+   "sheet": "test",
+   "id": "qa-0094",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "I deployer devono invece registrare ... una sintesi delle valutazioni d'impatto sui diritti fondamentali e sulla protezione dei dati [4] — Annex VIII Section C point 5 requires the data protection impact assessment summary only 'ove applicabile'; the answer makes it unconditional.",
+    "I fornitori devono fornire ... [3] / denominazione commerciale, finalità, stato [3] — the Section B lead-in the model saw refers to systems registered under Art. 49(2), and point 6 says these systems are not considered high-risk, so [3] does not cover high-risk providers (the truncated Section B heading only partly offsets this)."
+   ],
+   "note": "Neither the heading nor the lead-in of Annex VIII Section C restores the dropped 'ove applicabile' qualifier, and the Section B lead-in (Art. 49(2), point 6) contradicts applying [3] to high-risk systems."
+  }
  },
  "qa-0153": {
   "final": {
@@ -1313,15 +1372,25 @@
    "low confidence",
    "golden: flawed vs right",
    "correct but unsupported"
-  ]
+  ],
+  "supported_recheck": {
+   "sheet": "test",
+   "id": "qa-0220",
+   "supported": "no",
+   "changed": false,
+   "unsupported_statements": [
+    "Non è possibile indicare un importo esatto, poiché le sanzioni dipendono dalla tipologia di soggetto coinvolto. — no [n]; the claim that fines depend on the type of entity is a substantive legal claim that neither Art. 101(1) nor Art. 92(4) states."
+   ],
+   "note": "The cited statements match Art. 101(1) and Art. 92(4), but the opening causal claim is uncited and not backed by any passage, so it stays 'no'."
+  }
  },
  "qa-0143": {
   "final": {
    "answer": "wrong",
-   "supported": "no",
+   "supported": "yes",
    "golden": "incomplete",
    "by": "opus",
-   "note": "Asked as the provider, the question is about information to give about the authorised representative: name, address and contact details in Annex VIII Section A point 3 (high-risk registration; see Art. 22(3)(e)), Art. 13(3)(a) (instructions for use) and Annex V point 2 (declaration of conformity). The golden lists only Section B point 3 (Art. 49(2) systems). The answer lists the representative's own duties instead, and [1] (Art. 22(3)(c)) says nothing about a copy of the mandate."
+   "note": "Asked as the provider, the question is about information to give about the authorised representative: name, address and contact details in Annex VIII Section A point 3 (high-risk registration; see Art. 22(3)(e)), Art. 13(3)(a) (instructions for use) and Annex V point 2 (declaration of conformity). The golden lists only Section B point 3 (Art. 49(2) systems). The answer lists the representative's own duties instead, and [1] (Art. 22(3)(c)) says nothing about a copy of the mandate. [opus recheck] The Art. 22(3)(c) passage carried the paragraph 3 lead-in ('Fornisce una copia del mandato alle autorità di vigilanza del mercato, su richiesta, in una delle lingue ufficiali ...'), and Art. 54(3) carries the same for the AI Office, so the mandate statement is backed; the 10-year retention statements match Art. 22(3)(b) and Art. 54(3)(b)."
   },
   "sonnet_answer_and_sources": {
    "id": "qa-0143",
@@ -1354,7 +1423,15 @@
   },
   "doubt": [
    "low confidence"
-  ]
+  ],
+  "supported_recheck": {
+   "sheet": "test",
+   "id": "qa-0143",
+   "supported": "yes",
+   "changed": true,
+   "unsupported_statements": [],
+   "note": "The Art. 22(3)(c) passage carried the paragraph 3 lead-in ('Fornisce una copia del mandato alle autorità di vigilanza del mercato, su richiesta, in una delle lingue ufficiali ...'), and Art. 54(3) carries the same for the AI Office, so the mandate statement is backed; the 10-year retention statements match Art. 22(3)(b) and Art. 54(3)(b)."
+  }
  },
  "qa-0119": {
   "final": {

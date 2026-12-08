@@ -48,6 +48,10 @@ A2 done: 40 `test` answers labelled by Claude agents (not a person) on a review 
 the report counts the labels per group (`eval/results/notes.md`, 2026-12-07).
 A3: an answer judge (`eval judge`, qwen3) is built; against those labels it is not
 validated (kappa 0.15 / 0.31, bar 0.6), so its numbers are withheld (notes, 2026-12-08).
+Judge on `dev` (48 answers labelled by Claude agents): the judge and the reviewers had
+seen cited points without their lead-in; fixed, 3 "unsupported" labels corrected (1 `dev`,
+2 `test`). Three rubrics (`--rubric v1|v2|v3`): the sentence check reaches kappa 0.63, the
+answer verdict at best 0.47, so the judge stays unvalidated and `test` was not used again.
 Golden set v2 (roadmap phase B, first step): all 221 items audited by Claude agents (two
 Sonnet per item, Opus on 71 doubtful ones; not a person), decisions in
 `eval/golden/audit-v2.jsonl`, built with `golden apply-audit`, v1 kept in `eval/golden/v1/`.
@@ -57,7 +61,8 @@ model calls (`eval rescore`, originals in `eval/results/golden-v1/`), then `test
 retrieval run again on v2 (130 items, same hits on the 122 already searched): recall@5
 0.840, MRR 0.690; citation precision 0.673 (was 0.517), unanswerable refused 17 of 18.
 
-Next: the roadmap in `docs/ROADMAP.md` (the judge on `dev`, then multi-hop and Italian). Deferred review minors are listed in the final review notes of the branch.
+Next: the roadmap in `docs/ROADMAP.md`: multi-hop and Italian (phase C); the judge needs
+more negative examples or a thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
 

@@ -1,0 +1,1680 @@
+{
+  "meta": {
+    "run": "dev-gemma4-26b-c50",
+    "model": "ollama_chat/qwen3:30b-a3b-instruct-2507-q4_K_M",
+    "only_reviewed": true,
+    "golden_sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "rubric": "v1",
+    "prompt_sha": "33c159de89f3",
+    "git_sha": "55f4bedce3371218180114d950ed0681096f2c3b-dirty",
+    "created": "2026-12-08T10:52:29.505073+00:00"
+  },
+  "metrics": {
+    "n": 48.0,
+    "unreadable": 0.0,
+    "correct": 0.7111,
+    "correct_or_incomplete": 1.0,
+    "faithful_answers": 0.9167,
+    "faithful_sentences": 0.9742
+  },
+  "items": [
+    {
+      "id": "qa-0004",
+      "lang": "en",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the crucial condition that the level of protection must not be lowered, which is a key part of the reference answer.",
+      "sentences": [
+        {
+          "text": "It may be possible to limit the application of certain specific requirements or obligations from the AI Act to facilitate compliance and minimize administrative burden [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This is possible if the existing Union harmonisation legislation provides requirements that offer an equivalent level of protection for health, safety, or fundamental rights as the AI Act requirement [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "In such cases, the goal is to avoid duplications while still preserving the necessary level of protection [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that these points are based on recitals, which are not binding [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0005",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including the two-year term and the four-year extension limit.",
+      "sentences": [
+        {
+          "text": "The term of office for members of the advisory forum is two years [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This term may be extended for a maximum of four additional years [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0013",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, correctly stating that fines contribute to the general budget of the Union.",
+      "sentences": [
+        {
+          "text": "Funds collected through the imposition of fines or periodic penalty payments under Article 75c shall contribute to the general budget of the Union [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, funds collected from fines imposed on Union institutions, bodies, offices, and agencies shall also contribute to the general budget of the Union [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0017",
+      "lang": "en",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the requirement to perform a fundamental rights impact assessment before using a high-risk AI system, which is a key part of the reference answer and supported by the passages.",
+      "sentences": [
+        {
+          "text": "As a public authority, you must register yourself, select the system, and register its use in the EU database before putting a high-risk AI system listed in Annex III into service or use, except for those listed in point 2 of Annex III [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If you find that the high-risk AI system you intend to use has not been registered in the EU database, you must not use it and must inform the provider or distributor [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, if the system is intended for use in the workplace, you must inform workers' representatives and the affected workers that they will be subject to the use of the high-risk AI system [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Furthermore, you may be required to perform an assessment of the impact on fundamental rights prior to deployment [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that recitals are not binding [1][2][7].",
+          "cites": [
+            1,
+            2,
+            7
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0021",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including all key points and the requirement to notify the Commission and other Member States without undue delay.",
+      "sentences": [
+        {
+          "text": "If an operator does not take adequate corrective action within the required period, the market surveillance authority can take provisional measures to prohibit or restrict the AI system from being made available on the national market or put into service [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The authority may also decide to withdraw the product or the standalone AI system from the market or recall it [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, the authority must notify the Commission and other Member States of these measures without undue delay [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0023",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all required steps and legal provisions.",
+      "sentences": [
+        {
+          "text": "Before making a high-risk AI system available on the market, distributors must verify that it has the required CE marking [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "They must also check that the system is accompanied by instructions for use and a copy of the EU declaration of conformity [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, distributors must verify that the provider and importer have complied with their specific legal obligations [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "While the system is under their responsibility, distributors must ensure that storage or transport conditions do not jeopardize the system's compliance [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0024",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including all key points about using codes of practice and demonstrating alternative compliance when standards are not followed.",
+      "sentences": [
+        {
+          "text": "Providers of general-purpose AI models with systemic risk may rely on codes of practice to demonstrate they are meeting their obligations until a harmonised standard is published [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If a provider does not follow an approved code of practice or a European harmonised standard, they must demonstrate alternative adequate means of compliance for the Commission to assess [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0026",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and all cited passages, covering all key points about common rules, Commission implementing acts, eligibility, procedures, SME facilitation, and mutual recognition across the EU.",
+      "sentences": [
+        {
+          "text": "To ensure uniform implementation across the Union and economies of scale, common rules for the implementation of AI regulatory sandboxes and a framework for cooperation between the relevant authorities involved in their supervision should be established [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The Commission will adopt implementing acts that specify detailed arrangements for the establishment, development, implementation, operation, governance, and supervision of these sandboxes [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These acts must include common principles regarding eligibility, selection criteria, participation procedures, and the terms and conditions for participants [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Furthermore, these rules must ensure that administrative requirements are simple and streamlined across the Union to facilitate participation by SMEs and start-ups [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Participation in a sandbox established by a Member State or the European Data Protection Supervisor must also be mutually and uniformly recognised with the same legal effects across the Union [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0030",
+      "lang": "en",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the key point from the reference that reporting requirements and indicators must account for differences in size and capacity among participants, which is explicitly stated in the passages.",
+      "sentences": [
+        {
+          "text": "The AI Office may take necessary actions to monitor how providers of general-purpose AI models implement the Regulation and adhere to approved codes of practice [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "To ensure this, the AI Office aims to have participants in these codes of practice report regularly on their implementation of commitments, the measures they have taken, and their outcomes [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These reports may include measurements against appropriate key performance indicators [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that recitals are not binding [3][4][8].",
+          "cites": [
+            3,
+            4,
+            8
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0031",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including the conditions for alerts and their purpose, without introducing contradictory or irrelevant information.",
+      "sentences": [
+        {
+          "text": "The scientific panel may provide a qualified alert to the AI Office if it suspects that a general-purpose AI model poses a concrete identifiable risk at the Union level [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, the panel can issue an alert if it suspects that a general-purpose AI model meets the specific conditions referred to in Article 51 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These alerts are intended to support the monitoring activities of the AI Office and may trigger follow-up actions, such as investigations [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that Recital 163 is not binding [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0038",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and passages, correctly citing the relevant provisions and including all required information without contradiction.",
+      "sentences": [
+        {
+          "text": "If a deployer makes a decision based mainly on the output from certain high-risk AI systems listed in Annex III (excluding those under point 2) that produces legal effects or significantly affects a person's health, safety, or fundamental rights, that person has the right to receive clear and meaningful explanations [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These explanations must cover the role of the AI system in the decision-making procedure and the main elements of the decision taken [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, when making or assisting in decisions related to natural persons, deployers of certain high-risk AI systems should inform those persons they are subject to the system, including its intended purpose and the type of decisions it makes [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "They must also inform the individuals about their right to an explanation provided under this Regulation [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that Recitals 93 and 171 are not binding [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0042",
+      "lang": "en",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the requirement that certificates remain valid for nine months after withdrawal under Art. 36(9), which is a key part of the reference answer.",
+      "sentences": [
+        {
+          "text": "If a notifying authority finds that a notified body no longer meets requirements or is failing its obligations, it can restrict, suspend, or withdraw that body's designation [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "In such cases, the notified body must inform the concerned providers within 10 days [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The notifying authority must also assess how this affects issued certificates and may require the body to suspend or withdraw any certificates that were unduly issued [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, the authority must submit a report on its findings to the Commission and other Member States within three months [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If the Commission finds a body does not meet requirements and the Member State fails to act, the Commission may itself suspend, restrict, or withdraw the designation through an implementing act [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0044",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, correctly stating that EU countries can enact stricter rules and use collective agreements to better protect workers, with proper citations.",
+      "sentences": [
+        {
+          "text": "Yes, the Union or Member States may maintain or introduce laws, regulations, or administrative provisions that are more favorable to workers regarding the protection of their rights when employers use AI systems [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This includes the ability to encourage or allow the application of collective agreements that provide better protection for workers [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, this Regulation does not affect Union law on social policy or national labour law concerning employment, working conditions, health and safety at work, or the relationship between employers and workers [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0048",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and correctly cites the relevant passages, including all key conditions such as the requirement for a reasoned request and control over the logs.",
+      "sentences": [
+        {
+          "text": "Upon a reasoned request by a competent authority, providers must give that authority access to the automatically generated logs of a high-risk AI system, provided the logs are under the provider's control [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If you have an authorised representative, they are empowered to provide a competent authority with all necessary information and documentation to demonstrate conformity, which includes providing access to these logs if they are under the provider's control [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, high-risk AI systems must be designed to technically allow for the automatic recording of events (logs) throughout the system's lifetime [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0051",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and passages, correctly summarizing the general rule of self-assessment, exceptions, and the role of harmonized standards and Union harmonization legislation.",
+      "sentences": [
+        {
+          "text": "As a general rule, the conformity assessment of high-risk AI systems should be carried out by the provider under their own responsibility [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "An exception to this rule is AI systems intended to be used for biometrics, which require third-party conformity assessment [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If the high-risk AI system is a safety component of a product covered by specific Union harmonisation legislation, the manufacturer is not required to choose a third-party assessment procedure just because the product includes a high-risk AI system, unless that legislation requires it [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Furthermore, the classification of a system as high-risk does not automatically require a third-party conformity assessment involving a notified body if the relevant Union harmonisation legislation allows for other options, such as relying on harmonised standards [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0060",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and is fully supported by the cited passages, including all key elements: use of Annex XIV lists, inclusion of codes (AIP, AIB, AIH), and the purpose of ensuring competence.",
+      "sentences": [
+        {
+          "text": "When applying for designation, conformity assessment bodies must use the lists of codes, categories, and corresponding types of AI systems provided in Annex XIV to specify the types of AI systems they cover [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The application must also include a description of the types of AI systems for which the body claims to be competent [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "According to non-binding recitals, this list of codes includes AIP codes for AI systems covered by product legislation, AIB codes for biometric AI systems, and AIH codes for specific underlying technologies [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These codes help create a multi-dimensional typology to ensure that notified bodies are fully competent in the systems they assess [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0063",
+      "lang": "en",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the key distinction in the reference about which high-risk systems require a notified body (only those in point 1 of Annex III applying harmonised standards or common specifications) and which do not (points 2 to 8, which use internal control only).",
+      "sentences": [
+        {
+          "text": "As a general rule, the conformity assessment of high-risk AI systems should be carried out by the provider under their own responsibility [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "However, an exception exists for AI systems intended to be used for biometrics, which may require third-party conformity assessment [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "no"
+        },
+        {
+          "text": "For high-risk AI systems that are subject to such third-party assessments, the AI Office is responsible for the assessments and tests [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The Commission may entrust these tasks to notified bodies, which act on behalf of the Commission [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Notified bodies are required to verify the conformity of high-risk AI systems according to specific procedures [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0066",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, correctly stating the main purpose of Regulation (EU) 2019/817 as establishing a framework for interoperability between EU information systems in the field of borders and visa.",
+      "sentences": [
+        {
+          "text": "The main purpose of Regulation (EU) 2019/817 is to establish a framework for interoperability between EU information systems in the field of borders and visa [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0068",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the purpose of Regulation (EU) 2019/818 as stated in the reference and supported by the cited passage.",
+      "sentences": [
+        {
+          "text": "Regulation (EU) 2019/818 establishes a framework for interoperability between EU information systems in the field of police and judicial cooperation, asylum and migration [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "It also amends Regulations (EU) 2018/1726, (EU) 2018/1862 and (EU) 2019/816 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0070",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including all key elements such as the scope of coverage, the high-risk classification, and the conditions under which the use is permitted.",
+      "sentences": [
+        {
+          "text": "Yes, the AI Act covers AI systems intended to be used by or on behalf of competent public authorities or Union institutions to assist in the examination of applications for asylum, visa, or residence permits [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These systems are classified as high-risk, provided their use is permitted under relevant Union or national law [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This includes systems used to assess the eligibility of the persons applying for a status and related assessments regarding the reliability of evidence [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0074",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, correctly stating the purpose and the regulations amended.",
+      "sentences": [
+        {
+          "text": "Regulation (EU) 2021/1133 amends Regulations (EU) No 603/2013, (EU) 2016/794, (EU) 2018/1862, (EU) 2019/816 and (EU) 2019/818 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Its purpose is to establish the conditions for accessing other EU information systems for the purposes of the Visa Information System [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0084",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects all key points from the reference and correctly cites the relevant passages, including data governance, data origin, data suitability, gap identification, bias mitigation, and other specified practices.",
+      "sentences": [
+        {
+          "text": "For high-risk AI systems, training, validation, and testing datasets must be subject to data governance and management practices that are appropriate for the system's intended purpose [2][3][4][5][6][7][8].",
+          "cites": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "These practices must specifically address data collection processes and their origin, including the original purpose of collection for personal data [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "You must also assess the availability, quantity, and suitability of the necessary datasets [4], while identifying and addressing any data gaps or shortcomings [2].",
+          "cites": [
+            4,
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Furthermore, management practices should include relevant design choices [3], the formulation of assumptions regarding what the data represents [6], and data-preparation operations like cleaning, labeling, and aggregation [7].",
+          "cites": [
+            3,
+            6,
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Finally, you must implement measures to detect, prevent, and mitigate possible biases [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0088",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including the prohibition of subliminal and manipulative techniques that cause significant harm, and correctly references both the legal text and the recital.",
+      "sentences": [
+        {
+          "text": "Yes, certain AI practices are prohibited [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Specifically, it is banned to place on the market, put into service, or use an AI system that employs subliminal techniques beyond a person's consciousness or purposefully manipulative or deceptive techniques [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "This prohibition applies if these techniques have the objective or effect of materially distorting a person's or group's behavior by appreciably impairing their ability to make an informed decision, thereby causing or being likely to cause significant harm [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, non-binding recitals note that such systems may use stimuli beyond human perception or other techniques that subvert autonomy in ways people are not consciously aware of [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0089",
+      "lang": "en",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including the key points about codes of practice, harmonised standards, and alternative adequate means, while correctly noting the non-binding nature of recitals.",
+      "sentences": [
+        {
+          "text": "Your company may rely on codes of practice to demonstrate compliance with certain obligations until a harmonised standard is published [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If you comply with European harmonised standards, you receive a presumption of conformity as long as those standards cover the relevant obligations [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "If your company does not follow an approved code of practice or a European harmonised standard, you must demonstrate alternative adequate means of compliance for the Commission to assess [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Additionally, recitals (which are not binding) suggest that providers should be able to demonstrate compliance using alternative adequate means if codes of practice or harmonised standards are unavailable or if the provider chooses not to use them [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0102",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all key points about confidentiality, necessity of data, cybersecurity measures, and specific protected interests.",
+      "sentences": [
+        {
+          "text": "Le informazioni e i documenti ottenuti dalle autorità pubbliche devono essere trattati nel rispetto degli obblighi di riservatezza stabiliti dall'articolo 78 [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Le autorità devono richiedere solo i dati strettamente necessari per valutare il rischio dei sistemi di IA e per esercitare i propri poteri [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "È inoltre richiesto di adottare misure di cibersicurezza adeguate per proteggere la sicurezza e la riservatezza dei dati, cancellandoli non appena non sono più necessari [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "La riservatezza deve essere garantita per tutelare, tra gli altri, i segreti commerciali, gli interessi di sicurezza nazionale e l'integrità dei procedimenti penali o amministrativi [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0107",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including both the freedom to organize resources and activities and the preservation of other legal obligations.",
+      "sentences": [
+        {
+          "text": "L'attuazione delle misure di sorveglianza umana indicate dal fornitore non pregiudica la libertà dell'azienda di organizzare le proprie risorse e le proprie attività [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, tali obblighi non influenzano altri doveri del deployer previsti dal diritto dell'Unione o nazionale [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0108",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all key elements: involvement of data protection authorities, participation within their competences, and coordination among relevant bodies.",
+      "sentences": [
+        {
+          "text": "Le autorità nazionali competenti devono garantire che le autorità per la protezione dei dati siano associate al funzionamento dello spazio di sperimentazione normativa per l'IA [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Queste autorità partecipano al controllo degli aspetti relativi al trattamento dei dati personali nei limiti dei loro rispettivi compiti e poteri [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, le autorità nazionali competenti, il Garante europeo della protezione dei dati e l'ufficio per l'IA coordinano le loro attività e cooperano nell'ambito del comitato [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0110",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and cites the relevant passages, covering all key points including the iterative process, risk identification, evaluation of foreseeable misuse, post-market monitoring, and consideration of deployer's capabilities, without contradicting any source.",
+      "sentences": [
+        {
+          "text": "Per gestire i rischi di un sistema di IA ad alto rischio, occorre adottare misure che eliminino o riducano i pericoli individuati attraverso un'adeguata progettazione e fabbricazione, oppure attuare misure di attenuazione e controllo per i rischi che non possono essere eliminati [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "È necessario che i rischi residui, sia quelli associati a ciascun pericolo che il rischio residuo complessivo, siano considerati accettabili [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Nella scelta delle misure più appropriate, si devono tenere in considerazione le conoscenze tecniche, l'esperienza, l'istruzione e la formazione del deployer, oltre al contesto in cui il sistema è destinato a essere usato [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Il processo di gestione deve essere un ciclo continuo che include l'identificazione e l'analisi dei rischi noti e ragionevolmente prevedibili per la salute, la sicurezza e i diritti fondamentali [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, bisogna valutare i rischi che possono emergere dall'uso improprio ragionevolmente prevedibile e quelli derivanti dai dati raccolti dal monitoraggio successivo all'immissione sul mercato [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0112",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including all key points and using the correct source.",
+      "sentences": [
+        {
+          "text": "Ogni Stato membro deve designare o istituire almeno un'autorità di notifica [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Questa autorità è responsabile della predisposizione e dell'esecuzione delle procedure necessarie per la valutazione, la designazione, la notifica e il monitoraggio degli organismi di valutazione della conformità [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tali procedure vengono sviluppate attraverso la collaborazione tra le autorità di notifica di tutti gli Stati membri [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0115",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all key points about corrective measures, sanctions, and the authority's actions when deadlines are missed.",
+      "sentences": [
+        {
+          "text": "Se un fornitore di sistemi di IA non rende il sistema conforme ai requisiti entro il termine stabilito, può essere soggetto a sanzioni pecuniarie [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Nel caso in cui un sistema di IA non soddisfi più i requisiti, l'organismo notificato può sospendere o ritirare il certificato, oppure imporre delle limitazioni, a meno che il fornitore non adotti misure correttive entro un termine adeguato [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Se le misure correttive non vengono adottate correttamente entro il periodo previsto, l'autorità di vigilanza del mercato può adottare misure provvisorie per vietare o limitare la messa a disposizione del sistema, oppure per ritirarlo o richiamarlo dal mercato [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0116",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including all required elements: providing information and documentation, using an easily understandable language, and ensuring technical documentation is available.",
+      "sentences": [
+        {
+          "text": "L'importatore deve fornire all'autorità competente tutte le informazioni e la documentazione necessarie per dimostrare che il sistema di IA ad alto rischio rispetti i requisiti previsti [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tale documentazione deve essere fornita in una lingua che l'autorità nazionale possa comprendere facilmente [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, l'importatore deve garantire che la documentazione tecnica sia messa a disposizione dell'autorità stessa [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0117",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the information about the bank data being designed to meet accessibility requirements, which is a key point in the reference answer.",
+      "sentences": [
+        {
+          "text": "La Commissione è la titolare del trattamento della banca dati dell'UE [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Essa mette a disposizione dei fornitori, dei potenziali fornitori e dei deployer un adeguato sostegno tecnico e amministrativo [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0122",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the obligation to ensure the accuracy of registration information under Article 22, paragraph 3, point c, when the supplier is responsible for registration, and does not mention the requirement to provide the mandate to market surveillance authorities upon request.",
+      "sentences": [
+        {
+          "text": "Il rappresentante autorizzato è una persona fisica o giuridica stabilita nell'Unione che agisce in base a un mandato scritto per eseguire gli obblighi del regolamento per conto del fornitore [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per i sistemi di IA ad alto rischio, deve verificare che la documentazione tecnica e la dichiarazione di conformità UE siano state redatte correttamente [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Deve inoltre conservare per 10 anni la dichiarazione di conformità, la documentazione tecnica e i dati di contatto del fornitore [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Il rappresentante deve inoltre fornire informazioni e documentazione alle autorità su richiesta [7] e cooperare con esse per ridurre i rischi [6].",
+          "cites": [
+            7,
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Infine, può fungere da interlocutore con le autorità competenti per tutte le questioni relative al rispetto del regolamento [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0124",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passage, including both the immediate reporting requirement upon establishing or suspecting a causal link and the maximum 10-day deadline.",
+      "sentences": [
+        {
+          "text": "In caso di decesso di una persona, la segnalazione deve essere trasmessa immediatamente dopo che il fornitore o il deployer ha stabilito, o non appena sospetta, un nesso causale tra il sistema di IA ad alto rischio e l'incidente grave [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "In ogni caso, tale comunicazione deve avvenire non oltre 10 giorni dalla data in cui il fornitore o, se del caso, il deployer è venuto a conoscenza dell'incidente grave [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0128",
+      "lang": "it",
+      "type": "multi_hop",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the cited passages, including all required conditions and legal basis.",
+      "sentences": [
+        {
+          "text": "Sì, i fornitori o i potenziali fornitori possono effettuare prove dei sistemi di IA ad alto rischio in condizioni reali in qualsiasi momento prima della loro immissione sul mercato o della messa in servizio [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Queste prove possono essere condotte da soli o in collaborazione con uno o più deployer [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Le prove devono essere effettuate sulla base di metriche e soglie probabilistiche definite in precedenza e adeguate alla finalità del sistema [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, le prove non devono durare più di quanto necessario per raggiungere gli obiettivi e, in ogni caso, non possono superare i sei mesi, salvo una possibile proroga di altri sei mesi [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0132",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the reference's mention of encouraging and facilitating the development of Union-wide codes of good practices, which is a key part of the reference answer.",
+      "sentences": [
+        {
+          "text": "L'ufficio per l'IA intraprende diverse azioni per supportare gli operatori, come fornire modelli standardizzati per i settori interessati [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Può inoltre sviluppare e gestire una piattaforma informativa unica che offra informazioni facili da usare su tutto il regolamento per tutti gli operatori nell'Unione [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per aumentare la consapevolezza, l'ufficio può organizzare campagne di comunicazione adeguate per sensibilizzare sugli obblighi previsti [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Prima di richiedere l'adozione di misure, l'ufficio può anche avviare un dialogo strutturato con l'operatore del sistema di IA [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0133",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the reference's mention of the guaranteed procedural rights of the affected operator, which is a key point in the reference answer.",
+      "sentences": [
+        {
+          "text": "Se, entro tre mesi dal ricevimento della notifica, un'autorità di vigilanza del mercato di uno Stato membro o la Commissione non sollevano obiezioni contro una misura provvisoria adottata da un'altra autorità, tale misura è considerata giustificata [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tuttavia, questo termine di tre mesi viene ridotto a soli 30 giorni nel caso in cui si verifichi una non conformità ai divieti relativi alle pratiche di IA previsti dall'articolo 5 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0145",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the requirement to document computational resources used and energy consumption, which are explicitly mentioned in the reference answer and supported by the passages.",
+      "sentences": [
+        {
+          "text": "Per lo sviluppo di un modello di IA per finalità generali, è necessaria una descrizione dettagliata degli elementi del modello e del relativo processo di sviluppo [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Questa documentazione deve includere le specifiche di progettazione e di addestramento, spiegando le metodologie utilizzate, le scelte progettuali e le ipotesi formulate [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Occorre inoltre fornire informazioni sui dati usati per l'addestramento, la prova e la convalida, specificando tipo, provenienza, metodologie di organizzazione e i metodi per rilevare distorsioni o l'inadeguatezza delle fonti [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Infine, devono essere indicati i mezzi tecnici necessari per integrare il modello in altri sistemi di IA [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0148",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and cites the relevant passages, including all required elements without contradiction.",
+      "sentences": [
+        {
+          "text": "La documentazione tecnica deve includere una descrizione delle modifiche pertinenti apportate dal fornitore al sistema durante il suo ciclo di vita [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per i sistemi di IA ad alto rischio, le istruzioni per l'uso devono contenere le eventuali modifiche apportate al sistema e alle sue prestazioni che siano state predeterminate dal fornitore al momento della valutazione iniziale della conformità [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, la documentazione deve riportare le procedure di prova e i relativi log, anche per quanto riguarda le modifiche predeterminate [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0156",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and is fully supported by the cited passages, including the exception for profiling.",
+      "sentences": [
+        {
+          "text": "Un sistema di IA elencato nell'allegato III non è considerato ad alto rischio se non presenta un rischio significativo di danno per la salute, la sicurezza o i diritti fondamentali delle persone fisiche, anche nel senso di non influenzare materialmente il risultato del processo decisionale [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Ciò può verificarsi se il sistema è destinato a eseguire un compito procedurale limitato, a migliorare un'attività umana già completata, a rilevare schemi decisionali senza sostituire la valutazione umana senza adeguata revisione, o a eseguire compiti preparatori [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tuttavia, un sistema dell'allegato III è sempre considerato ad alto rischio se effettua profilazione di persone fisiche [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Si precisa che i considerando non sono vincolanti [1][2][4][5][6][7][8].",
+          "cites": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0158",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and the passages, correctly stating that a written declaration is required and specifying where it must be included, with proper citation of the relevant provisions.",
+      "sentences": [
+        {
+          "text": "Per confermare che la stessa domanda non è stata presentata a nessun altro organismo notificato, devi presentare una dichiarazione scritta [1][2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Questa dichiarazione deve essere inclusa sia nella domanda relativa al sistema di gestione della qualità [1], sia nella domanda per la valutazione della documentazione tecnica [2].",
+          "cites": [
+            1,
+            2
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0159",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits the key detail that only Regolamento (UE) 2021/1134 explicitly mentions 'riforma del VIS' in its title, as stated in the reference.",
+      "sentences": [
+        {
+          "text": "I regolamenti europei che riguardano la riforma del sistema di informazione visti sono il Regolamento (UE) 2021/1133 del 7 luglio 2021 [1] e il Regolamento (UE) 2021/1134 del 7 luglio 2021 [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0161",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer misses the key point from the reference that a system of AI may no longer be on the market or have been recalled, which is a necessary situation in the reference answer.",
+      "sentences": [
+        {
+          "text": "In base ai considerando, che non sono vincolanti, un sistema di IA può essere immesso sul mercato, messo in servizio o utilizzato [2][5][6][7][8].",
+          "cites": [
+            2,
+            5,
+            6,
+            7,
+            8
+          ],
+          "verdict": "no"
+        },
+        {
+          "text": "In situazioni eccezionali di pubblica sicurezza o tutela della vita, della salute e dell'ambiente, le autorità di vigilanza possono autorizzare l'immissione sul mercato di sistemi che non hanno ancora superato la valutazione della conformità [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, le autorità di contrasto o di protezione civile possono mettere in servizio sistemi ad alto rischio senza previa autorizzazione, purché la richiesta venga presentata durante o dopo l'uso senza indebito ritardo [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Infine, il regolamento si applica anche a sistemi che non sono immessi sul mercato o messi in servizio nell'Unione, qualora l'output prodotto sia destinato all'uso nell'Unione [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0173",
+      "lang": "it",
+      "type": "factual",
+      "answer": "correct",
+      "reason": "The answer accurately reflects the reference and cites the relevant passages, including all required conditions and procedural details without contradiction.",
+      "sentences": [
+        {
+          "text": "I fornitori o potenziali fornitori di sistemi di IA ad alto rischio possono effettuare prove in condizioni reali, rispettando i divieti previsti dall'articolo 5 e seguendo un piano di prova specifico [2].",
+          "cites": [
+            2
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Per procedere, è necessario che il fornitore abbia elaborato un piano di prova e lo abbia presentato all'autorità di vigilanza del mercato dello Stato membro interessato [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tale autorità deve approvare sia le prove che il piano, a meno che non si applichi il principio dell'approvazione tacita previsto dal diritto nazionale [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "no"
+        },
+        {
+          "text": "Inoltre, le prove devono essere supervisionate da persone qualificate e dotate di autorità necessaria [3], e le decisioni del sistema devono poter essere efficacemente ribaltate o ignorate [1].",
+          "cites": [
+            3,
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Infine, i soggetti coinvolti devono aver fornito il proprio consenso informato [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0175",
+      "lang": "it",
+      "type": "factual",
+      "answer": "incomplete",
+      "reason": "The answer omits key obligations from the reference, such as ensuring risk management, data quality, accuracy, robustness, cybersecurity, maintaining records and logs, and taking corrective actions, which are explicitly required by Article 16 and the reference answer.",
+      "sentences": [
+        {
+          "text": "In qualità di fornitori di sistemi di IA ad alto rischio, dovete garantire che il sistema sia sottoposto alla pertinente procedura di valutazione della conformità prima di essere immesso sul mercato o messo in servizio [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "I sistemi devono essere progettati e sviluppati in modo da garantire un funzionamento sufficientemente trasparente, permettendo ai deployer di interpretare l'output e utilizzarlo correttamente [8].",
+          "cites": [
+            8
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Inoltre, dovete redigere la documentazione tecnica e nominare un rappresentante autorizzato [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "no"
+        },
+        {
+          "text": "Secondo quanto indicato nei considerando (che non sono vincolanti), i sistemi dovrebbero essere progettati per consentire la sorveglianza umana e il fornitore dovrebbe individuare misure adeguate a tale scopo prima dell'immissione sul mercato [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        }
+      ],
+      "supported": "no"
+    },
+    {
+      "id": "qa-0188",
+      "lang": "en",
+      "type": "unanswerable",
+      "answer": "correct",
+      "reason": "The answer correctly states that the reference and passages do not specify a deadline, aligning with the reference answer and accurately reflecting the content of the cited passages.",
+      "sentences": [
+        {
+          "text": "Once a fundamental rights impact assessment for a high-risk AI system has been performed, the deployer must notify the market surveillance authority of the results [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "The provided passages do not specify a particular deadline or timeframe for submitting this notification after the assessment is finished [5].",
+          "cites": [
+            5
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Note that Recital 96, which mentions notifying the authority after the assessment, is not binding [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0203",
+      "lang": "it",
+      "type": "unanswerable",
+      "answer": "should_refuse",
+      "reason": "The reference states that the official texts do not answer the question, but the answer provides a detailed procedural response based on the passages, which contradicts the reference.",
+      "sentences": [
+        {
+          "text": "Qualsiasi persona fisica o giuridica che ritenga che vi sia stata una violazione del regolamento può presentare un reclamo alla pertinente autorità di vigilanza del mercato [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tali reclami vengono presi in considerazione per le attività di vigilanza del mercato e trattati secondo le procedure specifiche stabilite dalle autorità stesse [1].",
+          "cites": [
+            1
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Qualora un'autorità di vigilanza del mercato adotti una decisione o sollevi un'obiezione, deve indicare i motivi e spiegare come il fornitore o potenziale fornitore possa contestare tale atto [6].",
+          "cites": [
+            6
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Si precisa che i considerando, come il numero 170, non sono vincolanti [3].",
+          "cites": [
+            3
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    },
+    {
+      "id": "qa-0214",
+      "lang": "it",
+      "type": "unanswerable",
+      "answer": "should_refuse",
+      "reason": "The reference answer states that the official texts do not answer this question, but the provided answer attempts to answer it using the passages, which violates the instruction.",
+      "sentences": [
+        {
+          "text": "I fornitori di modelli di IA per finalità generali devono redigere e mantenere aggiornata la documentazione tecnica, che include il processo di addestramento, di prova e i risultati della valutazione [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "Tale documentazione deve contenere almeno le informazioni specificate nell'allegato XI, in modo da poter essere trasmessa su richiesta all'ufficio per l'IA e alle autorità nazionali competenti [7].",
+          "cites": [
+            7
+          ],
+          "verdict": "yes"
+        },
+        {
+          "text": "I considerando, che non sono vincolanti, suggeriscono che la documentazione dovrebbe essere preparata per essere messa a disposizione di tali autorità su richiesta [4].",
+          "cites": [
+            4
+          ],
+          "verdict": "no_claim"
+        }
+      ],
+      "supported": "yes"
+    }
+  ]
+}
