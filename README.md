@@ -81,7 +81,7 @@ On the reporting split (`test`, 148 questions in English and Italian; 130 answer
 
 | | |
 |---|---|
-| Right provision among the first 5 passages (recall@5) | 0.854 (95 % interval 0.79–0.91); English 0.906, Italian 0.800; multi-hop questions 0.55 (on 122 answerable questions: 8 that became answerable in version 2 were not in the stored run) |
+| Right provision among the first 5 passages (recall@5) | 0.840 (95 % interval 0.78–0.89); English 0.891, Italian 0.786; multi-hop questions 0.48 |
 | Answerable questions answered | 125 of 130 |
 | Questions without an answer in the texts, refused | 17 of 18 (95 % interval 0.74–0.99) |
 | Citations pointing to a passage actually shown | 100 % |
