@@ -1,6 +1,6 @@
 import pytest
 
-from navigator.golden.audit import AuditDecision, apply_audit
+from navigator.golden.audit import AuditDecision, add_audited, apply_audit
 from navigator.golden.generate import ABSTAIN
 from navigator.golden.schema import GoldenItem, split_for
 
@@ -82,3 +82,60 @@ def test_load_audit_refuses_a_repeated_id(tmp_path):
     path.write_text(decision(1).model_dump_json() + "\n" + decision(1).model_dump_json() + "\n")
     with pytest.raises(ValueError, match="qa-0001"):
         load_audit(path)
+
+
+def candidate(i=1, pair="same_article"):
+    gid = f"mh-{i:04d}"
+    return GoldenItem(
+        id=gid, lang="en", question="What applies to both?", type="multi_hop",
+        expected_provisions=["aia/art_5/par_1", "aia/art_5/par_2"], origin="generated",
+        status="draft", split=split_for(gid), reference_answer="Both.", pair=pair,
+        notes="writer=qwen3; judge=gemma4; pair=same_article; candidate for golden v3",
+    )  # fmt: skip
+
+
+def mh_decision(i=1, **kw):
+    fields = dict(id=f"mh-{i:04d}", type="multi_hop",
+                  expected_provisions=["aia/art_5/par_1", "aia/art_5/par_2"])  # fmt: skip
+    fields.update(kw)
+    return decision(**fields)
+
+
+def test_v2_notes_are_unchanged_by_the_version_argument():
+    (out,) = apply_audit([golden()], {"qa-0001": decision()})
+    assert out.notes.endswith("; audit v2 by Claude agents (sonnet): no change")
+
+
+def test_added_candidates_keep_their_pair_and_get_the_v3_note():
+    items = add_audited([golden()], [candidate()], {"mh-0001": mh_decision()})
+    assert [i.id for i in items] == ["qa-0001", "mh-0001"]
+    assert items[0] == golden()
+    assert items[1].pair == "same_article" and items[1].status == "approved"
+    assert items[1].notes.endswith("; audit v3 by Claude agents (sonnet): no change")
+
+
+def test_a_rejected_candidate_is_kept_as_rejected():
+    d = mh_decision(status="rejected", type="factual", expected_provisions=["aia/art_5/par_1"])
+    items = add_audited([], [candidate()], {"mh-0001": d})
+    assert items[0].status == "rejected"
+
+
+def test_an_approved_candidate_must_stay_multi_hop_with_two_provisions():
+    one = mh_decision(expected_provisions=["aia/art_5/par_1"])
+    with pytest.raises(ValueError, match="two provisions"):
+        add_audited([], [candidate()], {"mh-0001": one})
+    retyped = mh_decision(type="factual")
+    with pytest.raises(ValueError, match="two provisions"):
+        add_audited([], [candidate()], {"mh-0001": retyped})
+
+
+def test_add_refuses_an_id_already_in_the_set():
+    with pytest.raises(ValueError, match="already in the set"):
+        add_audited([candidate()], [candidate()], {"mh-0001": mh_decision()})
+
+
+def test_add_needs_a_decision_per_candidate_and_no_other():
+    with pytest.raises(ValueError, match="no audit decision"):
+        add_audited([], [candidate(1), candidate(2)], {"mh-0001": mh_decision()})
+    with pytest.raises(ValueError, match="not a candidate"):
+        add_audited([], [candidate(1)], {"mh-0001": mh_decision(), "mh-0009": mh_decision(9)})

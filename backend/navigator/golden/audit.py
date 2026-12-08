@@ -41,7 +41,9 @@ def load_audit(path: Path) -> dict[str, AuditDecision]:
     return out
 
 
-def apply_audit(items: list[GoldenItem], decisions: dict[str, AuditDecision]) -> list[GoldenItem]:
+def apply_audit(
+    items: list[GoldenItem], decisions: dict[str, AuditDecision], version: str = "v2"
+) -> list[GoldenItem]:
     if missing := [i.id for i in items if i.id not in decisions]:
         raise ValueError(f"no audit decision for {', '.join(missing)}")
     out = []
@@ -52,6 +54,7 @@ def apply_audit(items: list[GoldenItem], decisions: dict[str, AuditDecision]) ->
         else:
             reference = d.reference_answer or item.reference_answer
         what = ", ".join(d.changes) if d.changes else "no change"
+        audited = f"audit {version} by Claude agents ({d.decided_by}): {what}"
         out.append(
             item.model_copy(
                 update={
@@ -60,8 +63,30 @@ def apply_audit(items: list[GoldenItem], decisions: dict[str, AuditDecision]) ->
                     "expected_provisions": d.expected_provisions,
                     "acceptable_provisions": d.acceptable_provisions,
                     "reference_answer": reference,
-                    "notes": f"{item.notes}; audit v2 by Claude agents ({d.decided_by}): {what}",
+                    "notes": f"{item.notes}; {audited}",
                 }
             )
         )
     return out
+
+
+def add_audited(
+    items: list[GoldenItem],
+    candidates: list[GoldenItem],
+    decisions: dict[str, AuditDecision],
+    version: str = "v3",
+) -> list[GoldenItem]:
+    """The set with the audited candidates appended (golden v3: new multi-hop items).
+
+    Items already in the set are left as they are. An approved candidate must still be a
+    multi-hop question that needs two provisions: one a single provision answers is
+    rejected by the audit, not retyped."""
+    present = {i.id for i in items}
+    if clash := [c.id for c in candidates if c.id in present]:
+        raise ValueError(f"already in the set: {', '.join(clash)}")
+    if extra := sorted(set(decisions) - {c.id for c in candidates}):
+        raise ValueError(f"audit decisions for ids that are not a candidate: {', '.join(extra)}")
+    for d in decisions.values():
+        if d.status == "approved" and (d.type != "multi_hop" or len(d.expected_provisions) < 2):
+            raise ValueError(f"{d.id}: an approved candidate needs two provisions, multi-hop")
+    return items + apply_audit(candidates, decisions, version)

@@ -230,7 +230,13 @@ NUM_CTX = 8192  # fits the longest prompt (a 12k-char article window); Ollama's 
 # (32k) wastes memory and 4k would truncate it
 
 
-def litellm_complete(model: str, prompt: str, think: bool | None = False) -> str:
+def litellm_complete(
+    model: str,
+    prompt: str,
+    think: bool | None = False,
+    max_tokens: int | None = None,
+    timeout: float | None = None,
+) -> str:
     """Call a local model through LiteLLM (e.g. `ollama_chat/gemma4:26b`). No paid APIs.
 
     Thinking is off by default: with it, gemma4 spends ~1500 tokens reasoning, is ~4x slower
@@ -238,7 +244,11 @@ def litellm_complete(model: str, prompt: str, think: bool | None = False) -> str
     from navigator.answer.llm import load_litellm
 
     litellm = load_litellm()
-    extra = {} if think is None else {"think": think}
+    extra: dict = {} if think is None else {"think": think}
+    if max_tokens is not None:  # a model stuck repeating itself stops here
+        extra["max_tokens"] = max_tokens
+    if timeout is not None:
+        extra["timeout"] = timeout
     response = litellm.completion(
         model=model,
         messages=[{"role": "user", "content": prompt}],
@@ -247,3 +257,32 @@ def litellm_complete(model: str, prompt: str, think: bool | None = False) -> str
         **extra,
     )
     return response.choices[0].message.content or ""
+
+
+def cached_complete(complete: Complete, path: Path) -> Complete:
+    """`complete` with its replies kept in `path` (JSONL), keyed by model and prompt, so an
+    interrupted generation run resumes without repeating finished calls. Failed calls are
+    not kept. The file is also a record of every reply the models gave."""
+    import hashlib
+
+    def key(model: str, prompt: str) -> str:
+        return hashlib.sha256(f"{model}\n{prompt}".encode()).hexdigest()
+
+    cache: dict[str, str] = {}
+    if path.exists():
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.strip():
+                row = json.loads(line)
+                cache[row["key"]] = row["reply"]
+
+    def call(model: str, prompt: str) -> str:
+        k = key(model, prompt)
+        if k not in cache:
+            reply = complete(model, prompt)
+            cache[k] = reply
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with path.open("a", encoding="utf-8", newline="\n") as f:
+                f.write(json.dumps({"key": k, "model": model, "reply": reply}) + "\n")
+        return cache[k]
+
+    return call

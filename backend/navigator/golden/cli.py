@@ -86,6 +86,58 @@ def generate(
     typer.echo(f"{len(items)} items in {path} ({time.perf_counter() - started:.0f} s)")
 
 
+@app.command("generate-multihop")
+def generate_multihop_cmd(
+    n: int = typer.Option(90, help="Pairs to attempt (English; a third of each kind)."),
+    out: Path = typer.Option(None, help="Candidates file (default eval/golden/candidates-v3)."),
+    writer: str = typer.Option(
+        "ollama_chat/qwen3:30b-a3b-instruct-2507-q4_K_M", help="LiteLLM model id of the writer."
+    ),
+    judge: str = typer.Option("ollama_chat/gemma4:26b", help="LiteLLM model id of the judge."),
+    seed: int = typer.Option(11),
+):
+    """Write English multi-hop candidates (drafts, ids mh-NNNN) and append them to `out`.
+
+    Pairs are cross-references, two paragraphs of one article, or two articles of one
+    section; provisions used by the set or by earlier candidates are skipped. Candidates
+    join the set only through `golden apply-audit --add`. Every model reply is kept in
+    `<out>.calls.jsonl`, so an interrupted run resumes when the same command is rerun."""
+    import time
+
+    from navigator.corpus.build import load_provisions
+    from navigator.corpus.sources import raw_path
+    from navigator.corpus.structure import article_groups
+    from navigator.golden.generate import cached_complete, litellm_complete, used_provisions
+    from navigator.golden.multihop import generate_multihop
+    from navigator.golden.schema import load_golden, save_golden
+
+    settings = get_settings()
+    out = out or _golden_path().with_name("candidates-v3.jsonl")
+    candidates = load_golden(out)
+    provisions = load_provisions(settings.corpus_dir)
+    groups = article_groups(raw_path(settings.corpus_dir, "aia-consolidated", "en").read_bytes())
+    started, calls = time.perf_counter(), [0]
+
+    def complete(model: str, prompt: str) -> str:
+        calls[0] += 1
+        if calls[0] % 20 == 0:
+            typer.echo(f"  {calls[0]} model calls, {time.perf_counter() - started:.0f} s")
+        try:
+            return litellm_complete(model, prompt, max_tokens=1024, timeout=240)
+        except Exception as exc:  # noqa: BLE001 - one failed call drops one pair
+            typer.echo(f"  call {calls[0]} failed ({model}): {str(exc)[:120]}")
+            raise
+
+    start = max((int(i.id.split("-")[1]) for i in candidates), default=0) + 1
+    exclude = used_provisions(load_golden(_golden_path()) + candidates)
+    replies = out.with_suffix(".calls.jsonl")  # rerun the same command to resume
+    cached = cached_complete(complete, replies)
+    new = generate_multihop(provisions, groups, n, cached, writer, judge, seed, start, exclude)
+    save_golden(out, candidates + new)
+    typer.echo(f"kept {len(new)} of {n} attempts: {dict(Counter(i.pair for i in new))}")
+    typer.echo(f"{len(candidates) + len(new)} candidates in {out}")
+
+
 @app.command()
 def review():
     """Review drafts one by one: a approve, c contested, r reject, e edit, s skip, q quit."""
@@ -133,15 +185,26 @@ def validate():
 def apply_audit_cmd(
     audit: Path = typer.Option(..., help="One audit decision per item (JSONL)."),
     archive: str = typer.Option("v1", help="Folder, next to the set, that keeps the old one."),
+    add: Path = typer.Option(
+        None, help="Candidates the audit decides on; they are appended, the set is kept."
+    ),
+    version: str = typer.Option(None, help="Audit version in the notes (default v2, v3 --add)."),
 ):
     """Build the next version of the set from an audit; the old set and its FROZEN.json are
-    kept in eval/golden/<archive>/. Run `golden validate` and `golden freeze` after it."""
+    kept in eval/golden/<archive>/. Without --add the audit decides every item of the set
+    (v1 -> v2); with --add it decides the candidates, which are appended (v2 -> v3). Run
+    `golden validate` and `golden freeze` after it."""
     import shutil
 
-    from navigator.golden.audit import apply_audit, load_audit
+    from navigator.golden.audit import add_audited, apply_audit, load_audit
     from navigator.golden.schema import load_golden, save_golden
 
     path = _golden_path()
+    decisions = load_audit(audit)
+    if add is not None:  # checked before anything is archived or written
+        items = add_audited(load_golden(path), load_golden(add), decisions, version or "v3")
+    else:
+        items = apply_audit(load_golden(path), decisions, version or "v2")
     old = path.parent / archive
     if old.exists():
         raise typer.BadParameter(f"{old} exists: the old set is archived already")
@@ -149,7 +212,6 @@ def apply_audit_cmd(
     for name in (path.name, "FROZEN.json"):
         if (path.parent / name).exists():
             shutil.copy2(path.parent / name, old / name)
-    items = apply_audit(load_golden(path), load_audit(audit))
     save_golden(path, items)
     typer.echo(f"{len(items)} items written to {path}; the old set is in {old}")
 

@@ -306,3 +306,50 @@ def test_litellm_complete_bounds_context_and_thinking(monkeypatch):
     monkeypatch.setattr(litellm, "completion", fake_completion)
     assert litellm_complete("ollama_chat/x", "hi") == "ok"
     assert NUM_CTX == 8192 and seen["num_ctx"] == 8192 and seen["think"] is False
+
+
+def test_litellm_complete_passes_token_and_time_limits_only_when_given(monkeypatch):
+    import litellm
+
+    from navigator.golden.generate import litellm_complete
+
+    seen = {}
+
+    class Response:
+        choices = [type("C", (), {"message": type("M", (), {"content": "ok"})()})()]
+
+    def fake_completion(**kwargs):
+        seen.clear()
+        seen.update(kwargs)
+        return Response()
+
+    monkeypatch.setattr(litellm, "completion", fake_completion)
+    litellm_complete("ollama_chat/x", "hi")
+    assert "max_tokens" not in seen and "timeout" not in seen
+    litellm_complete("ollama_chat/x", "hi", max_tokens=800, timeout=180)
+    assert seen["max_tokens"] == 800 and seen["timeout"] == 180
+
+
+def test_cached_complete_reuses_replies_across_runs(tmp_path):
+    from navigator.golden.generate import cached_complete
+
+    calls = []
+
+    def complete(model, prompt):
+        calls.append((model, prompt))
+        if prompt == "boom":
+            raise TimeoutError("read timed out")
+        return f"reply to {prompt}"
+
+    path = tmp_path / "calls.jsonl"
+    first = cached_complete(complete, path)
+    assert first("m", "a") == "reply to a" and first("m", "a") == "reply to a"
+    assert len(calls) == 1
+    try:
+        first("m", "boom")
+    except TimeoutError:
+        pass
+    second = cached_complete(complete, path)  # a new run, after an interruption
+    assert second("m", "a") == "reply to a" and second("other", "a") == "reply to a"
+    assert calls[-1] == ("other", "a") and len(calls) == 3
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 2  # failures are not kept
