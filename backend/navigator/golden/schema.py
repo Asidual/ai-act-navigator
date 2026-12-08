@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 AUTO_NOTE = "auto-approved by the judge; not reviewed by a person"
 
@@ -21,6 +21,9 @@ class GoldenItem(BaseModel):
     question: str
     type: Literal["factual", "multi_hop", "unanswerable", "recital"]
     expected_provisions: list[str]  # empty iff type == "unanswerable"
+    # Provisions that also answer the question (or a needed part): citing them counts as
+    # right for citation precision; recall counts the expected ones only.
+    acceptable_provisions: list[str] = Field(default_factory=list)
     reference_answer: str | None = None  # filled in milestone 1b
     origin: Literal["hand", "generated"]
     status: Literal["draft", "approved", "contested", "rejected"]
@@ -78,7 +81,11 @@ def validate_golden(items: list[GoldenItem], provision_ids: set[str]) -> list[st
             errors.append(f"{item.id}: answerable item has no expected provisions")
         if item.status == "approved" and not (item.reference_answer or "").strip():
             errors.append(f"{item.id}: approved item has no reference answer")
-        for pid in item.expected_provisions:
+        for pid in item.expected_provisions + item.acceptable_provisions:
             if pid not in provision_ids:
                 errors.append(f"{item.id}: unknown provision {pid}")
+        for pid in set(item.expected_provisions) & set(item.acceptable_provisions):
+            errors.append(f"{item.id}: {pid} is both expected and acceptable")
+        if item.type == "unanswerable" and item.acceptable_provisions:
+            errors.append(f"{item.id}: unanswerable item lists acceptable provisions")
     return errors

@@ -115,3 +115,18 @@ def test_approved_without_reference_answer():
     errors = validate_golden([item(1, reference_answer=None)], KNOWN)
     assert errors == ["qa-0001: approved item has no reference answer"]
     assert validate_golden([item(1, reference_answer=None, status="draft")], KNOWN) == []
+
+
+def test_acceptable_provisions_are_checked_like_expected_ones():
+    ok = item(1, acceptable_provisions=["aia/anx_III"])
+    assert validate_golden([ok], KNOWN) == []
+    errors = validate_golden(
+        [item(2, acceptable_provisions=["aia/art_999"]),
+         item(3, acceptable_provisions=["aia/art_5/par_1"]),
+         item(4, type="unanswerable", expected_provisions=[], acceptable_provisions=["aia/art_5"],
+              reference_answer="Not answered.")],
+        KNOWN,
+    )  # fmt: skip
+    assert any("qa-0002" in e and "aia/art_999" in e for e in errors)
+    assert any("qa-0003" in e and "both" in e for e in errors)
+    assert any("qa-0004" in e and "acceptable" in e for e in errors)
