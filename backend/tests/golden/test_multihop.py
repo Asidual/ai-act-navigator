@@ -84,6 +84,11 @@ def test_same_section_pairs_do_not_refer_to_each_other():
     assert [k for k, _, _ in pairs] == ["xref"]
 
 
+def test_chosen_kinds_share_the_quota():
+    pairs = plan_pairs(corpus(), GROUPS, 6, random.Random(1), set(), ("xref", "same_article"))
+    assert sorted(k for k, _, _ in pairs) == ["same_article"] * 3 + ["xref"] * 3
+
+
 def test_a_kind_short_of_candidates_yields_fewer_pairs():
     pairs = plan_pairs(corpus(), {}, 9, random.Random(1), set())
     assert sorted(k for k, _, _ in pairs) == ["same_article"] * 3 + ["xref"] * 3
