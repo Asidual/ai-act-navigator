@@ -4,7 +4,7 @@
     "fast": false,
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3",
-    "golden_sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base+ctx",
@@ -18,8 +18,38 @@
     ],
     "date": "2026-12-03T10:57:07+00:00",
     "git_sha": "c764f82e7472e2be4b3d7a3907b8a18acef14b5a-dirty",
-    "rescored_from_golden": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
-    "not_retrieved": []
+    "rescored_from_golden": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "not_retrieved": [
+      "mh-0014",
+      "mh-0019",
+      "mh-0020",
+      "mh-0023",
+      "mh-0025",
+      "mh-0034",
+      "mh-0035",
+      "mh-0038",
+      "mh-0055",
+      "mh-0063",
+      "mh-0065",
+      "mh-0067",
+      "mh-0068",
+      "mh-0069",
+      "mh-0076",
+      "mh-0083",
+      "mh-0098",
+      "mh-0106",
+      "mh-0111",
+      "mh-0116",
+      "mh-0120",
+      "mh-0138",
+      "mh-0141",
+      "mh-0142",
+      "mh-0144",
+      "mh-0145",
+      "mh-0148",
+      "mh-0152",
+      "mh-0158"
+    ]
   },
   "metrics": {
     "n": 45.0,
@@ -57,6 +87,16 @@
       "mrr": 0.5907
     },
     "multi_hop": {
+      "n": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "by_pair": {
+    "v1": {
       "n": 1.0,
       "recall@1": 1.0,
       "recall@3": 1.0,
@@ -134,7 +174,9 @@
         "lexical": 12.65,
         "fuse": 0.1,
         "rerank": 9702.09
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0005",
@@ -177,7 +219,9 @@
         "lexical": 1.69,
         "fuse": 0.07,
         "rerank": 7229.92
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0013",
@@ -220,7 +264,9 @@
         "lexical": 1.39,
         "fuse": 0.09,
         "rerank": 7552.75
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0017",
@@ -263,7 +309,9 @@
         "lexical": 7.29,
         "fuse": 0.1,
         "rerank": 8580.56
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0021",
@@ -306,7 +354,9 @@
         "lexical": 7.2,
         "fuse": 0.1,
         "rerank": 10165.25
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0023",
@@ -349,7 +399,9 @@
         "lexical": 7.59,
         "fuse": 0.1,
         "rerank": 7708.66
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0024",
@@ -392,7 +444,9 @@
         "lexical": 10.29,
         "fuse": 0.09,
         "rerank": 9409.39
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0026",
@@ -435,7 +489,9 @@
         "lexical": 7.29,
         "fuse": 0.1,
         "rerank": 9918.14
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0030",
@@ -478,7 +534,9 @@
         "lexical": 6.96,
         "fuse": 0.09,
         "rerank": 9347.5
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0031",
@@ -521,7 +579,9 @@
         "lexical": 6.88,
         "fuse": 0.09,
         "rerank": 7919.98
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0038",
@@ -564,7 +624,9 @@
         "lexical": 29.66,
         "fuse": 0.1,
         "rerank": 9912.42
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0042",
@@ -607,7 +669,9 @@
         "lexical": 2.61,
         "fuse": 0.08,
         "rerank": 6740.98
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0044",
@@ -650,7 +714,9 @@
         "lexical": 16.9,
         "fuse": 0.1,
         "rerank": 10802.6
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0048",
@@ -693,7 +759,9 @@
         "lexical": 18.01,
         "fuse": 0.1,
         "rerank": 8299.95
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0051",
@@ -738,7 +806,9 @@
         "lexical": 20.57,
         "fuse": 0.09,
         "rerank": 8817.09
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0060",
@@ -781,7 +851,9 @@
         "lexical": 18.07,
         "fuse": 0.11,
         "rerank": 9957.6
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0063",
@@ -825,7 +897,9 @@
         "lexical": 16.99,
         "fuse": 0.12,
         "rerank": 8156.55
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0066",
@@ -868,7 +942,9 @@
         "lexical": 6.96,
         "fuse": 0.11,
         "rerank": 10387.73
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0068",
@@ -911,7 +987,9 @@
         "lexical": 5.87,
         "fuse": 0.12,
         "rerank": 9955.09
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0070",
@@ -954,7 +1032,9 @@
         "lexical": 16.39,
         "fuse": 0.1,
         "rerank": 10163.06
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0074",
@@ -997,7 +1077,9 @@
         "lexical": 5.45,
         "fuse": 0.1,
         "rerank": 10309.95
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0084",
@@ -1041,7 +1123,9 @@
         "lexical": 20.44,
         "fuse": 0.1,
         "rerank": 8429.44
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0088",
@@ -1084,7 +1168,9 @@
         "lexical": 15.36,
         "fuse": 0.11,
         "rerank": 10358.51
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0089",
@@ -1127,7 +1213,9 @@
         "lexical": 16.22,
         "fuse": 0.09,
         "rerank": 8887.88
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0102",
@@ -1170,7 +1258,9 @@
         "lexical": 14.37,
         "fuse": 0.1,
         "rerank": 9487.12
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0107",
@@ -1213,7 +1303,9 @@
         "lexical": 17.1,
         "fuse": 0.11,
         "rerank": 11536.63
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0108",
@@ -1256,7 +1348,9 @@
         "lexical": 24.2,
         "fuse": 0.1,
         "rerank": 11126.89
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0110",
@@ -1300,7 +1394,9 @@
         "lexical": 15.15,
         "fuse": 0.12,
         "rerank": 10830.15
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0112",
@@ -1343,7 +1439,9 @@
         "lexical": 8.11,
         "fuse": 0.13,
         "rerank": 9153.06
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0115",
@@ -1386,7 +1484,9 @@
         "lexical": 18.31,
         "fuse": 0.12,
         "rerank": 10107.82
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0116",
@@ -1429,7 +1529,9 @@
         "lexical": 28.79,
         "fuse": 0.11,
         "rerank": 7821.51
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0117",
@@ -1472,7 +1574,9 @@
         "lexical": 14.51,
         "fuse": 0.11,
         "rerank": 10773.18
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0122",
@@ -1515,7 +1619,9 @@
         "lexical": 15.44,
         "fuse": 0.1,
         "rerank": 10005.96
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0124",
@@ -1558,7 +1664,9 @@
         "lexical": 19.66,
         "fuse": 0.1,
         "rerank": 9461.35
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0128",
@@ -1601,7 +1709,9 @@
         "lexical": 17.72,
         "fuse": 0.11,
         "rerank": 9987.52
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0132",
@@ -1644,7 +1754,9 @@
         "lexical": 14.11,
         "fuse": 0.11,
         "rerank": 9526.73
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0133",
@@ -1687,7 +1799,9 @@
         "lexical": 11.45,
         "fuse": 0.09,
         "rerank": 10533.1
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0145",
@@ -1730,7 +1844,9 @@
         "lexical": 18.47,
         "fuse": 0.12,
         "rerank": 11120.84
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0148",
@@ -1773,7 +1889,9 @@
         "lexical": 13.89,
         "fuse": 0.1,
         "rerank": 9746.55
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0156",
@@ -1816,7 +1934,9 @@
         "lexical": 17.79,
         "fuse": 0.1,
         "rerank": 9821.71
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0158",
@@ -1859,7 +1979,9 @@
         "lexical": 4.6,
         "fuse": 0.11,
         "rerank": 9965.85
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0159",
@@ -1902,7 +2024,9 @@
         "lexical": 13.5,
         "fuse": 0.1,
         "rerank": 11363.64
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0161",
@@ -1945,7 +2069,9 @@
         "lexical": 15.45,
         "fuse": 0.12,
         "rerank": 10998.82
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0173",
@@ -1988,7 +2114,9 @@
         "lexical": 22.0,
         "fuse": 0.08,
         "rerank": 9826.15
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0175",
@@ -2031,7 +2159,9 @@
         "lexical": 17.46,
         "fuse": 0.09,
         "rerank": 8865.82
-      }
+      },
+      "pair": null,
+      "chars5": null
     }
   ]
 }

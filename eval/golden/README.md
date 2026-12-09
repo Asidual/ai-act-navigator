@@ -62,3 +62,32 @@ version 1 (kept unchanged in `v1/`).
 longer unseen; the results notes say so. Runs scored on version 1 are rescored with
 `navigator eval rescore` (no model is called; the originals move to
 `eval/results/golden-v1/`).
+
+## Version 3: English multi-hop items (phase C)
+
+Version 2 had few multi-hop items, and every one was built from a provision and one it
+refers to, the very link a cross-reference expansion of the search would follow. Version 3
+adds English multi-hop items of two kinds (`pair` field):
+
+- `xref`: a provision and one it refers to, in different paragraphs;
+- `same_article`: two paragraphs of one article that do not refer to each other.
+
+`navigator golden generate-multihop` (Ollama running) plans the pairs, `qwen3` writes a
+question that needs both texts, and `gemma4` must confirm it does (`needs_both`, prompt
+`backend/navigator/golden/prompts/multihop_judge.md`). Every reply is kept in
+`candidates-v3.calls.jsonl`, so a stopped run resumes. Three rounds (seeds 11, 12, 13) gave
+158 candidates (`candidates-v3.jsonl`), audited like version 2 by Claude agents, not a
+person: two Sonnet agents per item, Opus on the 123 doubtful ones (`audit-v3.jsonl`).
+54 were approved (28 `xref`, 26 `same_article`; 29 `dev`, 25 `test`) and 104 rejected,
+mostly because one of the two texts answers the question alone or the question joins two
+unrelated ones with "and". `navigator golden apply-audit --archive v2 --add
+../eval/golden/candidates-v3.jsonl` appended them (version 2 kept in `v2/`); rejected
+items stay in the file and are never scored.
+
+A third kind, `same_section` (two articles of one section), was tried in the first two
+rounds and dropped: 0 of 22 candidates passed the audit. Two articles picked at random
+from one section rarely make one natural question; the writer joined two questions or one
+text answered alone.
+
+New `mh-` items split 50/50 between `dev` and `test` (id hash), so `test` holds enough of
+them to report on; other items keep the 30/70 split.

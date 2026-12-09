@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-03 (milestone 1b) · branch `m1a-ai-act-retrieval` (local, not pushed)
+Last update: 2026-12-09 (roadmap phase C, golden set v3) · branch `m1a-ai-act-retrieval` (local, not pushed)
 
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
@@ -61,7 +61,18 @@ model calls (`eval rescore`, originals in `eval/results/golden-v1/`), then `test
 retrieval run again on v2 (130 items, same hits on the 122 already searched): recall@5
 0.840, MRR 0.690; citation precision 0.673 (was 0.517), unanswerable refused 17 of 18.
 
-Next: the roadmap in `docs/ROADMAP.md`: multi-hop and Italian (phase C); the judge needs
+Roadmap phase C (English multi-hop; design
+`docs/superpowers/specs/2026-12-08-phase-c-english-multi-hop-design.md`, plan
+`docs/superpowers/plans/2026-12-08-phase-c-english-multi-hop.md`), in progress. Built, off
+by default: cross-reference expansion of the search (`--expand-top`, rerank or pin) and
+parent-article merging (`--parent`); `eval compare` gives the paired change with its 95 %
+interval. Golden set v3 (2026-12-09): 54 new English multi-hop items (28 `xref`, 26
+`same_article`; 29 `dev`, 25 `test`) from 158 candidates written by qwen3 and judged by
+gemma4, audited by Claude agents (not a person); the `same_section` kind was dropped (0 of
+22 passed). English multi-hop items now number 60. Next: the `dev` grid of the two options,
+then the adoption rule in `eval/results/notes.md`, before any `test` run.
+
+Next after phase C: Italian; the judge needs
 more negative examples or a thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
