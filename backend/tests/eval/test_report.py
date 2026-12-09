@@ -345,3 +345,35 @@ def test_write_report_says_which_golden_version_and_who_audited_it(tmp_path):
     assert SYNTHETIC_NOTE in text
     assert "Golden set v2, audited item by item by Claude agents; not a person" in text
     assert "`eval/golden/audit-v2.jsonl`" in text
+
+
+def test_a_sheet_counts_against_the_archived_copy_scored_on_its_golden_set(tmp_path):
+    from navigator.eval.answers import AnswerItemResult, AnswerRun
+    from navigator.eval.review import render_sheet
+
+    def item(id, expected):
+        return AnswerItemResult(id=id, lang="en", type="factual", question="Q?",
+                                expected=[expected], answer="A [1].", abstained=False,
+                                reason="answered", top_relevance=0.9, cited=["aia/art_1"],
+                                retried=False, timings_ms={})  # fmt: skip
+
+    def save(folder, sha, items):
+        folder.mkdir(parents=True)
+        run = AnswerRun(meta={"golden_sha256": sha}, items=items)
+        (folder / "dev-x.json").write_text(run.model_dump_json())
+
+    results = tmp_path / "results"
+    v1 = [item("qa-1", "aia/art_9"), item("qa-2", "aia/art_9"), item("qa-3", "aia/art_9")]
+    v2 = [item("qa-1", "aia/art_1"), item("qa-2", "aia/art_1")]
+    save(results / "golden-v1" / "answers", "v1sha", v1)
+    save(results / "golden-v2" / "answers", "v2sha", v2)
+    save(results / "answers", "v3sha", [item("qa-1", "aia/art_1")])
+    review = tmp_path / "review"
+    review.mkdir()
+    sheet = render_sheet(v2, lambda p, lang: "text", name="dev-x", golden_sha="v2sha")
+    for label in ("correct and complete", "yes", "right"):
+        sheet = sheet.replace(f"- [ ] {label}\n", f"- [x] {label}\n")
+    (review / "dev-x.md").write_text(sheet, encoding="utf-8")
+    text = write_report(results).read_text(encoding="utf-8")
+    assert "answers of `golden-v2/answers/dev-x`" in text
+    assert "| control | 2 | 2 |" in text
