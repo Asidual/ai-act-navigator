@@ -93,7 +93,7 @@ uv run navigator golden generate          # ~1-2 h; needs Ollama and the index
 uv run navigator golden validate && uv run navigator golden freeze
 uv run navigator golden apply-audit --audit ../eval/golden/audit-v2.jsonl  # v1 -> v2 (v1 kept in eval/golden/v1/)
 uv run navigator golden freeze --version 2 --audit eval/golden/audit-v2.jsonl
-uv run navigator golden generate-multihop --n 90 --seed 11  # English multi-hop candidates (qwen3 writes, gemma4 judges)
+uv run navigator golden generate-multihop --n 120 --seed 13 --kinds xref,same_article  # English multi-hop candidates (qwen3 writes, gemma4 judges); resumable
 uv run navigator golden apply-audit --audit ../eval/golden/audit-v3.jsonl --archive v2 --add ../eval/golden/candidates-v3.jsonl  # v2 -> v3
 uv run navigator eval rescore             # stored runs on the current golden set, no model calls
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json

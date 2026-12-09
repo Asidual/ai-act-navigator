@@ -95,6 +95,9 @@ def generate_multihop_cmd(
     ),
     judge: str = typer.Option("ollama_chat/gemma4:26b", help="LiteLLM model id of the judge."),
     seed: int = typer.Option(11),
+    kinds: str = typer.Option(
+        "xref,same_article,same_section", help="Pair kinds to plan, comma-separated."
+    ),
 ):
     """Write English multi-hop candidates (drafts, ids mh-NNNN) and append them to `out`.
 
@@ -108,9 +111,12 @@ def generate_multihop_cmd(
     from navigator.corpus.sources import raw_path
     from navigator.corpus.structure import article_groups
     from navigator.golden.generate import cached_complete, litellm_complete, used_provisions
-    from navigator.golden.multihop import generate_multihop
+    from navigator.golden.multihop import KINDS, generate_multihop
     from navigator.golden.schema import load_golden, save_golden
 
+    chosen = [k.strip() for k in kinds.split(",") if k.strip()]
+    if not chosen or any(k not in KINDS for k in chosen):
+        raise typer.BadParameter(f"kinds must be among {', '.join(KINDS)}", param_hint="--kinds")
     settings = get_settings()
     out = out or _golden_path().with_name("candidates-v3.jsonl")
     candidates = load_golden(out)
@@ -132,7 +138,9 @@ def generate_multihop_cmd(
     exclude = used_provisions(load_golden(_golden_path()) + candidates)
     replies = out.with_suffix(".calls.jsonl")  # rerun the same command to resume
     cached = cached_complete(complete, replies)
-    new = generate_multihop(provisions, groups, n, cached, writer, judge, seed, start, exclude)
+    new = generate_multihop(
+        provisions, groups, n, cached, writer, judge, seed, start, exclude, chosen
+    )
     save_golden(out, candidates + new)
     typer.echo(f"kept {len(new)} of {n} attempts: {dict(Counter(i.pair for i in new))}")
     typer.echo(f"{len(candidates) + len(new)} candidates in {out}")

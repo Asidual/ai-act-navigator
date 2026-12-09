@@ -13,6 +13,7 @@ the set. Design: `docs/superpowers/specs/2026-12-08-phase-c-english-multi-hop-de
 
 import logging
 import random
+from collections.abc import Sequence
 
 from navigator.corpus.model import Provision
 from navigator.golden.generate import PROMPTS, Complete, _json_object
@@ -21,6 +22,7 @@ from navigator.golden.schema import GoldenItem, PairKind, split_for
 log = logging.getLogger(__name__)
 MIN_CHARS = 80
 MAX_CHARS = 4000
+KINDS: tuple[PairKind, ...] = ("xref", "same_article", "same_section")
 CHECKS = ("answerable", "natural", "self_contained", "answer_supported", "needs_both")
 TYPE_RULE = (
     "- The question must need BOTH texts below: an answer from only one of them would be "
@@ -59,9 +61,10 @@ def plan_pairs(
     n: int,
     rng: random.Random,
     exclude: set[tuple[str, str]],
+    kinds: Sequence[PairKind] = KINDS,
 ) -> list[tuple[PairKind, Provision, Provision]]:
-    """Up to `n` English pairs: `n // 3` `same_article`, `n // 3` `same_section`, the rest
-    `xref`. A kind short of candidates yields fewer pairs; each provision is used once."""
+    """Up to `n` English pairs of the given kinds, `n // len(kinds)` each, the rest to the
+    first kind. A kind short of candidates yields fewer pairs; each provision is used once."""
     english = {p.id: p for p in provisions if p.lang == "en"}
     cands = sorted(
         (
@@ -72,8 +75,9 @@ def plan_pairs(
         key=lambda p: p.id,
     )
     rng.shuffle(cands)
-    quota: dict[PairKind, int] = {"same_article": n // 3, "same_section": n // 3}
-    quota["xref"] = n - 2 * (n // 3)
+    quota: dict[PairKind, int] = dict.fromkeys(KINDS, 0)
+    quota.update({k: n // len(kinds) for k in kinds})
+    quota[kinds[0]] += n - sum(quota.values())
     used: set[str] = set()
     pairs: list[tuple[PairKind, Provision, Provision]] = []
 
@@ -154,6 +158,7 @@ def generate_multihop(
     seed: int,
     start_id: int = 1,
     exclude: set[tuple[str, str]] | None = None,
+    kinds: Sequence[PairKind] = KINDS,
 ) -> list[GoldenItem]:
     """Draft multi-hop items (ids `mh-NNNN`) for the pairs the judge confirms.
 
@@ -172,7 +177,7 @@ def generate_multihop(
     writer_tpl = (PROMPTS / "writer.md").read_text(encoding="utf-8")
     judge_tpl = (PROMPTS / "multihop_judge.md").read_text(encoding="utf-8")
     drafts: list[tuple[PairKind, Provision, Provision, str, str, str]] = []
-    for kind, a, b in plan_pairs(provisions, groups, n, rng, exclude or set()):
+    for kind, a, b in plan_pairs(provisions, groups, n, rng, exclude or set(), kinds):
         texts = f"[1] {passage(a)}\n\n[2] {passage(b)}"
         prompt = writer_tpl.format(language="English", type_rule=TYPE_RULE, provisions=texts)
         written = _json_object(call(writer, prompt)) or {}
