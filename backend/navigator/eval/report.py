@@ -263,14 +263,14 @@ def _review(reviews: list[tuple[str, str, str, dict[str, dict[str, int]]]]) -> s
 def read_reviews(
     review_dir: Path,
     answers: dict[str, AnswerRun],
-    archived: dict[str, tuple[str, AnswerRun]] | None = None,
+    archived: dict[str, list[tuple[str, AnswerRun]]] | None = None,
 ):
     """Every fully labelled sheet whose run is among the answer runs; a sheet
     `<run>.md` or `<run>.<anything>.md` belongs to the run `<run>`. A run rescored on a
     later golden set is counted as it was reviewed: from its archived copy
-    (`archived`: run -> (folder, run)), with the labels it was reviewed with. A sheet
-    that records its golden set counts against the run scored on that set; one that does
-    not predates the rescore, so its run is the archived copy."""
+    (`archived`: run -> [(folder, run)], oldest first), with the labels it was reviewed
+    with. A sheet that records its golden set counts against the run scored on that set;
+    one that does not predates the first rescore, so its run is the oldest copy."""
     archived = archived or {}
     out = []
     for path in sorted(review_dir.glob("*.md")):
@@ -282,8 +282,10 @@ def read_reviews(
         name, items = run, answers[run].items
         golden = sheet_golden(sheet)
         if run in archived and (golden is None or golden != answers[run].meta.get("golden_sha256")):
-            folder, first = archived[run]
-            name, items = f"{folder}/{run}", first.items
+            copies = archived[run]
+            same = [c for c in copies if golden and c[1].meta.get("golden_sha256") == golden]
+            folder, copy = same[0] if same else copies[0]
+            name, items = f"{folder}/{run}", copy.items
         out.append((path.name, name, labelled_by(sheet), review_summary(labels, items)))
     return out
 
@@ -427,11 +429,14 @@ def write_report(results_dir: Path) -> Path:
     }
     out = results_dir / "README.md"
     synthetic = frozen.get("human_reviewed") is False
-    archived: dict[str, tuple[str, AnswerRun]] = {}
-    for folder in sorted(results_dir.glob("golden-v*/answers")):
+    archived: dict[str, list[tuple[str, AnswerRun]]] = {}
+    folders = sorted(results_dir.glob("golden-v*/answers"), key=lambda f: int(f.parent.name[8:]))
+    for folder in folders:  # oldest golden set first
         for path in sorted(folder.glob("*.json")):
             run = AnswerRun.model_validate_json(path.read_text(encoding="utf-8"))
-            archived.setdefault(path.stem, (folder.relative_to(results_dir).as_posix(), run))
+            archived.setdefault(path.stem, []).append(
+                (folder.relative_to(results_dir).as_posix(), run)
+            )
     reviews = read_reviews(results_dir.parent / "review", answers, archived)
     judges = read_judges(results_dir, results_dir.parent / "review")
     text = render_report(runs, notes, synthetic, answers, reviews, judges, frozen)
