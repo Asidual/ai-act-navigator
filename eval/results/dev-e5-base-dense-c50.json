@@ -4,7 +4,7 @@
     "fast": false,
     "embedder": "e5-base",
     "reranker": "none",
-    "golden_sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base",
@@ -18,8 +18,38 @@
     ],
     "date": "2026-12-03T10:29:35+00:00",
     "git_sha": "c764f82e7472e2be4b3d7a3907b8a18acef14b5a",
-    "rescored_from_golden": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
-    "not_retrieved": []
+    "rescored_from_golden": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "not_retrieved": [
+      "mh-0014",
+      "mh-0019",
+      "mh-0020",
+      "mh-0023",
+      "mh-0025",
+      "mh-0034",
+      "mh-0035",
+      "mh-0038",
+      "mh-0055",
+      "mh-0063",
+      "mh-0065",
+      "mh-0067",
+      "mh-0068",
+      "mh-0069",
+      "mh-0076",
+      "mh-0083",
+      "mh-0098",
+      "mh-0106",
+      "mh-0111",
+      "mh-0116",
+      "mh-0120",
+      "mh-0138",
+      "mh-0141",
+      "mh-0142",
+      "mh-0144",
+      "mh-0145",
+      "mh-0148",
+      "mh-0152",
+      "mh-0158"
+    ]
   },
   "metrics": {
     "n": 45.0,
@@ -57,6 +87,16 @@
       "mrr": 0.4145
     },
     "multi_hop": {
+      "n": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "by_pair": {
+    "v1": {
       "n": 1.0,
       "recall@1": 1.0,
       "recall@3": 1.0,
@@ -119,7 +159,9 @@
       "timings_ms": {
         "embed": 29.75,
         "dense": 12.94
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0005",
@@ -159,7 +201,9 @@
       "timings_ms": {
         "embed": 23.79,
         "dense": 7.15
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0013",
@@ -199,7 +243,9 @@
       "timings_ms": {
         "embed": 21.92,
         "dense": 7.17
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0017",
@@ -239,7 +285,9 @@
       "timings_ms": {
         "embed": 24.52,
         "dense": 7.23
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0021",
@@ -279,7 +327,9 @@
       "timings_ms": {
         "embed": 25.27,
         "dense": 7.27
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0023",
@@ -319,7 +369,9 @@
       "timings_ms": {
         "embed": 23.27,
         "dense": 7.5
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0024",
@@ -359,7 +411,9 @@
       "timings_ms": {
         "embed": 26.77,
         "dense": 7.14
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0026",
@@ -399,7 +453,9 @@
       "timings_ms": {
         "embed": 23.94,
         "dense": 7.14
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0030",
@@ -439,7 +495,9 @@
       "timings_ms": {
         "embed": 26.02,
         "dense": 6.22
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0031",
@@ -479,7 +537,9 @@
       "timings_ms": {
         "embed": 26.19,
         "dense": 7.03
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0038",
@@ -519,7 +579,9 @@
       "timings_ms": {
         "embed": 27.1,
         "dense": 7.46
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0042",
@@ -559,7 +621,9 @@
       "timings_ms": {
         "embed": 23.67,
         "dense": 6.41
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0044",
@@ -599,7 +663,9 @@
       "timings_ms": {
         "embed": 22.93,
         "dense": 6.44
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0048",
@@ -639,7 +705,9 @@
       "timings_ms": {
         "embed": 25.52,
         "dense": 7.15
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0051",
@@ -681,7 +749,9 @@
       "timings_ms": {
         "embed": 25.27,
         "dense": 7.04
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0060",
@@ -721,7 +791,9 @@
       "timings_ms": {
         "embed": 26.72,
         "dense": 7.18
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0063",
@@ -762,7 +834,9 @@
       "timings_ms": {
         "embed": 23.99,
         "dense": 5.77
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0066",
@@ -802,7 +876,9 @@
       "timings_ms": {
         "embed": 21.76,
         "dense": 6.87
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0068",
@@ -842,7 +918,9 @@
       "timings_ms": {
         "embed": 21.11,
         "dense": 6.83
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0070",
@@ -882,7 +960,9 @@
       "timings_ms": {
         "embed": 25.49,
         "dense": 6.42
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0074",
@@ -922,7 +1002,9 @@
       "timings_ms": {
         "embed": 23.94,
         "dense": 7.25
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0084",
@@ -963,7 +1045,9 @@
       "timings_ms": {
         "embed": 24.79,
         "dense": 7.09
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0088",
@@ -1003,7 +1087,9 @@
       "timings_ms": {
         "embed": 23.04,
         "dense": 7.34
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0089",
@@ -1043,7 +1129,9 @@
       "timings_ms": {
         "embed": 22.77,
         "dense": 7.08
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0102",
@@ -1083,7 +1171,9 @@
       "timings_ms": {
         "embed": 24.33,
         "dense": 7.33
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0107",
@@ -1123,7 +1213,9 @@
       "timings_ms": {
         "embed": 26.09,
         "dense": 7.33
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0108",
@@ -1163,7 +1255,9 @@
       "timings_ms": {
         "embed": 28.22,
         "dense": 7.2
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0110",
@@ -1204,7 +1298,9 @@
       "timings_ms": {
         "embed": 24.43,
         "dense": 7.01
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0112",
@@ -1244,7 +1340,9 @@
       "timings_ms": {
         "embed": 22.12,
         "dense": 6.04
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0115",
@@ -1284,7 +1382,9 @@
       "timings_ms": {
         "embed": 27.56,
         "dense": 7.15
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0116",
@@ -1324,7 +1424,9 @@
       "timings_ms": {
         "embed": 26.38,
         "dense": 7.37
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0117",
@@ -1364,7 +1466,9 @@
       "timings_ms": {
         "embed": 24.15,
         "dense": 7.25
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0122",
@@ -1404,7 +1508,9 @@
       "timings_ms": {
         "embed": 21.83,
         "dense": 7.18
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0124",
@@ -1444,7 +1550,9 @@
       "timings_ms": {
         "embed": 27.26,
         "dense": 7.27
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0128",
@@ -1484,7 +1592,9 @@
       "timings_ms": {
         "embed": 26.09,
         "dense": 7.19
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0132",
@@ -1524,7 +1634,9 @@
       "timings_ms": {
         "embed": 25.88,
         "dense": 7.22
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0133",
@@ -1564,7 +1676,9 @@
       "timings_ms": {
         "embed": 26.28,
         "dense": 7.34
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0145",
@@ -1604,7 +1718,9 @@
       "timings_ms": {
         "embed": 26.01,
         "dense": 7.37
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0148",
@@ -1644,7 +1760,9 @@
       "timings_ms": {
         "embed": 25.41,
         "dense": 6.47
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0156",
@@ -1684,7 +1802,9 @@
       "timings_ms": {
         "embed": 25.59,
         "dense": 7.36
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0158",
@@ -1724,7 +1844,9 @@
       "timings_ms": {
         "embed": 25.42,
         "dense": 6.8
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0159",
@@ -1764,7 +1886,9 @@
       "timings_ms": {
         "embed": 26.26,
         "dense": 7.05
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0161",
@@ -1804,7 +1928,9 @@
       "timings_ms": {
         "embed": 26.3,
         "dense": 6.01
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0173",
@@ -1844,7 +1970,9 @@
       "timings_ms": {
         "embed": 25.5,
         "dense": 7.39
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0175",
@@ -1884,7 +2012,9 @@
       "timings_ms": {
         "embed": 26.7,
         "dense": 6.79
-      }
+      },
+      "pair": null,
+      "chars5": null
     }
   ]
 }

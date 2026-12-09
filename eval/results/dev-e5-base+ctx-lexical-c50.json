@@ -4,7 +4,7 @@
     "fast": false,
     "embedder": "e5-base",
     "reranker": "none",
-    "golden_sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base+ctx",
@@ -18,8 +18,38 @@
     ],
     "date": "2026-12-03T10:44:10+00:00",
     "git_sha": "c764f82e7472e2be4b3d7a3907b8a18acef14b5a-dirty",
-    "rescored_from_golden": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1",
-    "not_retrieved": []
+    "rescored_from_golden": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "not_retrieved": [
+      "mh-0014",
+      "mh-0019",
+      "mh-0020",
+      "mh-0023",
+      "mh-0025",
+      "mh-0034",
+      "mh-0035",
+      "mh-0038",
+      "mh-0055",
+      "mh-0063",
+      "mh-0065",
+      "mh-0067",
+      "mh-0068",
+      "mh-0069",
+      "mh-0076",
+      "mh-0083",
+      "mh-0098",
+      "mh-0106",
+      "mh-0111",
+      "mh-0116",
+      "mh-0120",
+      "mh-0138",
+      "mh-0141",
+      "mh-0142",
+      "mh-0144",
+      "mh-0145",
+      "mh-0148",
+      "mh-0152",
+      "mh-0158"
+    ]
   },
   "metrics": {
     "n": 45.0,
@@ -57,6 +87,16 @@
       "mrr": 0.3648
     },
     "multi_hop": {
+      "n": 1.0,
+      "recall@1": 1.0,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@8": 1.0,
+      "mrr": 1.0
+    }
+  },
+  "by_pair": {
+    "v1": {
       "n": 1.0,
       "recall@1": 1.0,
       "recall@3": 1.0,
@@ -114,7 +154,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 12.7
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0005",
@@ -153,7 +195,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 0.92
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0013",
@@ -192,7 +236,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 0.57
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0017",
@@ -231,7 +277,9 @@
       "rr": 0.5,
       "timings_ms": {
         "lexical": 5.35
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0021",
@@ -270,7 +318,9 @@
       "rr": 0.14285714285714285,
       "timings_ms": {
         "lexical": 3.92
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0023",
@@ -309,7 +359,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 4.95
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0024",
@@ -348,7 +400,9 @@
       "rr": 0.16666666666666666,
       "timings_ms": {
         "lexical": 5.5
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0026",
@@ -387,7 +441,9 @@
       "rr": 0.14285714285714285,
       "timings_ms": {
         "lexical": 4.5
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0030",
@@ -426,7 +482,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 4.36
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0031",
@@ -465,7 +523,9 @@
       "rr": 0.5,
       "timings_ms": {
         "lexical": 4.68
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0038",
@@ -504,7 +564,9 @@
       "rr": 0.2,
       "timings_ms": {
         "lexical": 23.98
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0042",
@@ -543,7 +605,9 @@
       "rr": 0.5,
       "timings_ms": {
         "lexical": 2.07
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0044",
@@ -582,7 +646,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 14.09
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0048",
@@ -621,7 +687,9 @@
       "rr": 0.5,
       "timings_ms": {
         "lexical": 10.55
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0051",
@@ -662,7 +730,9 @@
       "rr": 0.2,
       "timings_ms": {
         "lexical": 17.68
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0060",
@@ -701,7 +771,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 15.55
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0063",
@@ -741,7 +813,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 14.92
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0066",
@@ -780,7 +854,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 4.79
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0068",
@@ -819,7 +895,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 4.06
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0070",
@@ -858,7 +936,9 @@
       "rr": 0.5,
       "timings_ms": {
         "lexical": 14.27
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0074",
@@ -897,7 +977,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 4.21
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0084",
@@ -937,7 +1019,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 16.98
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0088",
@@ -976,7 +1060,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 12.8
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0089",
@@ -1015,7 +1101,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 14.22
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0102",
@@ -1054,7 +1142,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 13.06
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0107",
@@ -1093,7 +1183,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 13.39
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0108",
@@ -1132,7 +1224,9 @@
       "rr": 0.5,
       "timings_ms": {
         "lexical": 21.9
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0110",
@@ -1172,7 +1266,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 13.41
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0112",
@@ -1211,7 +1307,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 6.91
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0115",
@@ -1250,7 +1348,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 16.14
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0116",
@@ -1289,7 +1389,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 17.97
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0117",
@@ -1328,7 +1430,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 9.33
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0122",
@@ -1367,7 +1471,9 @@
       "rr": 0.25,
       "timings_ms": {
         "lexical": 9.89
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0124",
@@ -1406,7 +1512,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 17.64
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0128",
@@ -1445,7 +1553,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 16.98
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0132",
@@ -1484,7 +1594,9 @@
       "rr": 0.2,
       "timings_ms": {
         "lexical": 13.3
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0133",
@@ -1523,7 +1635,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 10.68
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0145",
@@ -1562,7 +1676,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 12.98
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0148",
@@ -1601,7 +1717,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 11.58
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0156",
@@ -1640,7 +1758,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 16.16
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0158",
@@ -1679,7 +1799,9 @@
       "rr": 0.5,
       "timings_ms": {
         "lexical": 3.95
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0159",
@@ -1718,7 +1840,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 12.19
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0161",
@@ -1757,7 +1881,9 @@
       "rr": 0.0,
       "timings_ms": {
         "lexical": 13.79
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0173",
@@ -1796,7 +1922,9 @@
       "rr": 0.25,
       "timings_ms": {
         "lexical": 13.95
-      }
+      },
+      "pair": null,
+      "chars5": null
     },
     {
       "id": "qa-0175",
@@ -1835,7 +1963,9 @@
       "rr": 1.0,
       "timings_ms": {
         "lexical": 15.31
-      }
+      },
+      "pair": null,
+      "chars5": null
     }
   ]
 }

@@ -6,11 +6,11 @@
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3",
     "candidates": 50,
-    "golden_sha256": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "git_sha": "e129779c82b9f21c4302db35e54e1184c56fcf1b",
     "created": "2026-12-03T15:45:20.893866+00:00",
-    "rescored_from_golden": "6d33a2089052d6090e6a5e60ba6e6856146c6e8c3538bb2feff21a20d0ea02a1"
+    "rescored_from_golden": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87"
   },
   "threshold": 0.0,
   "metrics": {
