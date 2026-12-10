@@ -20,8 +20,12 @@ def hits(relevance: float) -> list[Hit]:
 class StubRetriever:
     def __init__(self, relevance: float):
         self.relevance = relevance
+        self.options: list[dict] = []
 
-    def search(self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False):
+    def search(
+        self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False, **options
+    ):
+        self.options.append(options)
         return SearchResult(hits=hits(self.relevance)[:k], timings_ms={"rerank": 5.0})
 
 
@@ -156,3 +160,20 @@ def test_cancel_stops_the_model_and_the_graph():
             cancel.set()
     assert len(consumed) < 20
     assert "final" not in events and "retry" not in events
+
+
+def test_search_options_reach_the_retriever_per_language():
+    retriever = StubRetriever(0.9)
+    graph = build_answer_graph(
+        retriever, StubModel("A [1].", "B [1]."), threshold=0.1,
+        search_options=lambda lang: {"parent": True} if lang == "en" else {},
+    )  # fmt: skip
+    answer("Who?", "en", graph)
+    answer("Chi?", "it", graph)
+    assert retriever.options == [{"parent": True}, {}]
+
+
+def test_no_search_options_by_default():
+    retriever = StubRetriever(0.9)
+    answer("Who?", "en", build_answer_graph(retriever, StubModel("A [1]."), threshold=0.1))
+    assert retriever.options == [{}]

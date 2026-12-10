@@ -25,6 +25,17 @@ class Expand(BaseModel):
         return f"x{self.placement}{self.top}"
 
 
+def parse_expand(value: str | None) -> Expand | None:
+    """A setting such as `"pin:3"` (placement, then the number of hits followed); `None`,
+    `""` or `"off"` turn the expansion off."""
+    if value in (None, "", "off"):
+        return None
+    placement, _, top = value.partition(":")
+    if placement not in ("rerank", "pin") or not top.isdigit() or int(top) < 1:
+        raise ValueError(f"expansion {value!r}: expected '<rerank|pin>:<top>' or 'off'")
+    return Expand(placement=placement, top=int(top))
+
+
 def _below(pid: str, ref: str) -> bool:
     return pid == ref or pid.startswith(ref + "/")
 

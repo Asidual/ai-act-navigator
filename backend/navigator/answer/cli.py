@@ -25,6 +25,7 @@ def ask(
     from navigator.answer.llm import ollama_stream
     from navigator.index.db import connect
     from navigator.index.embed import get_embedder
+    from navigator.retrieval.parent import articles_if_needed
     from navigator.retrieval.rerank import get_reranker
     from navigator.retrieval.search import Retriever
 
@@ -35,11 +36,12 @@ def ask(
         raise typer.BadParameter("--grade is off, filter or partial; --lang is en or it")
     with connect(settings.database_url) as conn:
         retriever = Retriever(
-            conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
-        )
+            conn, get_embedder(settings.embedder), get_reranker(settings.reranker),
+            articles=articles_if_needed(settings),
+        )  # fmt: skip
         graph = build_answer_graph(
             retriever, ollama_stream(settings.answer_model), threshold=gate,
-            candidates=candidates,
+            candidates=candidates, search_options=settings.search_options,
             **grading_options(mode, settings.answer_model),
         )  # fmt: skip
         result = None
