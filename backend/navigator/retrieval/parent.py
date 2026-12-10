@@ -46,6 +46,15 @@ def article_texts(provisions: list[Provision]) -> dict[tuple[str, str], ArticleT
     }
 
 
+def articles_if_needed(settings) -> dict[tuple[str, str], ArticleText] | None:
+    """Article texts for a `Retriever` when the setting `search_parent` is on, else None."""
+    if not settings.search_parent:
+        return None
+    from navigator.corpus.build import load_provisions
+
+    return article_texts(load_provisions(settings.corpus_dir))
+
+
 def merge_parents(
     ranked: list["Hit"], texts: dict[tuple[str, str], ArticleText], lang: str, k: int
 ) -> list["Hit"]:

@@ -15,8 +15,12 @@ class StubRetriever:
     def has_index(self) -> bool:
         return self._has_index
 
-    def search(self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False):
-        self.calls.append(dict(mode=mode, k=k, candidates=candidates, relevance=relevance))
+    def search(
+        self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False, **options
+    ):
+        self.calls.append(
+            dict(mode=mode, k=k, candidates=candidates, relevance=relevance, options=options)
+        )
         hit = Hit(chunk_id="aia/art_5/par_1/pt_a#en", provision_id="aia/art_5/par_1/pt_a",
                   heading="AI Act › Article 5", text="text", score=1.0, rank=1)  # fmt: skip
         return SearchResult(hits=[hit][:k], timings_ms={"lexical": 1.0})
@@ -103,6 +107,7 @@ def test_concurrent_first_requests_load_models_once(monkeypatch):
 
     class Settings:
         embedder = "e5-base"
+        search_parent = False
 
     def slow_load():
         loads.append(1)
@@ -128,3 +133,19 @@ def test_concurrent_first_requests_load_models_once(monkeypatch):
     finally:
         routes_search._shared.cache_clear()
         routes_search._retriever.cache_clear()
+
+
+def test_search_follows_references_by_default_in_english_rerank():
+    from navigator.retrieval.expand import Expand
+
+    http, built = client()
+    http.get("/v1/search", params={"q": "x", "lang": "en"})
+    assert built[0].calls[0]["options"] == {"expand": Expand(placement="pin", top=3)}
+
+
+def test_search_without_expansion_when_off_lexical_or_italian():
+    http, built = client()
+    http.get("/v1/search", params={"q": "x", "lang": "en", "expand": "false"})
+    http.get("/v1/search", params={"q": "x", "lang": "en", "mode": "lexical"})
+    http.get("/v1/search", params={"q": "x", "lang": "it"})
+    assert [b.calls[0]["options"] for b in built] == [{}, {}, {}]

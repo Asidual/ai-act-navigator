@@ -126,16 +126,20 @@ def build_answer_graph(
     candidates: int = 50,
     grader: Grader | None = None,
     partial: bool = True,
+    search_options: Callable[[str], dict] | None = None,
 ):
     """`grader`: optional source grader (one LLM call returning JSON) run before the answer;
     without it every retrieved passage goes to the answer prompt. `partial=False` ("filter"
     mode) uses the verdict only to refuse and to drop passages: no partial-answer
-    instruction, no partial note on the answer."""
+    instruction, no partial note on the answer. `search_options(lang)`: extra keyword
+    options of `Retriever.search` (expansion, parent articles), usually
+    `Settings.search_options`."""
 
     def retrieve(state: State) -> State:
+        options = search_options(state["lang"]) if search_options else {}
         found = retriever.search(
             state["question"], state["lang"], mode="hybrid_rerank", k=k,
-            candidates=candidates, relevance=True,
+            candidates=candidates, relevance=True, **options,
         )  # fmt: skip
         relevances = [h.relevance for h in found.hits if h.relevance is not None]
         get_stream_writer()({"passages": found.hits})

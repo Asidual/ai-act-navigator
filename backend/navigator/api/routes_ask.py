@@ -7,7 +7,7 @@ Events: `passages` (the retrieved hits), `token` (answer text as it is written),
 import json
 import logging
 import threading
-from collections.abc import AsyncIterator, Iterator
+from collections.abc import AsyncIterator, Callable, Iterator
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from navigator.answer.graph import Complete, build_answer_graph, stream_answer
-from navigator.api.routes_search import get_retriever, missing_index_detail
+from navigator.api.routes_search import get_retriever, get_search_options, missing_index_detail
 from navigator.retrieval.search import Retriever
 
 router = APIRouter(prefix="/v1", tags=["ask"])
@@ -105,12 +105,14 @@ def ask(
     complete: Complete = Depends(get_complete),
     threshold: float = Depends(get_threshold),
     grading: dict = Depends(get_grading),
+    search_options: Callable[[str], dict] = Depends(get_search_options),
 ) -> StreamingResponse:
     if not retriever.has_index():
         raise HTTPException(409, missing_index_detail(retriever.index_model))
     graph = build_answer_graph(
-        retriever, complete, threshold=threshold, candidates=request.candidates, **grading
-    )
+        retriever, complete, threshold=threshold, candidates=request.candidates,
+        search_options=search_options, **grading,
+    )  # fmt: skip
     return StreamingResponse(
         event_stream(request, graph),
         media_type="text/event-stream",

@@ -1,9 +1,11 @@
 import threading
+from collections.abc import Callable
 from functools import lru_cache
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
+from navigator.retrieval.parent import articles_if_needed
 from navigator.retrieval.search import Mode, Retriever, SearchResult
 
 router = APIRouter(prefix="/v1", tags=["search"])
@@ -36,7 +38,8 @@ def _shared():
 def _retriever(contextual: bool) -> Retriever:
     settings, conn, embedder, reranker = _shared()
     index_model = f"{settings.embedder}+ctx" if contextual else settings.embedder
-    return Retriever(conn, embedder, reranker, index_model=index_model)
+    articles = articles_if_needed(settings)
+    return Retriever(conn, embedder, reranker, index_model=index_model, articles=articles)
 
 
 def get_retriever(
@@ -44,6 +47,13 @@ def get_retriever(
 ) -> Retriever:
     with _LOAD_LOCK:
         return _retriever(contextual)
+
+
+def get_search_options() -> Callable[[str], dict]:
+    """`lang -> Retriever.search options` from the settings (expansion, parent articles)."""
+    from navigator.config import get_settings
+
+    return get_settings().search_options
 
 
 def missing_index_detail(model: str) -> str:
@@ -61,8 +71,17 @@ def search(
     k: int = Query(8, ge=1, le=50),
     candidates: int = Query(50, ge=5, le=100),
     relevance: bool = Query(True, description="Score the shown hits (relevance, cosine)."),
+    expand: bool = Query(
+        True, description="Follow cross-references as set in `search_expand` (hybrid_rerank)."
+    ),
     retriever: Retriever = Depends(get_retriever),
+    search_options: Callable[[str], dict] = Depends(get_search_options),
 ) -> SearchResult:
     if mode != "lexical" and not retriever.has_index():
         raise HTTPException(409, missing_index_detail(retriever.index_model))
-    return retriever.search(q, lang, mode=mode, k=k, candidates=candidates, relevance=relevance)
+    options = search_options(lang) if mode == "hybrid_rerank" else {}
+    if not expand:
+        options.pop("expand", None)
+    return retriever.search(
+        q, lang, mode=mode, k=k, candidates=candidates, relevance=relevance, **options
+    )

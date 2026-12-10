@@ -29,8 +29,29 @@ class Settings(BaseSettings):
     answer_grade: Literal["off", "filter", "partial"] = "off"
     # The judge of the answers (`eval judge`): another model family than the answer model.
     judge_model: str = "ollama_chat/qwen3:30b-a3b-instruct-2507-q4_K_M"
+    # Search defaults for the API and the answer graph (`eval retrieval` takes its own flags).
+    # Cross-reference expansion after the rerank, "<rerank|pin>:<top>" or "off": pin top 3
+    # passed the phase C rule on test English (eval/results/notes.md, 2026-12-10). Italian
+    # was never measured with it, so it applies to the languages in `search_expand_langs`.
+    search_expand: str | None = "pin:3"
+    search_expand_langs: list[str] = ["en"]
+    # Merge hits of one short article into the article: not adopted (dev, phase C).
+    search_parent: bool = False
     corpus_dir: Path = REPO_ROOT / "corpus"
     eval_dir: Path = REPO_ROOT / "eval"
+
+    def search_options(self, lang: str) -> dict:
+        """Keyword options of `Retriever.search` (hybrid_rerank) for a question in `lang`;
+        empty when nothing applies."""
+        from navigator.retrieval.expand import parse_expand
+
+        options: dict = {}
+        expand = parse_expand(self.search_expand)
+        if expand is not None and lang in self.search_expand_langs:
+            options["expand"] = expand
+        if self.search_parent:
+            options["parent"] = True
+        return options
 
 
 def get_settings() -> Settings:

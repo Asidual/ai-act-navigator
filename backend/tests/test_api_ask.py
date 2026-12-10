@@ -12,11 +12,15 @@ from navigator.retrieval.search import Hit, SearchResult
 
 class StubRetriever:
     index_model = "e5-base"
+    options: list[dict] = []
 
     def has_index(self) -> bool:
         return True
 
-    def search(self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False):
+    def search(
+        self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False, **options
+    ):
+        StubRetriever.options.append(options)
         hits = [
             Hit(
                 chunk_id=f"aia/art_{n}/par_1#{lang}",
@@ -132,3 +136,13 @@ def test_ask_with_grading_streams_the_verdict(http):
     assert got[1][1] == {"relevant": [2], "coverage": "partial", "missing": "x"}
     final = got[-1][1]
     assert final["coverage"] == "partial" and final["missing"] == "x"
+
+
+def test_ask_follows_references_by_default_in_english(http):
+    from navigator.retrieval.expand import Expand
+
+    StubRetriever.options = []
+    use_model("Deployers must [2].")
+    http.post("/v1/ask", json={"question": "Who?", "lang": "en"})
+    http.post("/v1/ask", json={"question": "Chi?", "lang": "it"})
+    assert StubRetriever.options == [{"expand": Expand(placement="pin", top=3)}, {}]

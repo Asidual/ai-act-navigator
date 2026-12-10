@@ -126,6 +126,8 @@ def answers(
     from navigator.golden.schema import load_golden
     from navigator.index.db import connect
     from navigator.index.embed import get_embedder
+    from navigator.retrieval.expand import parse_expand
+    from navigator.retrieval.parent import articles_if_needed
     from navigator.retrieval.rerank import get_reranker
     from navigator.retrieval.search import Retriever
 
@@ -146,6 +148,9 @@ def answers(
         "reranker": settings.reranker,
         "candidates": candidates,
         "grade": mode,
+        "search_expand": settings.search_expand,
+        "search_expand_langs": settings.search_expand_langs,
+        "search_parent": settings.search_parent,
         "golden_sha256": _sha256(golden_path),
         "manifest_sha256": _sha256(settings.corpus_dir / "manifest.json"),
     }
@@ -157,6 +162,10 @@ def answers(
     if out is None:
         model = settings.answer_model.split("/")[-1].replace(":", "-")
         tag = {"off": "", "filter": "-filter", "partial": "-grade"}[mode]
+        expand = parse_expand(settings.search_expand)
+        tag += ("-" + expand.label if expand else "") + (
+            "-parent" if settings.search_parent else ""
+        )
         suffix = tag + (f"-n{limit}" if limit else "")
         out = (
             settings.eval_dir
@@ -170,11 +179,12 @@ def answers(
         typer.echo(f"Resuming from {checkpoint}")
     with connect(settings.database_url) as conn:
         retriever = Retriever(
-            conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
-        )
+            conn, get_embedder(settings.embedder), get_reranker(settings.reranker),
+            articles=articles_if_needed(settings),
+        )  # fmt: skip
         graph = build_answer_graph(
             retriever, ollama_stream(settings.answer_model), threshold=0.0,
-            candidates=candidates,
+            candidates=candidates, search_options=settings.search_options,
             **grading_options(mode, settings.answer_model),
         )  # fmt: skip
         run = run_answer_eval(items, graph, meta, progress=progress, checkpoint=checkpoint)
