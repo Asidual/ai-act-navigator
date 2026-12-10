@@ -316,3 +316,46 @@ with the full passages:
   help: more negative examples (a sheet of deliberately wrong answers, or the next
   `test` v2 run), a thinking model as judge, or splitting the validation by outcome,
   which would need a new rule set before any further `test` measurement.
+
+## Phase C on `dev` (English): the grid and the rule for `test` (2026-12-10)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `dev`, English only:
+24 factual and 29 multi-hop items (14 `xref`, 15 `same_article`; no old `v1` multi-hop
+item is English and in `dev`). Every run: `e5-base`, `hybrid_rerank`, 50 candidates, at
+`fad4bf2`, files `dev-en-e5-base-hybrid_rerank-c50*.json`. Lost / gained count the items
+whose recall@5 fell / rose against off (`navigator eval compare`).
+
+| configuration | factual R@5 (lost / gained) | multi-hop R@5 (lost / gained) | `xref` | `same_article` | `chars@5` | p50 total |
+|---|---|---|---|---|---|---|
+| off | 0.868 | 0.517 | 0.571 | 0.467 | 852 | 11.2 s |
+| expand, rerank, top 3 | 0.868 (0 / 0) | 0.517 (0 / 0) | 0.571 | 0.467 | 852 | 10.6 s |
+| expand, rerank, top 5 | 0.868 (0 / 0) | 0.517 (0 / 0) | 0.571 | 0.467 | 852 | 10.9 s |
+| expand, pin, top 3 | 0.847 (1 / 1) | 0.552 (1 / 3) | 0.607 | 0.500 | 842 | 15.2 s |
+| expand, pin, top 5 | 0.847 (1 / 1) | 0.534 (3 / 4) | 0.643 | 0.433 | 837 | 11.6 s |
+| parent | 0.889 (0 / 1) | 0.534 (0 / 1) | 0.571 | 0.500 | 993 | 11.7 s |
+| parent + pin, top 3 | 0.868 (1 / 2) | 0.552 (1 / 3) | 0.607 | 0.500 | 979 | 15.3 s |
+
+- With rerank placement the added passages never reach the top 5: every item's top 5 is
+  the same as off. The cross-encoder ranks the referenced text below what the question
+  matches directly.
+- Pin top 3 gains on both kinds of pair (`xref` +1 item net, `same_article` +1), so the
+  gain is not only on cross-reference pairs; all intervals include 0 (multi-hop -0.03 to
+  +0.10). Pin top 5 adds more `xref` hits but pushes out `same_article` ones.
+- Parent covers `same_article` pairs by construction (two paragraphs of one article become
+  one passage); it gains one item of each type and shows 17 % more text. On top of pin 3 it
+  finds the same multi-hop items as pin 3 alone and only wins back the factual item.
+- Latency is noisy: the rerank step alone has a p50 from 9.6 to 13.8 s across runs of the
+  same reranking work, so p50 differences of under ~3 s say little here.
+
+**Choice (rule of the plan):** the best multi-hop recall@5 among configurations that lose
+at most one factual item against off. Pin top 3 and parent + pin top 3 tie at 0.552; the
+tie goes to the cheaper: pin top 3 (p50 15.2 s against 15.3 s, and 842 characters against
+979). The `test` runs are off and `--expand-placement pin --expand-top 3`, nothing else.
+
+**Adoption rule for `test` (English), fixed 2026-12-10 before any `test` run** (from the
+phase C design): pin top 3 becomes the default only if (a) the paired bootstrap 95 %
+interval of the multi-hop recall@5 change, over all English `test` multi-hop items,
+excludes 0, and (b) factual recall@5 loses at most one item. The result is reported in
+any case, by pair kind (`xref`, `same_article`, `v1`), with the added latency and
+`chars@5`. A gain only on `xref` and `v1` items (both built from cross-references) is
+reported as such, not as a multi-hop gain. The rule is not changed after the run.
