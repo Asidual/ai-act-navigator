@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-10 (roadmap phase C, dev grid) · branch `m1a-ai-act-retrieval` (local, not pushed)
+Last update: 2026-12-10 (roadmap phase C, pin top 3 adopted for English) · branch `m1a-ai-act-retrieval` (local, not pushed)
 
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
@@ -72,8 +72,13 @@ gemma4, audited by Claude agents (not a person); the `same_section` kind was dro
 22 passed). English multi-hop items now number 60. `dev` grid (2026-12-10, seven
 configurations, `eval/results/notes.md`): reranking the added passages changes nothing;
 pin top 3 is chosen (multi-hop recall@5 0.517 → 0.552, factual 0.868 → 0.847, one item
-each way; intervals include 0). The adoption rule for `test` is written down. Next: the
-`test` English runs, off and pin top 3, and the decision.
+each way; intervals include 0). The adoption rule for `test` was committed first. `test`
+English (2026-12-10): multi-hop recall@5 0.522 → 0.573 (interval +0.008 to +0.105),
+factual one item lost, so **pin top 3 is adopted**, in English only (`search_expand`,
+`search_expand_langs`), for the search API, `navigator search`, `ask` and `eval answers`.
+The gain sits only in questions built from cross-references (`xref`, old `v1`);
+`same_article` pairs do not move; search p50 +1.3 s. Answers with it are not measured
+yet. Next in phase C: Italian diagnosis, source check v2, paragraph-level citation.
 
 Next after phase C: Italian; the judge needs
 more negative examples or a thinking model before another try. Deferred review minors are listed in the final review notes of the branch.

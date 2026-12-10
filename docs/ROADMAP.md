@@ -84,7 +84,9 @@ no-Docker rules.
 | What | Moves | Measured by | Effort |
 |---|---|---|---|
 | Cross-reference expansion: add the provisions the top hits point to, rerank the union | Multi-hop recall@5 0.50 | `eval retrieval` by type, on v2 | M |
+| _Done 2026-12-10:_ reranking the added provisions changed nothing; pinning each after the hit that cites it (top 3) took English `test` multi-hop recall@5 0.522 → 0.573 (interval excludes 0), only on questions built from cross-references; adopted for English | | golden v3, `eval/results/notes.md` | |
 | Return the parent article when several hits share it | Multi-hop pairs that are two paragraphs of one article | Recall@5 multi-hop | S |
+| _Done 2026-12-10:_ built and measured on `dev` English; not adopted (pin top 3 found the same multi-hop items with less text) | | `eval/results/notes.md` | |
 | Italian diagnosis: dense and lexical per language; try `bge-m3`; check the Italian text-search configuration | Weak point 6 | `by_lang` in the run files | S–M |
 | Source check v2: judge the passages as a set, never refuse when several are partly relevant; keep the precision gain (0.517 → 0.558) | The `filter` failure | `dev` v2, confirmed once on `test` v2 | S |
 | Citation of the paragraph, not the point, when a claim rests on the lead-in | Citation correctness | Faithfulness judge | S |

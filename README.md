@@ -8,7 +8,7 @@ An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian A
 
 ## What it will do
 
-1. **Q&A with citations.** Ask a question such as "Who must carry out a fundamental-rights impact assessment?". The answer comes only from the official texts and cites the exact article, paragraph or annex. It follows cross-references, and it says so when the texts do not answer the question.
+1. **Q&A with citations.** Ask a question such as "Who must carry out a fundamental-rights impact assessment?". The answer comes only from the official texts and cites the exact article, paragraph or annex. In English it follows the cross-references of the best passages, and it says so when the texts do not answer the question.
 2. **Guided AI Act assessment.** Describe an AI system, for example "CV screening with an LLM". The agent asks for the facts it is missing and classifies the system: prohibited, high-risk, transparency obligations or minimal risk, plus the provider or deployer role. It lists the obligations with citations and the date each one applies from. It stops for you to confirm the facts before giving its verdict.
 
 ## Why this project
@@ -41,13 +41,13 @@ flowchart TB
     S1 --> F["Merge the two result lists<br/>(reciprocal rank fusion)"]
     S2 --> F
     F --> R["A second model re-orders the best candidates<br/>(cross-encoder rerank)"]
-    R --> P["Passages with a relevance %<br/>(search explorer and API)"]
+    R --> X["English only: the provisions the top 3 passages refer to<br/>are placed right after them (cross-reference expansion)"]
+    X --> P["Passages with a relevance %<br/>(search explorer and API)"]
     P --> ANS["A local LLM answers only from these passages,<br/>citing article and paragraph for every claim,<br/>or says the texts do not answer (gemma4, LangGraph)"]
     P -.-> G["Optional: the LLM first checks which passages answer the question<br/>(measured, off by default)"]:::next
     G -.-> ANS
     ANS --> CK["Every citation is checked against the passages:<br/>one rewrite, then abstention"]
     CK --> OUT["The answer streams into the web UI;<br/>each citation opens the provision's text"]
-    ANS -.-> X["Follow cross-references to the provisions a passage points to"]:::next
   end
   D --> S1
   D --> S2
@@ -91,10 +91,12 @@ On the reporting split (`test`, 148 questions in English and Italian; 130 answer
 
 An LLM check of the passages before the answer looked better on the tuning split when it was decided (version 1 labels; even with version 2) and worse on this one (it refused multi-hop questions whose passages each cover only part of the answer), so it is off by default; item by item, neither difference is statistically significant (McNemar p = 1.0 and 0.22). Every number comes from [eval/results/](eval/results/README.md), with the notes on each decision.
 
+The table above was measured before cross-reference expansion. On the English items of golden set version 3 (also audited by Claude agents, with 54 new multi-hop questions), placing the provisions the top 3 passages refer to right after them took multi-hop recall@5 on `test` from 0.522 to 0.573 (paired 95 % interval +0.008 to +0.105) and lost one factual item of 55, so it is on by default in English. The gain is only on questions built from cross-references; pairs of paragraphs of one article did not move, search takes about 1.3 s longer, and answers have not been re-run with it yet.
+
 ### Built with
 
 - **Today:** Python, FastAPI (streaming answers), LangGraph, Postgres + pgvector (embedded, no Docker), local embedding and reranking models (sentence-transformers), local LLMs through Ollama and LiteLLM, React + TypeScript, GitHub Actions. Models and their measured speed: [docs/MODELS.md](docs/MODELS.md).
-- **Next:** following cross-references; a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
+- **Next:** a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
 
 ## Run modes
 

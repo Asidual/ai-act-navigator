@@ -359,3 +359,44 @@ excludes 0, and (b) factual recall@5 loses at most one item. The result is repor
 any case, by pair kind (`xref`, `same_article`, `v1`), with the added latency and
 `chars@5`. A gain only on `xref` and `v1` items (both built from cross-references) is
 reported as such, not as a multi-hop gain. The rule is not changed after the run.
+
+## Phase C on `test` (English): pin top 3 adopted (2026-12-10)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `test`, English only:
+55 factual, 31 multi-hop (14 `xref`, 11 `same_article`, 6 old `v1`) and 6 recital items.
+Two runs at `6c61dfa`, after the rule above was committed: off
+(`test-en-e5-base-hybrid_rerank-c50.json`) and pin top 3 (`...-c50-xpin3.json`).
+
+| `test` English | off | pin top 3 | paired change (95 %) |
+|---|---|---|---|
+| multi-hop recall@5 (31) | 0.522 | 0.573 | +0.051 (+0.008 to +0.105); 4 items gained, 0 lost |
+| — `xref` (14) | 0.548 | 0.619 | 2 gained, 0 lost |
+| — `v1` (6) | 0.444 | 0.542 | 2 gained, 0 lost |
+| — `same_article` (11) | 0.530 | 0.530 | no change |
+| factual recall@5 (55) | 0.945 | 0.927 | 1 lost (qa-0062), 0 gained |
+| recital recall@5 (6) | 0.833 | 0.833 | no change |
+| all items: recall@5 / MRR | 0.795 / 0.672 | 0.802 / 0.665 | |
+| `chars@5` | 869 | 853 | |
+| p50 / p95 total | 12.3 / 14.7 s | 13.6 / 18.4 s | expansion step p50 0.17 s |
+
+**Rule:** (a) the multi-hop interval excludes 0, (b) one factual item lost: **adopted**.
+Pin top 3 is now the default of the search API, `navigator search`, `navigator ask` and
+`eval answers`, in English only (`search_expand = "pin:3"`, `search_expand_langs = ["en"]`):
+Italian was never measured with it. `eval retrieval` keeps its own flags, off by default.
+
+What the gain is, and is not:
+- **It is a gain on questions that follow a cross-reference, not on multi-hop questions in
+  general.** All four items gained are `xref` or `v1`, both built from the parsed
+  cross-references that the expansion follows, so the test partly replays the generator's
+  recipe. Pairs of two paragraphs of one article (`same_article`), which no reference
+  links, do not move.
+- The margin is narrow: the lower end of the interval is +0.008.
+- Pinning pushes the reranker's own order down: one factual item drops from the top 5
+  to the top 8, three multi-hop items lose one provision from the top 3 and one `xref`
+  item (mh-0015) loses its only provision in the top 8; MRR falls slightly. The text shown
+  does not grow.
+- The p50 latency of search rises by about 1.3 s across runs (the rerank itself varies by
+  seconds between runs); the tail rises more (p95 +3.7 s).
+- Answers with the expansion are not measured yet: the answer model now sees the pinned
+  passages in English, and the next `eval answers` run on `dev` records it in its `meta`
+  and its file name (`-xpin3`).
