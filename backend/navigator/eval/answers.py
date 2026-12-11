@@ -19,6 +19,7 @@ from navigator.eval.metrics import covers
 from navigator.eval.retrieval import git_sha
 from navigator.golden.schema import GoldenItem
 
+MARKS = ("first_candidates", "first_passages", "first_token")
 THRESHOLDS = [0.0, 0.01, 0.02, 0.05, 0.1, 0.2, 0.3, 0.5, 0.7]
 
 
@@ -37,6 +38,9 @@ class AnswerItemResult(BaseModel):
     timings_ms: dict[str, float]
     coverage: str | None = None  # the source grader's verdict; None when not graded
     acceptable: list[str] = Field(default_factory=list)  # also right to cite (golden v2)
+    # ms from the start to the provisional list, the reranked passages and the first answer
+    # text (phase D); empty in runs made before
+    marks_ms: dict[str, float] = Field(default_factory=dict)
 
 
 class AnswerRun(BaseModel):
@@ -73,6 +77,17 @@ def answer_outcomes(items: list[AnswerItemResult], threshold: float) -> dict[str
             if i.expected
         },
     }
+
+
+def _mark_percentiles(items: list[AnswerItemResult]) -> dict[str, float | None]:
+    """p50 / p95 of each latency mark over the items that have it (an answer the model
+    refused streams no token); None when no item has it."""
+    out: dict[str, float | None] = {}
+    for mark in MARKS:
+        values = [i.marks_ms[f"{mark}_ms"] for i in items if f"{mark}_ms" in i.marks_ms]
+        for q in (50, 95):
+            out[f"{mark}_p{q}_ms"] = round(float(np.percentile(values, q)), 1) if values else None
+    return out
 
 
 def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str, float | None]:
@@ -116,6 +131,7 @@ def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str,
         "citation_recall": _mean(recall),
         "latency_p50_ms": round(float(np.percentile(totals, 50)), 1) if totals else 0.0,
         "latency_p95_ms": round(float(np.percentile(totals, 95)), 1) if totals else 0.0,
+        **_mark_percentiles(items),
     }
 
 
@@ -189,6 +205,7 @@ def run_answer_eval(
                 timings_ms=result.timings_ms,
                 coverage=result.coverage,
                 acceptable=golden.acceptable_provisions,
+                marks_ms=result.marks_ms,
             )  # fmt: skip
         )
         if checkpoint:

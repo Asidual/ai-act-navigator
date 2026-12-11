@@ -78,9 +78,16 @@ def _grade_label(grade) -> str:
 ANSWER_COLUMNS = (
     "| run | model | gate | n | abstains when unanswerable | abstains or answers as partial "
     "| answers when answerable | citations valid | citation precision | citation recall "
-    "| p50 s | p95 s | golden | commit |\n"
-    "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
+    "| p50 s | p95 s | first passages s (p50 / p95) | first token s (p50 / p95) "
+    "| golden | commit |\n"
+    "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n"
 )
+
+
+def _seconds_pair(m: dict, mark: str) -> str:
+    """ "p50 / p95" in seconds of a latency mark; – for runs made before it was recorded."""
+    p50, p95 = m.get(f"{mark}_p50_ms"), m.get(f"{mark}_p95_ms")
+    return "–" if p50 is None or p95 is None else f"{p50 / 1000:.1f} / {p95 / 1000:.1f}"
 
 
 def _answer_row(name: str, run: AnswerRun) -> str:
@@ -103,6 +110,8 @@ def _answer_row(name: str, run: AnswerRun) -> str:
         ),  # fmt: skip
         f"{m.get('latency_p50_ms', 0) / 1000:.1f}",
         f"{m.get('latency_p95_ms', 0) / 1000:.1f}",
+        _seconds_pair(m, "first_passages"),
+        _seconds_pair(m, "first_token"),
         str(meta.get("golden_sha256", "?"))[:8],
         _sha(meta.get("git_sha", "?")),
     ]

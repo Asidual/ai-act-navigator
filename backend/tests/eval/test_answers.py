@@ -204,3 +204,37 @@ def test_rescore_takes_the_labels_of_a_new_golden_set_and_keeps_the_answers():
     assert u2.answer == "a [1]"  # the model's answer is untouched
     assert new.metrics["citation_precision"] == pytest.approx(1.0)  # a2's recital acceptable
     assert new.meta["golden_sha256"] == "new" and new.meta["rescored_from_golden"] == "old"
+
+
+def test_first_token_metrics_skip_items_without_a_token():
+    a = item("a1").model_copy(
+        update={"marks_ms": {"first_passages_ms": 100.0, "first_token_ms": 300.0}}
+    )
+    b = item("a2").model_copy(update={"marks_ms": {"first_passages_ms": 200.0}})
+    m = answer_metrics([a, b], 0.0)
+    assert m["first_token_p50_ms"] == 300.0
+    assert m["first_passages_p50_ms"] == 150.0
+    assert m["first_candidates_p50_ms"] is None
+
+
+def test_runs_without_marks_load_and_report_none():
+    from navigator.eval.answers import AnswerItemResult
+
+    old = AnswerItemResult.model_validate_json(item("x").model_dump_json(exclude={"marks_ms"}))
+    assert old.marks_ms == {}
+    m = answer_metrics(ITEMS, 0.0)
+    assert m["first_token_p50_ms"] is None and m["first_candidates_p95_ms"] is None
+
+
+def test_answer_runs_keep_the_latency_marks(monkeypatch):
+    import navigator.answer.graph as graph_module
+    from navigator.eval.answers import run_answer_eval
+
+    def answer(question, lang, graph):
+        result = _fake_answer([])(question, lang, graph)
+        return result.model_copy(update={"marks_ms": {"first_passages_ms": 42.0}})
+
+    monkeypatch.setattr(graph_module, "answer", answer)
+    run = run_answer_eval(_golden(2), None, {"split": "test"})
+    assert [i.marks_ms for i in run.items] == [{"first_passages_ms": 42.0}] * 2
+    assert run.metrics["first_passages_p50_ms"] == 42.0

@@ -377,3 +377,18 @@ def test_a_sheet_counts_against_the_archived_copy_scored_on_its_golden_set(tmp_p
     text = write_report(results).read_text(encoding="utf-8")
     assert "answers of `golden-v2/answers/dev-x`" in text
     assert "| control | 2 | 2 |" in text
+
+
+def test_report_shows_dash_for_runs_without_marks():
+    text = render_report({}, notes="", answers={"dev-gemma4-26b-c50": answer_run()})
+    assert "first passages s (p50 / p95)" in text and "first token s (p50 / p95)" in text
+    row = next(line for line in text.splitlines() if line.startswith("| dev-gemma4-26b-c50"))
+    assert row.count("| – |") == 2
+
+
+def test_report_shows_first_passages_and_first_token():
+    run_ = answer_run()
+    run_.metrics.update({"first_passages_p50_ms": 2100.0, "first_passages_p95_ms": 3400.0,
+                         "first_token_p50_ms": 4800.0, "first_token_p95_ms": 7000.0})  # fmt: skip
+    text = render_report({}, notes="", answers={"dev-a": run_})
+    assert "| 2.1 / 3.4 |" in text and "| 4.8 / 7.0 |" in text
