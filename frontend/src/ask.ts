@@ -3,6 +3,7 @@ import { ApiError, type Hit, type Lang } from "./api";
 
 export type Reason = "answered" | "low_relevance" | "no_relevant_source" | "model" | "citation_check";
 export type Coverage = "full" | "partial" | "none";
+export type Stage = "rerank" | "expand" | "grade" | "generate";
 
 export interface Grade {
   relevant: number[] | null; // null: the grader's reply could not be read
@@ -36,9 +37,12 @@ export interface AnswerResult {
   relevant?: number[] | null;
   coverage?: Coverage | null;
   missing?: string | null;
+  marks_ms?: Record<string, number>; // first_candidates_ms, first_passages_ms, first_token_ms
 }
 
 export type AskEvent =
+  | { event: "candidates"; data: { hits: Hit[] } } // provisional: fused order, before the rerank
+  | { event: "stage"; data: { stage: Stage; t_ms: number } }
   | { event: "passages"; data: { hits: Hit[] } }
   | { event: "token"; data: { text: string } }
   | { event: "graded"; data: Grade }
@@ -96,6 +100,22 @@ export function reasonText(reason: Reason): string {
       return "The answer failed the citation check twice, so it is not shown.";
     default:
       return "";
+  }
+}
+
+/** The step the answer is at, for the status line ("… 4.2 s"). */
+export function stageText(stage: Stage | null): string {
+  switch (stage) {
+    case "rerank":
+      return "Re-ranking the passages";
+    case "expand":
+      return "Following cross-references";
+    case "grade":
+      return "Checking the sources";
+    case "generate":
+      return "Writing the answer";
+    default:
+      return "Finding the relevant provisions";
   }
 }
 

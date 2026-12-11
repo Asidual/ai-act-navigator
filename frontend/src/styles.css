@@ -128,6 +128,11 @@ footer { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 24px; font-s
 .abstain span { color: var(--muted); }
 .partial { margin: 0 0 16px; padding: 10px 16px; border-left: 4px solid var(--oj); background: var(--oj-soft); }
 .sources li.unused .source-head { opacity: 0.55; }
+/* The fused order shown while the reranker runs: visibly not the result. */
+.sources ol.provisional li { opacity: 0.55; }
+.provisional-note { margin: 0; padding: 8px 16px; font-size: 13px; font-style: italic; color: var(--muted); border-bottom: 1px solid var(--rule); }
+.status .elapsed { font-variant-numeric: tabular-nums; }
+.answer-card .status.hint { font-size: 13px; padding-top: 0; }
 .answer-card .timings { padding: 8px 0; border-top: 1px solid var(--rule); border-bottom: 0; }
 .notice { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
 
