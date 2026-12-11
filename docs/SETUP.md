@@ -35,6 +35,10 @@ groups its calls by model.
   seconds` while recovery is still running. Wait for `database system is ready to accept
   connections` in `.pgdata/log`, then run the command again; nothing needs repairing.
 - `torch` CPU build (from the PyTorch CPU index), `sentence-transformers`, `litellm`, FastAPI.
+- Optional, for the ONNX reranker keys (`bge-reranker-v2-m3-onnx`, `-onnx-int8`):
+  `uv sync --extra onnx` adds `onnxruntime` 1.32 and `onnx` 1.23 (~60 MB). Not
+  `sentence-transformers[onnx]`: its `optimum-onnx` needs transformers < 4.58, this
+  project runs transformers 5. A plain `uv sync` removes the extra again.
 
 ## 3. Models
 
@@ -49,6 +53,14 @@ store. Status as of the last update of this file:
 | `gemma4:26b` | Ollama | 18 GB | cited answers, golden-set writer, contextual retrieval | already on the machine (`ollama pull gemma4:26b`) |
 | `qwen3:30b-a3b-instruct-2507-q4_K_M` | Ollama | ~18 GB | golden-set blind judge (no thinking) | downloaded (`ollama pull qwen3:30b-a3b-instruct-2507-q4_K_M`) |
 | `qwen3:30b` | Ollama | ~19 GB | not used: this tag always reasons (500-800 tokens per call, ignores `think=false`) | removed |
+
+**Reranker exported to ONNX** (only for the ONNX keys, after `uv sync --extra onnx`):
+`uv run navigator index export-reranker` (~2 minutes) exports `BAAI/bge-reranker-v2-m3`
+from the Hugging Face cache to ONNX on this machine and quantizes it to int8 (dynamic,
+AVX-512 VNNI). Nothing is downloaded from a third party. Files, outside the repository, in
+`~/.cache/navigator/models/bge-reranker-v2-m3-onnx/` (setting `models_dir`):
+`onnx/model.onnx` + `.data` (fp32, 2.3 GB), `onnx/model_qint8_avx512_vnni.onnx` + `.data`
+(int8, 0.57 GB), the tokenizer (17 MB).
 
 The final embedder/reranker choice comes from the benchmark in `eval/results/README.md`.
 What each model is, how it is configured here and how fast it runs: `docs/MODELS.md`.

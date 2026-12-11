@@ -87,3 +87,16 @@ def import_cmd(embedder: str = EMBEDDER, path: Path = typer.Option(...)):
 
     with connect(get_settings().database_url) as conn:
         typer.echo(f"{import_embeddings(conn, embedder, path)} embeddings <- {path}")
+
+
+@app.command("export-reranker")
+def export_reranker():
+    """Export the reranker to ONNX (fp32) and quantize it to int8, into the models folder
+    (`models_dir`, outside the repository). Needs `uv sync --extra onnx`; a few minutes."""
+    from navigator.retrieval.rerank import export_onnx
+
+    folder = export_onnx(get_settings().models_dir)
+    for path in sorted(folder.rglob("*")):
+        if path.is_file():
+            typer.echo(f"{path.stat().st_size / 1e6:9.1f} MB  {path.relative_to(folder)}")
+    typer.echo(f"-> {folder}")

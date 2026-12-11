@@ -21,6 +21,11 @@ dependencies = [
     "langgraph>=1.2.25",
 ]
 
+[project.optional-dependencies]
+# ONNX Runtime for the reranker keys `bge-reranker-v2-m3-onnx*` (uv sync --extra onnx);
+# not sentence-transformers[onnx], whose optimum-onnx needs transformers < 4.58.
+onnx = ["onnxruntime>=1.20", "onnx>=1.17"]
+
 [project.scripts]
 navigator = "navigator.cli:app"
 

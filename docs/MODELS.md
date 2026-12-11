@@ -67,6 +67,14 @@ Qwen3 release, from memory and not checked.
   0.77 (20 candidates), the best configuration so far.
 - **Separation:** 0.73-0.99 for passages that answer the question, 0.00 for an unrelated
   question.
+- **Ways to run it (phase D keys, same weights):** `bge-reranker-v2-m3` (PyTorch fp32,
+  batch 16, the reference), `-b32` / `-b50` (batch size), `-t24` (24 threads instead of
+  torch's 12), `-bf16` (bfloat16 weights), `-int8` (PyTorch dynamic int8 on the Linear
+  layers), `-onnx` (ONNX Runtime fp32) and `-onnx-int8` (ONNX Runtime, dynamic int8). The
+  ONNX files are exported locally (`navigator index export-reranker`, see `docs/SETUP.md`);
+  ONNX fp32 gives the same scores as PyTorch fp32 (largest difference 0.0000 on a padded
+  batch of six pairs), int8 differs by up to 0.02-0.03 on that batch. Which one runs by
+  default, and why: `eval/results/notes.md`, phase D.
 
 ## Writer and context model: `gemma4:26b` (Ollama)
 

@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     search_expand_langs: list[str] = ["en"]
     # Merge hits of one short article into the article: not adopted (dev, phase C).
     search_parent: bool = False
+    # Model files made locally (the ONNX export of the reranker); outside the repository.
+    models_dir: Path = Path.home() / ".cache" / "navigator" / "models"
     corpus_dir: Path = REPO_ROOT / "corpus"
     eval_dir: Path = REPO_ROOT / "eval"
 
