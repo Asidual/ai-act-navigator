@@ -1,6 +1,16 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, type Hit, type Lang } from "./api";
-import { ask, partialNote, reasonText, splitCitations, splitTimings, type AnswerResult, type Grade } from "./ask";
+import {
+  ask,
+  partialNote,
+  reasonText,
+  splitCitations,
+  splitTimings,
+  stageText,
+  type AnswerResult,
+  type Grade,
+  type Stage,
+} from "./ask";
 import { canSearch, describeError, formatRelevance } from "./logic";
 
 type Phase = "idle" | "searching" | "writing" | "done" | "error";
@@ -13,7 +23,7 @@ const EXAMPLES: Record<Lang, string[]> = {
   it: ["Quali pratiche di IA sono vietate?", "Quali obblighi hanno i deployer di sistemi ad alto rischio?"],
 };
 
-const MODEL_HINT = "Writing the answer with the local model; the first answer may take longer while it loads.";
+const MODEL_HINT = "The first answer may take longer while the local model loads.";
 
 function seconds(ms: number): string {
   return `${(ms / 1000).toFixed(1)} s`;
@@ -30,7 +40,18 @@ export default function AskView() {
   const [retried, setRetried] = useState<string[] | null>(null);
   const [grade, setGrade] = useState<Grade | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
+  // The fused list shown while the reranker runs: dimmed, marked, replaced by `passages`.
+  const [provisional, setProvisional] = useState(false);
+  const provisionalRef = useRef(false);
+  const [stage, setStage] = useState<Stage | null>(null);
+  const [elapsed, setElapsed] = useState(0);
+  const startedAt = useRef(0);
   const controller = useRef<AbortController | null>(null);
+
+  const markProvisional = (value: boolean) => {
+    provisionalRef.current = value;
+    setProvisional(value);
+  };
 
   const run = async (q: string) => {
     controller.current?.abort(); // a new question drops the stream of the previous one
@@ -44,13 +65,22 @@ export default function AskView() {
     setRetried(null);
     setGrade(null);
     setSelected(null);
+    markProvisional(false);
+    setStage(null);
+    startedAt.current = performance.now();
+    setElapsed(0);
     try {
       await ask(
         { question: q, lang },
         (e) => {
           if (own.signal.aborted) return;
-          if (e.event === "passages") {
+          if (e.event === "candidates") {
             setHits(e.data.hits);
+            markProvisional(true);
+          } else if (e.event === "stage") setStage(e.data.stage);
+          else if (e.event === "passages") {
+            setHits(e.data.hits);
+            markProvisional(false);
             setPhase("writing");
           } else if (e.event === "graded") setGrade(e.data);
           else if (e.event === "token") setText((prev) => prev + e.data.text);
@@ -60,9 +90,12 @@ export default function AskView() {
           } else if (e.event === "final") {
             setResult(e.data);
             setHits(e.data.passages);
+            markProvisional(false);
             setPhase("done");
           } else if (e.event === "error") {
             setText(""); // an unchecked draft must not stay on screen as if it were an answer
+            if (provisionalRef.current) setHits([]); // nor an order that was never reranked
+            markProvisional(false);
             setError(e.data.detail);
             setPhase("error");
           }
@@ -72,6 +105,8 @@ export default function AskView() {
     } catch (err) {
       if (own.signal.aborted) return;
       setText("");
+      if (provisionalRef.current) setHits([]);
+      markProvisional(false);
       setError(err instanceof ApiError ? describeError(err.status, err.body) : (err as Error).message);
       setPhase("error");
     }
@@ -85,6 +120,11 @@ export default function AskView() {
   const cited = new Map((result?.citations ?? []).map((c) => [c.n, c]));
   const shownText = result ? (result.abstained ? "" : result.answer) : text;
   const busy = phase === "searching" || phase === "writing";
+  useEffect(() => {
+    if (!busy) return;
+    const timer = setInterval(() => setElapsed(performance.now() - startedAt.current), 100);
+    return () => clearInterval(timer);
+  }, [busy]);
   const open = (n: number) => {
     setSelected(n);
     document.getElementById(`source-${n}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -150,10 +190,12 @@ export default function AskView() {
               </p>
             </div>
           )}
-          {phase === "searching" && <p className="status">Finding the relevant provisions…</p>}
-          {phase === "writing" && !text && (
-            <p className="status">{grade ? MODEL_HINT : "Reading the retrieved provisions…"}</p>
+          {busy && !text && (
+            <p className="status progress">
+              {stageText(stage)}… <span className="elapsed">{seconds(elapsed)}</span>
+            </p>
           )}
+          {busy && !text && stage === "generate" && <p className="status hint">{MODEL_HINT}</p>}
           {retried && phase !== "done" && (
             <p className="status">
               The first draft failed the citation check ({retried.join("; ")}); rewriting it.
@@ -199,6 +241,11 @@ export default function AskView() {
 
           {result && (
             <p className="timings">
+              {result.marks_ms?.first_passages_ms !== undefined && (
+                <span>
+                  Passages after <strong>{seconds(result.marks_ms.first_passages_ms)}</strong>
+                </span>
+              )}
               <span>
                 Search <strong>{seconds(splitTimings(result.timings_ms).search)}</strong>
               </span>
@@ -224,7 +271,12 @@ export default function AskView() {
         <aside className="sources" aria-label="Retrieved provisions">
           <h2>Retrieved provisions</h2>
           {hits.length === 0 && <p className="status">The provisions found for the question appear here.</p>}
-          <ol>
+          {provisional && (
+            <p className="provisional-note" role="status">
+              Provisional order — re-ranking…
+            </p>
+          )}
+          <ol className={provisional ? "provisional" : undefined}>
             {hits.map((hit, i) => {
               const n = i + 1;
               const citation = cited.get(n);
@@ -254,7 +306,9 @@ export default function AskView() {
                             Not used
                           </span>
                         )}
-                        <span className="source-rel">relevance {formatRelevance(hit.relevance)}</span>
+                        {!provisional && (
+                          <span className="source-rel">relevance {formatRelevance(hit.relevance)}</span>
+                        )}
                       </span>
                     </span>
                   </button>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ask, parseSSE, partialNote, partialText, reasonText, splitCitations, splitTimings, STREAM_INTERRUPTED } from "./ask";
+import { ask, parseSSE, partialNote, partialText, reasonText, splitCitations, splitTimings, stageText, STREAM_INTERRUPTED } from "./ask";
 
 describe("parseSSE", () => {
   it("returns complete events and keeps a partial one", () => {
@@ -65,6 +65,21 @@ describe("ask", () => {
     expect(seen).toEqual(["token", "final"]);
   });
 
+  it("delivers the provisional list and the steps before the passages", async () => {
+    respond(
+      'event: candidates\ndata: {"hits":[]}\n\n' +
+        'event: stage\ndata: {"stage":"rerank","t_ms":40}\n\n' +
+        'event: passages\ndata: {"hits":[]}\n\n' +
+        'event: stage\ndata: {"stage":"generate","t_ms":9000}\n\n' +
+        'event: final\ndata: {"answer":"A [1]"}\n\n',
+    );
+    const seen: string[] = [];
+    await ask({ question: "q", lang: "en" }, (e) => {
+      seen.push(e.event === "stage" ? `stage:${e.data.stage}` : e.event);
+    });
+    expect(seen).toEqual(["candidates", "stage:rerank", "passages", "stage:generate", "final"]);
+  });
+
   it("rejects when the stream ends without a final or error event", async () => {
     respond('event: token\ndata: {"text":"A [1]"}\n\n');
     await expect(ask({ question: "q", lang: "en" }, () => {})).rejects.toThrow(STREAM_INTERRUPTED);
@@ -87,5 +102,15 @@ describe("partialNote", () => {
     expect(partialNote({ abstained: false, coverage: "partial", missing: null })).toBeNull(); // filter mode
     expect(partialNote({ abstained: false, coverage: "full", missing: null })).toBeNull();
     expect(partialNote({ abstained: true, coverage: "partial", missing: "x" })).toBeNull();
+  });
+});
+
+describe("stageText", () => {
+  it("names each step of the answer in plain words", () => {
+    expect(stageText(null)).toBe("Finding the relevant provisions");
+    expect(stageText("rerank")).toBe("Re-ranking the passages");
+    expect(stageText("expand")).toBe("Following cross-references");
+    expect(stageText("grade")).toBe("Checking the sources");
+    expect(stageText("generate")).toBe("Writing the answer");
   });
 });
