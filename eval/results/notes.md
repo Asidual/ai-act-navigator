@@ -400,3 +400,31 @@ What the gain is, and is not:
 - Answers with the expansion are not measured yet: the answer model now sees the pinned
   passages in English, and the next `eval answers` run on `dev` records it in its `meta`
   and its file name (`-xpin3`).
+
+## Phase D: the rule for a faster reranker (fixed 2026-12-11, before any run)
+
+From the phase D design (`docs/superpowers/specs/2026-12-10-latency-design.md`). Quality is
+not traded for speed: the same model (`BAAI/bge-reranker-v2-m3`) and the same 50
+candidates, run differently (keys in `backend/navigator/retrieval/rerank.py`).
+
+**Bench** (`navigator eval rerank-bench --split dev`): every approved answerable `dev`
+item, both languages; the fused candidates are computed once and every key scores the same
+pairs, interleaved per question and rotated, after one uncounted warm-up question.
+
+**Candidates** are the keys at least **20 % faster than fp32 at p50** in the bench (speed-up
+≥ 1.20), whose top score for "What is the capital of France?" stays **below 0.05**. The
+fastest candidate is adopted only if:
+- on `dev` (retrieval, both languages, no expansion, fp32 and the key run fresh at the same
+  commit): **no item loses recall@5** against fp32, and the paired MRR interval contains 0;
+- on `dev` answers, only when the key changes the top 8 or their order for some `dev` item
+  in those retrieval runs: unanswerable refused and answerable answered no lower than the
+  **lower of two fp32 runs** minus one item each, and the citation precision and recall
+  intervals overlapping those of both fp32 runs. The answer runs use the product settings
+  (expansion pin 3 in English); the two fp32 runs also give the "before" latencies;
+- then **once on `test`** (retrieval, both languages, no expansion, fp32 and the key run
+  fresh): lost items ≤ gained items for recall@5, and the MRR interval contains 0.
+
+If the fastest candidate fails on `dev`, the next fastest is tried on `dev`. `test` is
+looked at once: if the candidate that passed `dev` fails there, fp32 stays and the result
+is reported as measured; no second candidate goes to `test`. If no candidate passes, fp32
+stays. The rule is not changed after the runs.
