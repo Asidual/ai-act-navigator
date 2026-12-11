@@ -428,3 +428,42 @@ If the fastest candidate fails on `dev`, the next fastest is tried on `dev`. `te
 looked at once: if the candidate that passed `dev` fails there, fp32 stays and the result
 is reported as measured; no second candidate goes to `test`. If no candidate passes, fp32
 stays. The rule is not changed after the runs.
+
+## Phase D: reranker benchmark on `dev` (2026-12-11)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `dev`, the 74 approved
+answerable items (53 English, 21 Italian). `navigator eval rerank-bench --split dev`
+(`eval/results/rerank-bench/`), code at `f54d663` (the `-dirty` mark in the files comes
+from one uncommitted line of `.gitignore`, not from code). Every key scores the same 50
+fused candidates per question; keys interleaved and rotated per question, one uncounted
+warm-up question. Rerank time of 50 candidates per question; agreement with
+`bge-reranker-v2-m3` (fp32, batch 16, torch's 12 threads). Recall@5 / MRR here re-rank the
+fused candidates only (no partial-chunk flags), so they are comparable between keys, not
+with the retrieval runs. The last three columns are the top score for the three fixed
+questions ("What is the capital of France?", "Who must carry out a fundamental rights
+impact assessment?", "Quali pratiche di IA sono vietate?").
+
+| key | p50 s | p95 s | speed-up | load s | load RSS MB | Spearman | same top 8 | same top 5 order | recall@5 | MRR | France | FRIA (en) | prohibited (it) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `bge-reranker-v2-m3-onnx-int8` | 2.37 | 3.06 | 4.42 | 2.31 | 647 | 0.9834 | 0.392 | 0.257 | 0.734 | 0.624 | 0.0005 | 0.991 | 0.999 |
+| `bge-reranker-v2-m3-int8` | 2.84 | 3.82 | 3.69 | 4.76 | 3276 | 0.9520 | 0.203 | 0.054 | 0.701 | 0.607 | 0.0011 | 0.987 | 0.999 |
+| `bge-reranker-v2-m3-bf16` | 4.50 | 5.83 | 2.33 | 3.64 | 1458 | 0.9995 | 0.905 | 0.892 | 0.721 | 0.633 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3-onnx` | 5.80 | 8.20 | 1.80 | 3.09 | 365 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3-t24` | 7.87 | 9.32 | 1.33 | 0.0 | 0 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3` | 10.46 | 13.63 | 1.00 | 3.66 | 2584 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3-b32` | 12.04 | 15.17 | 0.87 | 0.0 | 0 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3-b50` | 14.14 | 18.53 | 0.74 | 0.0 | 0 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+
+- Load RSS 0: the key shares the fp32 weights already loaded (only batch size or threads
+  differ). Peak memory of the whole bench process: 14.9 GB.
+- Larger batches are slower on this CPU (more padding per batch); 24 threads instead of 12
+  gain 25 %.
+- ONNX fp32 gives the same scores and rankings as PyTorch fp32 (Spearman 1.0000, every
+  top 8 identical), 1.8 times faster. bf16 keeps the same top 8 in 90 % of questions.
+- The two int8 keys are the fastest (4.4 and 3.7 times) but change the top 8 of most
+  questions (61 % and 80 %), though the score lists still correlate at 0.98 / 0.95.
+- All keys keep the unrelated question near 0 (at most 0.0011).
+
+**Candidates by the rule** (speed-up ≥ 1.20, France < 0.05), fastest first: `onnx-int8`
+(4.42), `int8` (3.69), `bf16` (2.33), `onnx` (1.80), `t24` (1.33). They go to the `dev`
+retrieval runs in this order.
