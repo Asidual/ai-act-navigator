@@ -196,6 +196,54 @@ def answers(
     typer.echo(f"-> {out}")
 
 
+@app.command("rerank-bench")
+def rerank_bench(
+    split: str = typer.Option("dev", help="Golden split whose answerable items are scored."),
+    variants: str = typer.Option(
+        None, help="Comma-separated reranker keys (default: all; the reference runs first)."
+    ),
+    limit: int = typer.Option(0, help="Only the first N items (0 = all), for a smoke check."),
+    out_dir: Path = typer.Option(None, help="Default eval/results/rerank-bench/."),
+):
+    """Score the same fused candidates with every reranker key, interleaved per question:
+    speed, memory and agreement with fp32 (phase D)."""
+    from navigator.eval.rerank_bench import REFERENCE, run_bench
+    from navigator.eval.retrieval import git_sha, select_items
+    from navigator.golden.schema import load_golden
+    from navigator.index.db import connect
+    from navigator.index.embed import get_embedder
+    from navigator.retrieval.rerank import RERANKERS, get_reranker
+    from navigator.retrieval.search import Retriever
+
+    settings = get_settings()
+    keys = variants.split(",") if variants else list(RERANKERS)
+    keys = [REFERENCE] + [k for k in keys if k != REFERENCE]
+    unknown = [k for k in keys if k not in RERANKERS]
+    if unknown:
+        raise typer.BadParameter(f"unknown reranker keys: {unknown}")
+    golden_path = settings.eval_dir / "golden" / "qa.jsonl"
+    items = [i for i in select_items(load_golden(golden_path), split, False)
+             if i.type != "unanswerable"]  # fmt: skip
+    if limit:
+        items = items[:limit]
+    meta = {
+        "golden_sha256": _sha256(golden_path),
+        "git_sha": git_sha(),
+        "embedder": settings.embedder,
+        "limit": limit,
+    }
+    out_dir = out_dir or settings.eval_dir / "results" / "rerank-bench"
+    with connect(settings.database_url) as conn:
+        retriever = Retriever(conn, get_embedder(settings.embedder))
+        summaries = run_bench(
+            retriever, items, keys, lambda key: get_reranker(key, settings.models_dir),
+            out_dir, split, meta, echo=typer.echo,
+        )  # fmt: skip
+    for row in summaries.values():
+        typer.echo(json.dumps(row))
+    typer.echo(f"-> {out_dir}")
+
+
 @app.command("tune-gate")
 def tune_gate(
     run: Path = typer.Option(..., help="Answer run file (from `eval answers`) to tune on."),

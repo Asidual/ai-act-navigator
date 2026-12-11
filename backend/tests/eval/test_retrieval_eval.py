@@ -223,3 +223,19 @@ def test_paired_change_counts_lost_and_gained_items_on_shared_ids():
     assert change["lost"] == 1 and change["gained"] == 1
     lo, hi = change["ci"]
     assert lo <= 0.0 <= hi
+
+
+def test_paired_change_on_mrr():
+    from navigator.eval.retrieval import EvalRun, ItemResult, paired_change
+
+    def run(rr2: float) -> EvalRun:
+        return EvalRun(items=[
+            ItemResult(id=f"q{n}", lang="en", type="factual", expected=["x"], hits=["x"],
+                       first_rank=1, recall={"recall@5": 1.0}, rr=rr, timings_ms={})
+            for n, rr in ((1, 1.0), (2, rr2))
+        ])  # fmt: skip
+
+    change = paired_change(run(0.5), run(1.0), key="mrr")
+    assert change["n"] == 2
+    assert change["change"] == 0.25
+    assert change["gained"] == 1 and change["lost"] == 0

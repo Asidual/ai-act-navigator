@@ -100,12 +100,17 @@ def paired_change(
     type: str | None = None,
     pair: str | None = None,
 ) -> dict[str, Any]:
-    """`b` against `a` on the items both runs scored (optionally one type, one pair kind):
+    """`b` against `a` on the items both runs scored (optionally one type, one pair kind),
+    for `key` = a recall@k or `mrr` (each item's reciprocal rank):
     the means, the change b - a with its paired-bootstrap 95 % interval, and how many items
     fell (`lost`) or rose (`gained`)."""
+
+    def value(r: ItemResult) -> float:
+        return r.rr if key == "mrr" else r.recall[key]
+
     first = {r.id: r for r in a.items}
     shared = [
-        (first[r.id].recall[key], r.recall[key])
+        (value(first[r.id]), value(r))
         for r in b.items
         if r.id in first
         and (type is None or r.type == type)
