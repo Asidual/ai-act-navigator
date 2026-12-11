@@ -23,9 +23,14 @@ class StubRetriever:
         self.options: list[dict] = []
 
     def search(
-        self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False, **options
-    ):
+        self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False,
+        progress=None, **options,
+    ):  # fmt: skip
         self.options.append(options)
+        if progress is not None:
+            fused = [h.model_copy(update={"relevance": None}) for h in hits(self.relevance)]
+            progress({"candidates": fused[:k]})
+            progress({"stage": "rerank"})
         return SearchResult(hits=hits(self.relevance)[:k], timings_ms={"rerank": 5.0})
 
 
@@ -91,7 +96,8 @@ def test_bad_citation_twice_abstains():
 def test_stream_events_in_order():
     model = StubModel("Deployers must do it [2].")
     graph = build_answer_graph(StubRetriever(0.9), model, threshold=0.1)
-    events = list(stream_answer("Who?", "en", graph))
+    events = [e for e in stream_answer("Who?", "en", graph)
+              if e["event"] not in ("candidates", "stage")]  # fmt: skip
     assert events[0]["event"] == "passages"
     assert len(events[0]["hits"]) == 8
     tokens = [e["text"] for e in events if e["event"] == "token"]
@@ -177,3 +183,36 @@ def test_no_search_options_by_default():
     retriever = StubRetriever(0.9)
     answer("Who?", "en", build_answer_graph(retriever, StubModel("A [1]."), threshold=0.1))
     assert retriever.options == [{}]
+
+
+def test_stream_shows_candidates_and_stages_before_passages():
+    graph = build_answer_graph(
+        StubRetriever(0.9), StubModel("Deployers must do it [2]."), threshold=0.1
+    )
+    events = list(stream_answer("Who?", "en", graph))
+    names = [e["event"] for e in events]
+    assert names[:4] == ["candidates", "stage", "passages", "stage"]
+    assert all(h.relevance is None for h in events[0]["hits"]) and len(events[0]["hits"]) == 8
+    stages = [e for e in events if e["event"] == "stage"]
+    assert [s["stage"] for s in stages] == ["rerank", "generate"]
+    assert all(s["t_ms"] >= 0 for s in stages)
+    assert stages[0]["t_ms"] <= stages[1]["t_ms"]
+
+
+def test_answer_records_marks_in_order():
+    result, _ = run(0.9, "Deployers must do it [2].")
+    m = result.marks_ms
+    assert m["first_candidates_ms"] <= m["first_passages_ms"] <= m["first_token_ms"]
+    assert set(result.timings_ms) == {"rerank", "generate"}  # marks are not timings
+
+
+def test_no_first_token_when_the_model_abstains():
+    result, _ = run(0.9, "NO_ANSWER")
+    assert "first_token_ms" not in result.marks_ms
+    assert "first_passages_ms" in result.marks_ms
+
+
+def test_low_relevance_abstention_still_marks_the_passages():
+    result, model = run(0.01, "unused")
+    assert model.calls == 0
+    assert set(result.marks_ms) == {"first_candidates_ms", "first_passages_ms"}
