@@ -13,13 +13,15 @@ from navigator.retrieval.search import Hit, SearchResult
 class StubRetriever:
     index_model = "e5-base"
     options: list[dict] = []
+    progress = False  # report candidates and the rerank step, as the real retriever does
 
     def has_index(self) -> bool:
         return True
 
     def search(
-        self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False, **options
-    ):
+        self, query, lang, mode="hybrid_rerank", k=8, candidates=50, relevance=False,
+        progress=None, **options,
+    ):  # fmt: skip
         StubRetriever.options.append(options)
         hits = [
             Hit(
@@ -33,6 +35,9 @@ class StubRetriever:
             )  # fmt: skip
             for n in range(1, 9)
         ]
+        if progress is not None and self.progress:
+            progress({"candidates": [h.model_copy(update={"relevance": None}) for h in hits]})
+            progress({"stage": "rerank"})
         return SearchResult(hits=hits[:k], timings_ms={"rerank": 1.0})
 
 
@@ -131,9 +136,11 @@ def test_ask_with_grading_streams_the_verdict(http):
         "partial": True,
     }
     got = events(http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text)
-    names = [n for n, _ in got]
+    names = [n for n, _ in got if n != "stage"]
     assert names[:2] == ["passages", "graded"]
-    assert got[1][1] == {"relevant": [2], "coverage": "partial", "missing": "x"}
+    assert ("stage", "grade") in [(n, d.get("stage")) for n, d in got]
+    graded = next(d for n, d in got if n == "graded")
+    assert graded == {"relevant": [2], "coverage": "partial", "missing": "x"}
     final = got[-1][1]
     assert final["coverage"] == "partial" and final["missing"] == "x"
 
@@ -146,3 +153,19 @@ def test_ask_follows_references_by_default_in_english(http):
     http.post("/v1/ask", json={"question": "Who?", "lang": "en"})
     http.post("/v1/ask", json={"question": "Chi?", "lang": "it"})
     assert StubRetriever.options == [{"expand": Expand(placement="pin", top=3)}, {}]
+
+
+def test_ask_streams_candidates_and_stages(http):
+    class Reporting(StubRetriever):
+        progress = True
+
+    app.dependency_overrides[get_retriever] = lambda: Reporting()
+    use_model("Deployers must [2].")
+    got = events(http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text)
+    names = [n for n, _ in got]
+    assert names[:3] == ["candidates", "stage", "passages"]
+    assert len(got[0][1]["hits"]) == 8 and got[0][1]["hits"][0]["relevance"] is None
+    assert got[1][1]["stage"] == "rerank" and got[1][1]["t_ms"] >= 0
+    assert ("stage", "generate") in [(n, d.get("stage")) for n, d in got]
+    marks = got[-1][1]["marks_ms"]
+    assert marks["first_candidates_ms"] <= marks["first_passages_ms"] <= marks["first_token_ms"]

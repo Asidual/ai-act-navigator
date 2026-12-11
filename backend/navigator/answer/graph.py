@@ -3,7 +3,13 @@ check -> (one retry) -> final answer, or abstention.
 
 The model call is injected (`complete(prompt)` yields text deltas), so tests run without
 Ollama. Deltas are forwarded with LangGraph's stream writer; `stream_answer` turns the graph's
-custom stream into `passages`, `token`, `retry` and `final` events for the API.
+custom stream into `candidates`, `stage`, `passages`, `token`, `retry` and `final` events
+for the API.
+
+Latency marks (`AnswerResult.marks_ms`, milliseconds since the retrieve step started):
+`first_candidates_ms` (the provisional fused list), `first_passages_ms` (the reranked
+passages), `first_token_ms` (the first answer text shown). They are not in `timings_ms`,
+whose values are summed into the total latency.
 """
 
 import re
@@ -60,6 +66,7 @@ class AnswerResult(BaseModel):
     relevant: list[int] | None = None  # passages the grader kept; None = not graded
     coverage: Coverage | None = None
     missing: str | None = None  # what the provisions do not say, for a partial answer
+    marks_ms: dict[str, float] = {}  # first candidates / passages / token, ms from the start
 
 
 class State(TypedDict, total=False):
@@ -72,7 +79,13 @@ class State(TypedDict, total=False):
     problems: list[str]
     attempts: int
     grade: Grade | None
+    t0: float  # time.perf_counter() when the retrieve step started
+    marks: dict[str, float]
     result: AnswerResult
+
+
+def _since(t0: float) -> float:
+    return round((time.perf_counter() - t0) * 1000, 2)
 
 
 class AnswerCancelled(Exception):
@@ -136,19 +149,33 @@ def build_answer_graph(
     `Settings.search_options`."""
 
     def retrieve(state: State) -> State:
+        t0 = time.perf_counter()
+        writer = get_stream_writer()
+        marks: dict[str, float] = {}
+
+        def progress(event: dict) -> None:
+            if "candidates" in event:
+                marks["first_candidates_ms"] = _since(t0)
+                writer({"candidates": event["candidates"]})
+            elif "stage" in event:
+                writer({"stage": event["stage"], "t_ms": _since(t0)})
+
         options = search_options(state["lang"]) if search_options else {}
         found = retriever.search(
             state["question"], state["lang"], mode="hybrid_rerank", k=k,
-            candidates=candidates, relevance=True, **options,
+            candidates=candidates, relevance=True, progress=progress, **options,
         )  # fmt: skip
         relevances = [h.relevance for h in found.hits if h.relevance is not None]
-        get_stream_writer()({"passages": found.hits})
+        writer({"passages": found.hits})
+        marks["first_passages_ms"] = _since(t0)
         return {
             "hits": found.hits,
             "timings": dict(found.timings_ms),
             "top_relevance": max(relevances) if relevances else None,
             "attempts": 0,
             "problems": [],
+            "t0": t0,
+            "marks": marks,
         }
 
     def gate(state: State) -> str:
@@ -158,6 +185,7 @@ def build_answer_graph(
         return "grade" if grader is not None else "generate"
 
     def grade(state: State) -> State:
+        get_stream_writer()({"stage": "grade", "t_ms": _since(state["t0"])})
         start = time.perf_counter()
         raw = grader(build_grade_prompt(state["question"], state["lang"], state["hits"]))
         verdict = parse_grade(raw, len(state["hits"]))
@@ -177,6 +205,13 @@ def build_answer_graph(
         writer = get_stream_writer()
         if attempts:
             writer({"retry": state["problems"]})
+        writer({"stage": "generate", "t_ms": _since(state["t0"])})
+        marks = dict(state.get("marks", {}))
+
+        def emit(delta: str) -> None:
+            marks.setdefault("first_token_ms", _since(state["t0"]))
+            writer({"token": delta})
+
         verdict = state.get("grade")
         prompt = build_prompt(
             state["question"], state["lang"], state["hits"], state["problems"] or None,
@@ -186,10 +221,10 @@ def build_answer_graph(
             else None,
         )  # fmt: skip
         start = time.perf_counter()
-        raw = _stream_deltas(complete(prompt), lambda d: writer({"token": d}), cancel)
+        raw = _stream_deltas(complete(prompt), emit, cancel)
         key = "generate" if attempts == 0 else f"generate_{attempts + 1}"
         timings = {**state["timings"], key: round((time.perf_counter() - start) * 1000, 2)}
-        return {"raw": raw, "attempts": attempts + 1, "timings": timings}
+        return {"raw": raw, "attempts": attempts + 1, "timings": timings, "marks": marks}
 
     def check(state: State) -> State:
         verdict = state.get("grade")
@@ -244,6 +279,7 @@ def build_answer_graph(
             missing=verdict.missing
             if verdict and (verdict.coverage == "none" or partial and verdict.coverage == "partial")
             else None,
+            marks_ms=state.get("marks", {}),
         )  # fmt: skip
         return {"result": result}
 
@@ -269,8 +305,10 @@ def answer(question: str, lang: Lang, graph) -> AnswerResult:
 def stream_answer(
     question: str, lang: Lang, graph, cancel: threading.Event | None = None
 ) -> Iterator[dict]:
-    """Events: `passages` (hits), `graded` (the grader's verdict or None), `token` (text
-    delta), `retry` (problems), `final` (result).
+    """Events: `candidates` (provisional fused hits, before the rerank), `stage` (a step
+    starts: rerank, expand, grade, generate; with `t_ms`), `passages` (hits), `graded`
+    (the grader's verdict or None), `token` (text delta), `retry` (problems), `final`
+    (result).
 
     Setting `cancel` stops the model at its next delta; the stream then ends without `final`.
     """
@@ -286,6 +324,10 @@ def stream_answer(
                 return
             if mode == "values":
                 final = chunk.get("result", final)
+            elif "candidates" in chunk:
+                yield {"event": "candidates", "hits": chunk["candidates"]}
+            elif "stage" in chunk:
+                yield {"event": "stage", "stage": chunk["stage"], "t_ms": chunk["t_ms"]}
             elif "passages" in chunk:
                 yield {"event": "passages", "hits": chunk["passages"]}
             elif "token" in chunk:

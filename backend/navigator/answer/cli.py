@@ -68,4 +68,10 @@ def ask(
     top = "n/a" if result.top_relevance is None else f"{result.top_relevance:.0%}"
     typer.echo(f"best relevance: {top}")
     typer.echo("timings ms: " + ", ".join(f"{k}={v}" for k, v in result.timings_ms.items()))
+    marks = result.marks_ms
+    token = marks.get("first_token_ms")
+    typer.echo(
+        f"first passages {marks.get('first_passages_ms', 0) / 1000:.1f} s, "
+        + (f"first token {token / 1000:.1f} s" if token is not None else "no answer text")
+    )
     typer.echo("Informational, not legal advice.")

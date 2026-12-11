@@ -1,6 +1,7 @@
 """Hybrid retrieval: dense (pgvector) + lexical (Postgres full text), RRF fusion, reranking."""
 
 import time
+from collections.abc import Callable
 from typing import Literal, get_args
 
 import numpy as np
@@ -123,6 +124,7 @@ class Retriever:
         relevance: bool = False,
         expand: Expand | None = None,
         parent: bool = False,
+        progress: Callable[[dict], None] | None = None,
     ) -> SearchResult:
         """Rank chunks for `query`. With `relevance`, the `k` shown hits also get their raw
         `cosine` in this index and, when a reranker exists, a cross-encoder `relevance`;
@@ -133,7 +135,12 @@ class Retriever:
 
         `expand` follows the cross-references of the top hits after the rerank (see
         `retrieval/expand.py`); it needs `hybrid_rerank`. `parent` merges hits of one short
-        article into the article, last (see `retrieval/parent.py`)."""
+        article into the article, last (see `retrieval/parent.py`).
+
+        `progress`, in `hybrid_rerank` only, is told what happens before the slow steps:
+        `{"candidates": hits}` (the fused top `k`, provisional: no relevance) and
+        `{"stage": "rerank"}` right after fusion, `{"stage": "expand"}` before the
+        expansion."""
         if parent and self.articles is None:
             raise ValueError("parent merging needs article texts (Retriever(articles=...))")
         if mode not in MODES:
@@ -166,10 +173,20 @@ class Retriever:
         rows = self._rows([doc for doc, _ in scored[:candidates]])
         if mode == "hybrid_rerank":
             ids = [doc for doc, _ in scored[:candidates]]
+            if progress is not None:
+                fused = [
+                    Hit(chunk_id=doc, provision_id=rows[doc][0], heading=rows[doc][1],
+                        text=rows[doc][3], passage=rows[doc][2], score=float(score), rank=rank)
+                    for rank, (doc, score) in enumerate(scored[: min(k, candidates)], 1)
+                ]  # fmt: skip
+                progress({"candidates": fused})
+                progress({"stage": "rerank"})
             texts = [rows[i][2] for i in ids]
             scores = timed("rerank", self.reranker.score, query, texts)
             scored = sorted(zip(ids, scores, strict=True), key=lambda x: -x[1])
             if expand is not None:
+                if progress is not None:
+                    progress({"stage": "expand"})
                 start = time.perf_counter()
                 scored = self._expand(query, lang, scored, rows, expand, k)
                 timings["expand"] = (time.perf_counter() - start) * 1000

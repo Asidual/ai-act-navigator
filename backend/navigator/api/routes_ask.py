@@ -1,7 +1,10 @@
 """`POST /v1/ask`: a cited answer, or an abstention, streamed as Server-Sent Events.
 
-Events: `passages` (the retrieved hits), `token` (answer text as it is written), `retry`
-(the citation check failed once), `final` (the full result), `error` (`detail`).
+Events: `candidates` (the fused hits, provisional: before the rerank, no relevance),
+`stage` (a step starts: `rerank`, `expand`, `grade`, `generate`; `t_ms` since the start),
+`passages` (the retrieved hits), `graded` (the source check), `token` (answer text as it is
+written), `retry` (the citation check failed once), `final` (the full result, with
+`marks_ms`), `error` (`detail`).
 """
 
 import json
@@ -69,8 +72,10 @@ def _events(request: AskRequest, graph, cancel: threading.Event) -> Iterator[str
     try:
         for event in stream_answer(request.question, request.lang, graph, cancel):
             name = event["event"]
-            if name == "passages":
+            if name in ("candidates", "passages"):
                 yield _sse(name, {"hits": [h.model_dump() for h in event["hits"]]})
+            elif name == "stage":
+                yield _sse(name, {"stage": event["stage"], "t_ms": event["t_ms"]})
             elif name == "token":
                 yield _sse(name, {"text": event["text"]})
             elif name == "retry":

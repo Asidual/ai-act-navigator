@@ -232,3 +232,37 @@ def test_parent_merges_paragraphs_of_one_article(db_conn):
     assert result.hits[0].passage == "AI Act › Article 5\nAll of it."
     assert len(result.hits) == 1  # every chunk is in Article 5
     assert "parent" in result.timings_ms
+
+
+def test_progress_reports_candidates_then_rerank(retriever):
+    seen = []
+    result = retriever.search("subliminal techniques", "en", k=8, progress=seen.append)
+    assert list(seen[0]) == ["candidates"] and seen[1:] == [{"stage": "rerank"}]
+    provisional = seen[0]["candidates"]
+    assert 1 <= len(provisional) <= 8
+    assert all(h.relevance is None for h in provisional)
+    assert [h.rank for h in provisional] == list(range(1, len(provisional) + 1))
+    assert result.hits  # the reranked list still follows
+
+
+def test_progress_reports_short_fused_list(retriever):
+    seen = []
+    retriever.search("subliminal techniques", "en", k=8, candidates=3, progress=seen.append)
+    assert len(seen[0]["candidates"]) == 3
+
+
+def test_progress_is_silent_outside_rerank_mode(retriever):
+    seen = []
+    retriever.search("subliminal techniques", "en", mode="hybrid", progress=seen.append)
+    assert seen == []
+
+
+def test_progress_reports_the_expansion_step(referring):
+    from navigator.retrieval.expand import Expand
+
+    seen = []
+    referring.search(
+        "subliminal techniques beyond consciousness", "en", k=3,
+        expand=Expand(top=1, placement="pin"), progress=seen.append,
+    )  # fmt: skip
+    assert [e.get("stage") for e in seen[1:]] == ["rerank", "expand"]
