@@ -49,10 +49,11 @@ def test_ollama_name():
 
 
 def test_loaded_models_is_none_when_ollama_does_not_answer(monkeypatch):
-    def refuse(*args, **kwargs):
-        raise httpx.ConnectError("refused")
+    class Refusing:
+        def get(self, *args, **kwargs):
+            raise httpx.ConnectError("refused")
 
-    monkeypatch.setattr(ollama.httpx, "get", refuse)
+    monkeypatch.setattr(ollama, "_http", lambda: Refusing())
     assert ollama.loaded_models() is None
     assert ollama.is_loaded("ollama_chat/gemma4:26b") is None
 
@@ -65,6 +66,13 @@ def test_is_loaded_reads_the_ps_list(monkeypatch):
         def json(self):
             return {"models": [{"name": "gemma4:26b"}]}
 
-    monkeypatch.setattr(ollama.httpx, "get", lambda *a, **k: Reply())
+    monkeypatch.setattr(
+        ollama, "_http", lambda: type("C", (), {"get": lambda s, *a, **k: Reply()})()
+    )
     assert ollama.is_loaded("ollama_chat/gemma4:26b") is True
     assert ollama.is_loaded("ollama_chat/qwen3:30b") is False
+
+
+def test_ollama_is_reached_on_ipv4():
+    # localhost tries ::1 first on Windows and Ollama listens on IPv4 only (~1 s per call)
+    assert ollama.DEFAULT_BASE == "http://127.0.0.1:11434"

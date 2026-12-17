@@ -59,3 +59,13 @@ def test_api_base_override_reaches_litellm(monkeypatch):
     monkeypatch.setattr(litellm, "completion", fake_completion)
     list(ollama_stream("ollama_chat/gemma4:26b", api_base="http://127.0.0.1:9")("p"))
     assert seen["api_base"] == "http://127.0.0.1:9"
+
+
+def test_model_state_is_checked_before_the_stream_starts(monkeypatch):
+    """The graph starts its clock after `complete(prompt)` returns: the check must be done."""
+    checked = []
+    monkeypatch.setattr(ollama, "is_loaded", lambda model, base=None: checked.append(1) or True)
+    monkeypatch.setattr(litellm, "completion", lambda **kwargs: iter([]))
+    stream = ollama_stream("ollama_chat/gemma4:26b")("prompt")
+    assert checked == [1]
+    assert list(stream)[-1].cold is False

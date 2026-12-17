@@ -42,7 +42,7 @@ def demo():
         app.dependency_overrides[get_retriever] = lambda: StubRetriever()
         app.dependency_overrides[get_threshold] = lambda: 0.1
         app.dependency_overrides[get_grading] = lambda: {"grader": None, "partial": True}
-        app.dependency_overrides[get_search_options] = lambda: (lambda lang: {})
+        app.dependency_overrides[get_search_options] = lambda: lambda lang: {}
         app.dependency_overrides[get_complete] = lambda: model
         app.dependency_overrides[get_demo_faults] = lambda: enabled
         return TestClient(app), model
@@ -107,6 +107,12 @@ def test_no_rerank_searches_in_fused_order(demo, monkeypatch):
     assert "no_rerank" in [d["kind"] for d in final["diagnostics"]]
 
 
+def test_cold_model_refused_when_ollama_does_not_unload(demo, monkeypatch):
+    monkeypatch.setattr(ollama, "unload", lambda model, base=None: False)
+    client, _ = demo(True, "A [1].")
+    assert ask(client, faults=["cold_model"]).status_code == 503
+
+
 def test_cold_model_unloads_before_answering(demo, monkeypatch):
     unloaded = []
     monkeypatch.setattr(ollama, "unload", lambda model, base=None: unloaded.append(model) or True)
@@ -164,7 +170,9 @@ def test_system_reports_live_facts(monkeypatch):
         facts = TestClient(app).get("/v1/system").json()
     finally:
         app.dependency_overrides.clear()
-    assert facts["index"]["embeddings"] == [{"model": "e5-base", "vectors": 2583, "dimensions": 768}]
+    assert facts["index"]["embeddings"] == [
+        {"model": "e5-base", "vectors": 2583, "dimensions": 768}
+    ]
     assert facts["corpus"]["counts"][0] == {
         "lang": "en", "kind": "article", "chunks": 833, "provisions": 700
     }  # fmt: skip
@@ -172,3 +180,28 @@ def test_system_reports_live_facts(monkeypatch):
     assert facts["models"]["answer_model_loaded"] is True
     assert facts["demo"] == {"faults": True, "keys": list(facts["demo"]["keys"])}
     assert "bad_citation" in facts["demo"]["keys"]
+
+
+def test_provision_shows_stored_chunks_with_a_pgvector_value():
+    from pgvector import Vector
+
+    row = (
+        "aia/art_50/par_1#en", "aia/art_50/par_1", "article", "2026-07-27", True,
+        ["32024R1689"], "AI Act › Article 50", "Providers shall ensure…", "heading\ntext",
+        "abcdef0123456789", ["aia/art_3/pt_1"], "'provid':1 'ensur':3", Vector([0.6, 0.8]),
+    )  # fmt: skip
+
+    class Conn:
+        def execute(self, sql, params=None):
+            return type("R", (), {"fetchall": lambda self: [row]})()
+
+    app.dependency_overrides[get_conn] = lambda: Conn()
+    try:
+        response = TestClient(app).get("/v1/provision/aia/art_50?lang=en")
+    finally:
+        app.dependency_overrides.clear()
+    assert response.status_code == 200
+    chunk = response.json()["chunks"][0]
+    assert chunk["embedding"] == {"model": "e5-base", "dimensions": 2, "first": [0.6, 0.8],
+                                  "norm": 1.0}  # fmt: skip
+    assert chunk["lexemes"] == ["provid", "ensur"]

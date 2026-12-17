@@ -150,7 +150,8 @@ def ask(
     if "cold_model" in faults:
         from navigator.answer.ollama import unload
 
-        unload(answer_model)
+        if not unload(answer_model):
+            raise HTTPException(503, "Ollama did not unload the model: cold_model not applied.")
     if "bad_citation" in faults:
         complete = with_bad_citation(complete)
     graph = build_answer_graph(

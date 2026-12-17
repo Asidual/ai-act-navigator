@@ -28,7 +28,12 @@ def ollama_stream(
     litellm = load_litellm()
 
     def complete(prompt: str) -> Iterator[str | Usage]:
+        # Checked here, when the caller asks for the stream and before it starts its clock,
+        # so the check is never counted as model time.
         loaded = is_loaded(model, api_base) if api_base is None else None
+        return _stream(prompt, loaded)
+
+    def _stream(prompt: str, loaded: bool | None) -> Iterator[str | Usage]:
         extra = {"api_base": api_base} if api_base else {}
         response = litellm.completion(
             model=model,

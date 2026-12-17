@@ -15,6 +15,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from navigator.answer.trace import FAULTS
 from navigator.config import REPO_ROOT, Settings, get_settings
+from navigator.index.db import as_array
 
 router = APIRouter(prefix="/v1", tags=["system"])
 
@@ -137,7 +138,7 @@ def provision_chunks(conn, provision_id: str, lang: str, model: str) -> list[dic
     ).fetchall()
     out = []
     for r in sorted(rows, key=lambda r: _natural(r[0]))[:40]:
-        vec = None if r[12] is None else np.asarray(r[12], dtype=np.float32)
+        vec = None if r[12] is None else as_array(r[12])
         out.append(
             {
                 "chunk_id": r[0],

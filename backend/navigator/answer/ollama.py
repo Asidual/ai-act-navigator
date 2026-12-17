@@ -8,8 +8,18 @@ import os
 
 import httpx
 
-DEFAULT_BASE = "http://localhost:11434"
+# 127.0.0.1, not localhost: on Windows localhost tries IPv6 (::1) first and Ollama listens on
+# IPv4 only, which cost ~1 s per request.
+DEFAULT_BASE = "http://127.0.0.1:11434"
 TIMEOUT_S = 1.0
+_client: httpx.Client | None = None
+
+
+def _http() -> httpx.Client:
+    global _client
+    if _client is None:
+        _client = httpx.Client(timeout=TIMEOUT_S)
+    return _client
 
 
 def ollama_base() -> str:
@@ -24,7 +34,7 @@ def ollama_name(model: str) -> str:
 def loaded_models(base: str | None = None) -> list[str] | None:
     """Names of the models Ollama holds in memory now; None if Ollama does not answer."""
     try:
-        response = httpx.get(f"{base or ollama_base()}/api/ps", timeout=TIMEOUT_S)
+        response = _http().get(f"{base or ollama_base()}/api/ps")
         response.raise_for_status()
         return [m.get("name", "") for m in response.json().get("models", [])]
     except (httpx.HTTPError, ValueError):
@@ -39,7 +49,7 @@ def is_loaded(model: str, base: str | None = None) -> bool | None:
 def unload(model: str, base: str | None = None) -> bool:
     """Ask Ollama to drop `model` from memory now (`keep_alive: 0`); True if it accepted."""
     try:
-        response = httpx.post(
+        response = _http().post(
             f"{base or ollama_base()}/api/generate",
             json={"model": ollama_name(model), "keep_alive": 0},
             timeout=30.0,

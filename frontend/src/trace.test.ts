@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { countBySeverity, formatMs, stageLabel, waterfall } from "./trace";
-import { formatBytes, shortModel, total } from "./system";
+import { formatBytes, provisionPath, shortModel, total } from "./system";
 
 describe("waterfall", () => {
   it("orders stages as they run and stacks them", () => {
@@ -53,5 +53,12 @@ describe("system helpers", () => {
     expect(formatBytes(3 * 1024 ** 2)).toBe("3.0 MB");
     expect(shortModel("ollama_chat/gemma4:26b")).toBe("gemma4:26b");
     expect(shortModel("e5-base")).toBe("e5-base");
+  });
+});
+
+describe("provisionPath", () => {
+  it("drops the language suffix and encodes each segment", () => {
+    expect(provisionPath("aia/art_50/par_1#en")).toBe("aia/art_50/par_1");
+    expect(provisionPath("aia/a b?")).toBe("aia/a%20b%3F");
   });
 });
