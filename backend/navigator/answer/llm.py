@@ -3,6 +3,8 @@
 import os
 from collections.abc import Callable, Iterator
 
+from navigator.answer.trace import Usage
+
 NUM_CTX = 8192  # 8 passages of <= ~400 tokens plus instructions fit comfortably
 
 
@@ -15,11 +17,19 @@ def load_litellm():
     return litellm
 
 
-def ollama_stream(model: str) -> Callable[[str], Iterator[str]]:
-    """`complete(prompt)` yielding text deltas; thinking off (see CLAUDE.md)."""
+def ollama_stream(
+    model: str, api_base: str | None = None
+) -> Callable[[str], Iterator[str | Usage]]:
+    """`complete(prompt)` yielding text deltas, then one `Usage` (tokens as Ollama reports
+    them, and whether the model had to be loaded first); thinking off (see CLAUDE.md).
+    `api_base` overrides the Ollama address (the demo's `model_down` fault)."""
+    from navigator.answer.ollama import is_loaded
+
     litellm = load_litellm()
 
-    def complete(prompt: str) -> Iterator[str]:
+    def complete(prompt: str) -> Iterator[str | Usage]:
+        loaded = is_loaded(model, api_base) if api_base is None else None
+        extra = {"api_base": api_base} if api_base else {}
         response = litellm.completion(
             model=model,
             messages=[{"role": "user", "content": prompt}],
@@ -27,10 +37,23 @@ def ollama_stream(model: str) -> Callable[[str], Iterator[str]]:
             num_ctx=NUM_CTX,
             think=False,
             stream=True,
+            stream_options={"include_usage": True},
+            **extra,
         )
+        usage = None
         for part in response:
+            if getattr(part, "usage", None):
+                usage = part.usage
+            if not part.choices:
+                continue
             text = part.choices[0].delta.content
             if text:
                 yield text
+        yield Usage(
+            model=model.split("/", 1)[-1],
+            prompt_tokens=getattr(usage, "prompt_tokens", None),
+            completion_tokens=getattr(usage, "completion_tokens", None),
+            cold=None if loaded is None else not loaded,
+        )
 
     return complete

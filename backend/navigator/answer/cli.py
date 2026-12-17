@@ -74,4 +74,11 @@ def ask(
         f"first passages {marks.get('first_passages_ms', 0) / 1000:.1f} s, "
         + (f"first token {token / 1000:.1f} s" if token is not None else "no answer text")
     )
+    for call in result.calls:
+        tokens = f"{call.prompt_tokens} in / {call.completion_tokens} out"
+        speed = f", {call.tokens_per_s} tok/s" if call.tokens_per_s else ""
+        cold = {True: ", cold start", False: "", None: ""}[call.cold]
+        typer.echo(f"llm {call.node}: {call.model}, {tokens}, {call.ms / 1000:.1f} s{speed}{cold}")
+    for d in result.diagnostics:
+        typer.echo(f"[{d.severity}] {d.message}")
     typer.echo("Informational, not legal advice.")
