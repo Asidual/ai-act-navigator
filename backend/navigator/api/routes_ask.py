@@ -4,7 +4,10 @@ Events: `candidates` (the fused hits, provisional: before the rerank, no relevan
 `stage` (a step starts: `rerank`, `expand`, `grade`, `generate`; `t_ms` since the start),
 `passages` (the retrieved hits), `graded` (the source check), `token` (answer text as it is
 written), `retry` (the citation check failed once), `final` (the full result, with
-`marks_ms`), `error` (`detail`).
+`marks_ms`, `calls`, `diagnostics`, `faults`), `error` (`detail`).
+
+`faults` (demo mode only, setting `DEMO_FAULTS=true`) provoke a problem through the real
+code path: see `navigator/answer/faults.py`.
 """
 
 import json
@@ -19,6 +22,7 @@ from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
 from navigator.answer.graph import Complete, build_answer_graph, stream_answer
+from navigator.answer.trace import Fault
 from navigator.api.routes_search import get_retriever, get_search_options, missing_index_detail
 from navigator.retrieval.search import Retriever
 
@@ -32,6 +36,7 @@ class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=1000)
     lang: Literal["en", "it"] = "en"
     candidates: int = Field(50, ge=5, le=100)
+    faults: list[Fault] = Field(default_factory=list, max_length=4)
 
 
 def get_complete() -> Complete:
@@ -39,6 +44,18 @@ def get_complete() -> Complete:
     from navigator.config import get_settings
 
     return ollama_stream(get_settings().answer_model)
+
+
+def get_demo_faults() -> bool:
+    from navigator.config import get_settings
+
+    return get_settings().demo_faults
+
+
+def get_answer_model() -> str:
+    from navigator.config import get_settings
+
+    return get_settings().answer_model
 
 
 def get_grading() -> dict:
@@ -111,12 +128,34 @@ def ask(
     threshold: float = Depends(get_threshold),
     grading: dict = Depends(get_grading),
     search_options: Callable[[str], dict] = Depends(get_search_options),
+    demo_faults: bool = Depends(get_demo_faults),
+    answer_model: str = Depends(get_answer_model),
 ) -> StreamingResponse:
+    from navigator.answer.faults import DEAD_BASE, check_faults, with_bad_citation
+
+    faults = list(dict.fromkeys(request.faults))
+    try:
+        check_faults(faults, demo_faults)
+    except ValueError as error:
+        raise HTTPException(400, str(error)) from error
     if not retriever.has_index():
         raise HTTPException(409, missing_index_detail(retriever.index_model))
+    mode = "hybrid_rerank"
+    if "no_rerank" in faults:
+        mode, search_options = "hybrid", (lambda lang: {})  # expansion needs the rerank
+    if "model_down" in faults:
+        from navigator.answer.llm import ollama_stream
+
+        complete = ollama_stream(answer_model, api_base=DEAD_BASE)
+    if "cold_model" in faults:
+        from navigator.answer.ollama import unload
+
+        unload(answer_model)
+    if "bad_citation" in faults:
+        complete = with_bad_citation(complete)
     graph = build_answer_graph(
         retriever, complete, threshold=threshold, candidates=request.candidates,
-        search_options=search_options, **grading,
+        search_options=search_options, mode=mode, faults=faults, **grading,
     )  # fmt: skip
     return StreamingResponse(
         event_stream(request, graph),

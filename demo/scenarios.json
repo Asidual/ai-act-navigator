@@ -1,0 +1,83 @@
+[
+  {
+    "id": "clean",
+    "title": "A clean cited answer",
+    "lang": "en",
+    "question": "Are there any AI systems that are banned because they use deceptive methods to influence people's behavior?",
+    "watch": "The baseline: passages in about 5 s, the answer cites Art. 5(1)(a). Look at which stage dominates the waterfall.",
+    "faults": [],
+    "source": "golden qa-0088 (dev); answered with the expected citation in all three phase D runs (eval/results/answers/dev-gemma4-26b-c50-xpin3*.json)"
+  },
+  {
+    "id": "unanswerable",
+    "title": "On topic, but the law does not say",
+    "lang": "en",
+    "question": "What is the specific deadline or timeframe we have to submit the notification to the market surveillance authority after we finish our assessment?",
+    "watch": "The best passage still scores about 0.7: the reranker measures topicality, not whether the answer is there. The model abstains instead of inventing a deadline.",
+    "faults": [],
+    "source": "golden qa-0188 (dev, unanswerable); refused by the model in all three phase D runs"
+  },
+  {
+    "id": "off-topic",
+    "title": "Off topic",
+    "lang": "en",
+    "question": "What is the capital of France?",
+    "watch": "Relevance close to 0 for every passage; the model says the provisions do not answer.",
+    "faults": [],
+    "source": "hand-written; the reranker's top score for it is below 0.05 (eval/results/rerank-bench/)"
+  },
+  {
+    "id": "multi-hop",
+    "title": "Two provisions, joined by a cross-reference",
+    "lang": "en",
+    "question": "What should an importer do if they suspect a high-risk AI system doesn't meet EU law requirements or has fake documentation, especially if it poses a risk to people's safety or rights?",
+    "watch": "Art. 23(2) refers to Art. 79(1); cross-reference expansion places it right after, and the answer cites both. Note the time the expansion adds.",
+    "faults": [],
+    "source": "golden mh-0068 (dev, multi-hop); recall@5 0.5 -> 1.0 with pin top 3 (eval/results/dev-en-e5-base-hybrid_rerank-c50*.json)"
+  },
+  {
+    "id": "italian-miss",
+    "title": "Italian: confident, but from the wrong provisions",
+    "lang": "it",
+    "question": "Quali sono le diverse situazioni possibili riguardo alla presenza di un sistema di intelligenza artificiale sul mercato?",
+    "watch": "The expected provision (Annex VIII, Section A, point 7) is not among the passages; the model answers anyway, from recitals. Answered is not answered right.",
+    "faults": [],
+    "source": "golden qa-0161 (dev); recall@5 0 in eval/results/phase-d/dev-bge-reranker-v2-m3.json; cited none of the expected provisions in the phase D answer runs"
+  },
+  {
+    "id": "bad-citation",
+    "title": "Provoked: an invalid citation, caught and rewritten",
+    "lang": "en",
+    "question": "Are there any AI systems that are banned because they use deceptive methods to influence people's behavior?",
+    "watch": "The first draft gets a citation to passage [99], which was never shown. The citation check rejects it and the model rewrites the answer: one more LLM call in the trace.",
+    "faults": ["bad_citation"],
+    "source": "fault injection (demo mode); the natural rate is 1 rewrite in 258 dev answers (three phase D runs)"
+  },
+  {
+    "id": "no-rerank",
+    "title": "Provoked: no rerank",
+    "lang": "en",
+    "question": "Who must carry out a fundamental rights impact assessment?",
+    "watch": "Passages in fused order, seconds faster. Compare the relevance of the passages and the citations with a normal run of the same question.",
+    "faults": ["no_rerank"],
+    "source": "fault injection (demo mode); dev recall@5 hybrid 0.61 vs hybrid + rerank 0.81 (docs/STATUS.md)"
+  },
+  {
+    "id": "cold-model",
+    "title": "Provoked: cold model",
+    "lang": "en",
+    "question": "Who must carry out a fundamental rights impact assessment?",
+    "watch": "The answer model is unloaded first; the time to the first token includes loading 18 GB into the GPU memory.",
+    "faults": ["cold_model"],
+    "source": "fault injection (demo mode)"
+  },
+  {
+    "id": "model-down",
+    "title": "Provoked: model down",
+    "lang": "en",
+    "question": "Who must carry out a fundamental rights impact assessment?",
+    "watch": "Retrieval works, the answer model cannot be reached: the stream ends with a clear error, and no half-written answer stays on screen.",
+    "faults": ["model_down"],
+    "source": "fault injection (demo mode)"
+  }
+]
