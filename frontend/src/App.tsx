@@ -1,16 +1,18 @@
 import { useState } from "react";
+import ArchitectureView from "./ArchitectureView";
 import AskView from "./AskView";
 import SearchExplorer from "./SearchExplorer";
 
 const CORPUS_VERSION = "02024R1689-20260727";
 const TABS = [
+  { id: "architecture", label: "Architecture" },
   { id: "ask", label: "Ask" },
   { id: "search", label: "Search explorer" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>("ask");
+  const [tab, setTab] = useState<Tab>("architecture");
   return (
     <div className="page">
       <header className="masthead">
@@ -42,7 +44,7 @@ export default function App() {
           aria-labelledby={`tab-${t.id}`}
           hidden={tab !== t.id}
         >
-          {t.id === "ask" ? <AskView /> : <SearchExplorer />}
+          {t.id === "ask" ? <AskView /> : t.id === "architecture" ? <ArchitectureView /> : <SearchExplorer />}
         </div>
       ))}
 

@@ -1,0 +1,118 @@
+/* Interview demo: Architecture tab, scenarios and faults in Ask, trace under the answer. */
+:root {
+  --hot: #b45309;
+  --hot-soft: #fdf0dc;
+  --llm: #0f766e;
+  --provoked: #8a1e2c;
+  --provoked-soft: #fbe8ea;
+}
+
+/* Architecture */
+.arch { display: grid; gap: 18px; }
+.lane { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 16px 16px; }
+.lane header { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-bottom: 10px; }
+.lane h2 { margin: 0; font-size: 15px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.lane code { font-size: 12px; color: var(--muted); }
+.blocks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.blocks li { display: flex; align-items: stretch; }
+.blocks li + li::before { content: "→"; align-self: center; color: var(--muted); margin-right: 10px; }
+.block {
+  display: flex; flex-direction: column; gap: 3px; text-align: left; min-width: 150px; max-width: 220px;
+  padding: 10px 12px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); cursor: pointer;
+}
+.block:hover { border-color: var(--oj); }
+.block.on { border-color: var(--oj); background: var(--oj-soft); box-shadow: inset 0 0 0 1px var(--oj); }
+.block-title { font-weight: 650; }
+.block-tech { font-size: 12px; color: var(--muted); }
+.block-figures { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.block-figures span { font-size: 12px; padding: 0 6px; border-radius: 4px; background: var(--sheet); border: 1px solid var(--rule); }
+.lane-query .block-figures span { border-color: #c7d2ea; }
+
+.block-panel, .graph-diagram, .stored { background: var(--sheet); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px; }
+.block-panel h3, .graph-diagram h3, .stored h3 { margin: 0 0 8px; font-size: 16px; }
+.block-panel h3 small, .graph-diagram h3 small { font-weight: 400; color: var(--muted); margin-left: 8px; font-size: 13px; }
+.block-panel p { margin: 0 0 10px; max-width: 900px; }
+.block-panel dl, .stored dl { display: grid; gap: 2px; margin: 0 0 10px; }
+.block-panel dl div, .stored dl div { display: grid; grid-template-columns: 180px 1fr; gap: 10px; }
+.block-panel dt, .stored dt { color: var(--muted); }
+.block-panel dd, .stored dd { margin: 0; overflow-wrap: anywhere; }
+.block-panel h4 { margin: 10px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--warn); }
+.limits { margin: 0; padding-left: 18px; }
+.limits cite { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+.block-panel .hint { color: var(--muted); font-size: 13px; margin: 10px 0 0; }
+
+.graph-diagram svg { width: 100%; max-width: 900px; height: auto; display: block; }
+.graph-diagram rect { fill: var(--oj-soft); stroke: var(--oj); }
+.graph-diagram .optional rect { fill: var(--paper); stroke-dasharray: 5 4; }
+.graph-diagram .node-name { font-weight: 650; font-size: 14px; fill: var(--ink); }
+.graph-diagram .node-note { font-size: 11px; fill: var(--muted); }
+.graph-diagram .edge { stroke: var(--muted); stroke-width: 1.5; fill: none; }
+.graph-diagram .edge.loop { stroke: var(--provoked); }
+.graph-diagram .edge.skip { stroke-dasharray: 4 4; }
+.graph-diagram .arrowhead { fill: var(--muted); }
+.graph-diagram .edge-note { font-size: 11px; fill: var(--muted); }
+
+.stored-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.stored-form h3 { margin: 0 12px 0 0; }
+.stored-form input, .stored-form select { padding: 6px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
+.stored-form .go { padding: 6px 14px; }
+.stored-chunks { list-style: none; margin: 0; padding: 0; }
+.stored-chunks > li { border-top: 1px solid var(--rule); padding: 10px 0; }
+.stored-id { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 6px; }
+.stored-id .muted { color: var(--muted); font-size: 13px; }
+.stored-grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+@media (min-width: 1000px) { .stored-grid { grid-template-columns: 1fr 1fr; } }
+.stored-grid h4 { margin: 0 0 4px; font-size: 12px; text-transform: uppercase; color: var(--muted); }
+.stored pre { margin: 0; white-space: pre-wrap; font: 13px/1.45 var(--serif); background: var(--paper); padding: 8px 10px; border-radius: 6px; max-height: 220px; overflow: auto; }
+.stored dl div { grid-template-columns: 90px 1fr; font-size: 13px; }
+
+/* Ask: scenarios and faults */
+.demo-bar { display: grid; gap: 8px; margin-top: 12px; }
+.scenarios { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.scenarios .label, .faults .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-right: 4px; }
+.scenario {
+  border: 1px solid var(--rule); background: var(--sheet); border-radius: 999px; padding: 3px 10px; font-size: 13px; cursor: pointer;
+}
+.scenario:hover { border-color: var(--oj); color: var(--oj); }
+.scenario.on { border-color: var(--oj); background: var(--oj-soft); color: var(--oj); }
+.scenario.provoked { border-style: dashed; }
+.faults { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; }
+.faults label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+.faults input:checked + span { color: var(--provoked); font-weight: 600; }
+.watch { margin: 0; padding: 8px 12px; border-left: 3px solid var(--oj); background: var(--oj-soft); font-size: 13px; border-radius: 0 6px 6px 0; }
+.watch cite { display: block; font-style: normal; color: var(--muted); font-size: 12px; }
+.provoked-banner { margin: 0 0 12px; padding: 6px 10px; border-radius: 6px; background: var(--provoked-soft); color: var(--provoked); font-weight: 600; font-size: 13px; }
+
+/* Trace */
+.trace { margin-top: 14px; border-top: 1px solid var(--rule); padding-top: 12px; }
+.trace-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.trace-head h3 { margin: 0; font-size: 15px; }
+.trace-head strong { font-weight: 650; }
+.trace-marks { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0; font-size: 13px; color: var(--muted); }
+.trace-marks strong { color: var(--ink); }
+.sev { font-size: 12px; padding: 0 6px; border-radius: 4px; background: var(--paper); white-space: nowrap; }
+.sev.problem, .sev.provoked { background: var(--provoked-soft); color: var(--provoked); font-weight: 600; }
+.sev.warning { background: var(--hot-soft); color: var(--hot); font-weight: 600; }
+.sev.info { color: var(--muted); }
+
+.waterfall { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 3px; }
+.waterfall li { display: grid; grid-template-columns: 150px 1fr 110px; gap: 10px; align-items: center; font-size: 13px; }
+.wf-label { color: var(--muted); }
+.wf-track { position: relative; height: 12px; background: var(--paper); border-radius: 3px; overflow: hidden; }
+.wf-bar { display: block; height: 100%; background: var(--oj); border-radius: 3px; }
+.waterfall li.llm .wf-bar { background: var(--llm); }
+.waterfall li.hot .wf-bar { background: var(--hot); }
+.waterfall li.hot .wf-label, .waterfall li.hot .wf-ms { color: var(--hot); font-weight: 600; }
+.wf-ms { text-align: right; }
+.wf-ms small { color: var(--muted); }
+
+.calls { width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0; }
+.calls caption { text-align: left; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; padding-bottom: 4px; }
+.calls th, .calls td { text-align: left; padding: 3px 8px 3px 0; border-bottom: 1px solid var(--rule); }
+.calls th { font-weight: 600; color: var(--muted); }
+
+.diagnostics { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 4px; }
+.diagnostics li { display: flex; gap: 8px; align-items: baseline; font-size: 14px; padding: 6px 10px; border-radius: 6px; background: var(--paper); }
+.diagnostics li.problem { background: var(--provoked-soft); }
+.diagnostics li.warning { background: var(--hot-soft); }
+.diagnostics code { margin-left: auto; font-size: 12px; color: var(--muted); }
