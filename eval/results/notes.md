@@ -512,3 +512,25 @@ of the local model at temperature 0.2.
 By the rule: refused 10 ≥ 10 - 1, answered 72 ≥ 70 - 1, and the precision and recall
 intervals of `bf16` overlap those of both fp32 runs, so **`bf16` passes the `dev` answer
 part**. Next and last: `test` retrieval, fp32 and `bf16`, once.
+
+## Phase D: `test` retrieval, fp32 and `bf16`, once (2026-12-17)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `test`, 155 answerable
+items, both languages, no expansion, 50 candidates; both runs at `720c13a`
+(`eval/results/phase-d/test-*.json`), compared with `navigator eval compare`.
+
+| key | recall@5 | MRR | recall@5 EN / IT | rerank p50 / p95 |
+|---|---|---|---|---|
+| fp32 (`bge-reranker-v2-m3`) | 0.791 | 0.672 | 0.795 / 0.786 | 10.7 / 13.0 s |
+| `bf16` | 0.791 | 0.673 | 0.795 / 0.786 | 4.3 / 5.3 s |
+
+Paired against fp32: recall@5 lost 0, gained 0 (change 0.000); MRR +0.0001 (95 % interval
+0.000 to +0.0003, one item moves up). By the rule (lost ≤ gained, MRR interval contains 0)
+**`bf16` passes and becomes the default reranker** (`Settings.reranker`), same weights and
+same 50 candidates, about 2.5 times faster on the rerank.
+
+Latency before and after, from the `dev` answer runs above (product settings): total p50
+19.0-20.3 s → 12.2 s; first reranked passages p50 11.9-12.5 s → 4.8 s; first answer token
+p50 17.5-18.4 s → 10.6 s; the provisional candidates arrive in 0.05-0.06 s either way.
+The key needs no extra dependency (PyTorch bfloat16 on CPU); CI is unchanged, because the
+fast tests never load a reranker and the retrieval gate is not active yet.
