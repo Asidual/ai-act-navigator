@@ -27,6 +27,7 @@ from navigator.answer.grade import Coverage, Grade, build_grade_prompt, parse_gr
 from navigator.answer.labels import citation_label, is_binding
 from navigator.answer.parse import NO_ANSWER, check_citations, parse_answer
 from navigator.answer.prompt import build_prompt
+from navigator.answer.trace import Diagnostic, LlmCall, Usage, diagnose
 from navigator.corpus.model import Lang
 from navigator.retrieval.search import Hit
 
@@ -36,7 +37,7 @@ ABSTAIN_TEXT = {
 }
 MAX_ATTEMPTS = 2
 Reason = Literal["answered", "low_relevance", "no_relevant_source", "model", "citation_check"]
-Complete = Callable[[str], Iterator[str]]
+Complete = Callable[[str], Iterator[str | Usage]]  # text deltas, then optionally one Usage
 Grader = Callable[[str], str]  # prompt -> JSON verdict
 
 
@@ -67,6 +68,9 @@ class AnswerResult(BaseModel):
     coverage: Coverage | None = None
     missing: str | None = None  # what the provisions do not say, for a partial answer
     marks_ms: dict[str, float] = {}  # first candidates / passages / token, ms from the start
+    calls: list[LlmCall] = []  # one per answer-model call (generate, generate_2)
+    diagnostics: list[Diagnostic] = []  # problems and notable events, see answer/trace.py
+    faults: list[str] = []  # demo faults provoked for this answer
 
 
 class State(TypedDict, total=False):
@@ -81,6 +85,7 @@ class State(TypedDict, total=False):
     grade: Grade | None
     t0: float  # time.perf_counter() when the retrieve step started
     marks: dict[str, float]
+    calls: list[LlmCall]
     result: AnswerResult
 
 
@@ -98,13 +103,17 @@ _LEAD = re.compile(r"^[^A-Za-z0-9\[]+")
 
 
 def _stream_deltas(
-    deltas: Iterator[str], emit: Callable[[str], None], cancel: threading.Event | None = None
+    deltas: Iterator[str | Usage],
+    emit: Callable[[str], None],
+    cancel: threading.Event | None = None,
+    sink: dict | None = None,
 ) -> str:
     """Forward deltas, holding back the start until it cannot be the abstention marker.
 
     Once the marker is seen nothing more is emitted (the model sometimes explains why it has
     no answer; that explanation is not an answer). Raises `AnswerCancelled` when `cancel` is
-    set, closing the model's stream.
+    set, closing the model's stream. `sink` receives the stream's `Usage` and the
+    `time.perf_counter()` of its first and last text deltas.
     """
     text, held, state = "", "", "undecided"  # -> "answer" or "marker"
     for delta in deltas:
@@ -113,6 +122,13 @@ def _stream_deltas(
             if close is not None:
                 close()
             raise AnswerCancelled
+        if isinstance(delta, Usage):
+            if sink is not None:
+                sink["usage"] = delta
+            continue
+        if sink is not None:
+            sink.setdefault("first", time.perf_counter())
+            sink["last"] = time.perf_counter()
         text += delta
         if state == "answer":
             emit(delta)
@@ -140,13 +156,17 @@ def build_answer_graph(
     grader: Grader | None = None,
     partial: bool = True,
     search_options: Callable[[str], dict] | None = None,
+    mode: str = "hybrid_rerank",
+    faults: tuple[str, ...] | list[str] = (),
 ):
     """`grader`: optional source grader (one LLM call returning JSON) run before the answer;
     without it every retrieved passage goes to the answer prompt. `partial=False` ("filter"
     mode) uses the verdict only to refuse and to drop passages: no partial-answer
     instruction, no partial note on the answer. `search_options(lang)`: extra keyword
     options of `Retriever.search` (expansion, parent articles), usually
-    `Settings.search_options`."""
+    `Settings.search_options`. `mode`: the search mode (`hybrid` for the demo's `no_rerank`
+    fault). `faults`: the demo faults in force, recorded in the result and its diagnostics
+    (the faults themselves are applied by the caller)."""
 
     def retrieve(state: State) -> State:
         t0 = time.perf_counter()
@@ -162,7 +182,7 @@ def build_answer_graph(
 
         options = search_options(state["lang"]) if search_options else {}
         found = retriever.search(
-            state["question"], state["lang"], mode="hybrid_rerank", k=k,
+            state["question"], state["lang"], mode=mode, k=k,
             candidates=candidates, relevance=True, progress=progress, **options,
         )  # fmt: skip
         relevances = [h.relevance for h in found.hits if h.relevance is not None]
@@ -176,6 +196,7 @@ def build_answer_graph(
             "problems": [],
             "t0": t0,
             "marks": marks,
+            "calls": [],
         }
 
     def gate(state: State) -> str:
@@ -221,10 +242,16 @@ def build_answer_graph(
             else None,
         )  # fmt: skip
         start = time.perf_counter()
-        raw = _stream_deltas(complete(prompt), emit, cancel)
+        sink: dict = {}
+        raw = _stream_deltas(complete(prompt), emit, cancel, sink)
+        end = time.perf_counter()
         key = "generate" if attempts == 0 else f"generate_{attempts + 1}"
-        timings = {**state["timings"], key: round((time.perf_counter() - start) * 1000, 2)}
-        return {"raw": raw, "attempts": attempts + 1, "timings": timings, "marks": marks}
+        timings = {**state["timings"], key: round((end - start) * 1000, 2)}
+        calls = [*state.get("calls", []), _llm_call(key, sink, start, end)]
+        return {
+            "raw": raw, "attempts": attempts + 1, "timings": timings, "marks": marks,
+            "calls": calls,
+        }  # fmt: skip
 
     def check(state: State) -> State:
         verdict = state.get("grade")
@@ -280,7 +307,10 @@ def build_answer_graph(
             if verdict and (verdict.coverage == "none" or partial and verdict.coverage == "partial")
             else None,
             marks_ms=state.get("marks", {}),
+            calls=state.get("calls", []),
+            faults=list(faults),
         )  # fmt: skip
+        result.diagnostics = diagnose(result, list(faults))
         return {"result": result}
 
     graph = StateGraph(State)
@@ -296,6 +326,25 @@ def build_answer_graph(
     graph.add_conditional_edges("check", after_check, ["generate", "finalize"])
     graph.add_edge("finalize", END)
     return graph.compile()
+
+
+def _llm_call(node: str, sink: dict, start: float, end: float) -> LlmCall:
+    usage: Usage = sink.get("usage") or Usage()
+    first, last = sink.get("first"), sink.get("last")
+    decode_s = (last - first) if first is not None and last is not None else 0.0
+    speed = None
+    if usage.completion_tokens and decode_s > 0.05:
+        speed = round(usage.completion_tokens / decode_s, 1)
+    return LlmCall(
+        node=node,
+        model=usage.model,
+        prompt_tokens=usage.prompt_tokens,
+        completion_tokens=usage.completion_tokens,
+        ms=round((end - start) * 1000, 2),
+        first_token_ms=None if first is None else round((first - start) * 1000, 2),
+        tokens_per_s=speed,
+        cold=usage.cold,
+    )
 
 
 def answer(question: str, lang: Lang, graph) -> AnswerResult:
