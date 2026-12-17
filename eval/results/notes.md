@@ -467,3 +467,48 @@ impact assessment?", "Quali pratiche di IA sono vietate?").
 **Candidates by the rule** (speed-up ≥ 1.20, France < 0.05), fastest first: `onnx-int8`
 (4.42), `int8` (3.69), `bf16` (2.33), `onnx` (1.80), `t24` (1.33). They go to the `dev`
 retrieval runs in this order.
+
+## Phase D: the candidates on `dev` retrieval (2026-12-11)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `dev`, 74 answerable
+items, both languages, no expansion, 50 candidates; all four runs at `f06ee8a`
+(`eval/results/phase-d/dev-<key>.json`). Paired against fp32
+(`navigator eval compare --key recall@5 | mrr`); "top 8 differs" counts items whose eight
+provision ids differ in content or order.
+
+| key | recall@5 | items lost / gained (recall@5) | MRR | MRR change (95 %) | top 8 differs | rerank p50 |
+|---|---|---|---|---|---|---|
+| fp32 (`bge-reranker-v2-m3`) | 0.721 | | 0.622 | | | 12.5 s |
+| `onnx-int8` | 0.734 | 1 / 2 | 0.618 | -0.003 (-0.023 to +0.016) | 72 of 74 | 2.7 s |
+| `int8` | 0.701 | 4 / 2 | 0.601 | -0.020 (-0.064 to +0.026) | 74 of 74 | 3.4 s |
+| `bf16` | 0.721 | 0 / 0 | 0.626 | +0.005 (0.000 to +0.011) | 19 of 74 | 5.3 s |
+
+By the rule (no item may lose recall@5):
+- `onnx-int8` **fails**: one item drops out of the top 5, although two others enter it and
+  recall@5 rises on balance. The rule asks for no loss, not for a better balance.
+- `int8` **fails**: four items lost.
+- `bf16` **passes** the retrieval part: no item lost, MRR interval contains 0 (two items
+  move up). It changes the top 8 of 19 items, so the answer comparison runs: two fp32
+  answer runs and one with `bf16`, product settings (expansion pin 3 in English).
+- `onnx` and `t24` (slower) are run only if `bf16` fails the answer part.
+
+## Phase D: `dev` answers, fp32 twice and `bf16` (2026-12-17)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `dev`, 86 items (74
+answerable, 12 unanswerable), product settings (expansion pin 3 in English, source check
+off), all three runs at `f06ee8a` (`eval/results/answers/dev-gemma4-26b-c50-xpin3*.json`).
+Intervals: bootstrap over items (fixed seed).
+
+| run | unanswerable refused | answerable answered | citation precision (95 %) | citation recall (95 %) | total p50 / p95 | rerank p50 | first passages p50 / p95 | first token p50 / p95 |
+|---|---|---|---|---|---|---|---|---|
+| fp32, run 1 | 10 of 12 | 72 of 74 | 0.678 (0.601-0.755) | 0.762 (0.681-0.838) | 20.3 / 27.0 s | 11.8 s | 12.5 / 16.6 s | 18.4 / 24.9 s |
+| fp32, run 2 | 10 of 12 | 70 of 74 | 0.669 (0.590-0.748) | 0.762 (0.676-0.836) | 19.0 / 22.8 s | 11.0 s | 11.9 / 15.1 s | 17.5 / 20.8 s |
+| `bf16` | 10 of 12 | 72 of 74 | 0.682 (0.605-0.759) | 0.769 (0.687-0.845) | 12.2 / 14.7 s | 4.5 s | 4.8 / 6.8 s | 10.6 / 12.6 s |
+
+The first candidates reach the client in 0.05-0.06 s (p50) in all three runs. The two
+fp32 runs differ by two answerable items and one citation-check retry (run 2): the noise
+of the local model at temperature 0.2.
+
+By the rule: refused 10 ≥ 10 - 1, answered 72 ≥ 70 - 1, and the precision and recall
+intervals of `bf16` overlap those of both fp32 runs, so **`bf16` passes the `dev` answer
+part**. Next and last: `test` retrieval, fp32 and `bf16`, once.
