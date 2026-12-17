@@ -241,9 +241,10 @@ def build_answer_graph(
             if partial and verdict and verdict.coverage == "partial"
             else None,
         )  # fmt: skip
+        deltas = complete(prompt)  # may check the model's state first: not timed
         start = time.perf_counter()
         sink: dict = {}
-        raw = _stream_deltas(complete(prompt), emit, cancel, sink)
+        raw = _stream_deltas(deltas, emit, cancel, sink)
         end = time.perf_counter()
         key = "generate" if attempts == 0 else f"generate_{attempts + 1}"
         timings = {**state["timings"], key: round((end - start) * 1000, 2)}

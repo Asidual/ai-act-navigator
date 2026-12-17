@@ -94,7 +94,12 @@ async function getJson<T>(url: string, signal?: AbortSignal): Promise<T> {
 export const fetchSystem = (signal?: AbortSignal) => getJson<SystemFacts>("/v1/system", signal);
 
 export const fetchProvision = (id: string, lang: Lang, signal?: AbortSignal) =>
-  getJson<ProvisionView>(`/v1/provision/${id}?lang=${lang}`, signal);
+  getJson<ProvisionView>(`/v1/provision/${provisionPath(id)}?lang=${lang}`, signal);
+
+/** `aia/art_50/par_1#en` -> `aia/art_50/par_1`, each segment URL-encoded. */
+export function provisionPath(id: string): string {
+  return id.split("#")[0].split("/").map(encodeURIComponent).join("/");
+}
 
 export const fetchScenarios = (signal?: AbortSignal) =>
   getJson<Scenario[]>("/v1/demo/scenarios", signal);

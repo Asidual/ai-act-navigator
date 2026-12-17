@@ -86,11 +86,17 @@ def stage_name(key: str) -> str:
 
 def diagnose(result: "AnswerResult", faults: list[str] | tuple[str, ...] = ()) -> list[Diagnostic]:
     """Problems first, then warnings, then notes; provoked faults always lead."""
-    out: list[Diagnostic] = [
-        Diagnostic(kind="fault", severity="problem", stage=None, message=FAULT_TEXT[f])
-        for f in faults
-        if f in FAULT_TEXT
-    ]
+    out: list[Diagnostic] = []
+    for f in faults:
+        if f not in FAULT_TEXT:
+            continue
+        message = FAULT_TEXT[f]
+        if f == "bad_citation" and not result.retried:
+            message = (
+                "Provoked: an invalid citation was requested, but the first draft abstained, "
+                "so nothing was added."
+            )
+        out.append(Diagnostic(kind="fault", severity="problem", stage=None, message=message))
     if result.retried:
         out.append(
             Diagnostic(

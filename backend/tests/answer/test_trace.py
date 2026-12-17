@@ -81,3 +81,8 @@ def test_old_results_without_trace_fields_still_load():
     for key in ("calls", "diagnostics", "faults"):
         old.pop(key, None)
     assert AnswerResult.model_validate(old).calls == []
+
+
+def test_bad_citation_on_an_abstaining_draft_says_nothing_was_added():
+    out = diagnose(result(abstained=True, reason="model", answer="no"), faults=["bad_citation"])
+    assert "nothing was added" in out[0].message

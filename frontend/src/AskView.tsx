@@ -139,8 +139,11 @@ export default function AskView() {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    // Faults chosen by a scenario end with it; switches ticked by hand stay on.
+    const own = scenario ? faults.filter((f) => !scenario.faults.includes(f)) : faults;
     setScenario(null);
-    if (canSearch(question)) void run(question.trim());
+    setFaults(own);
+    if (canSearch(question)) void run(question.trim(), lang, own);
   };
 
   const play = (s: Scenario) => {
