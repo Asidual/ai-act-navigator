@@ -10,7 +10,8 @@ Digital Omnibus on AI, later GDPR, NIS2, Italian Law 132/2025). Cited Q&A with a
 a guided AI Act assessment with human confirmation. Quality, cost and latency are measured.
 
 - Design (approved): `docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md`
-- Current plan: `docs/superpowers/plans/2026-12-11-phase-d-latency.md` (phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
+- Current design: `docs/superpowers/specs/2026-12-17-demo-transparency-design.md` (interview
+  demo; run sheet `docs/DEMO.md`). Last plan: `docs/superpowers/plans/2026-12-11-phase-d-latency.md` (phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
 - Status and next steps: `docs/STATUS.md`
 - Roadmap (path so far, weak points, next phases): `docs/ROADMAP.md`
 - Setup on a new machine, every download listed: `docs/SETUP.md`
@@ -67,9 +68,10 @@ backend/navigator/   Python package (uv project in backend/)
   answer/            cited answers: LangGraph graph, source grader, prompt, citation check, labels
   golden/            golden-set schema, writer + blind-judge generator, review
   eval/              retrieval and answer metrics, eval runs, report, regression gate
-  api/               FastAPI app (/v1/search, /v1/ask as Server-Sent Events)
+  api/               FastAPI app (/v1/search, /v1/ask as Server-Sent Events, /v1/system, /v1/provision)
 backend/tests/       pytest; markers: db (needs Postgres), corpus (needs raw files)
-frontend/            web UI: Vite + React + TypeScript (Ask tab, search explorer)
+frontend/            web UI: Vite + React + TypeScript (Architecture, Ask with trace, search explorer)
+demo/                curated demo scenarios (dev questions and labelled faults)
 corpus/              raw official texts + manifest (committed); processed/ is generated
 eval/                golden set, results, baselines, review (sheets filled in by a person)
 docs/                design, plans, setup, status
@@ -111,6 +113,7 @@ uv run navigator eval answers --split dev  # ~20 min -> eval/results/answers/*.j
 uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50.json
 uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
 uv run uvicorn navigator.api.main:app     # API on :8000
+DEMO_FAULTS=true uv run uvicorn navigator.api.main:app   # interview demo: faults allowed (docs/DEMO.md)
 ```
 
 Frontend (run from `frontend/`, API running): `npm install`, `npm run dev` (UI on :5173,

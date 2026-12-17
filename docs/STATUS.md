@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-10 (roadmap phase C, pin top 3 adopted for English) · branch `m1a-ai-act-retrieval` (local, not pushed)
+Last update: 2026-12-17 (phase D done: bfloat16 reranker; interview demo built) · branch `m1a-ai-act-retrieval` (pushed up to `f06ee8a` on 2026-12-17)
 
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
@@ -80,7 +80,29 @@ The gain sits only in questions built from cross-references (`xref`, old `v1`);
 `same_article` pairs do not move; search p50 +1.3 s. Answers with it are not measured
 yet. Next in phase C: Italian diagnosis, source check v2, paragraph-level citation.
 
-Next after phase C: Italian; the judge needs
+Roadmap phase D (latency; design `docs/superpowers/specs/2026-12-10-latency-design.md`, plan
+`docs/superpowers/plans/2026-12-11-phase-d-latency.md`), **done 2026-12-17**. The fused
+candidates stream to the UI in ~0.05 s and the Ask tab shows the current step and a seconds
+counter. Reranker variants (same weights, same 50 candidates) were benchmarked on `dev`;
+by the rule committed before the runs, `onnx-int8` (1 item lost) and `int8` (4 lost) failed,
+`bf16` lost none, gave the same answers on `dev` (10 of 12 refused, 72 of 74 answered,
+overlapping citation intervals against two fp32 runs) and passed `test` once (recall@5
+0.791 both, lost 0 / gained 0; MRR 0.672 → 0.673). **`bge-reranker-v2-m3-bf16` is the
+default**: rerank p50 10.7 s → 4.3 s on `test`; `dev` answers p50 19.0-20.3 s → 12.2 s,
+first token 17.5-18.4 s → 10.6 s (`eval/results/notes.md`, phase D).
+
+Interview demo (2026-12-17, design `docs/superpowers/specs/2026-12-17-demo-transparency-design.md`,
+run sheet `docs/DEMO.md`), chosen by the author before phase E: an Architecture tab with
+live figures from `GET /v1/system` and one provision as stored (`GET /v1/provision/{id}`);
+under every answer a trace (stage waterfall, LLM calls with the tokens Ollama reports,
+time to first token, cold or warm model, diagnostics); nine scenarios (`demo/scenarios.json`:
+five real `dev` questions, four provoked faults) and the faults `bad_citation`,
+`no_rerank`, `cold_model`, `model_down`, allowed only with `DEMO_FAULTS=true`. Reviewed by
+an independent agent; its five findings were fixed (among them `/v1/provision` failing on
+pgvector values and ~1 s per model call lost to `localhost` resolving to IPv6 first).
+
+Next: phase E (the guided assessment), or the rest of phase C (Italian diagnosis, source
+check v2, paragraph-level citation). Italian; the judge needs
 more negative examples or a thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)

@@ -99,6 +99,7 @@ no-Docker rules.
 | Time to first token, passages streamed before the answer | Perceived latency | New timing key | S |
 | Fast mode: dense with contexts, no rerank (`dev` recall@5 0.65 at 40 ms) | Interactive search | Quality vs latency chart | S |
 | Shared prompt prefix so Ollama reuses its cache between calls | Source check cost | Grade + generate time | S |
+| _Done 2026-12-17:_ bfloat16 reranker by default (rerank p50 ~11 s → 4.3 s on `test`, same recall@5 and MRR); fused candidates streamed in ~0.05 s, the current step and a seconds counter in Ask; `dev` answer p50 19.0-20.3 s → 12.2 s, first token 17.5-18.4 s → 10.6 s. ONNX int8 and PyTorch int8 lost items on `dev` and were not adopted | | `eval/results/notes.md`, phase D | |
 
 ### Phase E — The agent (milestone 2), then routing and tools (milestone 3)
 
@@ -124,7 +125,11 @@ no-Docker rules.
 1. **Phase A** (about 2 days): cheap, and without it no later number can be defended.
 2. **Phase B**: restores a clean `test` and gives multi-hop enough items to measure.
 3. **Phase C**, cross-references and Italian first: the weakest numbers on `test`.
-4. **Phase D**: 19 s is too slow for a demo video.
+4. **Phase D**: 19 s is too slow for a demo video. _Done 2026-12-17 (12 s)._
+4b. **Interview demo** (2026-12-17, `docs/DEMO.md`): an Architecture tab with live figures,
+   a trace under each answer (stage waterfall, LLM tokens, diagnostics), curated scenarios
+   and labelled faults. Chosen by the author before phase E, because the interviews need
+   the machinery visible first.
 5. **Phase E**: what separates the project from "RAG with evals".
 6. **Phase F**, then the showcase.
 
