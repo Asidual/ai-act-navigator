@@ -86,3 +86,27 @@ def test_old_results_without_trace_fields_still_load():
 def test_bad_citation_on_an_abstaining_draft_says_nothing_was_added():
     out = diagnose(result(abstained=True, reason="model", answer="no"), faults=["bad_citation"])
     assert "nothing was added" in out[0].message
+
+
+def test_recitals_only_answer_is_flagged():
+    from navigator.answer.graph import Citation
+
+    def cite(n, pid, binding):
+        return Citation(n=n, chunk_id=pid + "#it", provision_id=pid, label=pid, heading="h",
+                        text="t", binding=binding, relevance=0.9)  # fmt: skip
+
+    recitals = [cite(1, "aia/rct_1", False), cite(2, "aia/rct_44", False)]
+    assert "recitals_only" in kinds(diagnose(result(citations=recitals)))
+    mixed = [*recitals, cite(3, "aia/art_5/par_1", True)]
+    assert "recitals_only" not in kinds(diagnose(result(citations=mixed)))
+
+
+def test_speed_is_left_out_when_the_window_is_too_short():
+    from navigator.answer.graph import _llm_call
+    from navigator.answer.trace import Usage
+
+    usage = Usage(model="m", prompt_tokens=10, completion_tokens=136, cold=True)
+    short = _llm_call("generate", {"usage": usage, "first": 35.2, "last": 35.33}, 0.0, 35.4)
+    assert short.tokens_per_s is None and short.first_token_ms == 35200.0
+    long = _llm_call("generate", {"usage": usage, "first": 1.0, "last": 3.0}, 0.0, 3.1)
+    assert long.tokens_per_s == 68.0

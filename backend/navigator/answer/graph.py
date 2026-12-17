@@ -334,7 +334,9 @@ def _llm_call(node: str, sink: dict, start: float, end: float) -> LlmCall:
     first, last = sink.get("first"), sink.get("last")
     decode_s = (last - first) if first is not None and last is not None else 0.0
     speed = None
-    if usage.completion_tokens and decode_s > 0.05:
+    # Below half a second the window is too short to trust (a cold first call once gave
+    # 136 tokens in 0.13 s): no speed rather than a wrong one.
+    if usage.completion_tokens and decode_s >= 0.5:
         speed = round(usage.completion_tokens / decode_s, 1)
     return LlmCall(
         node=node,
