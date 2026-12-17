@@ -45,6 +45,9 @@ Cited answers with abstention (`navigator eval answers`). Gate: the relevance th
 | dev-gemma4-26b-c50 | gemma4:26b | off | 57 | 0.750 | 0.750 | 1.000 | 1.000 | 0.720 | 0.874 | 18.5 | 23.7 | – | – | a60e05ba | e129779 |
 | dev-gemma4-26b-c50-filter | gemma4:26b + source check (filter) | off | 57 | 0.833 | 1.000 | 0.978 | 1.000 | 0.765 | 0.871 | 18.7 | 22.9 | – | – | a60e05ba | a3675d5 |
 | dev-gemma4-26b-c50-grade | gemma4:26b + source check | off | 57 | 0.667 | 1.000 | 0.978 | 1.000 | 0.757 | 0.871 | 21.0 | 27.9 | – | – | a60e05ba | 027753f-dirty |
+| dev-gemma4-26b-c50-xpin3 | gemma4:26b | off | 86 | 0.833 | 0.833 | 0.973 | 1.000 | 0.678 | 0.762 | 20.3 | 27.0 | 12.5 / 16.6 | 18.4 / 24.9 | a60e05ba | f06ee8a |
+| dev-gemma4-26b-c50-xpin3-bge-reranker-v2-m3-bf16 | gemma4:26b | off | 86 | 0.833 | 0.833 | 0.973 | 1.000 | 0.682 | 0.768 | 12.2 | 14.7 | 4.8 / 6.8 | 10.6 / 12.6 | a60e05ba | f06ee8a |
+| dev-gemma4-26b-c50-xpin3-run2 | gemma4:26b | off | 86 | 0.833 | 0.833 | 0.946 | 0.986 | 0.669 | 0.762 | 19.0 | 22.8 | 11.9 / 15.1 | 17.5 / 20.8 | a60e05ba | f06ee8a |
 | test-gemma4-26b-c50 | gemma4:26b | off | 148 | 0.944 | 0.944 | 0.962 | 1.000 | 0.673 | 0.851 | 19.0 | 22.5 | – | – | a60e05ba | 9778573 |
 | test-gemma4-26b-c50-filter | gemma4:26b + source check (filter) | off | 148 | 0.944 | 1.000 | 0.931 | 0.992 | 0.746 | 0.875 | 20.0 | 24.0 | – | – | a60e05ba | 9778573 |
 
@@ -80,6 +83,9 @@ The golden set is small, so each number comes with its 95 % interval: Wilson for
 | dev-gemma4-26b-c50 | 9 of 12 (0.468–0.911) | 45 of 45 (0.921–1.000) | 0.874 (0.778–0.956) |
 | dev-gemma4-26b-c50-filter | 10 of 12 (0.552–0.953) | 44 of 45 (0.884–0.996) | 0.871 (0.776–0.955) |
 | dev-gemma4-26b-c50-grade | 8 of 12 (0.391–0.862) | 44 of 45 (0.884–0.996) | 0.871 (0.776–0.955) |
+| dev-gemma4-26b-c50-xpin3 | 10 of 12 (0.552–0.953) | 72 of 74 (0.907–0.993) | 0.762 (0.681–0.838) |
+| dev-gemma4-26b-c50-xpin3-bge-reranker-v2-m3-bf16 | 10 of 12 (0.552–0.953) | 72 of 74 (0.907–0.993) | 0.769 (0.687–0.845) |
+| dev-gemma4-26b-c50-xpin3-run2 | 10 of 12 (0.552–0.953) | 70 of 74 (0.869–0.979) | 0.762 (0.676–0.836) |
 | test-gemma4-26b-c50 | 17 of 18 (0.742–0.990) | 125 of 130 (0.913–0.984) | 0.851 (0.789–0.905) |
 | test-gemma4-26b-c50-filter | 17 of 18 (0.742–0.990) | 121 of 130 (0.874–0.963) | 0.875 (0.822–0.926) |
 
@@ -568,3 +574,109 @@ If the fastest candidate fails on `dev`, the next fastest is tried on `dev`. `te
 looked at once: if the candidate that passed `dev` fails there, fp32 stays and the result
 is reported as measured; no second candidate goes to `test`. If no candidate passes, fp32
 stays. The rule is not changed after the runs.
+
+## Phase D: reranker benchmark on `dev` (2026-12-11)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `dev`, the 74 approved
+answerable items (53 English, 21 Italian). `navigator eval rerank-bench --split dev`
+(`eval/results/rerank-bench/`), code at `f54d663` (the `-dirty` mark in the files comes
+from one uncommitted line of `.gitignore`, not from code). Every key scores the same 50
+fused candidates per question; keys interleaved and rotated per question, one uncounted
+warm-up question. Rerank time of 50 candidates per question; agreement with
+`bge-reranker-v2-m3` (fp32, batch 16, torch's 12 threads). Recall@5 / MRR here re-rank the
+fused candidates only (no partial-chunk flags), so they are comparable between keys, not
+with the retrieval runs. The last three columns are the top score for the three fixed
+questions ("What is the capital of France?", "Who must carry out a fundamental rights
+impact assessment?", "Quali pratiche di IA sono vietate?").
+
+| key | p50 s | p95 s | speed-up | load s | load RSS MB | Spearman | same top 8 | same top 5 order | recall@5 | MRR | France | FRIA (en) | prohibited (it) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `bge-reranker-v2-m3-onnx-int8` | 2.37 | 3.06 | 4.42 | 2.31 | 647 | 0.9834 | 0.392 | 0.257 | 0.734 | 0.624 | 0.0005 | 0.991 | 0.999 |
+| `bge-reranker-v2-m3-int8` | 2.84 | 3.82 | 3.69 | 4.76 | 3276 | 0.9520 | 0.203 | 0.054 | 0.701 | 0.607 | 0.0011 | 0.987 | 0.999 |
+| `bge-reranker-v2-m3-bf16` | 4.50 | 5.83 | 2.33 | 3.64 | 1458 | 0.9995 | 0.905 | 0.892 | 0.721 | 0.633 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3-onnx` | 5.80 | 8.20 | 1.80 | 3.09 | 365 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3-t24` | 7.87 | 9.32 | 1.33 | 0.0 | 0 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3` | 10.46 | 13.63 | 1.00 | 3.66 | 2584 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3-b32` | 12.04 | 15.17 | 0.87 | 0.0 | 0 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+| `bge-reranker-v2-m3-b50` | 14.14 | 18.53 | 0.74 | 0.0 | 0 | 1.0000 | 1.000 | 1.000 | 0.721 | 0.628 | 0.0002 | 0.993 | 1.000 |
+
+- Load RSS 0: the key shares the fp32 weights already loaded (only batch size or threads
+  differ). Peak memory of the whole bench process: 14.9 GB.
+- Larger batches are slower on this CPU (more padding per batch); 24 threads instead of 12
+  gain 25 %.
+- ONNX fp32 gives the same scores and rankings as PyTorch fp32 (Spearman 1.0000, every
+  top 8 identical), 1.8 times faster. bf16 keeps the same top 8 in 90 % of questions.
+- The two int8 keys are the fastest (4.4 and 3.7 times) but change the top 8 of most
+  questions (61 % and 80 %), though the score lists still correlate at 0.98 / 0.95.
+- All keys keep the unrelated question near 0 (at most 0.0011).
+
+**Candidates by the rule** (speed-up ≥ 1.20, France < 0.05), fastest first: `onnx-int8`
+(4.42), `int8` (3.69), `bf16` (2.33), `onnx` (1.80), `t24` (1.33). They go to the `dev`
+retrieval runs in this order.
+
+## Phase D: the candidates on `dev` retrieval (2026-12-11)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `dev`, 74 answerable
+items, both languages, no expansion, 50 candidates; all four runs at `f06ee8a`
+(`eval/results/phase-d/dev-<key>.json`). Paired against fp32
+(`navigator eval compare --key recall@5 | mrr`); "top 8 differs" counts items whose eight
+provision ids differ in content or order.
+
+| key | recall@5 | items lost / gained (recall@5) | MRR | MRR change (95 %) | top 8 differs | rerank p50 |
+|---|---|---|---|---|---|---|
+| fp32 (`bge-reranker-v2-m3`) | 0.721 | | 0.622 | | | 12.5 s |
+| `onnx-int8` | 0.734 | 1 / 2 | 0.618 | -0.003 (-0.023 to +0.016) | 72 of 74 | 2.7 s |
+| `int8` | 0.701 | 4 / 2 | 0.601 | -0.020 (-0.064 to +0.026) | 74 of 74 | 3.4 s |
+| `bf16` | 0.721 | 0 / 0 | 0.626 | +0.005 (0.000 to +0.011) | 19 of 74 | 5.3 s |
+
+By the rule (no item may lose recall@5):
+- `onnx-int8` **fails**: one item drops out of the top 5, although two others enter it and
+  recall@5 rises on balance. The rule asks for no loss, not for a better balance.
+- `int8` **fails**: four items lost.
+- `bf16` **passes** the retrieval part: no item lost, MRR interval contains 0 (two items
+  move up). It changes the top 8 of 19 items, so the answer comparison runs: two fp32
+  answer runs and one with `bf16`, product settings (expansion pin 3 in English).
+- `onnx` and `t24` (slower) are run only if `bf16` fails the answer part.
+
+## Phase D: `dev` answers, fp32 twice and `bf16` (2026-12-17)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `dev`, 86 items (74
+answerable, 12 unanswerable), product settings (expansion pin 3 in English, source check
+off), all three runs at `f06ee8a` (`eval/results/answers/dev-gemma4-26b-c50-xpin3*.json`).
+Intervals: bootstrap over items (fixed seed).
+
+| run | unanswerable refused | answerable answered | citation precision (95 %) | citation recall (95 %) | total p50 / p95 | rerank p50 | first passages p50 / p95 | first token p50 / p95 |
+|---|---|---|---|---|---|---|---|---|
+| fp32, run 1 | 10 of 12 | 72 of 74 | 0.678 (0.601-0.755) | 0.762 (0.681-0.838) | 20.3 / 27.0 s | 11.8 s | 12.5 / 16.6 s | 18.4 / 24.9 s |
+| fp32, run 2 | 10 of 12 | 70 of 74 | 0.669 (0.590-0.748) | 0.762 (0.676-0.836) | 19.0 / 22.8 s | 11.0 s | 11.9 / 15.1 s | 17.5 / 20.8 s |
+| `bf16` | 10 of 12 | 72 of 74 | 0.682 (0.605-0.759) | 0.769 (0.687-0.845) | 12.2 / 14.7 s | 4.5 s | 4.8 / 6.8 s | 10.6 / 12.6 s |
+
+The first candidates reach the client in 0.05-0.06 s (p50) in all three runs. The two
+fp32 runs differ by two answerable items and one citation-check retry (run 2): the noise
+of the local model at temperature 0.2.
+
+By the rule: refused 10 ≥ 10 - 1, answered 72 ≥ 70 - 1, and the precision and recall
+intervals of `bf16` overlap those of both fp32 runs, so **`bf16` passes the `dev` answer
+part**. Next and last: `test` retrieval, fp32 and `bf16`, once.
+
+## Phase D: `test` retrieval, fp32 and `bf16`, once (2026-12-17)
+
+Golden set v3 (synthetic, audited by Claude agents, not a person), `test`, 155 answerable
+items, both languages, no expansion, 50 candidates; both runs at `720c13a`
+(`eval/results/phase-d/test-*.json`), compared with `navigator eval compare`.
+
+| key | recall@5 | MRR | recall@5 EN / IT | rerank p50 / p95 |
+|---|---|---|---|---|
+| fp32 (`bge-reranker-v2-m3`) | 0.791 | 0.672 | 0.795 / 0.786 | 10.7 / 13.0 s |
+| `bf16` | 0.791 | 0.673 | 0.795 / 0.786 | 4.3 / 5.3 s |
+
+Paired against fp32: recall@5 lost 0, gained 0 (change 0.000); MRR +0.0001 (95 % interval
+0.000 to +0.0003, one item moves up). By the rule (lost ≤ gained, MRR interval contains 0)
+**`bf16` passes and becomes the default reranker** (`Settings.reranker`), same weights and
+same 50 candidates, about 2.5 times faster on the rerank.
+
+Latency before and after, from the `dev` answer runs above (product settings): total p50
+19.0-20.3 s → 12.2 s; first reranked passages p50 11.9-12.5 s → 4.8 s; first answer token
+p50 17.5-18.4 s → 10.6 s; the provisional candidates arrive in 0.05-0.06 s either way.
+The key needs no extra dependency (PyTorch bfloat16 on CPU); CI is unchanged, because the
+fast tests never load a reranker and the retrieval gate is not active yet.
