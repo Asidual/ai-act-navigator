@@ -14,7 +14,9 @@ class Settings(BaseSettings):
     # "embedded" = local Postgres from the pgembed wheel (no Docker); or any Postgres URL.
     database_url: str = "embedded"
     embedder: str = "e5-base"
-    reranker: str = "bge-reranker-v2-m3"
+    # bfloat16 weights of bge-reranker-v2-m3: same model and candidates, ~2.5x faster rerank
+    # on CPU; adopted by the phase D rule on dev and test (eval/results/notes.md, 2026-12-17).
+    reranker: str = "bge-reranker-v2-m3-bf16"
     # Answer model (LiteLLM name, local Ollama) and the relevance gate: below this best
     # reranker score the assistant abstains without calling the model. Tuned on dev
     # (`eval tune-gate`): 0, i.e. off; the model's own abstention does the work there.
