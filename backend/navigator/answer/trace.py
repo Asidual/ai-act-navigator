@@ -170,14 +170,25 @@ def diagnose(result: "AnswerResult", faults: list[str] | tuple[str, ...] = ()) -
                 "relevance, yet the model answered: check the citations.",
             )
         )
+    if not result.abstained and result.citations and not any(c.binding for c in result.citations):
+        out.append(
+            Diagnostic(
+                kind="recitals_only",
+                severity="warning",
+                stage="generate",
+                message="Every citation is a recital, which is not binding: the answer rests on "
+                "no article or annex. Check whether the right provisions were retrieved.",
+            )
+        )
     if "expand" in timings:
         out.append(
             Diagnostic(
                 kind="expansion",
                 severity="info",
                 stage="expand",
-                message="Cross-reference expansion placed the provisions cited by the top 3 "
-                f"passages right after them ({timings['expand'] / 1000:.1f} s).",
+                message="Cross-reference expansion looked at the references of the top 3 "
+                "passages and placed any provision they point to right after them "
+                f"({timings['expand'] / 1000:.1f} s).",
             )
         )
     return sorted(out, key=lambda d: (d.kind != "fault", SEVERITY_ORDER[d.severity]))
