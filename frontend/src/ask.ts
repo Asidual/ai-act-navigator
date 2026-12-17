@@ -1,5 +1,6 @@
 // Client for POST /v1/ask (Server-Sent Events) and pure helpers for the Ask view.
 import { ApiError, type Hit, type Lang } from "./api";
+import type { Diagnostic, LlmCall } from "./trace";
 
 export type Reason = "answered" | "low_relevance" | "no_relevant_source" | "model" | "citation_check";
 export type Coverage = "full" | "partial" | "none";
@@ -38,6 +39,9 @@ export interface AnswerResult {
   coverage?: Coverage | null;
   missing?: string | null;
   marks_ms?: Record<string, number>; // first_candidates_ms, first_passages_ms, first_token_ms
+  calls?: LlmCall[]; // one per answer-model call
+  diagnostics?: Diagnostic[]; // problems and notable events, problems first
+  faults?: string[]; // demo faults provoked for this answer
 }
 
 export type AskEvent =
@@ -150,7 +154,7 @@ export const STREAM_INTERRUPTED =
   "The answer stream was interrupted before it finished. Ask again.";
 
 export async function ask(
-  body: { question: string; lang: Lang },
+  body: { question: string; lang: Lang; faults?: string[] },
   onEvent: (event: AskEvent) => void,
   signal?: AbortSignal,
 ): Promise<void> {

@@ -12,6 +12,15 @@ import {
   type Stage,
 } from "./ask";
 import { canSearch, describeError, formatRelevance } from "./logic";
+import { fetchScenarios, fetchSystem, type Scenario } from "./system";
+import TracePanel from "./TracePanel";
+
+const FAULT_LABELS: Record<string, string> = {
+  bad_citation: "Invalid citation",
+  no_rerank: "No rerank",
+  cold_model: "Cold model",
+  model_down: "Model down",
+};
 
 type Phase = "idle" | "searching" | "writing" | "done" | "error";
 
@@ -47,13 +56,28 @@ export default function AskView() {
   const [elapsed, setElapsed] = useState(0);
   const startedAt = useRef(0);
   const controller = useRef<AbortController | null>(null);
+  // Interview demo: curated scenarios, and faults when the API runs in demo mode.
+  const [scenarios, setScenarios] = useState<Scenario[]>([]);
+  const [faultKeys, setFaultKeys] = useState<string[]>([]);
+  const [faults, setFaults] = useState<string[]>([]);
+  const [scenario, setScenario] = useState<Scenario | null>(null);
+  const [sentFaults, setSentFaults] = useState<string[]>([]);
+
+  useEffect(() => {
+    const own = new AbortController();
+    fetchScenarios(own.signal).then(setScenarios).catch(() => setScenarios([]));
+    fetchSystem(own.signal)
+      .then((f) => setFaultKeys(f.demo.keys))
+      .catch(() => setFaultKeys([]));
+    return () => own.abort();
+  }, []);
 
   const markProvisional = (value: boolean) => {
     provisionalRef.current = value;
     setProvisional(value);
   };
 
-  const run = async (q: string) => {
+  const run = async (q: string, qLang: Lang = lang, qFaults: string[] = faults) => {
     controller.current?.abort(); // a new question drops the stream of the previous one
     const own = new AbortController();
     controller.current = own;
@@ -69,9 +93,10 @@ export default function AskView() {
     setStage(null);
     startedAt.current = performance.now();
     setElapsed(0);
+    setSentFaults(qFaults);
     try {
       await ask(
-        { question: q, lang },
+        { question: q, lang: qLang, ...(qFaults.length ? { faults: qFaults } : {}) },
         (e) => {
           if (own.signal.aborted) return;
           if (e.event === "candidates") {
@@ -114,8 +139,24 @@ export default function AskView() {
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
+    setScenario(null);
     if (canSearch(question)) void run(question.trim());
   };
+
+  const play = (s: Scenario) => {
+    const usable = s.faults.filter((f) => faultKeys.includes(f));
+    setScenario(s);
+    setQuestion(s.question);
+    setLang(s.lang);
+    setFaults(usable);
+    void run(s.question, s.lang, usable);
+  };
+
+  const toggleFault = (key: string) =>
+    setFaults((prev) => (prev.includes(key) ? prev.filter((f) => f !== key) : [...prev, key]));
+
+  // Fault scenarios are listed only when the API can provoke them.
+  const shownScenarios = scenarios.filter((s) => s.faults.every((f) => faultKeys.includes(f)));
 
   const cited = new Map((result?.citations ?? []).map((c) => [c.n, c]));
   const shownText = result ? (result.abstained ? "" : result.answer) : text;
@@ -162,10 +203,56 @@ export default function AskView() {
             Ask
           </button>
         </form>
+        {(shownScenarios.length > 0 || faultKeys.length > 0) && (
+          <div className="demo-bar">
+            {shownScenarios.length > 0 && (
+              <div className="scenarios" role="group" aria-label="Demo scenarios">
+                <span className="label">Scenarios</span>
+                {shownScenarios.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    className={[
+                      "scenario",
+                      scenario?.id === s.id ? "on" : "",
+                      s.faults.length ? "provoked" : "",
+                    ].join(" ")}
+                    title={s.watch}
+                    onClick={() => play(s)}
+                  >
+                    {s.title}
+                  </button>
+                ))}
+              </div>
+            )}
+            {faultKeys.length > 0 && (
+              <div className="faults" role="group" aria-label="Provoke a fault (demo mode)">
+                <span className="label">Provoke</span>
+                {faultKeys.map((key) => (
+                  <label key={key}>
+                    <input type="checkbox" checked={faults.includes(key)} onChange={() => toggleFault(key)} />
+                    <span>{FAULT_LABELS[key] ?? key}</span>
+                  </label>
+                ))}
+              </div>
+            )}
+            {scenario && (
+              <p className="watch">
+                <strong>What to watch:</strong> {scenario.watch}
+                <cite>Source: {scenario.source}</cite>
+              </p>
+            )}
+          </div>
+        )}
       </section>
 
       <main className="answer-layout">
         <section className="answer-card" aria-live="polite" aria-busy={busy}>
+          {phase !== "idle" && sentFaults.length > 0 && (
+            <p className="provoked-banner" role="status">
+              Provoked on purpose (demo): {sentFaults.map((f) => FAULT_LABELS[f] ?? f).join(", ")}
+            </p>
+          )}
           {phase === "idle" && (
             <div className="intro">
               <p>
@@ -265,6 +352,7 @@ export default function AskView() {
               {result.retried && <span>Rewritten once after the citation check</span>}
             </p>
           )}
+          {result && <TracePanel result={result} />}
           <p className="notice">Informational, not legal advice. Check the cited text before relying on it.</p>
         </section>
 
