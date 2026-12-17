@@ -2,7 +2,7 @@
 
 An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian AI law). It gives cited answers and a guided AI Act assessment, with measured quality, cost and latency. It runs fully local, at zero cost.
 
-> **Status: milestone 1b in progress (December 2026).** AI Act ingestion, hybrid retrieval with reranking, cited answers with a citation check and abstention, a web UI to ask questions and explore the search, a synthetic golden set and the eval harness are built; results on the reporting split are below and in [eval/results/](eval/results/README.md). Details in [docs/STATUS.md](docs/STATUS.md).
+> **Status: milestone 1b in progress (December 2026).** AI Act ingestion, hybrid retrieval with reranking, cited answers with a citation check and abstention, a web UI that shows the architecture, traces every answer and explores the search, a synthetic golden set and the eval harness are built; results on the reporting split are below and in [eval/results/](eval/results/README.md). Details in [docs/STATUS.md](docs/STATUS.md).
 >
 > Informational tool, not legal advice.
 
@@ -91,12 +91,145 @@ On the reporting split (`test`, 148 questions in English and Italian; 130 answer
 
 An LLM check of the passages before the answer looked better on the tuning split when it was decided (version 1 labels; even with version 2) and worse on this one (it refused multi-hop questions whose passages each cover only part of the answer), so it is off by default; item by item, neither difference is statistically significant (McNemar p = 1.0 and 0.22). Every number comes from [eval/results/](eval/results/README.md), with the notes on each decision.
 
+**Latency (phase D, 2026-12-17).** The reranker now runs with bfloat16 weights: same model, same 50 candidates, the same quality on `test` (golden set v3: recall@5 0.791 for both, MRR 0.672 → 0.673), rerank p50 10.7 s → 4.3 s. On the `dev` answer runs (86 questions, product settings) the median answer went from 19.0–20.3 s to 12.2 s, the first reranked passages from 11.9–12.5 s to 4.8 s, and the first answer token from 17.5–18.4 s to 10.6 s; the provisional candidates reach the screen in about 0.05 s ([eval/results/notes.md](eval/results/notes.md), phase D). The 19 s in the table above is the older `test` run.
+
 The table above was measured before cross-reference expansion. On the English items of golden set version 3 (also audited by Claude agents, with 54 new multi-hop questions), placing the provisions the top 3 passages refer to right after them took multi-hop recall@5 on `test` from 0.522 to 0.573 (paired 95 % interval +0.008 to +0.105) and lost one factual item of 55, so it is on by default in English. The gain is only on questions built from cross-references; pairs of paragraphs of one article did not move, search takes about 1.3 s longer, and answers have not been re-run with it yet.
 
 ### Built with
 
-- **Today:** Python, FastAPI (streaming answers), LangGraph, Postgres + pgvector (embedded, no Docker), local embedding and reranking models (sentence-transformers), local LLMs through Ollama and LiteLLM, React + TypeScript, GitHub Actions. Models and their measured speed: [docs/MODELS.md](docs/MODELS.md).
+- **Today:** Python, FastAPI (streaming answers), LangGraph, Postgres + pgvector (embedded, no Docker), local embedding and reranking models (sentence-transformers), local LLMs through Ollama and LiteLLM, React + TypeScript, GitHub Actions. How the pieces fit: [Architecture](#architecture); which models: [Models](#models).
 - **Next:** a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
+
+## Architecture
+
+One Python package, `navigator` (in `backend/`), serves the command line, the API and the evaluation, so every eval run executes the same code as the product. The work splits into three parts: building the corpus and the index (once, from the command line), answering questions (API or command line), and measuring quality (command line).
+
+```mermaid
+flowchart LR
+  subgraph build["Built once (navigator corpus, index)"]
+    CEL["Cellar API<br/>(Publications Office)"] --> FETCH["fetch<br/>raw files + sha256 manifest"]
+    FETCH --> PARSE["parsers<br/>consolidated text, OJ recitals"]
+    PARSE --> XREF["cross-references<br/>EN/IT, resolved to provisions"]
+    XREF --> CHUNK["structure-aware chunker"]
+    CHUNK -.-> CTX["context line per chunk<br/>(gemma4, optional)"]
+    CHUNK --> EMB["embeddings<br/>(multilingual-e5-base)"]
+    CTX -.-> EMB
+  end
+  EMB --> PG[("Postgres + pgvector<br/>chunks, full text,<br/>embeddings per model")]
+  subgraph serve["Every question (FastAPI, navigator ask/search)"]
+    UI["React UI<br/>Ask tab, search explorer"] -- "/v1/ask (SSE)" --> API["FastAPI"]
+    UI -- "/v1/search" --> API
+    API --> GRAPH["answer graph<br/>(LangGraph)"]
+    API --> RET["Retriever<br/>dense + lexical, RRF,<br/>rerank, expansion"]
+    GRAPH --> RET
+    GRAPH --> LLM["LiteLLM to Ollama<br/>(gemma4:26b)"]
+  end
+  RET --> PG
+  subgraph measure["Quality (navigator golden, eval)"]
+    GOLD[("golden set<br/>frozen, dev / test")] --> RUNS["retrieval and answer runs,<br/>judge, paired comparisons"]
+    RUNS --> RES["eval/results/*.json<br/>report, regression gate"]
+  end
+  RUNS --> RET
+  RUNS --> GRAPH
+```
+
+### Packages
+
+| Package | What it does | Main modules |
+|---|---|---|
+| `corpus/` | Downloads the official texts from the Cellar API (never scraped), parses the consolidated text and the Official Journal recitals into provisions with the same ids in English and Italian, resolves cross-references and splits along the legal structure | `sources`, `parse_consolidated`, `parse_oj`, `crossrefs`, `chunk`, `contextualize`, `build` |
+| `index/` | Postgres schema, embedders and index build; embedded Postgres through `pgembed` or any Postgres URL | `schema.sql`, `db`, `embed`, `build` |
+| `retrieval/` | Dense and lexical search, reciprocal rank fusion, cross-encoder rerank (several runtime variants), cross-reference expansion, parent articles | `search`, `rerank`, `expand`, `parent` |
+| `answer/` | Cited answers: the LangGraph graph, the optional source check, the prompt, answer parsing, the citation check, citation labels in English and Italian | `graph`, `grade`, `prompt`, `parse`, `labels`, `llm` |
+| `api/` | FastAPI: `/v1/search` and `/v1/ask` as Server-Sent Events; stops the model when the client goes away | `main`, `routes_search`, `routes_ask` |
+| `golden/` | Golden-set schema, the writer + blind-judge generator, multi-hop candidates, audits that build each frozen version | `schema`, `generate`, `multihop`, `audit`, `review` |
+| `eval/` | Retrieval and answer metrics, runs, LLM judge, confidence intervals and paired tests, report, regression gate, reranker benchmark | `retrieval`, `answers`, `metrics`, `stats`, `judge`, `report`, `gate`, `rerank_bench` |
+| `frontend/` | Vite + React + TypeScript UI: the Ask tab (streaming answer, citation chips that open the provision) and the search explorer (two setups side by side) | |
+
+### Storage
+
+Two tables in Postgres with pgvector ([backend/navigator/index/schema.sql](backend/navigator/index/schema.sql)):
+
+- `chunks`: one row per passage and language, with the provision id, heading, text, cross-references and a `tsvector` for full-text search (GIN index);
+- `embeddings`: one vector per chunk **and model**, so several indexes (for example `e5-base` and `e5-base+ctx`) live side by side. Each row stores the sha256 of the text it embeds.
+
+Vector search is exact (a sequential scan): the corpus is a few thousand rows, and an approximate index would cap recall for no measurable gain. There is no separate vector database.
+
+### Retrieval
+
+1. **Dense search:** the question is embedded (`query:` prefix for E5) and compared by cosine distance.
+2. **Lexical search:** Postgres full text, ranked with `ts_rank` normalised by length (unnormalised ranking favoured long list chunks).
+3. **Fusion:** reciprocal rank fusion of the two lists; the top 50 candidates go on.
+4. **Rerank:** a cross-encoder scores each (question, passage) pair; its score is also the relevance % shown in the UI.
+5. **Cross-reference expansion (English only):** the provisions the top 3 passages refer to are placed right after them.
+
+The answer uses the first 8 passages.
+
+### Answer graph
+
+```mermaid
+flowchart LR
+  Q(("question")) --> R["retrieve"]
+  R -- "top relevance below threshold" --> FIN["finalize"]
+  R -- "source check on" --> G["grade<br/>(optional source check)"]
+  R -- "otherwise" --> GEN["generate<br/>(cited answer)"]
+  G -- "no passage answers" --> FIN
+  G --> GEN
+  GEN --> CK["check<br/>every citation is a passage shown"]
+  CK -- "invalid citation, first draft" --> GEN
+  CK --> FIN
+  FIN --> OUT(("answer or abstention"))
+```
+
+- `generate` writes an answer from the passages only, with a citation label (for example `Art. 5(1)(a)`) on every claim, or says the texts do not answer.
+- `check` rejects citations that do not point to a passage shown; the model rewrites once, then the assistant abstains.
+- The relevance threshold (0 by default, so off) and the source check (`ANSWER_GRADE=off|filter|partial`, off by default) were measured and are off for the reasons in [eval/results/](eval/results/README.md).
+
+### Streaming
+
+`/v1/ask` streams Server-Sent Events, so the UI shows progress before the answer is written:
+
+| Event | When |
+|---|---|
+| `candidates` | the fused candidates, before the rerank (shown dimmed, as a provisional order) |
+| `stage` | the step in progress (`rerank`, `expand`, `grade`, `generate`) with the elapsed milliseconds |
+| `passages` | the reranked passages the answer will use |
+| `graded` | the source check's verdict, when it is on |
+| `token` | the answer text, as it is written |
+| `retry` | the citation problems that trigger the rewrite |
+| `final` | the answer with its checked citations, or the abstention, plus timings, the LLM calls (tokens, speed, cold start) and the diagnostics |
+| `error` | a failure after the stream started (for example Ollama not running) |
+
+### Design choices
+
+- **One package for product and evaluation:** a measured number describes the code that runs.
+- **Postgres for everything** (vectors and full text): no vector database or search service to run.
+- **Models behind configuration keys and LiteLLM:** the embedder, the reranker variant and the LLMs change through settings, not code.
+- **Every default is decided by a rule written before the run:** tuned on `dev`, confirmed once on `test`, with the decision in [eval/results/notes.md](eval/results/notes.md).
+- **Zero cost, local:** CPU for embeddings and rerank, the integrated GPU through Ollama for the LLMs; no paid API.
+
+## Models
+
+All open models, run locally on the reference machine (AMD Ryzen AI Max PRO 390, Radeon 8050S integrated GPU, 48 GB RAM). Architecture, settings and measured speed of each one: [docs/MODELS.md](docs/MODELS.md).
+
+| Model | Role | Runs on | Size on disk | License |
+|---|---|---|---|---|
+| [`intfloat/multilingual-e5-base`](https://huggingface.co/intfloat/multilingual-e5-base) | embeddings for dense search (768 dimensions, English and Italian) | CPU, sentence-transformers | 1.1 GB | MIT |
+| [`BAAI/bge-reranker-v2-m3`](https://huggingface.co/BAAI/bge-reranker-v2-m3) | cross-encoder reranker; relevance % in the UI | CPU, sentence-transformers (PyTorch bfloat16; ONNX Runtime optional) | 2.2 GB | Apache-2.0 |
+| `gemma4:26b` (Gemma 4 26B-A4B, Q4_K_M) | cited answers; context lines for contextual retrieval; writer of the golden set | integrated GPU, Ollama | 18 GB | Apache-2.0 |
+| `qwen3:30b-a3b-instruct-2507-q4_K_M` (Qwen3 30B-A3B Instruct 2507) | blind judge of the golden set and of the answers (a different family from the writer) | integrated GPU, Ollama | 18 GB | Apache-2.0 |
+
+- The LLMs are called with thinking off: with it on, gemma4 reasons at length on every call, is several times slower and can return an empty answer.
+- The reranker can run as PyTorch fp32, bfloat16 (the default since phase D), dynamic int8, or ONNX Runtime fp32 / int8 (`navigator index export-reranker`). bfloat16 became the default because it passed the rule fixed before the runs: no item lost on `dev`, the same answers on `dev`, lost ≤ gained on `test` ([eval/results/notes.md](eval/results/notes.md), phase D); both int8 variants lost items.
+- `BAAI/bge-m3` is wired as an alternative embedder but not benchmarked yet; `hash-64` is a deterministic stand-in used only by the tests.
+
+## Interview demo
+
+The web UI is built to show the machinery, not only the answers ([docs/DEMO.md](docs/DEMO.md), design [docs/superpowers/specs/2026-12-17-demo-transparency-design.md](docs/superpowers/specs/2026-12-17-demo-transparency-design.md)):
+
+- **Architecture tab:** the two lanes of the diagram above as clickable blocks. Every figure on a block is read from the running system (`GET /v1/system`: database counts, the manifest, the models Ollama has loaded); each block opens what it does, its settings and its known limits with the file that measured them. One provision (Article 50 by default) is shown as stored: the text that was embedded, the head of its 768-dimension vector, its full-text lexemes, its cross-references.
+- **A trace under every answer:** a waterfall of the stages with their milliseconds, the LLM calls with the tokens Ollama reports (never estimated), time to first token, speed and cold or warm model, and the diagnostics: abstention and its reason, the citation rewrite, the bottleneck stage, weak retrieval, cross-reference expansion.
+- **Scenarios:** real `dev` questions chosen because they produce a known behaviour (a clean answer, an on-topic question the law does not answer, an off-topic one, a multi-hop question saved by expansion, an Italian question answered from the wrong provisions), and **faults provoked on purpose**, labelled on screen: an invalid citation that the check catches and the model rewrites, no rerank, a cold model, the model down. Faults work only when the API runs with `DEMO_FAULTS=true`.
 
 ## Run modes
 

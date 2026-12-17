@@ -18,7 +18,7 @@ Update this file whenever a model is added, replaced or removed.
 | Model | Released | Role here | Runs on | Size on disk | License | Status |
 |---|---|---|---|---|---|---|
 | `intfloat/multilingual-e5-base` | May 2023 | embeddings (dense search) | CPU, sentence-transformers | 1.1 GB | MIT | in use (default) |
-| `BAAI/bge-reranker-v2-m3` | March 2024 | cross-encoder reranker; relevance % in the UI | CPU, sentence-transformers | 2.2 GB | Apache-2.0 | in use (default) |
+| `BAAI/bge-reranker-v2-m3` | March 2024 | cross-encoder reranker; relevance % in the UI | CPU, sentence-transformers (bfloat16) | 2.2 GB | Apache-2.0 | in use (default, key `-bf16`) |
 | `gemma4:26b` | 31 March 2026 | golden-set writer; chunk contexts; answers from milestone 1b | iGPU, Ollama | 18 GB | Apache-2.0 | in use |
 | `qwen3:30b-a3b-instruct-2507-q4_K_M` | 29-30 July 2025 | blind judge of the golden set | iGPU, Ollama | 18 GB | Apache-2.0 | in use |
 | `BAAI/bge-m3` | 30 January 2024 | embeddings (alternative to e5) | CPU | ~2.3 GB | MIT | candidate, not downloaded |
@@ -52,7 +52,7 @@ Qwen3 release, from memory and not checked.
   corpus answers, still 0.73-0.74 for an unrelated question ("What is the capital of
   France?"). The UI therefore shows cosine as a raw number, never as a percentage.
 
-## Reranker: `BAAI/bge-reranker-v2-m3` (key `bge-reranker-v2-m3`)
+## Reranker: `BAAI/bge-reranker-v2-m3` (default key `bge-reranker-v2-m3-bf16`)
 
 - **Architecture:** cross-encoder on XLM-RoBERTa large (from bge-m3), 24 layers, hidden
   size 1024, 568 M parameters (float32), a single output label.
@@ -61,8 +61,10 @@ Qwen3 release, from memory and not checked.
   `hybrid_rerank` and as the **relevance %** in the search explorer.
 - **Input limit:** the model accepts up to 8192 positions; the project caps pairs at 512
   tokens (`max_length=512`), enough for the longest chunk plus a question.
-- **Speed (CPU):** ~12.5 s for 50 candidates (p50 13.5 s in the `dev` runs), p50 6.4 s for
-  20 candidates; scoring the 8 shown results for relevance takes 0.8-3.2 s.
+- **Speed (CPU):** fp32 ~12.5 s for 50 candidates (p50 13.5 s in the first `dev` runs, 10.7 s
+  on `test` in phase D), p50 6.4 s for 20 candidates; scoring the 8 shown results for
+  relevance takes 0.8-3.2 s. **bfloat16 (the default since 2026-12-17): rerank p50 4.3 s,
+  p95 5.3 s on `test`** (50 candidates), with the same recall@5 and MRR as fp32.
 - **Quality (dev, synthetic golden set):** hybrid + rerank recall@5 0.81 (50 candidates),
   0.77 (20 candidates), the best configuration so far.
 - **Separation:** 0.73-0.99 for passages that answer the question, 0.00 for an unrelated
@@ -73,8 +75,9 @@ Qwen3 release, from memory and not checked.
   layers), `-onnx` (ONNX Runtime fp32) and `-onnx-int8` (ONNX Runtime, dynamic int8). The
   ONNX files are exported locally (`navigator index export-reranker`, see `docs/SETUP.md`);
   ONNX fp32 gives the same scores as PyTorch fp32 (largest difference 0.0000 on a padded
-  batch of six pairs), int8 differs by up to 0.02-0.03 on that batch. Which one runs by
-  default, and why: `eval/results/notes.md`, phase D.
+  batch of six pairs), int8 differs by up to 0.02-0.03 on that batch. Default: `-bf16`, the
+  only candidate that lost no item on `dev` (`onnx-int8` lost 1, `int8` lost 4) and then
+  passed `test`; details in `eval/results/notes.md`, phase D.
 
 ## Writer and context model: `gemma4:26b` (Ollama)
 

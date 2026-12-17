@@ -113,9 +113,10 @@ abstains when none answers; `partial` also answers as explicitly partial ("the p
 do not say ..."). `ANSWER_MODEL` picks another local model. LiteLLM is loaded with
 `LITELLM_LOCAL_MODEL_COST_MAP=True`, so it makes no network call at start-up.
 
-## 7. Web UI: Ask and Search explorer
+## 7. Web UI: Architecture, Ask and Search explorer
 
-Two tabs: **Ask** (a cited answer that streams in, citations that open the provision text,
+Three tabs: **Architecture** (the pipeline with live figures from `/v1/system`, and one
+provision as stored), **Ask** (a cited answer that streams in, citations that open the provision text,
 abstention when the texts do not answer) and **Search explorer** (one question against two
 retrieval configurations side by side, with each source's relevance). Two terminals:
 
@@ -127,6 +128,10 @@ cd frontend && npm install && npm run dev               # UI on http://localhost
 The Vite dev server forwards `/v1/*` to the API. Columns with contexts on need the `+ctx`
 index (section 5). The Ask tab needs Ollama (section 6); without it the tab says how to start
 it. `npm test` runs the unit tests, `npm run build` type-checks and builds.
+
+Interview demo (`docs/DEMO.md`): start the API with `DEMO_FAULTS=true` (PowerShell:
+`$env:DEMO_FAULTS="true"`) to show the scenarios that provoke faults and the "Provoke"
+switches in Ask. Off by default; without it the API refuses faults. Nothing to download.
 
 ## 8. Optional: Docker
 
