@@ -60,11 +60,11 @@ reported by Ollama, speed, cold or warm) and the diagnostics.
 
 | Scenario | What happens | Point to |
 |---|---|---|
-| A clean cited answer | Art. 5(1)(a) cited | the waterfall: rerank is the widest bar; passages arrive before the answer is written |
+| A clean cited answer | Art. 5(1)(a) cited | the waterfall and the LLM row: ~2000 prompt tokens take ~5-6 s before the first token on the iGPU, then ~60 tok/s; passages arrive before the answer is written |
 | On topic, but the law does not say | abstains | best relevance ≈ 0.7: the reranker measures topicality, not answerability |
 | Off topic | abstains | relevance ≈ 0 everywhere |
 | Two provisions, joined by a cross-reference | cites Art. 23(2) and Art. 79(1) | the expansion bar and its note |
-| Italian: confident, but from the wrong provisions | answers from recitals | the known weakness: answered is not answered right |
+| Italian: confident, but from the wrong provisions | answers from recitals | the "recitals only" warning; the known weakness: answered is not answered right |
 | Provoked: an invalid citation | `[99]` appears, then the rewrite | the `retry`, two LLM calls in the table, the "Provoked" line |
 | Provoked: no rerank | faster, worse passages | compare the relevance of the passages with a normal run |
 | Provoked: model down | clean error, no half answer | retrieval still worked; the answer never shows unchecked text |
