@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     # the wait in a demo with pauses; each answer restarts the timer. Only the API's answers
     # use it: eval runs and the judge keep Ollama's default. `ANSWER_KEEP_ALIVE=5m` to undo.
     answer_keep_alive: str | None = "30m"
+    # Load the embedder, the reranker, the database pool and the answer model when the API
+    # starts (in the background), instead of on the first question (~13 s for the search
+    # models, ~30-35 s for gemma4 here). `API_PRELOAD=false` to start light.
+    api_preload: bool = True
     answer_threshold: float = 0.0
     # Grade the passages with the answer model before answering (one extra call); the
     # default comes from the dev comparison in eval/results/notes.md.

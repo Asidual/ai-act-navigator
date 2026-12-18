@@ -21,11 +21,11 @@ cd frontend && npm run dev                     # http://localhost:5173
 `DEMO_FAULTS=true` shows the "Provoke" switches and the fault scenarios; without it the API
 refuses faults (HTTP 400) and the UI hides them.
 
-Warm up once, so the first question in the call is not the one that loads everything: open
-the Ask tab and run the **A clean cited answer** scenario. It loads the embedder, the
-reranker and gemma4 (the first run can take a minute). After an answer the API asks
-Ollama to keep gemma4 loaded for 30 minutes (`ANSWER_KEEP_ALIVE`), so later questions in
-the call start warm.
+The API loads the embedder, the reranker, the database pool and gemma4 as soon as it
+starts, in the background (`API_PRELOAD`, on by default): wait for `preload: gemma4:26b
+loaded in Ollama` in its log (about a minute) before the call. After every answer Ollama
+keeps gemma4 loaded for 30 minutes (`ANSWER_KEEP_ALIVE`), so the questions in the call
+start warm; after a longer pause, one question reloads it.
 
 If the API fails to start with `Timeout starting server` from `pg_ctl`, embedded Postgres is
 recovering after an unclean shutdown: wait for `.pgdata/log` to say `database system is

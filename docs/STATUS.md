@@ -109,7 +109,9 @@ failing every later request until a restart.
 Demo feedback (2026-12-18): a dark, blue theme for the whole UI; **Inside the answer**, a
 live view of the LangGraph nodes (`node` events from LangGraph's task stream) and the steps
 inside them while an answer runs; the answer model stays loaded 30 minutes after an API
-answer (`ANSWER_KEEP_ALIVE`). Checked live: a provoked citation shows check rejecting the
+answer (`ANSWER_KEEP_ALIVE`), and the API loads the search models, the database pool and
+the answer model when it starts (`API_PRELOAD`), so the first question no longer waits
+~13 s for the search models and ~30-35 s for gemma4. Checked live: a provoked citation shows check rejecting the
 draft and the graph going back to generate; a cold model shows its loading step.
 
 Next: phase E (the guided assessment), or the rest of phase C (Italian diagnosis, source
