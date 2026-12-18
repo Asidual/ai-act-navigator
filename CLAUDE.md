@@ -75,7 +75,7 @@ demo/                curated demo scenarios (dev questions and labelled faults)
 corpus/              raw official texts + manifest (committed); processed/ is generated
 eval/                golden set, results, baselines, review (sheets filled in by a person)
 docs/                design, plans, setup, status
-.github/workflows/   CI: lint-test; retrieval-gate (only once a baseline is committed)
+.github/workflows/   CI: lint-test, frontend; retrieval-gate (test fast subset vs eval/baselines/retrieval_fast.json)
 ```
 
 ## Commands (run from `backend/`)
