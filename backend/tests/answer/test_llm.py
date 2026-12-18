@@ -4,7 +4,7 @@ import litellm
 
 from navigator.answer import ollama
 from navigator.answer.llm import ollama_stream
-from navigator.answer.trace import Usage
+from navigator.answer.trace import ModelStart, Usage
 
 
 def chunk(text):
@@ -45,8 +45,30 @@ def test_usage_and_coldness_come_last(monkeypatch):
     monkeypatch.setattr(litellm, "completion", lambda **kwargs: iter(parts))
     monkeypatch.setattr(ollama, "is_loaded", lambda model, base=None: False)
     out = list(ollama_stream("ollama_chat/gemma4:26b")("prompt"))
-    assert out == ["A [1].", Usage(model="gemma4:26b", prompt_tokens=3000,
-                                   completion_tokens=120, cold=True)]  # fmt: skip
+    assert out[1:] == ["A [1].", Usage(model="gemma4:26b", prompt_tokens=3000,
+                                       completion_tokens=120, cold=True)]  # fmt: skip
+
+
+def test_model_and_its_memory_state_come_first_before_the_request(monkeypatch):
+    """The live view shows "loading the model" while Ollama loads it: it must know first."""
+    requested = []
+
+    def fake_completion(**kwargs):
+        requested.append(1)
+        return iter([chunk("A [1].")])
+
+    monkeypatch.setattr(litellm, "completion", fake_completion)
+    monkeypatch.setattr(ollama, "is_loaded", lambda model, base=None: False)
+    stream = ollama_stream("ollama_chat/gemma4:26b")("prompt")
+    assert next(stream) == ModelStart(model="gemma4:26b", loaded=False)
+    assert requested == []  # announced before the request is sent
+    assert next(stream) == "A [1]."
+
+
+def test_model_state_is_unknown_on_another_address(monkeypatch):
+    monkeypatch.setattr(litellm, "completion", lambda **kwargs: iter([]))
+    out = list(ollama_stream("ollama_chat/gemma4:26b", api_base="http://127.0.0.1:9")("p"))
+    assert out[0] == ModelStart(model="gemma4:26b", loaded=None)
 
 
 def test_api_base_override_reaches_litellm(monkeypatch):

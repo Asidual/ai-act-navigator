@@ -4,9 +4,11 @@ check -> (one retry) -> final answer, or abstention.
 The model call is injected (`complete(prompt)` yields text deltas), so tests run without
 Ollama. Deltas are forwarded with LangGraph's stream writer; `stream_answer` turns the graph's
 custom stream into `candidates`, `stage`, `passages`, `token`, `retry` and `final` events
-for the API.
+for the API, and LangGraph's own task stream into `node` events (a node starts or ends).
 
-Latency marks (`AnswerResult.marks_ms`, milliseconds since the retrieve step started):
+Latency marks (`AnswerResult.marks_ms`) and `stage` times are milliseconds since the run
+started: since `stream_answer` started the graph when streamed (the clock of its `node`
+events too), since the retrieve step started otherwise (`answer`). Marks:
 `first_candidates_ms` (the provisional fused list), `first_passages_ms` (the reranked
 passages), `first_token_ms` (the first answer text shown). They are not in `timings_ms`,
 whose values are summed into the total latency.
@@ -27,7 +29,7 @@ from navigator.answer.grade import Coverage, Grade, build_grade_prompt, parse_gr
 from navigator.answer.labels import citation_label, is_binding
 from navigator.answer.parse import NO_ANSWER, check_citations, parse_answer
 from navigator.answer.prompt import build_prompt
-from navigator.answer.trace import Diagnostic, LlmCall, Usage, diagnose
+from navigator.answer.trace import Diagnostic, LlmCall, ModelStart, Usage, diagnose
 from navigator.corpus.model import Lang
 from navigator.retrieval.search import Hit
 
@@ -37,7 +39,8 @@ ABSTAIN_TEXT = {
 }
 MAX_ATTEMPTS = 2
 Reason = Literal["answered", "low_relevance", "no_relevant_source", "model", "citation_check"]
-Complete = Callable[[str], Iterator[str | Usage]]  # text deltas, then optionally one Usage
+# optionally one ModelStart, then text deltas, then optionally one Usage
+Complete = Callable[[str], Iterator[str | Usage | ModelStart]]
 Grader = Callable[[str], str]  # prompt -> JSON verdict
 
 
@@ -93,6 +96,15 @@ def _since(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 2)
 
 
+def _stage(t0: float, name: str, detail: dict | None = None) -> None:
+    """A step inside a node starts (for the instant citation check: its result). `detail`
+    holds only facts the code knows at that moment."""
+    event: dict = {"stage": name, "t_ms": _since(t0)}
+    if detail is not None:
+        event["detail"] = detail
+    get_stream_writer()(event)
+
+
 class AnswerCancelled(Exception):
     """The client went away (or asked again): stop generating."""
 
@@ -103,19 +115,24 @@ _LEAD = re.compile(r"^[^A-Za-z0-9\[]+")
 
 
 def _stream_deltas(
-    deltas: Iterator[str | Usage],
+    deltas: Iterator[str | Usage | ModelStart],
     emit: Callable[[str], None],
     cancel: threading.Event | None = None,
     sink: dict | None = None,
+    on_model: Callable[[ModelStart], None] | None = None,
+    on_first: Callable[[], None] | None = None,
 ) -> str:
     """Forward deltas, holding back the start until it cannot be the abstention marker.
 
     Once the marker is seen nothing more is emitted (the model sometimes explains why it has
     no answer; that explanation is not an answer). Raises `AnswerCancelled` when `cancel` is
     set, closing the model's stream. `sink` receives the stream's `Usage` and the
-    `time.perf_counter()` of its first and last text deltas.
+    `time.perf_counter()` of its first and last text deltas. `on_model` is called with the
+    stream's `ModelStart` (before the request), `on_first` at the first text delta, even one
+    held back.
     """
     text, held, state = "", "", "undecided"  # -> "answer" or "marker"
+    started = False
     for delta in deltas:
         if cancel is not None and cancel.is_set():
             close = getattr(deltas, "close", None)
@@ -126,6 +143,14 @@ def _stream_deltas(
             if sink is not None:
                 sink["usage"] = delta
             continue
+        if isinstance(delta, ModelStart):
+            if on_model is not None:
+                on_model(delta)
+            continue
+        if not started:
+            started = True
+            if on_first is not None:
+                on_first()
         if sink is not None:
             sink.setdefault("first", time.perf_counter())
             sink["last"] = time.perf_counter()
@@ -168,8 +193,9 @@ def build_answer_graph(
     fault). `faults`: the demo faults in force, recorded in the result and its diagnostics
     (the faults themselves are applied by the caller)."""
 
-    def retrieve(state: State) -> State:
-        t0 = time.perf_counter()
+    def retrieve(state: State, config: RunnableConfig) -> State:
+        clock = config.get("configurable", {}).get("clock")  # set by `stream_answer`
+        t0 = time.perf_counter() if clock is None else clock
         writer = get_stream_writer()
         marks: dict[str, float] = {}
 
@@ -178,8 +204,9 @@ def build_answer_graph(
                 marks["first_candidates_ms"] = _since(t0)
                 writer({"candidates": event["candidates"]})
             elif "stage" in event:
-                writer({"stage": event["stage"], "t_ms": _since(t0)})
+                _stage(t0, event["stage"], event.get("detail"))
 
+        _stage(t0, "search", {"mode": mode, "candidates": candidates, "k": k})
         options = search_options(state["lang"]) if search_options else {}
         found = retriever.search(
             state["question"], state["lang"], mode=mode, k=k,
@@ -206,7 +233,7 @@ def build_answer_graph(
         return "grade" if grader is not None else "generate"
 
     def grade(state: State) -> State:
-        get_stream_writer()({"stage": "grade", "t_ms": _since(state["t0"])})
+        _stage(state["t0"], "grade", {"passages": len(state["hits"])})
         start = time.perf_counter()
         raw = grader(build_grade_prompt(state["question"], state["lang"], state["hits"]))
         verdict = parse_grade(raw, len(state["hits"]))
@@ -222,15 +249,14 @@ def build_answer_graph(
         cancel = config.get("configurable", {}).get("cancel")
         if cancel is not None and cancel.is_set():
             raise AnswerCancelled
-        attempts = state["attempts"]
+        attempts, t0 = state["attempts"], state["t0"]
         writer = get_stream_writer()
         if attempts:
             writer({"retry": state["problems"]})
-        writer({"stage": "generate", "t_ms": _since(state["t0"])})
         marks = dict(state.get("marks", {}))
 
         def emit(delta: str) -> None:
-            marks.setdefault("first_token_ms", _since(state["t0"]))
+            marks.setdefault("first_token_ms", _since(t0))
             writer({"token": delta})
 
         verdict = state.get("grade")
@@ -241,10 +267,24 @@ def build_answer_graph(
             if partial and verdict and verdict.coverage == "partial"
             else None,
         )  # fmt: skip
+        shown = len(verdict.relevant) if verdict else len(state["hits"])
+        detail = {"attempt": attempts + 1, "passages": shown, "prompt_chars": len(prompt)}
+        _stage(t0, "generate", detail)
+
+        def on_model(info: ModelStart) -> None:
+            # Loading and reading the prompt cannot be told apart from the stream: a cold
+            # model gets one `load` step, which ends at the first token like `prefill`.
+            if info.loaded is False:
+                _stage(t0, "load", {"model": info.model})
+            else:
+                _stage(t0, "prefill", {"model": info.model, "loaded": info.loaded})
+
         deltas = complete(prompt)  # may check the model's state first: not timed
         start = time.perf_counter()
         sink: dict = {}
-        raw = _stream_deltas(deltas, emit, cancel, sink)
+        raw = _stream_deltas(
+            deltas, emit, cancel, sink, on_model=on_model, on_first=lambda: _stage(t0, "write")
+        )
         end = time.perf_counter()
         key = "generate" if attempts == 0 else f"generate_{attempts + 1}"
         timings = {**state["timings"], key: round((end - start) * 1000, 2)}
@@ -257,7 +297,12 @@ def build_answer_graph(
     def check(state: State) -> State:
         verdict = state.get("grade")
         allowed = set(verdict.relevant) if verdict else len(state["hits"])
-        problems = check_citations(parse_answer(state["raw"]), allowed)
+        parsed = parse_answer(state["raw"])
+        problems = check_citations(parsed, allowed)
+        _stage(state["t0"], "check", {
+            "cited": parsed.cited, "shown": allowed if isinstance(allowed, int) else len(allowed),
+            "abstained": parsed.abstained, "problems": problems,
+        })  # fmt: skip
         return {"problems": problems}
 
     def after_check(state: State) -> str:
@@ -354,21 +399,34 @@ def answer(question: str, lang: Lang, graph) -> AnswerResult:
     return graph.invoke({"question": question, "lang": lang})["result"]
 
 
+def _node_event(task: dict, t0: float) -> dict:
+    """A LangGraph `tasks` stream item -> a `node` event. Start items have no `result`; a
+    node that raised has an `error`."""
+    if "result" not in task:
+        status = "start"
+    else:
+        status = "error" if task.get("error") is not None else "end"
+    return {"event": "node", "node": task["name"], "status": status, "t_ms": _since(t0)}
+
+
 def stream_answer(
     question: str, lang: Lang, graph, cancel: threading.Event | None = None
 ) -> Iterator[dict]:
-    """Events: `candidates` (provisional fused hits, before the rerank), `stage` (a step
-    starts: rerank, expand, grade, generate; with `t_ms`), `passages` (hits), `graded`
-    (the grader's verdict or None), `token` (text delta), `retry` (problems), `final`
-    (result).
+    """Events: `node` (a LangGraph node starts, ends or fails: from LangGraph's own task
+    stream, with `t_ms`), `candidates` (provisional fused hits, before the rerank), `stage`
+    (a step inside a node starts: search, rerank, expand, grade, generate, load, prefill,
+    write, check; with `t_ms` and, for most, a `detail` dict of facts known then),
+    `passages` (hits), `graded` (the grader's verdict or None), `token` (text delta),
+    `retry` (problems), `final` (result). Every `t_ms` is on one clock, started here.
 
     Setting `cancel` stops the model at its next delta; the stream then ends without `final`.
     """
     final: AnswerResult | None = None
+    t0 = time.perf_counter()
     stream = graph.stream(
         {"question": question, "lang": lang},
-        config={"configurable": {"cancel": cancel}},
-        stream_mode=["custom", "values"],
+        config={"configurable": {"cancel": cancel, "clock": t0}},
+        stream_mode=["tasks", "custom", "values"],
     )
     try:
         for mode, chunk in stream:
@@ -376,10 +434,15 @@ def stream_answer(
                 return
             if mode == "values":
                 final = chunk.get("result", final)
+            elif mode == "tasks":
+                yield _node_event(chunk, t0)
             elif "candidates" in chunk:
                 yield {"event": "candidates", "hits": chunk["candidates"]}
             elif "stage" in chunk:
-                yield {"event": "stage", "stage": chunk["stage"], "t_ms": chunk["t_ms"]}
+                yield {
+                    "event": "stage", "stage": chunk["stage"], "t_ms": chunk["t_ms"],
+                    "detail": chunk.get("detail"),
+                }  # fmt: skip
             elif "passages" in chunk:
                 yield {"event": "passages", "hits": chunk["passages"]}
             elif "token" in chunk:

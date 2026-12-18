@@ -97,7 +97,7 @@ def test_stream_events_in_order():
     model = StubModel("Deployers must do it [2].")
     graph = build_answer_graph(StubRetriever(0.9), model, threshold=0.1)
     events = [e for e in stream_answer("Who?", "en", graph)
-              if e["event"] not in ("candidates", "stage")]  # fmt: skip
+              if e["event"] not in ("candidates", "stage", "node")]  # fmt: skip
     assert events[0]["event"] == "passages"
     assert len(events[0]["hits"]) == 8
     tokens = [e["text"] for e in events if e["event"] == "token"]
@@ -189,14 +189,16 @@ def test_stream_shows_candidates_and_stages_before_passages():
     graph = build_answer_graph(
         StubRetriever(0.9), StubModel("Deployers must do it [2]."), threshold=0.1
     )
-    events = list(stream_answer("Who?", "en", graph))
+    events = [e for e in stream_answer("Who?", "en", graph) if e["event"] != "node"]
     names = [e["event"] for e in events]
-    assert names[:4] == ["candidates", "stage", "passages", "stage"]
-    assert all(h.relevance is None for h in events[0]["hits"]) and len(events[0]["hits"]) == 8
+    assert names[:5] == ["stage", "candidates", "stage", "passages", "stage"]
+    assert all(h.relevance is None for h in events[1]["hits"]) and len(events[1]["hits"]) == 8
     stages = [e for e in events if e["event"] == "stage"]
-    assert [s["stage"] for s in stages] == ["rerank", "generate"]
+    # a stub model announces nothing before its text: no load / prefill step
+    assert [s["stage"] for s in stages] == ["search", "rerank", "generate", "write", "check"]
     assert all(s["t_ms"] >= 0 for s in stages)
-    assert stages[0]["t_ms"] <= stages[1]["t_ms"]
+    assert [s["t_ms"] for s in stages] == sorted(s["t_ms"] for s in stages)
+    assert stages[1]["detail"] is None  # the stub retriever reports no detail
 
 
 def test_answer_records_marks_in_order():
@@ -216,3 +218,162 @@ def test_low_relevance_abstention_still_marks_the_passages():
     result, model = run(0.01, "unused")
     assert model.calls == 0
     assert set(result.marks_ms) == {"first_candidates_ms", "first_passages_ms"}
+
+
+# Live progress: LangGraph node events and the steps inside the nodes.
+
+
+class AnnouncingModel(StubModel):
+    """Says which model it is and whether it was in memory before its text, as
+    `ollama_stream` does; `loaded` is given per call (the last value repeats)."""
+
+    def __init__(self, *answers: str, loaded=(True,)):
+        super().__init__(*answers)
+        self.loaded = list(loaded)
+
+    def __call__(self, prompt: str):
+        from navigator.answer.trace import ModelStart
+
+        loaded = self.loaded[min(self.calls, len(self.loaded) - 1)]
+        yield ModelStart(model="gemma4:26b", loaded=loaded)
+        yield from super().__call__(prompt)
+
+
+def nodes(events: list[dict]) -> list[tuple[str, str]]:
+    return [(e["node"], e["status"]) for e in events if e["event"] == "node"]
+
+
+def stages(events: list[dict]) -> list[tuple[str, dict | None]]:
+    return [(e["stage"], e["detail"]) for e in events if e["event"] == "stage"]
+
+
+def streamed_events(retriever, model, threshold: float = 0.1) -> list[dict]:
+    graph = build_answer_graph(retriever, model, threshold=threshold)
+    return list(stream_answer("Who?", "en", graph))
+
+
+def test_node_events_come_from_the_graph_in_order():
+    events = streamed_events(StubRetriever(0.9), StubModel("Deployers must do it [2]."))
+    assert nodes(events) == [
+        ("retrieve", "start"), ("retrieve", "end"), ("generate", "start"), ("generate", "end"),
+        ("check", "start"), ("check", "end"), ("finalize", "start"), ("finalize", "end"),
+    ]  # fmt: skip
+    assert events[0]["event"] == "node" and events[-1]["event"] == "final"
+    # node and stage times share one clock: every step lies inside its node
+    times = [e["t_ms"] for e in events if e["event"] in ("node", "stage")]
+    assert times == sorted(times) and times[0] >= 0
+
+
+def test_low_relevance_goes_from_retrieve_to_finalize():
+    events = streamed_events(StubRetriever(0.01), StubModel("never"))
+    assert [n for n, s in nodes(events) if s == "start"] == ["retrieve", "finalize"]
+    assert [s for s, _ in stages(events)] == ["search", "rerank"]
+
+
+def test_rewrite_runs_generate_and_check_twice_with_their_details():
+    events = streamed_events(StubRetriever(0.9), StubModel("X [9].", "Y [1]."))
+    starts = [n for n, s in nodes(events) if s == "start"]
+    assert starts == ["retrieve", "generate", "check", "generate", "check", "finalize"]
+    checks = [d for s, d in stages(events) if s == "check"]
+    assert checks[0] == {
+        "cited": [9], "shown": 8, "abstained": False, "problems": ["unknown passage [9]"],
+    }  # fmt: skip
+    assert checks[1] == {"cited": [1], "shown": 8, "abstained": False, "problems": []}
+    drafts = [d for s, d in stages(events) if s == "generate"]
+    assert [d["attempt"] for d in drafts] == [1, 2]
+    assert all(d["passages"] == 8 for d in drafts)
+    assert drafts[1]["prompt_chars"] > drafts[0]["prompt_chars"]  # the rejection is added
+    names = [e["event"] for e in events]
+    second = [
+        i for i, e in enumerate(events)
+        if e["event"] == "node" and (e["node"], e["status"]) == ("generate", "start")
+    ][1]  # fmt: skip
+    assert names.index("retry") == second + 1  # announced as the rewrite starts
+
+
+def test_search_stage_states_what_is_searched():
+    events = streamed_events(StubRetriever(0.9), StubModel("A [1]."))
+    assert stages(events)[0] == ("search", {"mode": "hybrid_rerank", "candidates": 50, "k": 8})
+
+
+def test_retriever_step_details_are_forwarded():
+    class Detailed(StubRetriever):
+        def search(self, query, lang, progress=None, **kwargs):
+            def relay(event):
+                if event.get("stage") == "rerank":
+                    event = {**event, "detail": {"candidates": 50, "reranker": "bge"}}
+                progress(event)
+
+            return super().search(query, lang, progress=relay, **kwargs)
+
+    events = streamed_events(Detailed(0.9), StubModel("A [1]."))
+    assert ("rerank", {"candidates": 50, "reranker": "bge"}) in stages(events)
+
+
+def test_cold_model_gets_one_load_step_then_write():
+    events = streamed_events(StubRetriever(0.9), AnnouncingModel("A [2].", loaded=[False]))
+    assert [s for s, _ in stages(events)] == [
+        "search", "rerank", "generate", "load", "write", "check",
+    ]  # fmt: skip
+    assert dict(stages(events))["load"] == {"model": "gemma4:26b"}
+    names = [e["event"] if e["event"] != "stage" else e["stage"] for e in events]
+    assert names.index("load") < names.index("write") < names.index("token")
+
+
+def test_warm_model_gets_a_prefill_step_and_unknown_state_is_said():
+    warm = streamed_events(StubRetriever(0.9), AnnouncingModel("A [2].", loaded=[True]))
+    assert dict(stages(warm))["prefill"] == {"model": "gemma4:26b", "loaded": True}
+    unknown = streamed_events(StubRetriever(0.9), AnnouncingModel("A [2].", loaded=[None]))
+    assert dict(stages(unknown))["prefill"] == {"model": "gemma4:26b", "loaded": None}
+    assert "load" not in dict(stages(unknown))
+
+
+def test_rewrite_after_a_cold_start_reads_the_prompt_warm():
+    model = AnnouncingModel("X [9].", "Y [1].", loaded=[False, True])
+    steps = [s for s, _ in stages(streamed_events(StubRetriever(0.9), model))]
+    assert steps[2:] == [
+        "generate", "load", "write", "check", "generate", "prefill", "write", "check",
+    ]  # fmt: skip
+
+
+def test_abstaining_model_still_has_a_write_step_but_no_token():
+    events = streamed_events(StubRetriever(0.9), AnnouncingModel("NO_ANSWER"))
+    assert "write" in dict(stages(events))
+    assert [e for e in events if e["event"] == "token"] == []
+    assert dict(stages(events))["check"]["abstained"] is True
+
+
+def test_a_failing_model_ends_its_node_with_an_error():
+    import pytest
+
+    def down(prompt):
+        raise ConnectionError("refused")
+        yield  # pragma: no cover
+
+    graph = build_answer_graph(StubRetriever(0.9), down, threshold=0.1)
+    events: list[dict] = []
+    with pytest.raises(ConnectionError):
+        for e in stream_answer("Who?", "en", graph):
+            events.append(e)
+    assert nodes(events)[-2:] == [("generate", "start"), ("generate", "error")]
+
+
+def test_stream_deltas_reports_the_model_and_the_first_text():
+    from navigator.answer.graph import _stream_deltas
+    from navigator.answer.trace import ModelStart, Usage
+
+    seen: list = []
+    out: list[str] = []
+    items = [ModelStart(model="m", loaded=False), "NO", "_ANSWER", Usage(completion_tokens=2)]
+    raw = _stream_deltas(
+        iter(items), out.append,
+        on_model=lambda m: seen.append(("model", m.loaded)), on_first=lambda: seen.append("first"),
+    )  # fmt: skip
+    assert raw == "NO_ANSWER" and out == []
+    assert seen == [("model", False), "first"]
+
+
+def test_invoke_without_the_stream_is_unchanged():
+    result, model = run(0.9, "Deployers must do it [2].")
+    assert result.answer == "Deployers must do it [2]." and model.calls == 1
+    assert set(result.marks_ms) == {"first_candidates_ms", "first_passages_ms", "first_token_ms"}
