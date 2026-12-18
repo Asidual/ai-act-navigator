@@ -19,6 +19,9 @@ defaults:
 env:
   # Retrieval setup checked by the gate; keep in sync with eval/baselines/retrieval_fast.json.
   EMBEDDER: e5-base
+  # fp32, not the product's bf16: bf16 is fast only on CPUs with AVX512-BF16, which hosted
+  # runners do not guarantee. On `test` the two ranked the same (recall@5 0.791 both, no item
+  # lost or gained; eval/results/notes.md, phase D), so fp32 guards the same retrieval.
   RERANKER: bge-reranker-v2-m3
   MODE: hybrid_rerank
   CANDIDATES: "50"
@@ -66,9 +69,10 @@ jobs:
           echo "present=$present" >> "$GITHUB_OUTPUT"
 
   retrieval-gate:
-    # Runs once the golden set is frozen and a baseline is committed.
+    # Without a committed baseline the eval still runs and its file is uploaded as the
+    # `retrieval-fast` artifact: that file, from Linux, becomes eval/baselines/retrieval_fast.json
+    # (scores differ slightly between Windows and Linux CPU builds).
     needs: [lint-test, baseline]
-    if: needs.baseline.outputs.present == 'true'
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -121,7 +125,14 @@ jobs:
           uv run navigator eval retrieval --split test --fast
           --embedder "$EMBEDDER" --reranker "$RERANKER" --mode "$MODE"
           --candidates "$CANDIDATES" --out /tmp/retrieval-fast.json
+      - name: No baseline yet
+        if: needs.baseline.outputs.present != 'true'
+        working-directory: .
+        run: >-
+          echo "::notice::No baseline committed: download the retrieval-fast artifact and
+          commit it as eval/baselines/retrieval_fast.json"
       - name: Gate against the baseline
+        if: needs.baseline.outputs.present == 'true'
         run: >-
           uv run navigator eval gate --run /tmp/retrieval-fast.json
           --baseline ../eval/baselines/retrieval_fast.json --tolerance 0.02
