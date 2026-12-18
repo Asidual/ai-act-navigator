@@ -69,7 +69,7 @@ flowchart TB
   J --> GS[("Frozen test set:<br/>a tuning split and a reporting split")]
   GS --> E["Every retrieval setup and the answer path are run on it<br/>(recall@k, MRR, abstention, citations, latency)"]
   E --> RR["Results report, generated from the committed run files"]
-  RR -.-> CI["CI gate: a pull request fails if quality drops<br/>(active once the baseline is committed)"]:::next
+  RR -.-> CI["CI gate: a pull request fails if quality drops<br/>(baseline from a Linux CI run)"]:::next
   classDef next stroke-dasharray: 5 5
 ```
 

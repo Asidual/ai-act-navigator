@@ -56,8 +56,9 @@ Weak points, as an interviewer would probe them:
    candidates on screen in ~0.05 s.
 8. **Claims ahead of the code.** The CI retrieval gate has never run (no baseline
    committed); no tracing; one shared database connection for all API requests; the agent,
-   routing, MCP and red-team milestones are not built. _2026-12-18:_ the API uses a
-   connection pool; the per-answer trace is shown in the UI (not yet stored per request).
+   routing, MCP and red-team milestones are not built. _2026-12-18:_ the CI retrieval gate
+   runs on every pull request; the API uses a connection pool; the per-answer trace is shown
+   in the UI (not yet stored per request).
 
 ## 3. The roadmap
 
@@ -120,6 +121,7 @@ no-Docker rules.
 | Connection pool for the API | Concurrency | Parallel-request test | S |
 | _Done 2026-12-18:_ `psycopg_pool`, at most 4 connections, one borrowed per query (none held while reranking), dropped connections replaced; db tests for parallel searches and a terminated connection | | `tests/retrieval/test_search_db.py` | |
 | Commit the retrieval baseline so the CI gate runs (needs a push) | Weak point 8 | Gate on a pull request | S |
+| _Done 2026-12-18:_ the gate job now also runs without a baseline and uploads its run; the Linux run became `eval/baselines/retrieval_fast.json` and every pull request is compared with it | | `.github/workflows/ci.yml` | |
 | Red-team set (~40 items: injected instructions, forged citations, legal-advice bait, language switching) | Safety | A new item type in `eval answers` | S–M |
 | GitHub Pages showcase and a 2-minute video | Visibility | — | M |
 | More laws (GDPR, NIS2, Law 132/2025) | Breadth | After phase E | L |
