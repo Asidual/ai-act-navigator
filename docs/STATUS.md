@@ -106,6 +106,12 @@ autocommit, checked on checkout); the retriever borrows a connection for each qu
 is held during the rerank, and a connection the server dropped is replaced instead of
 failing every later request until a restart.
 
+Demo feedback (2026-12-18): a dark, blue theme for the whole UI; **Inside the answer**, a
+live view of the LangGraph nodes (`node` events from LangGraph's task stream) and the steps
+inside them while an answer runs; the answer model stays loaded 30 minutes after an API
+answer (`ANSWER_KEEP_ALIVE`). Checked live: a provoked citation shows check rejecting the
+draft and the graph going back to generate; a cold model shows its loading step.
+
 Next: phase E (the guided assessment), or the rest of phase C (Italian diagnosis, source
 check v2, paragraph-level citation). Italian; the judge needs
 more negative examples or a thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
