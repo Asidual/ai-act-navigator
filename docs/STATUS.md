@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-17 (phase D done: bfloat16 reranker; interview demo built) · branch `m1a-ai-act-retrieval` (pushed up to `f06ee8a` on 2026-12-17)
+Last update: 2026-12-18 (phase D done: bfloat16 reranker; interview demo built) · `main` (all work so far merged from `m1a-ai-act-retrieval` on 2026-12-18; 442 backend tests incl. 32 db, 38 frontend)
 
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
