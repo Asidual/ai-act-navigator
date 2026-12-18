@@ -34,6 +34,8 @@ groups its calls by model.
   take ~35 s here: the first command may fail with `pg_ctl ... start timed out after 10
   seconds` while recovery is still running. Wait for `database system is ready to accept
   connections` in `.pgdata/log`, then run the command again; nothing needs repairing.
+- `psycopg` with its connection pool (`psycopg_pool`): the API borrows a connection for each
+  query, and a connection the server dropped is replaced.
 - `torch` CPU build (from the PyTorch CPU index), `sentence-transformers`, `litellm`, FastAPI.
 - Optional, for the ONNX reranker keys (`bge-reranker-v2-m3-onnx`, `-onnx-int8`):
   `uv sync --extra onnx` adds `onnxruntime` 1.32 and `onnx` 1.23 (~60 MB). Not

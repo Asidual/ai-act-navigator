@@ -26,10 +26,14 @@ _LEXEME = re.compile(r"'((?:[^']|'')+)'")
 
 
 def get_conn():
+    """A connection borrowed from the API's pool for the length of the request."""
     from navigator.api.routes_search import _LOAD_LOCK, _shared
+    from navigator.index.db import borrow
 
     with _LOAD_LOCK:
-        return _shared()[1]
+        pool = _shared()[1]
+    with borrow(pool) as conn:
+        yield conn
 
 
 def corpus_counts(conn) -> list[dict]:

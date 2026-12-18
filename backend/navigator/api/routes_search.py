@@ -18,28 +18,27 @@ _LOAD_LOCK = threading.Lock()
 
 def _load_shared():
     from navigator.config import get_settings
-    from navigator.index.db import connect
+    from navigator.index.db import open_pool
     from navigator.index.embed import get_embedder
     from navigator.retrieval.rerank import get_reranker
 
     settings = get_settings()
-    # autocommit: one SQL error must not leave the shared connection in an aborted transaction
-    conn = connect(settings.database_url, autocommit=True)
-    return settings, conn, get_embedder(settings.embedder), get_reranker(settings.reranker)
+    pool = open_pool(settings.database_url)
+    return settings, pool, get_embedder(settings.embedder), get_reranker(settings.reranker)
 
 
 @lru_cache(maxsize=1)
 def _shared():
-    """Connection, embedder and reranker, loaded once per process on the first request."""
+    """Connection pool, embedder and reranker, loaded once per process on the first request."""
     return _load_shared()
 
 
 @lru_cache(maxsize=2)
 def _retriever(contextual: bool) -> Retriever:
-    settings, conn, embedder, reranker = _shared()
+    settings, pool, embedder, reranker = _shared()
     index_model = f"{settings.embedder}+ctx" if contextual else settings.embedder
     articles = articles_if_needed(settings)
-    return Retriever(conn, embedder, reranker, index_model=index_model, articles=articles)
+    return Retriever(pool, embedder, reranker, index_model=index_model, articles=articles)
 
 
 def get_retriever(

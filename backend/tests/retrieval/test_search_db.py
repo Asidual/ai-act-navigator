@@ -266,3 +266,55 @@ def test_progress_reports_the_expansion_step(referring):
         expand=Expand(top=1, placement="pin"), progress=seen.append,
     )  # fmt: skip
     assert [e.get("stage") for e in seen[1:]] == ["rerank", "expand"]
+
+
+def _pooled(db_conn, database_url, retriever, max_size=3):
+    from navigator.index.db import open_pool
+
+    schema = db_conn.execute("SELECT current_schema()").fetchone()[0]
+    db_conn.commit()  # the pool's connections must see the fixture's schema and rows
+    pool = open_pool(database_url, max_size=max_size, options=f"-c search_path={schema},public")
+    return pool, Retriever(pool, retriever.embedder, retriever.reranker)
+
+
+def test_a_pool_serves_parallel_searches_like_one_connection(db_conn, database_url, retriever):
+    from concurrent.futures import ThreadPoolExecutor
+
+    def ids(q):
+        return [h.chunk_id for h in pooled.search(q, "en", k=5).hits]
+
+    queries = ["subliminal techniques", "biometric identification", "emotion recognition"] * 4
+    expected = [[h.chunk_id for h in retriever.search(q, "en", k=5).hits] for q in queries]
+    pool, pooled = _pooled(db_conn, database_url, retriever)
+    try:
+        assert pooled.has_index()
+        with ThreadPoolExecutor(max_workers=6) as workers:
+            assert list(workers.map(ids, queries)) == expected
+        assert pool.get_stats()["requests_num"] >= len(queries)
+    finally:
+        pool.close()
+
+
+def test_a_pool_replaces_a_connection_the_server_dropped(db_conn, database_url, retriever):
+    import time
+
+    pool, pooled = _pooled(db_conn, database_url, retriever, max_size=1)
+    try:
+        before = [h.chunk_id for h in pooled.search("subliminal techniques", "en", k=3).hits]
+        with pool.connection() as conn:
+            pid = conn.info.backend_pid
+        db_conn.execute("SELECT pg_terminate_backend(%s)", (pid,))
+        db_conn.commit()
+        for _ in range(40):  # termination is asynchronous
+            row = db_conn.execute("SELECT 1 FROM pg_stat_activity WHERE pid = %s", (pid,))
+            gone = row.fetchone() is None
+            db_conn.commit()
+            if gone:
+                break
+            time.sleep(0.05)
+        after = [h.chunk_id for h in pooled.search("subliminal techniques", "en", k=3).hits]
+        assert after == before
+        with pool.connection() as conn:
+            assert conn.info.backend_pid != pid
+    finally:
+        pool.close()

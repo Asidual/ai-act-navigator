@@ -1,6 +1,8 @@
 """Postgres access: schema, chunk upserts, embeddings and their export/import."""
 
 import hashlib
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 
 import numpy as np
@@ -53,6 +55,45 @@ def connect(url: str, autocommit: bool = False) -> psycopg.Connection:
         conn.commit()
     register_vector(conn)
     return conn
+
+
+POOL_APP_NAME = "navigator-api"
+
+
+def open_pool(url: str, max_size: int = 4, options: str | None = None):
+    """A connection pool for the API: every query borrows a connection and gives it back,
+    so concurrent requests do not queue behind one connection (and none is held during the
+    seconds of reranking), and a connection that broke is replaced instead of failing every
+    later request. Autocommit, as the API only reads. `options`: libpq options, such as a
+    `-c search_path=...` (the tests use one)."""
+    from psycopg_pool import ConnectionPool
+
+    connect(url, autocommit=True).close()  # creates the extension once, before register_vector
+    kwargs = {"autocommit": True, "connect_timeout": 5, "application_name": POOL_APP_NAME}
+    if options:
+        kwargs["options"] = options
+    pool = ConnectionPool(
+        resolve_database_url(url),
+        min_size=1,
+        max_size=max_size,
+        kwargs=kwargs,
+        configure=register_vector,
+        check=ConnectionPool.check_connection,
+        name="navigator",
+        open=False,
+    )
+    pool.open(wait=True, timeout=30)
+    return pool
+
+
+@contextmanager
+def borrow(db) -> Iterator[psycopg.Connection]:
+    """A connection from `db`: a pool lends one until the block ends, a connection is itself."""
+    if hasattr(db, "getconn"):  # a psycopg_pool pool
+        with db.connection() as conn:
+            yield conn
+    else:
+        yield db
 
 
 def apply_schema(conn: psycopg.Connection) -> None:
