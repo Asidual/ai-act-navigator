@@ -50,6 +50,14 @@ STAGE_NAMES = {
 }
 
 
+class ModelStart(BaseModel):
+    """Sent by a model stream before it sends the request: which model, and whether it was
+    already in memory (False: the provider loads it first, which the live view shows)."""
+
+    model: str | None = None
+    loaded: bool | None = None  # None = unknown (the provider did not say)
+
+
 class Usage(BaseModel):
     """Sent by a model stream after its last text delta: what the provider reported."""
 

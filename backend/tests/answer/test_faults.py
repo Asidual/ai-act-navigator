@@ -3,7 +3,7 @@ import pytest
 
 from navigator.answer import ollama
 from navigator.answer.faults import FAKE_PASSAGE, check_faults, with_bad_citation
-from navigator.answer.trace import Usage
+from navigator.answer.trace import ModelStart, Usage
 
 
 def model(*answers: str):
@@ -27,6 +27,18 @@ def test_bad_citation_is_added_to_the_first_draft_only():
     assert text1 == f"A [1]. [{FAKE_PASSAGE}]"
     assert text2 == "B [2]."
     assert isinstance(first[-1], Usage)  # usage still comes last
+
+
+def test_bad_citation_passes_the_model_announcement_first():
+    def announcing(prompt: str):
+        yield ModelStart(model="m", loaded=False)
+        yield "A [1]."
+        yield Usage(model="m")
+
+    out = list(with_bad_citation(announcing)("p"))
+    assert out[0] == ModelStart(model="m", loaded=False)
+    assert "".join(d for d in out if isinstance(d, str)) == f"A [1]. [{FAKE_PASSAGE}]"
+    assert isinstance(out[-1], Usage)
 
 
 def test_bad_citation_leaves_an_abstention_alone():

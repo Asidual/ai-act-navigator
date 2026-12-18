@@ -141,8 +141,10 @@ class Retriever:
 
         `progress`, in `hybrid_rerank` only, is told what happens before the slow steps:
         `{"candidates": hits}` (the fused top `k`, provisional: no relevance) and
-        `{"stage": "rerank"}` right after fusion, `{"stage": "expand"}` before the
-        expansion."""
+        `{"stage": "rerank", "detail": {"candidates", "reranker"}}` right after fusion
+        (how many fused candidates the cross-encoder scores, and which one),
+        `{"stage": "expand", "detail": {"top", "references"}}` before the expansion looks
+        the references up (hits followed, distinct references they hold)."""
         if parent and self.articles is None:
             raise ValueError("parent merging needs article texts (Retriever(articles=...))")
         if mode not in MODES:
@@ -184,15 +186,14 @@ class Retriever:
                     for rank, (doc, score) in enumerate(scored[: min(k, candidates)], 1)
                 ]  # fmt: skip
                 progress({"candidates": fused})
-                progress({"stage": "rerank"})
+                detail = {"candidates": len(ids), "reranker": self.reranker.name}
+                progress({"stage": "rerank", "detail": detail})
             texts = [rows[i][2] for i in ids]
             scores = timed("rerank", self.reranker.score, query, texts)
             scored = sorted(zip(ids, scores, strict=True), key=lambda x: -x[1])
             if expand is not None:
-                if progress is not None:
-                    progress({"stage": "expand"})
                 start = time.perf_counter()
-                scored = self._expand(query, lang, scored, rows, expand, k)
+                scored = self._expand(query, lang, scored, rows, expand, k, progress)
                 timings["expand"] = (time.perf_counter() - start) * 1000
             shown = scored[:k]
         else:
@@ -243,11 +244,14 @@ class Retriever:
         rows: dict[str, tuple],
         expand: Expand,
         k: int,
+        progress: Callable[[dict], None] | None = None,
     ) -> list[tuple[str, float]]:
         """The reranked list with the chunks the top hits refer to (rows of the added
         chunks are loaded into `rows`)."""
         sources = [(doc, rows[doc][4]) for doc, _ in scored[: expand.top]]
         refs = sorted({r for _, rs in sources for r in rs})
+        if progress is not None:
+            progress({"stage": "expand", "detail": {"top": len(sources), "references": len(refs)}})
         if not refs:
             return scored
         with borrow(self.conn) as conn:

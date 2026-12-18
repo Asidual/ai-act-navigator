@@ -237,7 +237,9 @@ def test_parent_merges_paragraphs_of_one_article(db_conn):
 def test_progress_reports_candidates_then_rerank(retriever):
     seen = []
     result = retriever.search("subliminal techniques", "en", k=8, progress=seen.append)
-    assert list(seen[0]) == ["candidates"] and seen[1:] == [{"stage": "rerank"}]
+    assert list(seen[0]) == ["candidates"] and [e["stage"] for e in seen[1:]] == ["rerank"]
+    detail = seen[1]["detail"]
+    assert detail["reranker"] == "overlap" and 1 <= detail["candidates"] <= 50
     provisional = seen[0]["candidates"]
     assert 1 <= len(provisional) <= 8
     assert all(h.relevance is None for h in provisional)
@@ -266,6 +268,7 @@ def test_progress_reports_the_expansion_step(referring):
         expand=Expand(top=1, placement="pin"), progress=seen.append,
     )  # fmt: skip
     assert [e.get("stage") for e in seen[1:]] == ["rerank", "expand"]
+    assert seen[-1]["detail"] == {"top": 1, "references": 1}  # Annex III point 8
 
 
 def _pooled(db_conn, database_url, retriever, max_size=3):
