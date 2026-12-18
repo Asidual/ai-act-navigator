@@ -1,10 +1,29 @@
 """`POST /v1/ask`: a cited answer, or an abstention, streamed as Server-Sent Events.
 
 Events: `candidates` (the fused hits, provisional: before the rerank, no relevance),
-`stage` (a step starts: `rerank`, `expand`, `grade`, `generate`; `t_ms` since the start),
-`passages` (the retrieved hits), `graded` (the source check), `token` (answer text as it is
-written), `retry` (the citation check failed once), `final` (the full result, with
-`marks_ms`, `calls`, `diagnostics`, `faults`), `error` (`detail`).
+`stage` (a step starts; `t_ms` since the start), `passages` (the retrieved hits), `graded`
+(the source check), `token` (answer text as it is written), `retry` (the citation check
+failed once), `final` (the full result, with `marks_ms`, `calls`, `diagnostics`,
+`faults`), `error` (`detail`).
+
+Live progress (added for the Ask view; older clients can ignore both):
+
+- `node` `{node, status, t_ms}`: a LangGraph node (`retrieve`, `grade`, `generate`,
+  `check`, `finalize`) starts (`status` "start"), ends ("end") or raises ("error"). Taken
+  from LangGraph's own task stream (`stream_mode="tasks"`), not emitted by the nodes. A
+  rewrite shows as a second `generate` / `check` pair.
+- `stage` `{stage, t_ms, detail?}`: `detail` is present when the step knows facts at its
+  start, never estimates. Steps, by node:
+  retrieve: `search` `{mode, candidates, k}` (dense + lexical, fused), `rerank`
+  `{candidates, reranker}`, `expand` `{top, references}`;
+  grade: `grade` `{passages}`;
+  generate: `generate` `{attempt, passages, prompt_chars}` (prompt built), then `load`
+  `{model}` when the model was not in memory (loading and reading the prompt are one
+  step: the stream does not show where one ends) or `prefill` `{model, loaded}` (`loaded`
+  null: unknown), then `write` at the first text the model writes;
+  check: `check` `{cited, shown, abstained, problems}` (instant: sent with its result).
+
+All `t_ms` share one clock (milliseconds since the answer started).
 
 `faults` (demo mode only, setting `DEMO_FAULTS=true`) provoke a problem through the real
 code path: see `navigator/answer/faults.py`.
@@ -92,7 +111,12 @@ def _events(request: AskRequest, graph, cancel: threading.Event) -> Iterator[str
             if name in ("candidates", "passages"):
                 yield _sse(name, {"hits": [h.model_dump() for h in event["hits"]]})
             elif name == "stage":
-                yield _sse(name, {"stage": event["stage"], "t_ms": event["t_ms"]})
+                data = {"stage": event["stage"], "t_ms": event["t_ms"]}
+                if event.get("detail") is not None:
+                    data["detail"] = event["detail"]
+                yield _sse(name, data)
+            elif name == "node":
+                yield _sse(name, {k: event[k] for k in ("node", "status", "t_ms")})
             elif name == "token":
                 yield _sse(name, {"text": event["text"]})
             elif name == "retry":
