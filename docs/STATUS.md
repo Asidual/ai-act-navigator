@@ -114,6 +114,12 @@ the answer model when it starts (`API_PRELOAD`), so the first question no longer
 ~13 s for the search models and ~30-35 s for gemma4. Checked live: a provoked citation shows check rejecting the
 draft and the graph going back to generate; a cold model shows its loading step.
 
+History rewrite (2026-12-18, with the author's OK): a third-party PDF added by an early
+commit was removed from the files and from every commit (`git filter-repo`, then a force
+push of `main`). Commit ids changed; the ids recorded in run files and notes before that day
+are mapped in `eval/results/commit-map.md`. Old commits stay reachable on GitHub through the
+pull requests opened before the rewrite until GitHub removes them.
+
 Next: phase E (the guided assessment), or the rest of phase C (Italian diagnosis, source
 check v2, paragraph-level citation). Italian; the judge needs
 more negative examples or a thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
@@ -263,9 +269,6 @@ to be committed with the ablation runs.
 - The retrieval runs at `c764f82` are marked `-dirty` because the runs rewrote the
   tracked result files while they ran; the dirty check now ignores `eval/results/`.
   Re-running them (~1 h) would clear the mark.
-
-- Remove `documents/Rapporto-Annuale-2024.pdf` (third-party) from files and git history
-  (history rewrite + force push).
 
 ## Next milestones
 

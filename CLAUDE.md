@@ -35,8 +35,8 @@ a guided AI Act assessment with human confirmation. Quality, cost and latency ar
 - **No tracing for now:** Langfuse needs Docker; it is added later on another machine.
 - **Language:** repository content in English; conversation with the author in Italian.
 - **Git:** commit only with the author's OK; never push, force-push or rewrite history
-  without explicit OK. `documents/Rapporto-Annuale-2024.pdf` (third-party) awaits removal
-  from files and history, only with explicit OK.
+  without explicit OK. The history was rewritten once (2026-12-18) to remove a third-party
+  PDF; commit ids recorded before then map to the current ones in `eval/results/commit-map.md`.
 - **Keep docs current:** when you download a model, add a tool or a dataset, update
   `docs/SETUP.md` (and `docs/MODELS.md` for a model); when a milestone step lands, update `docs/STATUS.md`.
 

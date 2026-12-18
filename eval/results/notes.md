@@ -534,3 +534,9 @@ Latency before and after, from the `dev` answer runs above (product settings): t
 p50 17.5-18.4 s → 10.6 s; the provisional candidates arrive in 0.05-0.06 s either way.
 The key needs no extra dependency (PyTorch bfloat16 on CPU); CI is unchanged, because the
 fast tests never load a reranker and the retrieval gate is not active yet.
+
+## Commit ids (2026-12-18)
+
+The history was rewritten to remove a third-party PDF; the commit ids quoted above and the
+`git_sha` of the run files are those of the old history. `commit-map.md` maps each of them
+to the same commit today.
