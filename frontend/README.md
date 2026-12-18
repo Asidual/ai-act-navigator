@@ -12,6 +12,11 @@ and why (no relevant provision, the model found no answer, or the citation check
 With the source check on (`ANSWER_GRADE=filter` or `partial` for the API), provisions it found unhelpful
 are dimmed and marked "Not used", and an answer that covers only part of the question says
 what the provisions do not say.
+While the answer is prepared, a live view shows the LangGraph nodes (the active one
+highlighted, each finished one with its time) and the steps inside them, each with one line
+on what happens there and the facts the stream carries (candidates scored, references
+followed, whether the model had to be loaded, chunks streamed); it never predicts a
+duration. Once the answer is done it folds into the path the graph took.
 Errors name the fix: API not running, or Ollama not running.
 
 **Search explorer**: a question runs against two retrieval configurations side by side (mode, contexts on/off, number of

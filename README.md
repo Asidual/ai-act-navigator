@@ -187,12 +187,15 @@ flowchart LR
 
 ### Streaming
 
-`/v1/ask` streams Server-Sent Events, so the UI shows progress before the answer is written:
+`/v1/ask` streams Server-Sent Events, so the UI shows progress before the answer is written
+(the Ask tab draws the graph's nodes and the steps inside them live; contract in
+`backend/navigator/api/routes_ask.py`):
 
 | Event | When |
 |---|---|
+| `node` | a LangGraph node starts, ends or fails, from LangGraph's own task stream (`stream_mode="tasks"`) |
 | `candidates` | the fused candidates, before the rerank (shown dimmed, as a provisional order) |
-| `stage` | the step in progress (`rerank`, `expand`, `grade`, `generate`) with the elapsed milliseconds |
+| `stage` | a step inside a node starts (`search`, `rerank`, `expand`, `grade`, `generate`, then `load` for a cold model or `prefill`, `write`, `check`) with the elapsed milliseconds and, for most, the facts known at that moment (`detail`) |
 | `passages` | the reranked passages the answer will use |
 | `graded` | the source check's verdict, when it is on |
 | `token` | the answer text, as it is written |
