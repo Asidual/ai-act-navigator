@@ -70,7 +70,7 @@ def test_ask_streams_passages_tokens_and_final(http):
     response = http.post("/v1/ask", json={"question": "Who?", "lang": "en"})
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/event-stream")
-    got = events(response.text)
+    got = [(n, d) for n, d in events(response.text) if n not in ("node", "stage")]
     names = [name for name, _ in got]
     assert names[0] == "passages" and names[-1] == "final"
     assert len(got[0][1]["hits"]) == 8
@@ -136,7 +136,7 @@ def test_ask_with_grading_streams_the_verdict(http):
         "partial": True,
     }
     got = events(http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text)
-    names = [n for n, _ in got if n != "stage"]
+    names = [n for n, _ in got if n not in ("stage", "node")]
     assert names[:2] == ["passages", "graded"]
     assert ("stage", "grade") in [(n, d.get("stage")) for n, d in got]
     graded = next(d for n, d in got if n == "graded")
@@ -162,10 +162,47 @@ def test_ask_streams_candidates_and_stages(http):
     app.dependency_overrides[get_retriever] = lambda: Reporting()
     use_model("Deployers must [2].")
     got = events(http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text)
+    got = [(n, d) for n, d in got if n != "node"]
     names = [n for n, _ in got]
-    assert names[:3] == ["candidates", "stage", "passages"]
-    assert len(got[0][1]["hits"]) == 8 and got[0][1]["hits"][0]["relevance"] is None
-    assert got[1][1]["stage"] == "rerank" and got[1][1]["t_ms"] >= 0
+    assert names[:4] == ["stage", "candidates", "stage", "passages"]
+    assert got[0][1]["stage"] == "search"
+    assert len(got[1][1]["hits"]) == 8 and got[1][1]["hits"][0]["relevance"] is None
+    assert got[2][1]["stage"] == "rerank" and got[2][1]["t_ms"] >= 0
     assert ("stage", "generate") in [(n, d.get("stage")) for n, d in got]
     marks = got[-1][1]["marks_ms"]
     assert marks["first_candidates_ms"] <= marks["first_passages_ms"] <= marks["first_token_ms"]
+
+
+def test_ask_streams_langgraph_nodes_and_step_details(http):
+    """The live view: node starts and ends from LangGraph, steps with what they know."""
+    use_model("Deployers must [2].")
+    got = events(http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text)
+    node_events = [d for n, d in got if n == "node"]
+    assert all(set(d) == {"node", "status", "t_ms"} for d in node_events)
+    assert [(d["node"], d["status"]) for d in node_events] == [
+        ("retrieve", "start"), ("retrieve", "end"), ("generate", "start"), ("generate", "end"),
+        ("check", "start"), ("check", "end"), ("finalize", "start"), ("finalize", "end"),
+    ]  # fmt: skip
+    steps = {d["stage"]: d for n, d in got if n == "stage"}
+    assert steps["search"]["detail"] == {"mode": "hybrid_rerank", "candidates": 50, "k": 8}
+    assert steps["generate"]["detail"]["attempt"] == 1
+    assert steps["generate"]["detail"]["passages"] == 8
+    assert steps["write"] == {"stage": "write", "t_ms": steps["write"]["t_ms"]}  # no detail key
+    assert steps["check"]["detail"]["problems"] == []
+    times = [d["t_ms"] for n, d in got if n in ("node", "stage")]
+    assert times == sorted(times)
+
+
+def test_ask_reports_the_failing_node_before_the_error(http):
+    def down(prompt):
+        raise litellm.APIConnectionError(
+            message="connection refused", llm_provider="ollama", model="gemma4:26b"
+        )
+        yield  # pragma: no cover
+
+    app.dependency_overrides[get_complete] = lambda: down
+    got = events(http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text)
+    assert got[-2][0] == "node" and (got[-2][1]["node"], got[-2][1]["status"]) == (
+        "generate", "error",
+    )  # fmt: skip
+    assert got[-1][0] == "error"
