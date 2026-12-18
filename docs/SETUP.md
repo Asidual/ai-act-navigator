@@ -116,7 +116,11 @@ do not say ..."). `ANSWER_MODEL` picks another local model. LiteLLM is loaded wi
 `LITELLM_LOCAL_MODEL_COST_MAP=True`, so it makes no network call at start-up.
 After an API answer Ollama keeps the answer model loaded for `ANSWER_KEEP_ALIVE` (default
 `30m`, Ollama's own default is 5 minutes): loading it again takes ~30-35 s here. Eval runs
-and the judge keep Ollama's default.
+and the judge keep Ollama's default. When the API starts it loads the embedder, the
+reranker, the database pool and the answer model in the background (`API_PRELOAD`, default
+`true`; the log says `preload: ... ready` and `preload: gemma4:26b loaded`), so the first
+question does not wait for them; `API_PRELOAD=false` starts light (about 18 GB less in
+memory until a question needs the model).
 
 ## 7. Web UI: Architecture, Ask and Search explorer
 

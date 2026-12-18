@@ -1,7 +1,7 @@
-"""Small calls to the local Ollama server: which models are loaded, and unloading one.
+"""Small calls to the local Ollama server: which models are loaded, loading or unloading one.
 
-Used by the demo trace (cold start) and by the `cold_model` fault. Never raises: Ollama may
-be down, and the answer path reports that on its own.
+Used by the demo trace (cold start), the API's start-up preload and the `cold_model` fault.
+Never raises: Ollama may be down, and the answer path reports that on its own.
 """
 
 import os
@@ -44,6 +44,19 @@ def loaded_models(base: str | None = None) -> list[str] | None:
 def is_loaded(model: str, base: str | None = None) -> bool | None:
     names = loaded_models(base)
     return None if names is None else ollama_name(model) in names
+
+
+def load(model: str, keep_alive: str | None = None, base: str | None = None) -> bool:
+    """Ask Ollama to load `model` now (a request with no prompt) and keep it for `keep_alive`;
+    True if it did. Loading a large model takes tens of seconds."""
+    body: dict = {"model": ollama_name(model)}
+    if keep_alive:
+        body["keep_alive"] = keep_alive
+    try:
+        response = _http().post(f"{base or ollama_base()}/api/generate", json=body, timeout=300.0)
+        return response.status_code == 200
+    except httpx.HTTPError:
+        return False
 
 
 def unload(model: str, base: str | None = None) -> bool:
