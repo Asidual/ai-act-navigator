@@ -46,12 +46,21 @@ def is_loaded(model: str, base: str | None = None) -> bool | None:
     return None if names is None else ollama_name(model) in names
 
 
-def load(model: str, keep_alive: str | None = None, base: str | None = None) -> bool:
+def load(
+    model: str,
+    keep_alive: str | None = None,
+    options: dict | None = None,
+    base: str | None = None,
+) -> bool:
     """Ask Ollama to load `model` now (a request with no prompt) and keep it for `keep_alive`;
-    True if it did. Loading a large model takes tens of seconds."""
+    True if it did. Loading a large model takes tens of seconds. `options` must match the
+    later calls' (`num_ctx` above all): a model loaded with another context size is loaded
+    again by the first real call."""
     body: dict = {"model": ollama_name(model)}
     if keep_alive:
         body["keep_alive"] = keep_alive
+    if options:
+        body["options"] = options
     try:
         response = _http().post(f"{base or ollama_base()}/api/generate", json=body, timeout=300.0)
         return response.status_code == 200

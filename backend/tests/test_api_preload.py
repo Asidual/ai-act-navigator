@@ -6,6 +6,7 @@ import httpx
 from fastapi.testclient import TestClient
 
 from navigator.answer import ollama
+from navigator.answer.llm import NUM_CTX
 from navigator.api import preload, routes_search
 from navigator.api.main import app
 from navigator.config import Settings
@@ -42,10 +43,13 @@ def test_preload_warms_the_search_then_loads_the_answer_model(monkeypatch):
     monkeypatch.setattr(routes_search, "get_retriever", lambda contextual: Retriever(calls))
     monkeypatch.setattr("navigator.config.get_settings", settings(answer_keep_alive="30m"))
     monkeypatch.setattr(
-        ollama, "load", lambda model, keep: calls.append(("load", model, keep)) or True
+        ollama,
+        "load",
+        lambda model, keep, options: calls.append(("load", model, keep, options)) or True,
     )
     done = preload.preload()
-    assert calls == ["embed", "rerank", ("load", "ollama_chat/gemma4:26b", "30m")]
+    loaded = ("load", "ollama_chat/gemma4:26b", "30m", {"num_ctx": NUM_CTX})
+    assert calls == ["embed", "rerank", loaded]
     assert done["answer_model"] is True and "search_s" in done
 
 
@@ -57,7 +61,7 @@ def test_preload_never_raises(monkeypatch):
 
     monkeypatch.setattr(routes_search, "get_retriever", broken)
     monkeypatch.setattr("navigator.config.get_settings", settings())
-    monkeypatch.setattr(ollama, "load", lambda model, keep: calls.append("load") or False)
+    monkeypatch.setattr(ollama, "load", lambda model, keep, options: calls.append("load") or False)
     done = preload.preload()
     assert calls == ["load"] and done == {"answer_model": False}
 
@@ -85,8 +89,12 @@ def test_load_asks_ollama_with_the_keep_alive(monkeypatch):
             return httpx.Response(200)
 
     monkeypatch.setattr(ollama, "_http", lambda: Client())
-    assert ollama.load("ollama_chat/gemma4:26b", "30m") is True
-    assert seen["json"] == {"model": "gemma4:26b", "keep_alive": "30m"}
+    assert ollama.load("ollama_chat/gemma4:26b", "30m", options={"num_ctx": 8192}) is True
+    assert seen["json"] == {
+        "model": "gemma4:26b",
+        "keep_alive": "30m",
+        "options": {"num_ctx": 8192},
+    }
     assert seen["url"].endswith("/api/generate") and seen["timeout"] >= 60
 
 
