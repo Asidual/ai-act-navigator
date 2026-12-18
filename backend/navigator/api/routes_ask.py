@@ -62,7 +62,8 @@ def get_complete() -> Complete:
     from navigator.answer.llm import ollama_stream
     from navigator.config import get_settings
 
-    return ollama_stream(get_settings().answer_model)
+    settings = get_settings()
+    return ollama_stream(settings.answer_model, keep_alive=settings.answer_keep_alive)
 
 
 def get_demo_faults() -> bool:

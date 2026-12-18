@@ -22,6 +22,11 @@ class Settings(BaseSettings):
     # (`eval tune-gate`): 0, i.e. off; the model's own abstention does the work there.
     # See eval/results/notes.md.
     answer_model: str = "ollama_chat/gemma4:26b"
+    # How long Ollama keeps the answer model in memory after an API answer (Ollama's default
+    # is 5 minutes). Loading it again costs ~30-35 s before the first token here, most of
+    # the wait in a demo with pauses; each answer restarts the timer. Only the API's answers
+    # use it: eval runs and the judge keep Ollama's default. `ANSWER_KEEP_ALIVE=5m` to undo.
+    answer_keep_alive: str | None = "30m"
     answer_threshold: float = 0.0
     # Grade the passages with the answer model before answering (one extra call); the
     # default comes from the dev comparison in eval/results/notes.md.

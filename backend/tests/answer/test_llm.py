@@ -83,6 +83,15 @@ def test_api_base_override_reaches_litellm(monkeypatch):
     assert seen["api_base"] == "http://127.0.0.1:9"
 
 
+def test_keep_alive_reaches_litellm_only_when_set(monkeypatch):
+    seen = []
+    monkeypatch.setattr(ollama, "is_loaded", lambda model, base=None: True)
+    monkeypatch.setattr(litellm, "completion", lambda **kwargs: seen.append(kwargs) or iter([]))
+    list(ollama_stream("ollama_chat/gemma4:26b", keep_alive="30m")("p"))
+    list(ollama_stream("ollama_chat/gemma4:26b")("p"))
+    assert seen[0]["keep_alive"] == "30m" and "keep_alive" not in seen[1]
+
+
 def test_model_state_is_checked_before_the_stream_starts(monkeypatch):
     """The graph starts its clock after `complete(prompt)` returns: the check must be done."""
     checked = []
