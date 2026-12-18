@@ -15,7 +15,7 @@ Design: `docs/superpowers/specs/2026-12-03-m1b-cited-answers-design.md`.
 | 2 | LangGraph answer graph (retrieve, relevance gate, generate, check, one rewrite), `navigator ask` | done |
 | 3 | `POST /v1/ask`, Server-Sent Events; stops the model when the client goes away | done |
 | 4 | "Ask" tab in the web UI: streaming answer, citation chips that open the provision | done |
-| 5 | Answer eval on `dev`, gate tuning (`eval tune-gate`), report table, docs | done on `dev`; `test` run pending |
+| 5 | Answer eval on `dev`, gate tuning (`eval tune-gate`), report table, docs | done (`dev`, then `test`: `eval/results/answers/test-gemma4-26b-c50.json`) |
 
 Measured on `dev` (63 questions, synthetic golden set; details in `eval/results/notes.md`):
 all 50 answerable questions answered, 10 of 13 unanswerable refused (the other 3 are
@@ -100,6 +100,11 @@ five real `dev` questions, four provoked faults) and the faults `bad_citation`,
 `no_rerank`, `cold_model`, `model_down`, allowed only with `DEMO_FAULTS=true`. Reviewed by
 an independent agent; its five findings were fixed (among them `/v1/provision` failing on
 pgvector values and ~1 s per model call lost to `localhost` resolving to IPv6 first).
+
+API connection pool (2026-12-18): `open_pool` in `index/db.py` (`psycopg_pool`, at most 4,
+autocommit, checked on checkout); the retriever borrows a connection for each query, so none
+is held during the rerank, and a connection the server dropped is replaced instead of
+failing every later request until a restart.
 
 Next: phase E (the guided assessment), or the rest of phase C (Italian diagnosis, source
 check v2, paragraph-level citation). Italian; the judge needs
@@ -251,7 +256,6 @@ to be committed with the ablation runs.
 
 - Remove `documents/Rapporto-Annuale-2024.pdf` (third-party) from files and git history
   (history rewrite + force push).
-- Any push of this branch.
 
 ## Next milestones
 

@@ -51,10 +51,13 @@ Weak points, as an interviewer would probe them:
 6. **Italian is weaker and unreported.** Recall@5 0.929 in English, 0.786 in Italian (63
    items each); 9 of the 14 multi-hop items are Italian.
 7. **Latency.** 19 s per answer (p50), of which ~11.5 s is the CPU reranker; nothing reaches
-   the user before the rerank ends.
+   the user before the rerank ends. _Phase D, 2026-12-17:_ bfloat16 reranker (rerank p50
+   4.3 s on `test`, same ranking), `dev` answers p50 12.2 s, first token 10.6 s, the fused
+   candidates on screen in ~0.05 s.
 8. **Claims ahead of the code.** The CI retrieval gate has never run (no baseline
    committed); no tracing; one shared database connection for all API requests; the agent,
-   routing, MCP and red-team milestones are not built.
+   routing, MCP and red-team milestones are not built. _2026-12-18:_ the API uses a
+   connection pool; the per-answer trace is shown in the UI (not yet stored per request).
 
 ## 3. The roadmap
 
@@ -115,6 +118,7 @@ no-Docker rules.
 |---|---|---|---|
 | Structured per-request traces (node timings, prompt hash, tokens) to JSONL or OpenTelemetry, until Langfuse is possible | Observability without Docker | Trace per request | S |
 | Connection pool for the API | Concurrency | Parallel-request test | S |
+| _Done 2026-12-18:_ `psycopg_pool`, at most 4 connections, one borrowed per query (none held while reranking), dropped connections replaced; db tests for parallel searches and a terminated connection | | `tests/retrieval/test_search_db.py` | |
 | Commit the retrieval baseline so the CI gate runs (needs a push) | Weak point 8 | Gate on a pull request | S |
 | Red-team set (~40 items: injected instructions, forged citations, legal-advice bait, language switching) | Safety | A new item type in `eval answers` | S–M |
 | GitHub Pages showcase and a 2-minute video | Visibility | — | M |
@@ -145,8 +149,8 @@ no-Docker rules.
 | Why does the relevance gate not work? | The reranker scores topicality, not answerability; the unanswerables are on-topic by construction |
 | Why is multi-hop at 0.50? | Single-shot retrieval; cross-references are parsed but unused at query time; only 14 items |
 | Why is Italian worse? | Not analysed yet: phase C |
-| 19 s is slow: what would you do? | 11.5 s is the CPU reranker; ONNX int8, fewer candidates, streaming (phase D) |
+| 19 s is slow: what would you do? | Done in phase D: bfloat16 reranker (same ranking on `test`), candidates streamed first; 12.2 s p50 on `dev`. int8 (PyTorch and ONNX) lost items and was rejected |
 | Why LangGraph for a linear pipeline? | The retry loop, and groundwork for the assessment agent with human approval |
-| What breaks with concurrent users? | One shared connection, one local model, a CPU reranker (phase F) |
+| What breaks with concurrent users? | Not the database any more (a pool since 2026-12-18); one local model and a CPU reranker, on which requests queue |
 | How do you handle amendments to the law? | Byte-exact official sources, a sha256 manifest, runs refused on mismatched inputs |
 | How would you scale to GDPR and NIS2? | Same pipeline per law; needs routing across corpora and other-law unanswerables (phase F) |
