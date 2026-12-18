@@ -8,7 +8,7 @@ import numpy as np
 import psycopg
 from pydantic import BaseModel
 
-from navigator.index.db import TS_CONFIG, has_embeddings
+from navigator.index.db import TS_CONFIG, borrow, has_embeddings
 from navigator.index.embed import Embedder
 from navigator.retrieval.expand import (
     Expand,
@@ -103,8 +103,9 @@ class Retriever:
         index_model: str | None = None,
         articles: dict[tuple[str, str], ArticleText] | None = None,
     ):
-        """`articles`: whole texts of short articles (`parent.article_texts`), needed only
-        by `search(..., parent=True)`."""
+        """`conn`: a connection, or a `psycopg_pool` pool (the API), from which every query
+        borrows one. `articles`: whole texts of short articles (`parent.article_texts`), needed
+        only by `search(..., parent=True)`."""
         self.conn = conn
         self.embedder = embedder
         self.reranker = reranker
@@ -112,7 +113,8 @@ class Retriever:
         self.articles = articles
 
     def has_index(self) -> bool:
-        return has_embeddings(self.conn, self.index_model)
+        with borrow(self.conn) as conn:
+            return has_embeddings(conn, self.index_model)
 
     def search(
         self,
@@ -161,11 +163,13 @@ class Retriever:
         qvec = None
         if mode != "lexical":
             qvec = timed("embed", self.embedder.embed_query, query)
-            rankings.append(
-                timed("dense", dense_search, self.conn, qvec, self.index_model, lang, candidates)
-            )
+            with borrow(self.conn) as conn:
+                rankings.append(
+                    timed("dense", dense_search, conn, qvec, self.index_model, lang, candidates)
+                )
         if mode != "dense":
-            rankings.append(timed("lexical", lexical_search, self.conn, query, lang, candidates))
+            with borrow(self.conn) as conn:
+                rankings.append(timed("lexical", lexical_search, conn, query, lang, candidates))
         if mode.startswith("hybrid"):
             scored = timed("fuse", rrf_fuse, rankings)
         else:
@@ -246,15 +250,16 @@ class Retriever:
         refs = sorted({r for _, rs in sources for r in rs})
         if not refs:
             return scored
-        found = self.conn.execute(
-            "SELECT id, provision_id FROM chunks WHERE lang = %s"
-            " AND (provision_id = ANY(%s) OR provision_id LIKE ANY(%s))",
-            (
-                lang,
-                sorted({a for r in refs for a in [r, *ancestors(r)]}),
-                [like_below(r) for r in refs],
-            ),
-        ).fetchall()
+        with borrow(self.conn) as conn:
+            found = conn.execute(
+                "SELECT id, provision_id FROM chunks WHERE lang = %s"
+                " AND (provision_id = ANY(%s) OR provision_id LIKE ANY(%s))",
+                (
+                    lang,
+                    sorted({a for r in refs for a in [r, *ancestors(r)]}),
+                    [like_below(r) for r in refs],
+                ),
+            ).fetchall()
         resolved = {r: pick_for_ref(r, found) for r in refs}
         score = dict(scored)
         exclude = set(score) if expand.placement == "rerank" else set()
@@ -277,20 +282,22 @@ class Retriever:
     def _cosines(self, ids: list[str], query: str, qvec: np.ndarray | None) -> dict[str, float]:
         if qvec is None:
             qvec = self.embedder.embed_query(query)
-        rows = self.conn.execute(
-            "SELECT chunk_id, 1 - (embedding <=> %s) FROM embeddings"
-            " WHERE model = %s AND chunk_id = ANY(%s)",
-            (np.asarray(qvec, dtype=np.float32), self.index_model, ids),
-        ).fetchall()
+        with borrow(self.conn) as conn:
+            rows = conn.execute(
+                "SELECT chunk_id, 1 - (embedding <=> %s) FROM embeddings"
+                " WHERE model = %s AND chunk_id = ANY(%s)",
+                (np.asarray(qvec, dtype=np.float32), self.index_model, ids),
+            ).fetchall()
         return {r[0]: float(r[1]) for r in rows}
 
     def _rows(self, ids: list[str]) -> dict[str, tuple[str, str, str, str, list[str]]]:
         """id -> (provision id, heading, embedded text, text, cross-references)."""
         if not ids:
             return {}
-        rows = self.conn.execute(
-            "SELECT id, provision_id, heading, embed_text, text, cross_refs FROM chunks"
-            " WHERE id = ANY(%s)",
-            (ids,),
-        ).fetchall()
+        with borrow(self.conn) as conn:
+            rows = conn.execute(
+                "SELECT id, provision_id, heading, embed_text, text, cross_refs FROM chunks"
+                " WHERE id = ANY(%s)",
+                (ids,),
+            ).fetchall()
         return {r[0]: (r[1], r[2], r[3], r[4], list(r[5])) for r in rows}
