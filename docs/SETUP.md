@@ -114,6 +114,9 @@ the passages. `off` (default) skips it; `filter` drops the passages that do not 
 abstains when none answers; `partial` also answers as explicitly partial ("the provisions
 do not say ..."). `ANSWER_MODEL` picks another local model. LiteLLM is loaded with
 `LITELLM_LOCAL_MODEL_COST_MAP=True`, so it makes no network call at start-up.
+After an API answer Ollama keeps the answer model loaded for `ANSWER_KEEP_ALIVE` (default
+`30m`, Ollama's own default is 5 minutes): loading it again takes ~30-35 s here. Eval runs
+and the judge keep Ollama's default.
 
 ## 7. Web UI: Architecture, Ask and Search explorer
 
