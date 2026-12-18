@@ -23,7 +23,9 @@ refuses faults (HTTP 400) and the UI hides them.
 
 Warm up once, so the first question in the call is not the one that loads everything: open
 the Ask tab and run the **A clean cited answer** scenario. It loads the embedder, the
-reranker and gemma4 (the first run can take a minute).
+reranker and gemma4 (the first run can take a minute). After an answer the API asks
+Ollama to keep gemma4 loaded for 30 minutes (`ANSWER_KEEP_ALIVE`), so later questions in
+the call start warm.
 
 If the API fails to start with `Timeout starting server` from `pg_ctl`, embedded Postgres is
 recovering after an unclean shutdown: wait for `.pgdata/log` to say `database system is
@@ -55,8 +57,13 @@ it is off; the relevance gate and the source check were measured and are off."
 ## 2. Live questions (5–6 minutes)
 
 Ask tab. Each scenario fills the question and shows *What to watch* with its source.
-Under each answer the **trace**: a waterfall of the stages, the LLM calls (tokens as
-reported by Ollama, speed, cold or warm) and the diagnostics.
+While the answer runs, **Inside the answer** shows the LangGraph nodes as they start and
+end (from LangGraph's own task stream) and the steps inside them, each with one line on
+what happens and its live time: search, rerank, cross-references, prompt, the model
+loading (cold) or reading the prompt, writing, the citation check, a rewrite. When the
+answer arrives it folds into the path the graph took. Under each answer the **trace**: a
+waterfall of the stages, the LLM calls (tokens as reported by Ollama, speed, cold or warm)
+and the diagnostics.
 
 | Scenario | What happens | Point to |
 |---|---|---|
@@ -65,10 +72,10 @@ reported by Ollama, speed, cold or warm) and the diagnostics.
 | Off topic | abstains | relevance ≈ 0 everywhere |
 | Two provisions, joined by a cross-reference | cites Art. 23(2) and Art. 79(1) | the expansion bar and its note |
 | Italian: confident, but from the wrong provisions | answers from recitals | the "recitals only" warning; the known weakness: answered is not answered right |
-| Provoked: an invalid citation | `[99]` appears, then the rewrite | the `retry`, two LLM calls in the table, the "Provoked" line |
+| Provoked: an invalid citation | `[99]` appears, then the rewrite | live: check rejects the draft and the graph goes back to generate; then two LLM calls in the table, the "Provoked" line |
 | Provoked: no rerank | faster, worse passages | compare the relevance of the passages with a normal run |
 | Provoked: model down | clean error, no half answer | retrieval still worked; the answer never shows unchecked text |
-| Provoked: cold model | long first token | the call marked "cold: loaded first" — do it last, it reloads 18 GB |
+| Provoked: cold model | long first token | live: the "model loading" step ticking; then the call marked cold — do it last, it reloads 18 GB |
 
 The switches under **Provoke** can be combined with any question.
 
