@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ask, parseSSE, partialNote, partialText, reasonText, splitCitations, splitTimings, stageText, STREAM_INTERRUPTED } from "./ask";
+import { ask, parseSSE, partialNote, partialText, reasonText, splitCitations, splitTimings, STREAM_INTERRUPTED } from "./ask";
 
 describe("parseSSE", () => {
   it("returns complete events and keeps a partial one", () => {
@@ -102,15 +102,5 @@ describe("partialNote", () => {
     expect(partialNote({ abstained: false, coverage: "partial", missing: null })).toBeNull(); // filter mode
     expect(partialNote({ abstained: false, coverage: "full", missing: null })).toBeNull();
     expect(partialNote({ abstained: true, coverage: "partial", missing: "x" })).toBeNull();
-  });
-});
-
-describe("stageText", () => {
-  it("names each step of the answer in plain words", () => {
-    expect(stageText(null)).toBe("Finding the relevant provisions");
-    expect(stageText("rerank")).toBe("Re-ranking the passages");
-    expect(stageText("expand")).toBe("Following cross-references");
-    expect(stageText("grade")).toBe("Checking the sources");
-    expect(stageText("generate")).toBe("Writing the answer");
   });
 });

@@ -6,11 +6,11 @@ import {
   reasonText,
   splitCitations,
   splitTimings,
-  stageText,
   type AnswerResult,
   type Grade,
-  type Stage,
 } from "./ask";
+import { reduceLive, startLive, type LiveState } from "./live";
+import LiveProgress from "./LiveProgress";
 import { canSearch, describeError, formatRelevance } from "./logic";
 import { fetchScenarios, fetchSystem, type Scenario } from "./system";
 import TracePanel from "./TracePanel";
@@ -32,8 +32,6 @@ const EXAMPLES: Record<Lang, string[]> = {
   it: ["Quali pratiche di IA sono vietate?", "Quali obblighi hanno i deployer di sistemi ad alto rischio?"],
 };
 
-const MODEL_HINT = "The first answer may take longer while the local model loads.";
-
 function seconds(ms: number): string {
   return `${(ms / 1000).toFixed(1)} s`;
 }
@@ -52,9 +50,8 @@ export default function AskView() {
   // The fused list shown while the reranker runs: dimmed, marked, replaced by `passages`.
   const [provisional, setProvisional] = useState(false);
   const provisionalRef = useRef(false);
-  const [stage, setStage] = useState<Stage | null>(null);
-  const [elapsed, setElapsed] = useState(0);
-  const startedAt = useRef(0);
+  // The LangGraph nodes and the steps inside them, as the events arrive (live.ts).
+  const [live, setLive] = useState<LiveState | null>(null);
   const controller = useRef<AbortController | null>(null);
   // Interview demo: curated scenarios, and faults when the API runs in demo mode.
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
@@ -90,20 +87,19 @@ export default function AskView() {
     setGrade(null);
     setSelected(null);
     markProvisional(false);
-    setStage(null);
-    startedAt.current = performance.now();
-    setElapsed(0);
+    setLive(startLive(performance.now()));
     setSentFaults(qFaults);
     try {
       await ask(
         { question: q, lang: qLang, ...(qFaults.length ? { faults: qFaults } : {}) },
         (e) => {
           if (own.signal.aborted) return;
+          const at = performance.now();
+          setLive((s) => (s ? reduceLive(s, e, at) : s));
           if (e.event === "candidates") {
             setHits(e.data.hits);
             markProvisional(true);
-          } else if (e.event === "stage") setStage(e.data.stage);
-          else if (e.event === "passages") {
+          } else if (e.event === "passages") {
             setHits(e.data.hits);
             markProvisional(false);
             setPhase("writing");
@@ -132,7 +128,10 @@ export default function AskView() {
       setText("");
       if (provisionalRef.current) setHits([]);
       markProvisional(false);
-      setError(err instanceof ApiError ? describeError(err.status, err.body) : (err as Error).message);
+      const detail = err instanceof ApiError ? describeError(err.status, err.body) : (err as Error).message;
+      const at = performance.now();
+      setLive((s) => (s ? reduceLive(s, { event: "error", data: { detail } }, at) : s));
+      setError(detail);
       setPhase("error");
     }
   };
@@ -164,11 +163,6 @@ export default function AskView() {
   const cited = new Map((result?.citations ?? []).map((c) => [c.n, c]));
   const shownText = result ? (result.abstained ? "" : result.answer) : text;
   const busy = phase === "searching" || phase === "writing";
-  useEffect(() => {
-    if (!busy) return;
-    const timer = setInterval(() => setElapsed(performance.now() - startedAt.current), 100);
-    return () => clearInterval(timer);
-  }, [busy]);
   const open = (n: number) => {
     setSelected(n);
     document.getElementById(`source-${n}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -280,12 +274,6 @@ export default function AskView() {
               </p>
             </div>
           )}
-          {busy && !text && (
-            <p className="status progress">
-              {stageText(stage)}… <span className="elapsed">{seconds(elapsed)}</span>
-            </p>
-          )}
-          {busy && !text && stage === "generate" && <p className="status hint">{MODEL_HINT}</p>}
           {retried && phase !== "done" && (
             <p className="status">
               The first draft failed the citation check ({retried.join("; ")}); rewriting it.
@@ -328,6 +316,8 @@ export default function AskView() {
           )}
 
           {phase === "error" && <p className="status error">{error}</p>}
+
+          {live && phase !== "idle" && <LiveProgress key={live.sentAt} live={live} />}
 
           {result && (
             <p className="timings">

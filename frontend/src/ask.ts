@@ -4,7 +4,18 @@ import type { Diagnostic, LlmCall } from "./trace";
 
 export type Reason = "answered" | "low_relevance" | "no_relevant_source" | "model" | "citation_check";
 export type Coverage = "full" | "partial" | "none";
-export type Stage = "rerank" | "expand" | "grade" | "generate";
+// Steps inside the LangGraph nodes, in the order they can run (see routes_ask.py).
+export type Stage =
+  | "search"
+  | "rerank"
+  | "expand"
+  | "grade"
+  | "generate"
+  | "load"
+  | "prefill"
+  | "write"
+  | "check";
+export type NodeStatus = "start" | "end" | "error";
 
 export interface Grade {
   relevant: number[] | null; // null: the grader's reply could not be read
@@ -46,7 +57,8 @@ export interface AnswerResult {
 
 export type AskEvent =
   | { event: "candidates"; data: { hits: Hit[] } } // provisional: fused order, before the rerank
-  | { event: "stage"; data: { stage: Stage; t_ms: number } }
+  | { event: "node"; data: { node: string; status: NodeStatus; t_ms: number } } // from LangGraph
+  | { event: "stage"; data: { stage: Stage; t_ms: number; detail?: Record<string, unknown> } }
   | { event: "passages"; data: { hits: Hit[] } }
   | { event: "token"; data: { text: string } }
   | { event: "graded"; data: Grade }
@@ -104,22 +116,6 @@ export function reasonText(reason: Reason): string {
       return "The answer failed the citation check twice, so it is not shown.";
     default:
       return "";
-  }
-}
-
-/** The step the answer is at, for the status line ("… 4.2 s"). */
-export function stageText(stage: Stage | null): string {
-  switch (stage) {
-    case "rerank":
-      return "Re-ranking the passages";
-    case "expand":
-      return "Following cross-references";
-    case "grade":
-      return "Checking the sources";
-    case "generate":
-      return "Writing the answer";
-    default:
-      return "Finding the relevant provisions";
   }
 }
 
