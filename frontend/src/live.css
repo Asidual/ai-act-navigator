@@ -1,0 +1,87 @@
+/* Ask: the live view of an answer (LiveProgress.tsx): LangGraph nodes and the steps inside
+   them. Colours come only from the tokens of styles.css and demo.css, so a theme that
+   changes their values restyles this too. */
+
+.live { margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--rule); border-radius: 8px; background: var(--paper); }
+.live-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin-bottom: 10px; }
+.live-head h3 { margin: 0; font-size: 15px; }
+.live-head h3 small { margin-left: 6px; font-size: 12px; font-weight: 400; color: var(--muted); }
+.live-now { color: var(--oj); font-weight: 600; }
+.live-total { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.live.is-running .live-total { color: var(--ink); font-weight: 600; }
+
+/* The graph strip */
+.live-graph { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.live-graph > li { display: flex; align-items: center; gap: 8px; }
+.live-graph > li + li::before { content: "→"; color: var(--muted); }
+.live-pair { position: relative; margin-bottom: 30px; }
+.live-pair-item { display: flex; align-items: center; gap: 8px; }
+.live-arrow { color: var(--muted); }
+
+.live-node {
+  display: grid; gap: 1px; min-width: 116px; padding: 6px 10px;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--sheet);
+}
+.live-node-name { font-size: 13px; font-weight: 650; color: var(--ink); }
+.live-node-note { font-size: 11px; color: var(--muted); }
+.live-node-time { min-height: 1.4em; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.live-node.running { border-color: var(--oj); background: var(--oj-soft); box-shadow: inset 0 0 0 1px var(--oj); }
+.live-node.running .live-node-time { color: var(--oj); font-weight: 600; }
+.live-node.done .live-node-time { color: var(--ink); }
+.live-node.error { border-color: var(--provoked); background: var(--provoked-soft); }
+.live-node.error .live-node-time { color: var(--provoked); font-weight: 600; }
+.live-node.pending, .live-node.skipped { border-style: dashed; opacity: 0.6; }
+
+/* The rewrite loop: a U under generate → check, back to generate. */
+.live-loop {
+  position: absolute; left: 20%; right: 20%; top: calc(100% + 2px); height: 12px;
+  border: 1.5px solid var(--rule); border-top: 0; border-radius: 0 0 10px 10px;
+}
+.live-loop > span {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  font-size: 11px; color: var(--muted); white-space: nowrap;
+}
+.live-loop.taken { border-color: var(--provoked); }
+.live-loop.taken > span { color: var(--provoked); font-weight: 600; }
+
+/* The summary once the answer is over */
+.live-summary { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.live-toggle { padding: 0; border: 0; background: none; color: var(--oj); font-size: 13px; text-decoration: underline; cursor: pointer; }
+
+/* The timeline: one block per node run, its steps on a rule */
+.live-runs { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.live-run-head { display: flex; gap: 8px; align-items: baseline; font-size: 12px; color: var(--muted); }
+.live-run-head code { padding: 0 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); color: var(--ink); font-size: 12px; }
+.live-run.running .live-run-head code { border-color: var(--oj); color: var(--oj); }
+.live-run.error .live-run-head code { border-color: var(--provoked); color: var(--provoked); }
+.live-run-time { margin-left: auto; font-variant-numeric: tabular-nums; }
+.live-run.running .live-run-time { color: var(--oj); font-weight: 600; }
+
+.live-steps { list-style: none; margin: 4px 0 0 10px; padding: 0 0 0 16px; border-left: 2px solid var(--rule); display: grid; gap: 6px; }
+.live-step { position: relative; }
+.live-dot {
+  position: absolute; left: -23px; top: 5px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--rule); border: 2px solid var(--paper);
+}
+.live-step.done .live-dot { background: var(--muted); }
+.live-step.running .live-dot { background: var(--oj); animation: live-pulse 1.2s ease-in-out infinite; }
+.live-step.running.stage-load .live-dot { background: var(--hot); }
+.live-step.running.stage-write .live-dot { background: var(--llm); }
+.live-step.error .live-dot { background: var(--provoked); }
+
+.live-step-head { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; }
+.live-step-title { font-weight: 600; }
+.live-step.running .live-step-title { color: var(--oj); }
+.live-step.running.stage-load .live-step-title { color: var(--hot); }
+.live-step.error .live-step-title { color: var(--provoked); }
+.live-fact { padding: 0 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--sheet); font-size: 12px; color: var(--muted); }
+.live-step.running .live-fact { color: var(--ink); }
+.live-step.running.stage-load .live-fact { border-color: var(--hot); background: var(--hot-soft); color: var(--hot); }
+.live-step-time { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.live-step.running .live-step-time { color: var(--oj); font-weight: 600; }
+.live-step.error .live-step-time { color: var(--provoked); }
+.live-step-explain { margin: 2px 0 0; max-width: 80ch; font-size: 13px; color: var(--muted); }
+.live-step.done .live-step-explain { font-size: 12px; }
+
+@keyframes live-pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .live-step.running .live-dot { animation: none; } }
