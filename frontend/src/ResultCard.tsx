@@ -15,7 +15,7 @@ export default function ResultCard({ hit, otherRank, otherLabel }: Props) {
     <li className="hit">
       <div
         className="hit-relevance"
-        title="Relevance: cross-encoder bge-reranker-v2-m3, question vs this passage"
+        title="Relevance: cross-encoder bge-reranker-v2-m3, the question and this chunk read together (see “What does the relevance % mean?” above)"
       >
         <span className={relevance === null ? "pct pct-none" : "pct"}>
           {formatRelevance(relevance)}
