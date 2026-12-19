@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { Hit, Lang } from "./api";
 import SearchColumn, { type ColumnSettings, type SubmittedQuery } from "./SearchColumn";
 import { canSearch, parseK } from "./logic";
+import RelevanceHelp from "./RelevanceHelp";
 
 const DEFAULTS: [ColumnSettings, ColumnSettings] = [
   { mode: "hybrid_rerank", contextual: false, candidates: 50, relevance: true },
@@ -71,6 +72,8 @@ export default function SearchExplorer() {
           </button>
         </form>
       </section>
+
+      <RelevanceHelp />
 
       <main className="columns">
         {([0, 1] as const).map((i) => (
