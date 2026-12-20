@@ -339,6 +339,42 @@ def compare(
     typer.echo(json.dumps(paired_change(*runs, key=key, type=type, pair=pair)))
 
 
+@app.command("lang-pairs")
+def lang_pairs_cmd(
+    run: Path = typer.Option(..., help="A retrieval run made with --stages."),
+    out: Path = typer.Option(None, help="Report file (default eval/results/lang-pairs/<run>)."),
+    within: int = typer.Option(50, help="Candidate window of the dense, lexical, fused stages."),
+):
+    """English against Italian on the translated pairs of the golden set, stage by stage,
+    with the Italian - English difference and its paired 95 % interval."""
+    from navigator.eval.langpairs import pair_report
+    from navigator.eval.retrieval import EvalRun
+    from navigator.golden.schema import load_golden
+
+    settings = get_settings()
+    traced = EvalRun.model_validate_json(run.read_text(encoding="utf-8"))
+    golden = load_golden(settings.eval_dir / "golden" / "qa.jsonl")
+    try:
+        result = pair_report(traced, golden, within)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--run") from exc
+    result = {"run": run.name, "run_meta": traced.meta, **result}
+    out = out or settings.eval_dir / "results" / "lang-pairs" / run.name
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
+    typer.echo(f"{result['n_pairs']} pairs, {len(result['skipped'])} skipped")
+    for name, group in result["groups"].items():
+        typer.echo(f"\n{name} (n={group['n']})")
+        for metric, v in group.items():
+            if isinstance(v, dict) and "diff" in v:
+                lo, hi = v["ci"]
+                typer.echo(
+                    f"  {metric:12} en {v['en']:.3f}  it {v['it']:.3f}  "
+                    f"diff {v['diff']:+.3f}  [{lo:+.3f}, {hi:+.3f}]"
+                )
+    typer.echo(f"\n{len(result['losses'])} pairs where Italian finds less -> {out}")
+
+
 @app.command()
 def report():
     """Regenerate eval/results/README.md from the run files."""
