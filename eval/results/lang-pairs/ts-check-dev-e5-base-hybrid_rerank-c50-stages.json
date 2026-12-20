@@ -1,0 +1,4317 @@
+{
+  "run": "dev-e5-base-hybrid_rerank-c50-stages.json",
+  "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
+  "cases": [
+    {
+      "en_id": "qa-0026",
+      "it_id": "tr-qa-0026",
+      "provision": "aia/art_58/par_1",
+      "en": {
+        "question": "What kind of rules will be set to ensure that AI regulatory sandboxes work the same way across the EU?",
+        "chunks": [
+          "aia/art_58/par_1#en"
+        ],
+        "candidate_rank": 7,
+        "full_rank": 7,
+        "tokens": [
+          {
+            "token": "What",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "kind",
+            "alias": "asciiword",
+            "lexemes": [
+              "kind"
+            ]
+          },
+          {
+            "token": "of",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "rules",
+            "alias": "asciiword",
+            "lexemes": [
+              "rule"
+            ]
+          },
+          {
+            "token": "will",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "be",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "set",
+            "alias": "asciiword",
+            "lexemes": [
+              "set"
+            ]
+          },
+          {
+            "token": "to",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "ensure",
+            "alias": "asciiword",
+            "lexemes": [
+              "ensur"
+            ]
+          },
+          {
+            "token": "that",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "regulatory",
+            "alias": "asciiword",
+            "lexemes": [
+              "regulatori"
+            ]
+          },
+          {
+            "token": "sandboxes",
+            "alias": "asciiword",
+            "lexemes": [
+              "sandbox"
+            ]
+          },
+          {
+            "token": "work",
+            "alias": "asciiword",
+            "lexemes": [
+              "work"
+            ]
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "same",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "way",
+            "alias": "asciiword",
+            "lexemes": [
+              "way"
+            ]
+          },
+          {
+            "token": "across",
+            "alias": "asciiword",
+            "lexemes": [
+              "across"
+            ]
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "EU",
+            "alias": "asciiword",
+            "lexemes": [
+              "eu"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "kind",
+          "rule",
+          "set",
+          "ensur",
+          "ai",
+          "regulatori",
+          "sandbox",
+          "work",
+          "way",
+          "across",
+          "eu"
+        ],
+        "missing": [
+          "kind",
+          "set",
+          "ensur",
+          "work",
+          "way",
+          "eu"
+        ]
+      },
+      "it": {
+        "question": "Che tipo di regole verranno stabilite per garantire che gli spazi di sperimentazione normativa per l'IA funzionino allo stesso modo in tutta l'UE?",
+        "chunks": [
+          "aia/art_58/par_1#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 126,
+        "tokens": [
+          {
+            "token": "Che",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "tipo",
+            "alias": "asciiword",
+            "lexemes": [
+              "tip"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "regole",
+            "alias": "asciiword",
+            "lexemes": [
+              "regol"
+            ]
+          },
+          {
+            "token": "verranno",
+            "alias": "asciiword",
+            "lexemes": [
+              "verrann"
+            ]
+          },
+          {
+            "token": "stabilite",
+            "alias": "asciiword",
+            "lexemes": [
+              "stabil"
+            ]
+          },
+          {
+            "token": "per",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "garantire",
+            "alias": "asciiword",
+            "lexemes": [
+              "garant"
+            ]
+          },
+          {
+            "token": "che",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "gli",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "spazi",
+            "alias": "asciiword",
+            "lexemes": [
+              "spaz"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sperimentazione",
+            "alias": "asciiword",
+            "lexemes": [
+              "speriment"
+            ]
+          },
+          {
+            "token": "normativa",
+            "alias": "asciiword",
+            "lexemes": [
+              "normat"
+            ]
+          },
+          {
+            "token": "per",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "l",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "IA",
+            "alias": "asciiword",
+            "lexemes": [
+              "ia"
+            ]
+          },
+          {
+            "token": "funzionino",
+            "alias": "asciiword",
+            "lexemes": [
+              "funzionin"
+            ]
+          },
+          {
+            "token": "allo",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "stesso",
+            "alias": "asciiword",
+            "lexemes": [
+              "stess"
+            ]
+          },
+          {
+            "token": "modo",
+            "alias": "asciiword",
+            "lexemes": [
+              "mod"
+            ]
+          },
+          {
+            "token": "in",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "tutta",
+            "alias": "asciiword",
+            "lexemes": [
+              "tutt"
+            ]
+          },
+          {
+            "token": "l",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "UE",
+            "alias": "asciiword",
+            "lexemes": [
+              "ue"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "tip",
+          "regol",
+          "verrann",
+          "stabil",
+          "garant",
+          "spaz",
+          "speriment",
+          "normat",
+          "ia",
+          "funzionin",
+          "stess",
+          "mod",
+          "tutt",
+          "ue"
+        ],
+        "missing": [
+          "tip",
+          "regol",
+          "verrann",
+          "stabil",
+          "garant",
+          "funzionin",
+          "stess",
+          "mod",
+          "tutt",
+          "ue"
+        ],
+        "question_words": [],
+        "full_rank_without_question_words": 126
+      }
+    },
+    {
+      "en_id": "tr-qa-0110",
+      "it_id": "qa-0110",
+      "provision": "aia/art_9/par_9",
+      "en": {
+        "question": "What must we consider when managing the risks associated with a high-risk AI system?",
+        "chunks": [
+          "aia/art_9/par_9#en"
+        ],
+        "candidate_rank": 17,
+        "full_rank": 17,
+        "tokens": [
+          {
+            "token": "What",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "we",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "consider",
+            "alias": "asciiword",
+            "lexemes": [
+              "consid"
+            ]
+          },
+          {
+            "token": "when",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "managing",
+            "alias": "asciiword",
+            "lexemes": [
+              "manag"
+            ]
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "risks",
+            "alias": "asciiword",
+            "lexemes": [
+              "risk"
+            ]
+          },
+          {
+            "token": "associated",
+            "alias": "asciiword",
+            "lexemes": [
+              "associ"
+            ]
+          },
+          {
+            "token": "with",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "high-risk",
+            "alias": "asciihword",
+            "lexemes": [
+              "high-risk"
+            ]
+          },
+          {
+            "token": "high",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "high"
+            ]
+          },
+          {
+            "token": "risk",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "risk"
+            ]
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "system",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "must",
+          "consid",
+          "manag",
+          "risk",
+          "associ",
+          "high-risk",
+          "high",
+          "ai",
+          "system"
+        ],
+        "missing": [
+          "must",
+          "consid",
+          "associ"
+        ]
+      },
+      "it": {
+        "question": "Cosa dobbiamo considerare quando gestiamo i rischi legati a un sistema di intelligenza artificiale ad alto rischio?",
+        "chunks": [
+          "aia/art_9/par_9#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 180,
+        "tokens": [
+          {
+            "token": "Cosa",
+            "alias": "asciiword",
+            "lexemes": [
+              "cos"
+            ]
+          },
+          {
+            "token": "dobbiamo",
+            "alias": "asciiword",
+            "lexemes": [
+              "dobb"
+            ]
+          },
+          {
+            "token": "considerare",
+            "alias": "asciiword",
+            "lexemes": [
+              "consider"
+            ]
+          },
+          {
+            "token": "quando",
+            "alias": "asciiword",
+            "lexemes": [
+              "quand"
+            ]
+          },
+          {
+            "token": "gestiamo",
+            "alias": "asciiword",
+            "lexemes": [
+              "gest"
+            ]
+          },
+          {
+            "token": "i",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "rischi",
+            "alias": "asciiword",
+            "lexemes": [
+              "risc"
+            ]
+          },
+          {
+            "token": "legati",
+            "alias": "asciiword",
+            "lexemes": [
+              "leg"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sistema",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "intelligenza",
+            "alias": "asciiword",
+            "lexemes": [
+              "intelligent"
+            ]
+          },
+          {
+            "token": "artificiale",
+            "alias": "asciiword",
+            "lexemes": [
+              "artificial"
+            ]
+          },
+          {
+            "token": "ad",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "alto",
+            "alias": "asciiword",
+            "lexemes": [
+              "alto"
+            ]
+          },
+          {
+            "token": "rischio",
+            "alias": "asciiword",
+            "lexemes": [
+              "risc"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "cos",
+          "dobb",
+          "consider",
+          "quand",
+          "gest",
+          "risc",
+          "leg",
+          "sistem",
+          "intelligent",
+          "artificial",
+          "alto"
+        ],
+        "missing": [
+          "cos",
+          "dobb",
+          "consider",
+          "quand",
+          "gest",
+          "leg",
+          "intelligent",
+          "artificial"
+        ],
+        "question_words": [
+          "cos",
+          "dobb",
+          "quand"
+        ],
+        "full_rank_without_question_words": 160
+      }
+    },
+    {
+      "en_id": "tr-qa-0112",
+      "it_id": "qa-0112",
+      "provision": "aia/art_28/par_1",
+      "en": {
+        "question": "Who is responsible for managing and supervising the bodies that must certify product conformity?",
+        "chunks": [
+          "aia/art_28/par_1#en"
+        ],
+        "candidate_rank": 16,
+        "full_rank": 16,
+        "tokens": [
+          {
+            "token": "Who",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "is",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "responsible",
+            "alias": "asciiword",
+            "lexemes": [
+              "respons"
+            ]
+          },
+          {
+            "token": "for",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "managing",
+            "alias": "asciiword",
+            "lexemes": [
+              "manag"
+            ]
+          },
+          {
+            "token": "and",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "supervising",
+            "alias": "asciiword",
+            "lexemes": [
+              "supervis"
+            ]
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "bodies",
+            "alias": "asciiword",
+            "lexemes": [
+              "bodi"
+            ]
+          },
+          {
+            "token": "that",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "certify",
+            "alias": "asciiword",
+            "lexemes": [
+              "certifi"
+            ]
+          },
+          {
+            "token": "product",
+            "alias": "asciiword",
+            "lexemes": [
+              "product"
+            ]
+          },
+          {
+            "token": "conformity",
+            "alias": "asciiword",
+            "lexemes": [
+              "conform"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "respons",
+          "manag",
+          "supervis",
+          "bodi",
+          "must",
+          "certifi",
+          "product",
+          "conform"
+        ],
+        "missing": [
+          "manag",
+          "supervis",
+          "must",
+          "certifi",
+          "product"
+        ]
+      },
+      "it": {
+        "question": "Chi si occupa di gestire e controllare gli enti che devono certificare la conformità dei prodotti?",
+        "chunks": [
+          "aia/art_28/par_1#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 366,
+        "tokens": [
+          {
+            "token": "Chi",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "si",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "occupa",
+            "alias": "asciiword",
+            "lexemes": [
+              "occup"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "gestire",
+            "alias": "asciiword",
+            "lexemes": [
+              "gest"
+            ]
+          },
+          {
+            "token": "e",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "controllare",
+            "alias": "asciiword",
+            "lexemes": [
+              "controll"
+            ]
+          },
+          {
+            "token": "gli",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "enti",
+            "alias": "asciiword",
+            "lexemes": [
+              "enti"
+            ]
+          },
+          {
+            "token": "che",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "devono",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "certificare",
+            "alias": "asciiword",
+            "lexemes": [
+              "certific"
+            ]
+          },
+          {
+            "token": "la",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "conformità",
+            "alias": "word",
+            "lexemes": [
+              "conform"
+            ]
+          },
+          {
+            "token": "dei",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "prodotti",
+            "alias": "asciiword",
+            "lexemes": [
+              "prodott"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "occup",
+          "gest",
+          "controll",
+          "enti",
+          "dev",
+          "certific",
+          "conform",
+          "prodott"
+        ],
+        "missing": [
+          "occup",
+          "gest",
+          "controll",
+          "enti",
+          "dev",
+          "certific",
+          "prodott"
+        ],
+        "question_words": [
+          "dev"
+        ],
+        "full_rank_without_question_words": 331
+      }
+    },
+    {
+      "en_id": "tr-qa-0161",
+      "it_id": "qa-0161",
+      "provision": "aia/anx_VIII/sec_A/pt_7",
+      "en": {
+        "question": "What are the different possible situations regarding the presence of an AI system on the market?",
+        "chunks": [
+          "aia/anx_VIII/sec_A/pt_7#en"
+        ],
+        "candidate_rank": 8,
+        "full_rank": 8,
+        "tokens": [
+          {
+            "token": "What",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "are",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "different",
+            "alias": "asciiword",
+            "lexemes": [
+              "differ"
+            ]
+          },
+          {
+            "token": "possible",
+            "alias": "asciiword",
+            "lexemes": [
+              "possibl"
+            ]
+          },
+          {
+            "token": "situations",
+            "alias": "asciiword",
+            "lexemes": [
+              "situat"
+            ]
+          },
+          {
+            "token": "regarding",
+            "alias": "asciiword",
+            "lexemes": [
+              "regard"
+            ]
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "presence",
+            "alias": "asciiword",
+            "lexemes": [
+              "presenc"
+            ]
+          },
+          {
+            "token": "of",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "an",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "system",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "on",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "market",
+            "alias": "asciiword",
+            "lexemes": [
+              "market"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "differ",
+          "possibl",
+          "situat",
+          "regard",
+          "presenc",
+          "ai",
+          "system",
+          "market"
+        ],
+        "missing": [
+          "differ",
+          "possibl",
+          "situat",
+          "presenc"
+        ]
+      },
+      "it": {
+        "question": "Quali sono le diverse situazioni possibili riguardo alla presenza di un sistema di intelligenza artificiale sul mercato?",
+        "chunks": [
+          "aia/anx_VIII/sec_A/pt_7#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 219,
+        "tokens": [
+          {
+            "token": "Quali",
+            "alias": "asciiword",
+            "lexemes": [
+              "qual"
+            ]
+          },
+          {
+            "token": "sono",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "le",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "diverse",
+            "alias": "asciiword",
+            "lexemes": [
+              "divers"
+            ]
+          },
+          {
+            "token": "situazioni",
+            "alias": "asciiword",
+            "lexemes": [
+              "situazion"
+            ]
+          },
+          {
+            "token": "possibili",
+            "alias": "asciiword",
+            "lexemes": [
+              "possibil"
+            ]
+          },
+          {
+            "token": "riguardo",
+            "alias": "asciiword",
+            "lexemes": [
+              "riguard"
+            ]
+          },
+          {
+            "token": "alla",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "presenza",
+            "alias": "asciiword",
+            "lexemes": [
+              "presenz"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sistema",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "intelligenza",
+            "alias": "asciiword",
+            "lexemes": [
+              "intelligent"
+            ]
+          },
+          {
+            "token": "artificiale",
+            "alias": "asciiword",
+            "lexemes": [
+              "artificial"
+            ]
+          },
+          {
+            "token": "sul",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "mercato",
+            "alias": "asciiword",
+            "lexemes": [
+              "merc"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "qual",
+          "divers",
+          "situazion",
+          "possibil",
+          "riguard",
+          "presenz",
+          "sistem",
+          "intelligent",
+          "artificial",
+          "merc"
+        ],
+        "missing": [
+          "qual",
+          "divers",
+          "situazion",
+          "possibil",
+          "riguard",
+          "presenz",
+          "intelligent",
+          "artificial"
+        ],
+        "question_words": [
+          "qual"
+        ],
+        "full_rank_without_question_words": 187
+      }
+    },
+    {
+      "en_id": "mh-0025",
+      "it_id": "tr-mh-0025",
+      "provision": "aia/art_23/par_7",
+      "en": {
+        "question": "What must importers do to ensure a high-risk AI system remains compliant during storage or transport, and what is their responsibility if a risk arises after the system is placed on the market?",
+        "chunks": [
+          "aia/art_23/par_7#en"
+        ],
+        "candidate_rank": 9,
+        "full_rank": 9,
+        "tokens": [
+          {
+            "token": "What",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "importers",
+            "alias": "asciiword",
+            "lexemes": [
+              "import"
+            ]
+          },
+          {
+            "token": "do",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "to",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "ensure",
+            "alias": "asciiword",
+            "lexemes": [
+              "ensur"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "high-risk",
+            "alias": "asciihword",
+            "lexemes": [
+              "high-risk"
+            ]
+          },
+          {
+            "token": "high",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "high"
+            ]
+          },
+          {
+            "token": "risk",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "risk"
+            ]
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "system",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "remains",
+            "alias": "asciiword",
+            "lexemes": [
+              "remain"
+            ]
+          },
+          {
+            "token": "compliant",
+            "alias": "asciiword",
+            "lexemes": [
+              "compliant"
+            ]
+          },
+          {
+            "token": "during",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "storage",
+            "alias": "asciiword",
+            "lexemes": [
+              "storag"
+            ]
+          },
+          {
+            "token": "or",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "transport",
+            "alias": "asciiword",
+            "lexemes": [
+              "transport"
+            ]
+          },
+          {
+            "token": "and",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "what",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "is",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "their",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "responsibility",
+            "alias": "asciiword",
+            "lexemes": [
+              "respons"
+            ]
+          },
+          {
+            "token": "if",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "risk",
+            "alias": "asciiword",
+            "lexemes": [
+              "risk"
+            ]
+          },
+          {
+            "token": "arises",
+            "alias": "asciiword",
+            "lexemes": [
+              "aris"
+            ]
+          },
+          {
+            "token": "after",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "system",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "is",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "placed",
+            "alias": "asciiword",
+            "lexemes": [
+              "place"
+            ]
+          },
+          {
+            "token": "on",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "market",
+            "alias": "asciiword",
+            "lexemes": [
+              "market"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "must",
+          "import",
+          "ensur",
+          "high-risk",
+          "high",
+          "risk",
+          "ai",
+          "system",
+          "remain",
+          "compliant",
+          "storag",
+          "transport",
+          "respons",
+          "aris",
+          "place",
+          "market"
+        ],
+        "missing": [
+          "must",
+          "ensur",
+          "remain",
+          "compliant",
+          "storag",
+          "transport",
+          "respons",
+          "aris"
+        ]
+      },
+      "it": {
+        "question": "Cosa devono fare gli importatori per garantire che un sistema di IA ad alto rischio rimanga conforme durante lo stoccaggio o il trasporto e qual è la loro responsabilità qualora insorga un rischio dopo l'immissione sul mercato del sistema?",
+        "chunks": [
+          "aia/art_23/par_7#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 96,
+        "tokens": [
+          {
+            "token": "Cosa",
+            "alias": "asciiword",
+            "lexemes": [
+              "cos"
+            ]
+          },
+          {
+            "token": "devono",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "fare",
+            "alias": "asciiword",
+            "lexemes": [
+              "far"
+            ]
+          },
+          {
+            "token": "gli",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "importatori",
+            "alias": "asciiword",
+            "lexemes": [
+              "import"
+            ]
+          },
+          {
+            "token": "per",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "garantire",
+            "alias": "asciiword",
+            "lexemes": [
+              "garant"
+            ]
+          },
+          {
+            "token": "che",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sistema",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "IA",
+            "alias": "asciiword",
+            "lexemes": [
+              "ia"
+            ]
+          },
+          {
+            "token": "ad",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "alto",
+            "alias": "asciiword",
+            "lexemes": [
+              "alto"
+            ]
+          },
+          {
+            "token": "rischio",
+            "alias": "asciiword",
+            "lexemes": [
+              "risc"
+            ]
+          },
+          {
+            "token": "rimanga",
+            "alias": "asciiword",
+            "lexemes": [
+              "rimang"
+            ]
+          },
+          {
+            "token": "conforme",
+            "alias": "asciiword",
+            "lexemes": [
+              "conform"
+            ]
+          },
+          {
+            "token": "durante",
+            "alias": "asciiword",
+            "lexemes": [
+              "durant"
+            ]
+          },
+          {
+            "token": "lo",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "stoccaggio",
+            "alias": "asciiword",
+            "lexemes": [
+              "stoccagg"
+            ]
+          },
+          {
+            "token": "o",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "il",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "trasporto",
+            "alias": "asciiword",
+            "lexemes": [
+              "trasport"
+            ]
+          },
+          {
+            "token": "e",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "qual",
+            "alias": "asciiword",
+            "lexemes": [
+              "qual"
+            ]
+          },
+          {
+            "token": "è",
+            "alias": "word",
+            "lexemes": []
+          },
+          {
+            "token": "la",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "loro",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "responsabilità",
+            "alias": "word",
+            "lexemes": [
+              "respons"
+            ]
+          },
+          {
+            "token": "qualora",
+            "alias": "asciiword",
+            "lexemes": [
+              "qualor"
+            ]
+          },
+          {
+            "token": "insorga",
+            "alias": "asciiword",
+            "lexemes": [
+              "insorg"
+            ]
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "rischio",
+            "alias": "asciiword",
+            "lexemes": [
+              "risc"
+            ]
+          },
+          {
+            "token": "dopo",
+            "alias": "asciiword",
+            "lexemes": [
+              "dop"
+            ]
+          },
+          {
+            "token": "l",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "immissione",
+            "alias": "asciiword",
+            "lexemes": [
+              "immission"
+            ]
+          },
+          {
+            "token": "sul",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "mercato",
+            "alias": "asciiword",
+            "lexemes": [
+              "merc"
+            ]
+          },
+          {
+            "token": "del",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sistema",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "cos",
+          "dev",
+          "far",
+          "import",
+          "garant",
+          "sistem",
+          "ia",
+          "alto",
+          "risc",
+          "rimang",
+          "conform",
+          "durant",
+          "stoccagg",
+          "trasport",
+          "qual",
+          "respons",
+          "qualor",
+          "insorg",
+          "dop",
+          "immission",
+          "merc"
+        ],
+        "missing": [
+          "cos",
+          "dev",
+          "far",
+          "garant",
+          "rimang",
+          "conform",
+          "durant",
+          "stoccagg",
+          "trasport",
+          "qual",
+          "respons",
+          "qualor",
+          "insorg",
+          "dop",
+          "immission"
+        ],
+        "question_words": [
+          "cos",
+          "dev",
+          "far",
+          "qual"
+        ],
+        "full_rank_without_question_words": 73
+      }
+    },
+    {
+      "en_id": "mh-0034",
+      "it_id": "tr-mh-0034",
+      "provision": "aia/art_9/par_6",
+      "en": {
+        "question": "What must a company do to ensure that a high-risk AI system is safe and fits its intended use, especially when some risks cannot be fully removed?",
+        "chunks": [
+          "aia/art_9/par_6#en"
+        ],
+        "candidate_rank": 6,
+        "full_rank": 6,
+        "tokens": [
+          {
+            "token": "What",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "company",
+            "alias": "asciiword",
+            "lexemes": [
+              "compani"
+            ]
+          },
+          {
+            "token": "do",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "to",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "ensure",
+            "alias": "asciiword",
+            "lexemes": [
+              "ensur"
+            ]
+          },
+          {
+            "token": "that",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "high-risk",
+            "alias": "asciihword",
+            "lexemes": [
+              "high-risk"
+            ]
+          },
+          {
+            "token": "high",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "high"
+            ]
+          },
+          {
+            "token": "risk",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "risk"
+            ]
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "system",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "is",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "safe",
+            "alias": "asciiword",
+            "lexemes": [
+              "safe"
+            ]
+          },
+          {
+            "token": "and",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "fits",
+            "alias": "asciiword",
+            "lexemes": [
+              "fit"
+            ]
+          },
+          {
+            "token": "its",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "intended",
+            "alias": "asciiword",
+            "lexemes": [
+              "intend"
+            ]
+          },
+          {
+            "token": "use",
+            "alias": "asciiword",
+            "lexemes": [
+              "use"
+            ]
+          },
+          {
+            "token": "especially",
+            "alias": "asciiword",
+            "lexemes": [
+              "especi"
+            ]
+          },
+          {
+            "token": "when",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "some",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "risks",
+            "alias": "asciiword",
+            "lexemes": [
+              "risk"
+            ]
+          },
+          {
+            "token": "cannot",
+            "alias": "asciiword",
+            "lexemes": [
+              "cannot"
+            ]
+          },
+          {
+            "token": "be",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "fully",
+            "alias": "asciiword",
+            "lexemes": [
+              "fulli"
+            ]
+          },
+          {
+            "token": "removed",
+            "alias": "asciiword",
+            "lexemes": [
+              "remov"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "must",
+          "compani",
+          "ensur",
+          "high-risk",
+          "high",
+          "risk",
+          "ai",
+          "system",
+          "safe",
+          "fit",
+          "intend",
+          "use",
+          "especi",
+          "cannot",
+          "fulli",
+          "remov"
+        ],
+        "missing": [
+          "must",
+          "compani",
+          "safe",
+          "fit",
+          "use",
+          "especi",
+          "cannot",
+          "fulli",
+          "remov"
+        ]
+      },
+      "it": {
+        "question": "Cosa deve fare un'azienda per garantire che un sistema di IA ad alto rischio sia sicuro e adatto all'uso previsto, specialmente quando alcuni rischi non possono essere rimossi completamente?",
+        "chunks": [
+          "aia/art_9/par_6#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 51,
+        "tokens": [
+          {
+            "token": "Cosa",
+            "alias": "asciiword",
+            "lexemes": [
+              "cos"
+            ]
+          },
+          {
+            "token": "deve",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "fare",
+            "alias": "asciiword",
+            "lexemes": [
+              "far"
+            ]
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "azienda",
+            "alias": "asciiword",
+            "lexemes": [
+              "azi"
+            ]
+          },
+          {
+            "token": "per",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "garantire",
+            "alias": "asciiword",
+            "lexemes": [
+              "garant"
+            ]
+          },
+          {
+            "token": "che",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sistema",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "IA",
+            "alias": "asciiword",
+            "lexemes": [
+              "ia"
+            ]
+          },
+          {
+            "token": "ad",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "alto",
+            "alias": "asciiword",
+            "lexemes": [
+              "alto"
+            ]
+          },
+          {
+            "token": "rischio",
+            "alias": "asciiword",
+            "lexemes": [
+              "risc"
+            ]
+          },
+          {
+            "token": "sia",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sicuro",
+            "alias": "asciiword",
+            "lexemes": [
+              "sicur"
+            ]
+          },
+          {
+            "token": "e",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "adatto",
+            "alias": "asciiword",
+            "lexemes": [
+              "adatt"
+            ]
+          },
+          {
+            "token": "all",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "uso",
+            "alias": "asciiword",
+            "lexemes": [
+              "uso"
+            ]
+          },
+          {
+            "token": "previsto",
+            "alias": "asciiword",
+            "lexemes": [
+              "previst"
+            ]
+          },
+          {
+            "token": "specialmente",
+            "alias": "asciiword",
+            "lexemes": [
+              "special"
+            ]
+          },
+          {
+            "token": "quando",
+            "alias": "asciiword",
+            "lexemes": [
+              "quand"
+            ]
+          },
+          {
+            "token": "alcuni",
+            "alias": "asciiword",
+            "lexemes": [
+              "alcun"
+            ]
+          },
+          {
+            "token": "rischi",
+            "alias": "asciiword",
+            "lexemes": [
+              "risc"
+            ]
+          },
+          {
+            "token": "non",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "possono",
+            "alias": "asciiword",
+            "lexemes": [
+              "poss"
+            ]
+          },
+          {
+            "token": "essere",
+            "alias": "asciiword",
+            "lexemes": [
+              "esser"
+            ]
+          },
+          {
+            "token": "rimossi",
+            "alias": "asciiword",
+            "lexemes": [
+              "rimoss"
+            ]
+          },
+          {
+            "token": "completamente",
+            "alias": "asciiword",
+            "lexemes": [
+              "complet"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "cos",
+          "dev",
+          "far",
+          "azi",
+          "garant",
+          "sistem",
+          "ia",
+          "alto",
+          "risc",
+          "sicur",
+          "adatt",
+          "uso",
+          "previst",
+          "special",
+          "quand",
+          "alcun",
+          "poss",
+          "esser",
+          "rimoss",
+          "complet"
+        ],
+        "missing": [
+          "cos",
+          "dev",
+          "far",
+          "azi",
+          "sicur",
+          "adatt",
+          "uso",
+          "special",
+          "quand",
+          "alcun",
+          "poss",
+          "esser",
+          "rimoss",
+          "complet"
+        ],
+        "question_words": [
+          "cos",
+          "dev",
+          "far",
+          "quand",
+          "poss",
+          "esser"
+        ],
+        "full_rank_without_question_words": 5
+      }
+    },
+    {
+      "en_id": "mh-0063",
+      "it_id": "tr-mh-0063",
+      "provision": "aia/art_53/par_1/pt_b",
+      "en": {
+        "question": "What information must a company provide to other developers who want to use their general-purpose AI model in their own systems, and what details must be included about how the model was developed and trained?",
+        "chunks": [
+          "aia/art_53/par_1/pt_b#en"
+        ],
+        "candidate_rank": 34,
+        "full_rank": 34,
+        "tokens": [
+          {
+            "token": "What",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "information",
+            "alias": "asciiword",
+            "lexemes": [
+              "inform"
+            ]
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "company",
+            "alias": "asciiword",
+            "lexemes": [
+              "compani"
+            ]
+          },
+          {
+            "token": "provide",
+            "alias": "asciiword",
+            "lexemes": [
+              "provid"
+            ]
+          },
+          {
+            "token": "to",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "other",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "developers",
+            "alias": "asciiword",
+            "lexemes": [
+              "develop"
+            ]
+          },
+          {
+            "token": "who",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "want",
+            "alias": "asciiword",
+            "lexemes": [
+              "want"
+            ]
+          },
+          {
+            "token": "to",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "use",
+            "alias": "asciiword",
+            "lexemes": [
+              "use"
+            ]
+          },
+          {
+            "token": "their",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "general-purpose",
+            "alias": "asciihword",
+            "lexemes": [
+              "general-purpos"
+            ]
+          },
+          {
+            "token": "general",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "general"
+            ]
+          },
+          {
+            "token": "purpose",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "purpos"
+            ]
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "model",
+            "alias": "asciiword",
+            "lexemes": [
+              "model"
+            ]
+          },
+          {
+            "token": "in",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "their",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "own",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "systems",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "and",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "what",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "details",
+            "alias": "asciiword",
+            "lexemes": [
+              "detail"
+            ]
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "be",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "included",
+            "alias": "asciiword",
+            "lexemes": [
+              "includ"
+            ]
+          },
+          {
+            "token": "about",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "how",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "model",
+            "alias": "asciiword",
+            "lexemes": [
+              "model"
+            ]
+          },
+          {
+            "token": "was",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "developed",
+            "alias": "asciiword",
+            "lexemes": [
+              "develop"
+            ]
+          },
+          {
+            "token": "and",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "trained",
+            "alias": "asciiword",
+            "lexemes": [
+              "train"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "inform",
+          "must",
+          "compani",
+          "provid",
+          "develop",
+          "want",
+          "use",
+          "general-purpos",
+          "general",
+          "purpos",
+          "ai",
+          "model",
+          "system",
+          "detail",
+          "includ",
+          "train"
+        ],
+        "missing": [
+          "must",
+          "compani",
+          "develop",
+          "want",
+          "use",
+          "detail",
+          "includ",
+          "train"
+        ]
+      },
+      "it": {
+        "question": "Quali informazioni deve fornire un'azienda ad altri sviluppatori che desiderano utilizzare il suo modello di IA per finalità generali nei propri sistemi, e quali dettagli devono essere inclusi riguardo a come il modello è stato sviluppato e addestrato?",
+        "chunks": [
+          "aia/art_53/par_1/pt_b#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 106,
+        "tokens": [
+          {
+            "token": "Quali",
+            "alias": "asciiword",
+            "lexemes": [
+              "qual"
+            ]
+          },
+          {
+            "token": "informazioni",
+            "alias": "asciiword",
+            "lexemes": [
+              "inform"
+            ]
+          },
+          {
+            "token": "deve",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "fornire",
+            "alias": "asciiword",
+            "lexemes": [
+              "forn"
+            ]
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "azienda",
+            "alias": "asciiword",
+            "lexemes": [
+              "azi"
+            ]
+          },
+          {
+            "token": "ad",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "altri",
+            "alias": "asciiword",
+            "lexemes": [
+              "altri"
+            ]
+          },
+          {
+            "token": "sviluppatori",
+            "alias": "asciiword",
+            "lexemes": [
+              "svilupp"
+            ]
+          },
+          {
+            "token": "che",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "desiderano",
+            "alias": "asciiword",
+            "lexemes": [
+              "desider"
+            ]
+          },
+          {
+            "token": "utilizzare",
+            "alias": "asciiword",
+            "lexemes": [
+              "utilizz"
+            ]
+          },
+          {
+            "token": "il",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "suo",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "modello",
+            "alias": "asciiword",
+            "lexemes": [
+              "modell"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "IA",
+            "alias": "asciiword",
+            "lexemes": [
+              "ia"
+            ]
+          },
+          {
+            "token": "per",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "finalità",
+            "alias": "word",
+            "lexemes": [
+              "final"
+            ]
+          },
+          {
+            "token": "generali",
+            "alias": "asciiword",
+            "lexemes": [
+              "general"
+            ]
+          },
+          {
+            "token": "nei",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "propri",
+            "alias": "asciiword",
+            "lexemes": [
+              "propr"
+            ]
+          },
+          {
+            "token": "sistemi",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "e",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "quali",
+            "alias": "asciiword",
+            "lexemes": [
+              "qual"
+            ]
+          },
+          {
+            "token": "dettagli",
+            "alias": "asciiword",
+            "lexemes": [
+              "dettagl"
+            ]
+          },
+          {
+            "token": "devono",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "essere",
+            "alias": "asciiword",
+            "lexemes": [
+              "esser"
+            ]
+          },
+          {
+            "token": "inclusi",
+            "alias": "asciiword",
+            "lexemes": [
+              "inclus"
+            ]
+          },
+          {
+            "token": "riguardo",
+            "alias": "asciiword",
+            "lexemes": [
+              "riguard"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "come",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "il",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "modello",
+            "alias": "asciiword",
+            "lexemes": [
+              "modell"
+            ]
+          },
+          {
+            "token": "è",
+            "alias": "word",
+            "lexemes": []
+          },
+          {
+            "token": "stato",
+            "alias": "asciiword",
+            "lexemes": [
+              "stat"
+            ]
+          },
+          {
+            "token": "sviluppato",
+            "alias": "asciiword",
+            "lexemes": [
+              "svilupp"
+            ]
+          },
+          {
+            "token": "e",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "addestrato",
+            "alias": "asciiword",
+            "lexemes": [
+              "addestr"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "qual",
+          "inform",
+          "dev",
+          "forn",
+          "azi",
+          "altri",
+          "svilupp",
+          "desider",
+          "utilizz",
+          "modell",
+          "ia",
+          "final",
+          "general",
+          "propr",
+          "sistem",
+          "dettagl",
+          "esser",
+          "inclus",
+          "riguard",
+          "stat",
+          "addestr"
+        ],
+        "missing": [
+          "qual",
+          "dev",
+          "forn",
+          "azi",
+          "altri",
+          "svilupp",
+          "desider",
+          "utilizz",
+          "propr",
+          "dettagl",
+          "esser",
+          "inclus",
+          "riguard",
+          "stat",
+          "addestr"
+        ],
+        "question_words": [
+          "qual",
+          "dev",
+          "altri",
+          "esser"
+        ],
+        "full_rank_without_question_words": 54
+      }
+    },
+    {
+      "en_id": "mh-0069",
+      "it_id": "tr-mh-0069",
+      "provision": "aia/art_60a/par_5/pt_a",
+      "en": {
+        "question": "If our company is developing an AI system for use in unmanned aircraft, what must we do before testing it in real-world conditions?",
+        "chunks": [
+          "aia/art_60a/par_5#en"
+        ],
+        "candidate_rank": 31,
+        "full_rank": 31,
+        "tokens": [
+          {
+            "token": "If",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "our",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "company",
+            "alias": "asciiword",
+            "lexemes": [
+              "compani"
+            ]
+          },
+          {
+            "token": "is",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "developing",
+            "alias": "asciiword",
+            "lexemes": [
+              "develop"
+            ]
+          },
+          {
+            "token": "an",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "system",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "for",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "use",
+            "alias": "asciiword",
+            "lexemes": [
+              "use"
+            ]
+          },
+          {
+            "token": "in",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "unmanned",
+            "alias": "asciiword",
+            "lexemes": [
+              "unman"
+            ]
+          },
+          {
+            "token": "aircraft",
+            "alias": "asciiword",
+            "lexemes": [
+              "aircraft"
+            ]
+          },
+          {
+            "token": "what",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "we",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "do",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "before",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "testing",
+            "alias": "asciiword",
+            "lexemes": [
+              "test"
+            ]
+          },
+          {
+            "token": "it",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "in",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "real-world",
+            "alias": "asciihword",
+            "lexemes": [
+              "real-world"
+            ]
+          },
+          {
+            "token": "real",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "real"
+            ]
+          },
+          {
+            "token": "world",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "world"
+            ]
+          },
+          {
+            "token": "conditions",
+            "alias": "asciiword",
+            "lexemes": [
+              "condit"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "compani",
+          "develop",
+          "ai",
+          "system",
+          "use",
+          "unman",
+          "aircraft",
+          "must",
+          "test",
+          "real-world",
+          "real",
+          "world",
+          "condit"
+        ],
+        "missing": [
+          "compani",
+          "develop",
+          "use",
+          "unman",
+          "aircraft",
+          "must"
+        ]
+      },
+      "it": {
+        "question": "Se la nostra azienda sta sviluppando un sistema di IA per l'uso in aeromobili senza equipaggio, cosa dobbiamo fare prima di testarlo in condizioni reali?",
+        "chunks": [
+          "aia/art_60a/par_5#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 133,
+        "tokens": [
+          {
+            "token": "Se",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "la",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "nostra",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "azienda",
+            "alias": "asciiword",
+            "lexemes": [
+              "azi"
+            ]
+          },
+          {
+            "token": "sta",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sviluppando",
+            "alias": "asciiword",
+            "lexemes": [
+              "svilupp"
+            ]
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sistema",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "IA",
+            "alias": "asciiword",
+            "lexemes": [
+              "ia"
+            ]
+          },
+          {
+            "token": "per",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "l",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "uso",
+            "alias": "asciiword",
+            "lexemes": [
+              "uso"
+            ]
+          },
+          {
+            "token": "in",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "aeromobili",
+            "alias": "asciiword",
+            "lexemes": [
+              "aeromobil"
+            ]
+          },
+          {
+            "token": "senza",
+            "alias": "asciiword",
+            "lexemes": [
+              "senz"
+            ]
+          },
+          {
+            "token": "equipaggio",
+            "alias": "asciiword",
+            "lexemes": [
+              "equipagg"
+            ]
+          },
+          {
+            "token": "cosa",
+            "alias": "asciiword",
+            "lexemes": [
+              "cos"
+            ]
+          },
+          {
+            "token": "dobbiamo",
+            "alias": "asciiword",
+            "lexemes": [
+              "dobb"
+            ]
+          },
+          {
+            "token": "fare",
+            "alias": "asciiword",
+            "lexemes": [
+              "far"
+            ]
+          },
+          {
+            "token": "prima",
+            "alias": "asciiword",
+            "lexemes": [
+              "prim"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "testarlo",
+            "alias": "asciiword",
+            "lexemes": [
+              "test"
+            ]
+          },
+          {
+            "token": "in",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "condizioni",
+            "alias": "asciiword",
+            "lexemes": [
+              "condizion"
+            ]
+          },
+          {
+            "token": "reali",
+            "alias": "asciiword",
+            "lexemes": [
+              "real"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "azi",
+          "svilupp",
+          "sistem",
+          "ia",
+          "uso",
+          "aeromobil",
+          "senz",
+          "equipagg",
+          "cos",
+          "dobb",
+          "far",
+          "prim",
+          "test",
+          "condizion",
+          "real"
+        ],
+        "missing": [
+          "azi",
+          "svilupp",
+          "uso",
+          "aeromobil",
+          "senz",
+          "equipagg",
+          "cos",
+          "dobb",
+          "far",
+          "prim",
+          "test"
+        ],
+        "question_words": [
+          "cos",
+          "dobb",
+          "far"
+        ],
+        "full_rank_without_question_words": 130
+      }
+    },
+    {
+      "en_id": "mh-0076",
+      "it_id": "tr-mh-0076",
+      "provision": "aia/art_73/par_7",
+      "en": {
+        "question": "What must a company do after reporting a serious incident involving their AI system, and who else needs to be informed?",
+        "chunks": [
+          "aia/art_73/par_7#en"
+        ],
+        "candidate_rank": 13,
+        "full_rank": 13,
+        "tokens": [
+          {
+            "token": "What",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "company",
+            "alias": "asciiword",
+            "lexemes": [
+              "compani"
+            ]
+          },
+          {
+            "token": "do",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "after",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "reporting",
+            "alias": "asciiword",
+            "lexemes": [
+              "report"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "serious",
+            "alias": "asciiword",
+            "lexemes": [
+              "serious"
+            ]
+          },
+          {
+            "token": "incident",
+            "alias": "asciiword",
+            "lexemes": [
+              "incid"
+            ]
+          },
+          {
+            "token": "involving",
+            "alias": "asciiword",
+            "lexemes": [
+              "involv"
+            ]
+          },
+          {
+            "token": "their",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "system",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "and",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "who",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "else",
+            "alias": "asciiword",
+            "lexemes": [
+              "els"
+            ]
+          },
+          {
+            "token": "needs",
+            "alias": "asciiword",
+            "lexemes": [
+              "need"
+            ]
+          },
+          {
+            "token": "to",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "be",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "informed",
+            "alias": "asciiword",
+            "lexemes": [
+              "inform"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "must",
+          "compani",
+          "report",
+          "serious",
+          "incid",
+          "involv",
+          "ai",
+          "system",
+          "els",
+          "need",
+          "inform"
+        ],
+        "missing": [
+          "must",
+          "compani",
+          "involv",
+          "system",
+          "els",
+          "need"
+        ]
+      },
+      "it": {
+        "question": "Cosa deve fare un'azienda dopo aver segnalato un incidente grave che coinvolge il proprio sistema di IA e chi altro deve essere informato?",
+        "chunks": [
+          "aia/art_73/par_7#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 313,
+        "tokens": [
+          {
+            "token": "Cosa",
+            "alias": "asciiword",
+            "lexemes": [
+              "cos"
+            ]
+          },
+          {
+            "token": "deve",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "fare",
+            "alias": "asciiword",
+            "lexemes": [
+              "far"
+            ]
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "azienda",
+            "alias": "asciiword",
+            "lexemes": [
+              "azi"
+            ]
+          },
+          {
+            "token": "dopo",
+            "alias": "asciiword",
+            "lexemes": [
+              "dop"
+            ]
+          },
+          {
+            "token": "aver",
+            "alias": "asciiword",
+            "lexemes": [
+              "aver"
+            ]
+          },
+          {
+            "token": "segnalato",
+            "alias": "asciiword",
+            "lexemes": [
+              "segnal"
+            ]
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "incidente",
+            "alias": "asciiword",
+            "lexemes": [
+              "incident"
+            ]
+          },
+          {
+            "token": "grave",
+            "alias": "asciiword",
+            "lexemes": [
+              "grav"
+            ]
+          },
+          {
+            "token": "che",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "coinvolge",
+            "alias": "asciiword",
+            "lexemes": [
+              "coinvolg"
+            ]
+          },
+          {
+            "token": "il",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "proprio",
+            "alias": "asciiword",
+            "lexemes": [
+              "propr"
+            ]
+          },
+          {
+            "token": "sistema",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "IA",
+            "alias": "asciiword",
+            "lexemes": [
+              "ia"
+            ]
+          },
+          {
+            "token": "e",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "chi",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "altro",
+            "alias": "asciiword",
+            "lexemes": [
+              "altro"
+            ]
+          },
+          {
+            "token": "deve",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "essere",
+            "alias": "asciiword",
+            "lexemes": [
+              "esser"
+            ]
+          },
+          {
+            "token": "informato",
+            "alias": "asciiword",
+            "lexemes": [
+              "inform"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "cos",
+          "dev",
+          "far",
+          "azi",
+          "dop",
+          "aver",
+          "segnal",
+          "incident",
+          "grav",
+          "coinvolg",
+          "propr",
+          "sistem",
+          "ia",
+          "altro",
+          "esser",
+          "inform"
+        ],
+        "missing": [
+          "cos",
+          "dev",
+          "far",
+          "azi",
+          "dop",
+          "aver",
+          "segnal",
+          "coinvolg",
+          "propr",
+          "sistem",
+          "ia",
+          "altro",
+          "esser"
+        ],
+        "question_words": [
+          "cos",
+          "dev",
+          "far",
+          "aver",
+          "altro",
+          "esser"
+        ],
+        "full_rank_without_question_words": 140
+      }
+    },
+    {
+      "en_id": "mh-0120",
+      "it_id": "tr-mh-0120",
+      "provision": "aia/art_84/par_2",
+      "en": {
+        "question": "Can independent experts be consulted by EU authorities to help assess AI systems, and who is responsible for choosing the organizations that provide this support?",
+        "chunks": [
+          "aia/art_84/par_2#en"
+        ],
+        "candidate_rank": 28,
+        "full_rank": 28,
+        "tokens": [
+          {
+            "token": "Can",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "independent",
+            "alias": "asciiword",
+            "lexemes": [
+              "independ"
+            ]
+          },
+          {
+            "token": "experts",
+            "alias": "asciiword",
+            "lexemes": [
+              "expert"
+            ]
+          },
+          {
+            "token": "be",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "consulted",
+            "alias": "asciiword",
+            "lexemes": [
+              "consult"
+            ]
+          },
+          {
+            "token": "by",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "EU",
+            "alias": "asciiword",
+            "lexemes": [
+              "eu"
+            ]
+          },
+          {
+            "token": "authorities",
+            "alias": "asciiword",
+            "lexemes": [
+              "author"
+            ]
+          },
+          {
+            "token": "to",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "help",
+            "alias": "asciiword",
+            "lexemes": [
+              "help"
+            ]
+          },
+          {
+            "token": "assess",
+            "alias": "asciiword",
+            "lexemes": [
+              "assess"
+            ]
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "systems",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "and",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "who",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "is",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "responsible",
+            "alias": "asciiword",
+            "lexemes": [
+              "respons"
+            ]
+          },
+          {
+            "token": "for",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "choosing",
+            "alias": "asciiword",
+            "lexemes": [
+              "choos"
+            ]
+          },
+          {
+            "token": "the",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "organizations",
+            "alias": "asciiword",
+            "lexemes": [
+              "organ"
+            ]
+          },
+          {
+            "token": "that",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "provide",
+            "alias": "asciiword",
+            "lexemes": [
+              "provid"
+            ]
+          },
+          {
+            "token": "this",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "support",
+            "alias": "asciiword",
+            "lexemes": [
+              "support"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "independ",
+          "expert",
+          "consult",
+          "eu",
+          "author",
+          "help",
+          "assess",
+          "ai",
+          "system",
+          "respons",
+          "choos",
+          "organ",
+          "provid",
+          "support"
+        ],
+        "missing": [
+          "expert",
+          "consult",
+          "eu",
+          "help",
+          "assess",
+          "system",
+          "respons",
+          "choos",
+          "organ"
+        ]
+      },
+      "it": {
+        "question": "Le autorità dell'UE possono consultare esperti indipendenti per aiutare a valutare i sistemi di IA e chi è responsabile della scelta delle organizzazioni che forniscono tale supporto?",
+        "chunks": [
+          "aia/art_84/par_2#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 248,
+        "tokens": [
+          {
+            "token": "Le",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "autorità",
+            "alias": "word",
+            "lexemes": [
+              "autor"
+            ]
+          },
+          {
+            "token": "dell",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "UE",
+            "alias": "asciiword",
+            "lexemes": [
+              "ue"
+            ]
+          },
+          {
+            "token": "possono",
+            "alias": "asciiword",
+            "lexemes": [
+              "poss"
+            ]
+          },
+          {
+            "token": "consultare",
+            "alias": "asciiword",
+            "lexemes": [
+              "consult"
+            ]
+          },
+          {
+            "token": "esperti",
+            "alias": "asciiword",
+            "lexemes": [
+              "espert"
+            ]
+          },
+          {
+            "token": "indipendenti",
+            "alias": "asciiword",
+            "lexemes": [
+              "indipendent"
+            ]
+          },
+          {
+            "token": "per",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "aiutare",
+            "alias": "asciiword",
+            "lexemes": [
+              "aiut"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "valutare",
+            "alias": "asciiword",
+            "lexemes": [
+              "valut"
+            ]
+          },
+          {
+            "token": "i",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sistemi",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "IA",
+            "alias": "asciiword",
+            "lexemes": [
+              "ia"
+            ]
+          },
+          {
+            "token": "e",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "chi",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "è",
+            "alias": "word",
+            "lexemes": []
+          },
+          {
+            "token": "responsabile",
+            "alias": "asciiword",
+            "lexemes": [
+              "respons"
+            ]
+          },
+          {
+            "token": "della",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "scelta",
+            "alias": "asciiword",
+            "lexemes": [
+              "scelt"
+            ]
+          },
+          {
+            "token": "delle",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "organizzazioni",
+            "alias": "asciiword",
+            "lexemes": [
+              "organizz"
+            ]
+          },
+          {
+            "token": "che",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "forniscono",
+            "alias": "asciiword",
+            "lexemes": [
+              "forn"
+            ]
+          },
+          {
+            "token": "tale",
+            "alias": "asciiword",
+            "lexemes": [
+              "tal"
+            ]
+          },
+          {
+            "token": "supporto",
+            "alias": "asciiword",
+            "lexemes": [
+              "support"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "autor",
+          "ue",
+          "poss",
+          "consult",
+          "espert",
+          "indipendent",
+          "aiut",
+          "valut",
+          "sistem",
+          "ia",
+          "respons",
+          "scelt",
+          "organizz",
+          "forn",
+          "tal",
+          "support"
+        ],
+        "missing": [
+          "ue",
+          "poss",
+          "consult",
+          "espert",
+          "aiut",
+          "valut",
+          "sistem",
+          "respons",
+          "scelt",
+          "organizz",
+          "tal",
+          "support"
+        ],
+        "question_words": [
+          "poss"
+        ],
+        "full_rank_without_question_words": 190
+      }
+    },
+    {
+      "en_id": "mh-0138",
+      "it_id": "tr-mh-0138",
+      "provision": "aia/art_9/par_1",
+      "en": {
+        "question": "What must a company do to manage risks when developing a high-risk AI system, especially when combining different requirements?",
+        "chunks": [
+          "aia/art_9/par_1#en"
+        ],
+        "candidate_rank": 5,
+        "full_rank": 5,
+        "tokens": [
+          {
+            "token": "What",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "must",
+            "alias": "asciiword",
+            "lexemes": [
+              "must"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "company",
+            "alias": "asciiword",
+            "lexemes": [
+              "compani"
+            ]
+          },
+          {
+            "token": "do",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "to",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "manage",
+            "alias": "asciiword",
+            "lexemes": [
+              "manag"
+            ]
+          },
+          {
+            "token": "risks",
+            "alias": "asciiword",
+            "lexemes": [
+              "risk"
+            ]
+          },
+          {
+            "token": "when",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "developing",
+            "alias": "asciiword",
+            "lexemes": [
+              "develop"
+            ]
+          },
+          {
+            "token": "a",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "high-risk",
+            "alias": "asciihword",
+            "lexemes": [
+              "high-risk"
+            ]
+          },
+          {
+            "token": "high",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "high"
+            ]
+          },
+          {
+            "token": "risk",
+            "alias": "hword_asciipart",
+            "lexemes": [
+              "risk"
+            ]
+          },
+          {
+            "token": "AI",
+            "alias": "asciiword",
+            "lexemes": [
+              "ai"
+            ]
+          },
+          {
+            "token": "system",
+            "alias": "asciiword",
+            "lexemes": [
+              "system"
+            ]
+          },
+          {
+            "token": "especially",
+            "alias": "asciiword",
+            "lexemes": [
+              "especi"
+            ]
+          },
+          {
+            "token": "when",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "combining",
+            "alias": "asciiword",
+            "lexemes": [
+              "combin"
+            ]
+          },
+          {
+            "token": "different",
+            "alias": "asciiword",
+            "lexemes": [
+              "differ"
+            ]
+          },
+          {
+            "token": "requirements",
+            "alias": "asciiword",
+            "lexemes": [
+              "requir"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "must",
+          "compani",
+          "manag",
+          "risk",
+          "develop",
+          "high-risk",
+          "high",
+          "ai",
+          "system",
+          "especi",
+          "combin",
+          "differ",
+          "requir"
+        ],
+        "missing": [
+          "must",
+          "compani",
+          "develop",
+          "especi",
+          "combin",
+          "differ",
+          "requir"
+        ]
+      },
+      "it": {
+        "question": "Cosa deve fare un'azienda per gestire i rischi durante lo sviluppo di un sistema di IA ad alto rischio, specialmente quando deve combinare diversi requisiti?",
+        "chunks": [
+          "aia/art_9/par_1#it"
+        ],
+        "candidate_rank": null,
+        "full_rank": 77,
+        "tokens": [
+          {
+            "token": "Cosa",
+            "alias": "asciiword",
+            "lexemes": [
+              "cos"
+            ]
+          },
+          {
+            "token": "deve",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "fare",
+            "alias": "asciiword",
+            "lexemes": [
+              "far"
+            ]
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "azienda",
+            "alias": "asciiword",
+            "lexemes": [
+              "azi"
+            ]
+          },
+          {
+            "token": "per",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "gestire",
+            "alias": "asciiword",
+            "lexemes": [
+              "gest"
+            ]
+          },
+          {
+            "token": "i",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "rischi",
+            "alias": "asciiword",
+            "lexemes": [
+              "risc"
+            ]
+          },
+          {
+            "token": "durante",
+            "alias": "asciiword",
+            "lexemes": [
+              "durant"
+            ]
+          },
+          {
+            "token": "lo",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sviluppo",
+            "alias": "asciiword",
+            "lexemes": [
+              "svilupp"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "un",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "sistema",
+            "alias": "asciiword",
+            "lexemes": [
+              "sistem"
+            ]
+          },
+          {
+            "token": "di",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "IA",
+            "alias": "asciiword",
+            "lexemes": [
+              "ia"
+            ]
+          },
+          {
+            "token": "ad",
+            "alias": "asciiword",
+            "lexemes": []
+          },
+          {
+            "token": "alto",
+            "alias": "asciiword",
+            "lexemes": [
+              "alto"
+            ]
+          },
+          {
+            "token": "rischio",
+            "alias": "asciiword",
+            "lexemes": [
+              "risc"
+            ]
+          },
+          {
+            "token": "specialmente",
+            "alias": "asciiword",
+            "lexemes": [
+              "special"
+            ]
+          },
+          {
+            "token": "quando",
+            "alias": "asciiword",
+            "lexemes": [
+              "quand"
+            ]
+          },
+          {
+            "token": "deve",
+            "alias": "asciiword",
+            "lexemes": [
+              "dev"
+            ]
+          },
+          {
+            "token": "combinare",
+            "alias": "asciiword",
+            "lexemes": [
+              "combin"
+            ]
+          },
+          {
+            "token": "diversi",
+            "alias": "asciiword",
+            "lexemes": [
+              "div"
+            ]
+          },
+          {
+            "token": "requisiti",
+            "alias": "asciiword",
+            "lexemes": [
+              "requis"
+            ]
+          }
+        ],
+        "query_lexemes": [
+          "cos",
+          "dev",
+          "far",
+          "azi",
+          "gest",
+          "risc",
+          "durant",
+          "svilupp",
+          "sistem",
+          "ia",
+          "alto",
+          "special",
+          "quand",
+          "combin",
+          "div",
+          "requis"
+        ],
+        "missing": [
+          "cos",
+          "dev",
+          "far",
+          "azi",
+          "gest",
+          "durant",
+          "svilupp",
+          "special",
+          "quand",
+          "combin",
+          "div",
+          "requis"
+        ],
+        "question_words": [
+          "cos",
+          "dev",
+          "far",
+          "quand"
+        ],
+        "full_rank_without_question_words": 46
+      }
+    }
+  ]
+}

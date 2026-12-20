@@ -604,3 +604,23 @@ git commit -m "docs: Italian diagnosis in status and roadmap"
 ```
 
 - [ ] **Step 5:** Ask the author before pushing the branch and opening the pull request.
+
+## Addendum (2026-12-20, after Task 9): Italian question words — proposal, not built
+
+Task 9 found one cause met by at least two items: Italian question and modal words kept as
+query terms (`tscheck.QUESTION_WORDS_IT`). Ranked without them, 2 of the 11 Italian lexical
+misses enter the 50 candidates; none of the 7 pairs Italian loses at recall@5 is among
+them (`eval/results/notes.md`, text-search check). Proposal for the author:
+
+- A setting `search_drop_words_it` (off by default) that removes those lexemes from the
+  Italian lexical query only (`retrieval/search.py`, the `plainto_tsquery` step), so the
+  baseline and the change run at the same commit.
+- Judged by the existing `dev` gate (`eval lang-gate --rule dev`), then, only if it
+  passes, by the `test` adoption rule, as for `bge-m3`.
+- A second cause met by two items, not measured: the Italian stemmer keeps verbs and
+  their nouns apart (`gest` / `gestion`), where the English one joins them (`manag`). A
+  fix would be a dictionary or a prefix match in the Italian configuration, a larger
+  change than dropping words; measure its effect on the rank first.
+- Expected effect: small (two items reach the candidates, no recall@5 loss recovered);
+  the author may prefer to spend the `test` run on `bge-m3` or a reranker instead.
+

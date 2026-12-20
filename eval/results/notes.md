@@ -624,6 +624,45 @@ text-search check's trigger, and the 3 provisions that never reached the candida
 the weaker Italian dense search on multi-hop pairs, are what an embedder change could
 recover. The 5 lost at the reranker could move only with a reranker change.
 
+**Text-search check (2026-12-20, author's go-ahead).** `navigator eval ts-check --run
+../eval/results/dev-e5-base-hybrid_rerank-c50-stages.json` →
+`eval/results/lang-pairs/ts-check-dev-e5-base-hybrid_rerank-c50-stages.json`: for the 11
+expected provisions that English lexical search ranks among its 50 candidates and Italian
+does not, the question through Postgres text search as the search runs it, and the
+chunks' full lexical rank (no window).
+
+- **Not near misses.** In Italian the chunks rank 51 to 366 in the full lexical ranking
+  (English: 5 to 34); a wider window would not recover them.
+- **Elisions and accents are fine; verb and noun stems are not.** Elisions split cleanly
+  ("dell'IA" → stop word + `ia`) and accented words stem normally ("conformità" →
+  `conform`). But the Italian stemmer keeps a verb and its noun apart where the English
+  one joins them: "gestiamo/gestire" → `gest` against the law's "gestione" → `gestion`
+  (`qa-0110`, `tr-mh-0138`), "funzionino" → `funzionin` against `funzion`
+  (`tr-qa-0026`); in English "managing" and "management" both give `manag`. Checked by
+  hand on the report's `missing` lists against the chunks' lexemes; the effect on the
+  rank was not measured.
+- **Question and modal words are kept as terms in Italian.** 10 of the 11 Italian queries
+  hold lexemes such as `cos` (cosa), `qual`, `quand`, `dev` (deve, devono), `dobb`,
+  `poss`, `far`, `esser`, `aver`; their English counterparts are stop words or rare in the
+  law ("must" against the law's "shall"), while "deve/devono" fills the Italian text.
+  Ranked without them (`full_rank_without_question_words`, a diagnostic: the search does
+  not drop them), 2 of the 11 would enter the 50 candidates (`tr-mh-0034` 51 → 5,
+  `tr-mh-0138` 77 → 46) and the other 9 stay outside (46 to 331). Neither of the 2 is
+  among the 7 pairs where Italian loses recall@5.
+- **The rest is vocabulary.** The Italian questions share few words with the official
+  Italian text: everyday words where the law has its own ("si occupa di gestire e
+  controllare gli enti" for the notifying authorities, "azienda" for provider). Three of
+  the 11 are Italian originals (`qa-0110`, `qa-0112`, `qa-0161`) whose English side is a
+  translation: the translator saw the English provision, so part of the English lexical
+  advantage on these may be borrowed wording, the bias the v4 audit checked but cannot
+  rule out.
+
+The plan's decision point (Task 9 step 7: one cause explaining at least two items) is met
+twice, only just and without any recall@5 loss behind either: the question words (2 items
+would enter the candidates) and the verb/noun stems (2 items, effect not measured). The
+options they would justify (off by default, judged by the `dev` gate) are written as an
+addendum to the plan and wait for the author; nothing was built.
+
 **Pin top 3 in Italian** (report only; `dev-it-e5-base-hybrid_rerank-c50-xpin3-stages.json`
 against the Italian items of the baseline): multi-hop recall@5 unchanged at 0.511 (3 items
 gained, 3 lost; `xref` +0.071 with 3 gained and 1 lost, `same_article` −0.067), factual

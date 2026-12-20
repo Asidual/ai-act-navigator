@@ -384,6 +384,42 @@ def lang_pairs_cmd(
     typer.echo(f"\n{len(result['losses'])} pairs where Italian finds less -> {out}")
 
 
+@app.command("ts-check")
+def ts_check_cmd(
+    run: Path = typer.Option(..., help="A retrieval run made with --stages."),
+    out: Path = typer.Option(None, help="Report (default eval/results/lang-pairs/ts-check-<run>)."),
+):
+    """The Italian lexical misses of the translated pairs, token by token: query lexemes the
+    expected provision's chunks lack, and the chunks' full lexical rank (needs the index)."""
+    from navigator.eval.retrieval import EvalRun
+    from navigator.eval.tscheck import ts_check
+    from navigator.golden.schema import load_golden
+    from navigator.index.db import connect
+
+    settings = get_settings()
+    traced = EvalRun.model_validate_json(run.read_text(encoding="utf-8"))
+    golden = load_golden(settings.eval_dir / "golden" / "qa.jsonl")
+    with connect(settings.database_url) as conn:
+        try:
+            cases = ts_check(conn, traced, golden)
+        except ValueError as exc:
+            raise typer.BadParameter(str(exc), param_hint="--run") from exc
+    out = out or settings.eval_dir / "results" / "lang-pairs" / f"ts-check-{run.name}"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    result = {"run": run.name, "golden_sha256": traced.meta.get("golden_sha256"), "cases": cases}
+    out.write_text(
+        json.dumps(result, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n"
+    )
+    for c in cases:
+        it = c["it"]
+        typer.echo(
+            f"{c['it_id']:14} {c['provision']:28} en lexical {c['en']['candidate_rank']:>3}  "
+            f"it full rank {it['full_rank'] if it['full_rank'] is not None else '-':>5}  "
+            f"it missing {', '.join(it['missing']) or '-'}"
+        )
+    typer.echo(f"{len(cases)} Italian lexical misses -> {out}")
+
+
 @app.command("lang-gate")
 def lang_gate_cmd(
     a: Path = typer.Option(..., help="Baseline retrieval run."),
