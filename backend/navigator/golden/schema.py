@@ -15,7 +15,10 @@ PairKind = Literal["xref", "same_article", "same_section"]
 
 def split_for(item_id: str) -> Literal["dev", "test"]:
     """Deterministic dev/test split from the item id: 30/70, or 50/50 for the multi-hop
-    items of golden v3 (ids `mh-...`), so that `dev` has enough of them to tune on."""
+    items of golden v3 (ids `mh-...`), so that `dev` has enough of them to tune on. A
+    translation of golden v4 (`tr-<source id>`) takes its source's split."""
+    if item_id.startswith("tr-"):
+        return split_for(item_id[3:])
     share = 5 if item_id.startswith("mh-") else 3
     return "dev" if int(hashlib.sha256(item_id.encode()).hexdigest(), 16) % 10 < share else "test"
 
@@ -30,13 +33,15 @@ class GoldenItem(BaseModel):
     # right for citation precision; recall counts the expected ones only.
     acceptable_provisions: list[str] = Field(default_factory=list)
     reference_answer: str | None = None  # filled in milestone 1b
-    origin: Literal["hand", "generated"]
+    origin: Literal["hand", "generated", "translated"]
     status: Literal["draft", "approved", "contested", "rejected"]
     split: Literal["dev", "test"]
     fast: bool = False  # member of the CI fast subset
     notes: str = ""
     # Multi-hop items of golden v3: how the two provisions were paired (None for older items)
     pair: PairKind | None = None
+    # Golden v4: the id of the item this one translates into the other language
+    translation_of: str | None = None
 
 
 def load_golden(path: Path) -> list[GoldenItem]:
@@ -99,4 +104,29 @@ def validate_golden(items: list[GoldenItem], provision_ids: set[str]) -> list[st
             errors.append(f"{item.id}: multi-hop item needs two provisions")
         if item.type == "unanswerable" and item.acceptable_provisions:
             errors.append(f"{item.id}: unanswerable item lists acceptable provisions")
+    by_id = {item.id: item for item in items}
+    for item in items:
+        errors += _translation_errors(item, by_id)
+    return errors
+
+
+def _translation_errors(item: GoldenItem, by_id: dict[str, GoldenItem]) -> list[str]:
+    """A translation keeps its source's labels in the other language (golden v4)."""
+    if item.origin != "translated":
+        if item.translation_of is not None:
+            return [f"{item.id}: translation_of on a {item.origin} item"]
+        return []
+    if item.translation_of is None:
+        return [f"{item.id}: translated item has no translation_of"]
+    errors = []
+    if item.id != f"tr-{item.translation_of}":
+        errors.append(f"{item.id}: id must be tr-{item.translation_of}")
+    source = by_id.get(item.translation_of)
+    if source is None:
+        return errors + [f"{item.id}: source {item.translation_of} not in the set"]
+    if source.lang == item.lang:
+        errors.append(f"{item.id}: same language as its source")
+    labels = ("type", "pair", "expected_provisions", "acceptable_provisions")
+    if any(getattr(item, f) != getattr(source, f) for f in labels):
+        errors.append(f"{item.id}: labels differ from its source {source.id}")
     return errors

@@ -1,3 +1,5 @@
+import pytest
+
 from navigator.golden.review import apply_review
 from navigator.golden.schema import (
     GoldenItem,
@@ -160,3 +162,69 @@ def test_an_approved_new_multi_hop_item_needs_two_provisions():
     old = item(3, type="multi_hop")  # v2 kept a few with one provision after the audit
     assert any("needs two provisions" in e for e in validate_golden([one], KNOWN))
     assert validate_golden([two, old], KNOWN) == []
+
+
+# Golden v4: translated items
+
+
+def translation(source: GoldenItem, lang: str = "it", **kw) -> GoldenItem:
+    fields = dict(
+        id=f"tr-{source.id}", lang=lang, question="Quali pratiche sono vietate?",
+        type=source.type, expected_provisions=list(source.expected_provisions),
+        acceptable_provisions=list(source.acceptable_provisions), pair=source.pair,
+        origin="translated", status="approved", split=split_for(f"tr-{source.id}"),
+        reference_answer="L'articolo 5 le elenca.", translation_of=source.id,
+    )  # fmt: skip
+    fields.update(kw)
+    return GoldenItem(**fields)
+
+
+def test_translation_takes_the_split_of_its_source():
+    for source in ("qa-0017", "mh-0065", "qa-0001", "qa-0002", "mh-0001"):
+        assert split_for(f"tr-{source}") == split_for(source)
+
+
+def test_older_items_parse_without_translation_of():
+    line = (
+        '{"id":"qa-0001","lang":"en","question":"q","type":"factual",'
+        '"expected_provisions":["aia/art_5"],"origin":"generated","status":"approved",'
+        '"split":"test"}'
+    )
+    assert GoldenItem.model_validate_json(line).translation_of is None
+
+
+def test_validate_accepts_a_faithful_translation():
+    src = item(1)
+    assert validate_golden([src, translation(src)], KNOWN) == []
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        ({"lang": "en"}, "same language as its source"),
+        ({"expected_provisions": ["aia/art_5"]}, "labels differ from its source"),
+        ({"acceptable_provisions": ["aia/anx_III"]}, "labels differ from its source"),
+        ({"type": "multi_hop"}, "labels differ from its source"),
+        ({"translation_of": "qa-0002"}, "id must be tr-qa-0002"),
+    ],
+)
+def test_validate_flags_bad_translations(change, message):
+    src = item(1)
+    bad = translation(src).model_copy(update=change)
+    assert any(message in e for e in validate_golden([src, item(2), bad], KNOWN))
+
+
+def test_validate_flags_a_missing_source():
+    errors = validate_golden([translation(item(1))], KNOWN)
+    assert any("source qa-0001 not in the set" in e for e in errors)
+
+
+def test_validate_flags_a_translation_without_its_source_id():
+    bad = translation(item(1), translation_of=None)
+    assert any("translation_of" in e for e in validate_golden([item(1), bad], KNOWN))
+
+
+def test_validate_flags_translation_of_on_another_origin():
+    bad = item(2, translation_of="qa-0001")
+    errors = validate_golden([item(1), bad], KNOWN)
+    assert any("translation_of on a hand item" in e for e in errors)
