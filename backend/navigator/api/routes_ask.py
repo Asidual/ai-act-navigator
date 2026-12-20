@@ -42,6 +42,7 @@ from starlette.concurrency import run_in_threadpool
 
 from navigator.answer.graph import Complete, build_answer_graph, stream_answer
 from navigator.answer.trace import Fault
+from navigator.answer.tracelog import TraceLog, finish_trace, new_trace
 from navigator.api.routes_search import get_retriever, get_search_options, missing_index_detail
 from navigator.retrieval.search import Retriever
 
@@ -87,6 +88,14 @@ def get_grading() -> dict:
     return grading_options(settings.answer_grade, settings.answer_model)
 
 
+def get_trace_log() -> TraceLog | None:
+    """The trace log of the setting `trace_log`, or None when it is off."""
+    from navigator.config import get_settings
+
+    path = get_settings().trace_log
+    return TraceLog(path) if path else None
+
+
 def get_threshold() -> float:
     from navigator.config import get_settings
 
@@ -105,7 +114,13 @@ def _model_down(error: Exception) -> bool:
     return "connection refused" in str(error).lower()
 
 
-def _events(request: AskRequest, graph, cancel: threading.Event) -> Iterator[str]:
+def _events(
+    request: AskRequest,
+    graph,
+    cancel: threading.Event,
+    trace_log: TraceLog | None = None,
+    trace: dict | None = None,
+) -> Iterator[str]:
     try:
         for event in stream_answer(request.question, request.lang, graph, cancel):
             name = event["event"]
@@ -125,19 +140,25 @@ def _events(request: AskRequest, graph, cancel: threading.Event) -> Iterator[str
             elif name == "graded":
                 yield _sse(name, event["grade"] or {"relevant": None, "coverage": None})
             else:
+                if trace_log and trace is not None:
+                    trace_log.safe_write(finish_trace(trace, event["result"]))
                 yield _sse(name, event["result"].model_dump())
     except Exception as error:  # the stream has started: report in-band, not as a 500
         log.exception("answer failed")
         detail = MODEL_DOWN if _model_down(error) else f"Answer failed: {error}"
+        if trace_log and trace is not None:
+            trace_log.safe_write({**trace, "error": detail})
         yield _sse("error", {"detail": detail})
 
 
-async def event_stream(request: AskRequest, graph) -> AsyncIterator[str]:
+async def event_stream(
+    request: AskRequest, graph, trace_log: TraceLog | None = None, trace: dict | None = None
+) -> AsyncIterator[str]:
     """The SSE stream. The answer runs in a worker thread, one event at a time; when the
     client disconnects or asks again, Starlette cancels this generator and `cancel` stops
     the model at its next delta, so an abandoned answer does not hold the local model."""
     cancel = threading.Event()
-    events = _events(request, graph, cancel)
+    events = _events(request, graph, cancel, trace_log, trace)
     try:
         while (chunk := await run_in_threadpool(next, events, None)) is not None:
             yield chunk
@@ -155,6 +176,7 @@ def ask(
     search_options: Callable[[str], dict] = Depends(get_search_options),
     demo_faults: bool = Depends(get_demo_faults),
     answer_model: str = Depends(get_answer_model),
+    trace_log: TraceLog | None = Depends(get_trace_log),
 ) -> StreamingResponse:
     from navigator.answer.faults import DEAD_BASE, check_faults, with_bad_citation
 
@@ -183,8 +205,16 @@ def ask(
         retriever, complete, threshold=threshold, candidates=request.candidates,
         search_options=search_options, mode=mode, faults=faults, **grading,
     )  # fmt: skip
+    trace = None
+    if trace_log:
+        settings = {
+            "mode": mode, "candidates": request.candidates, "model": answer_model,
+            "threshold": threshold, "grade": grading.get("grader") is not None,
+            "search": search_options(request.lang),
+        }  # fmt: skip
+        trace = new_trace(request.question, request.lang, settings)
     return StreamingResponse(
-        event_stream(request, graph),
+        event_stream(request, graph, trace_log, trace),
         media_type="text/event-stream",
         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

@@ -51,6 +51,10 @@ class Settings(BaseSettings):
     # Interview demo: lets `/v1/ask` provoke faults on purpose (navigator/answer/faults.py).
     # Off by default; turn it on only for a demo (`DEMO_FAULTS=true`).
     demo_faults: bool = False
+    # One JSON line per `/v1/ask` answer (timings, LLM calls and tokens, prompt version,
+    # provisions shown and cited, errors), until Langfuse can run: `TRACE_LOG=logs/traces.jsonl`.
+    # Off by default. See navigator/answer/tracelog.py.
+    trace_log: Path | None = None
     # Model files made locally (the ONNX export of the reranker); outside the repository.
     models_dir: Path = Path.home() / ".cache" / "navigator" / "models"
     corpus_dir: Path = REPO_ROOT / "corpus"

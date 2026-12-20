@@ -206,3 +206,60 @@ def test_ask_reports_the_failing_node_before_the_error(http):
         "generate", "error",
     )  # fmt: skip
     assert got[-1][0] == "error"
+
+
+def trace_to(tmp_path):
+    from navigator.answer.tracelog import TraceLog
+    from navigator.api.routes_ask import get_trace_log
+
+    path = tmp_path / "traces.jsonl"
+    app.dependency_overrides[get_trace_log] = lambda: TraceLog(path)
+    return path
+
+
+def test_ask_writes_one_trace_line_per_answer(http, tmp_path):
+    path = trace_to(tmp_path)
+    use_model("Deployers ", "must [2].")
+    http.post("/v1/ask", json={"question": "Who?", "lang": "en", "candidates": 20})
+    [line] = path.read_text(encoding="utf-8").splitlines()
+    trace = json.loads(line)
+    assert trace["question"] == "Who?" and trace["lang"] == "en" and trace["id"]
+    assert trace["ts"].endswith("Z") and len(trace["prompt_sha"]) == 12
+    assert trace["settings"]["candidates"] == 20 and trace["settings"]["mode"] == "hybrid_rerank"
+    assert trace["abstained"] is False and trace["citations"] == ["aia/art_2/par_1"]
+    assert trace["passages"][0] == {"chunk_id": "aia/art_1/par_1#en", "relevance": 0.9}
+    assert trace["timings_ms"]["rerank"] == 1.0  # the retriever's own step timings
+    assert trace["calls"] and trace["calls"][0]["node"] == "generate"
+    assert "answer" not in trace and "error" not in trace  # the text stays in the response
+
+
+def test_ask_traces_a_failed_answer(http, tmp_path):
+    path = trace_to(tmp_path)
+
+    def down(prompt):
+        raise litellm.APIConnectionError(
+            message="connection refused", llm_provider="ollama", model="gemma4:26b"
+        )
+        yield  # pragma: no cover
+
+    app.dependency_overrides[get_complete] = lambda: down
+    http.post("/v1/ask", json={"question": "Who?", "lang": "it"})
+    trace = json.loads(path.read_text(encoding="utf-8"))
+    assert trace["lang"] == "it" and "ollama serve" in trace["error"]
+
+
+def test_a_trace_that_cannot_be_written_does_not_break_the_answer(http, tmp_path):
+    from navigator.answer.tracelog import TraceLog
+    from navigator.api.routes_ask import get_trace_log
+
+    (tmp_path / "taken").mkdir()  # a folder where the file should be
+    app.dependency_overrides[get_trace_log] = lambda: TraceLog(tmp_path / "taken")
+    use_model("Deployers [2].")
+    got = events(http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text)
+    assert got[-1][0] == "final"
+
+
+def test_no_trace_log_by_default():
+    from navigator.api.routes_ask import get_trace_log
+
+    assert get_trace_log() is None

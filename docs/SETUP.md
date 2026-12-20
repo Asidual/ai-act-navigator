@@ -142,6 +142,13 @@ Interview demo (`docs/DEMO.md`): start the API with `DEMO_FAULTS=true` (PowerShe
 `$env:DEMO_FAULTS="true"`) to show the scenarios that provoke faults and the "Provoke"
 switches in Ask. Off by default; without it the API refuses faults. Nothing to download.
 
+Request traces: start the API with `TRACE_LOG=logs/traces.jsonl` (PowerShell:
+`$env:TRACE_LOG="logs/traces.jsonl"`; a relative path is from the folder the API starts in)
+to append one JSON line per `/v1/ask` answer: search settings, answer-prompt version, chunks
+shown and provisions cited, step timings, LLM calls with the tokens Ollama reported,
+diagnostics, errors. The question is kept, the answer text is not. Off by default; `logs/`
+is git-ignored. A stand-in for Langfuse, which needs Docker. Nothing to download.
+
 ## 8. Optional: Docker
 
 `docker-compose.yml` starts Postgres + pgvector for machines that use Docker; then set

@@ -33,7 +33,8 @@ a guided AI Act assessment with human confirmation. Quality, cost and latency ar
   The golden set is frozen before tuning; tune on `dev`, report on `test`. The golden set is
   synthetic (written and judged by local models, not reviewed by a person) and every
   results table says so.
-- **No tracing for now:** Langfuse needs Docker; it is added later on another machine.
+- **No Langfuse for now:** it needs Docker; it is added later on another machine. Until
+  then `TRACE_LOG=<file>` makes the API append one JSON line per answer (off by default).
 - **Language:** repository content in English; conversation with the author in Italian.
 - **Git:** commit only with the author's OK; never push, force-push or rewrite history
   without explicit OK. The history was rewritten once (2026-12-18) to remove a third-party
@@ -122,6 +123,7 @@ uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50
 uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
 uv run uvicorn navigator.api.main:app     # API on :8000
 DEMO_FAULTS=true uv run uvicorn navigator.api.main:app   # interview demo: faults allowed (docs/DEMO.md)
+TRACE_LOG=logs/traces.jsonl uv run uvicorn navigator.api.main:app   # one JSON line per /v1/ask answer
 ```
 
 Frontend (run from `frontend/`, API running): `npm install`, `npm run dev` (UI on :5173,

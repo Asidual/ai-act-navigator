@@ -210,6 +210,8 @@ __marimo__/
 corpus/processed/
 .superpowers/
 .pgdata/
+# request traces (TRACE_LOG), local only
+logs/
 frontend/node_modules/
 frontend/dist/
 eval/results/answers/*.partial.jsonl
