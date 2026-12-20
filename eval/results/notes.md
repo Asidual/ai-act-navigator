@@ -584,35 +584,45 @@ Stage columns: share of expected provisions among the 50 candidates of that stag
 | Italian source → English (21) | recall@5 | 0.809 | 0.833 | +0.024 (0.000, +0.071) |
 | | MRR | 0.684 | 0.621 | −0.063 (−0.188, +0.063) |
 | factual (44) | recall@5 | 0.837 | 0.818 | −0.019 (−0.076, +0.026) |
-| multi-hop (30) | recall@5 | 0.533 | 0.511 | −0.022 (−0.122, +0.078) |
+| multi-hop (30) | dense@50 | 0.817 | 0.739 | −0.078 (−0.144, −0.017) |
+| | recall@5 | 0.533 | 0.511 | −0.022 (−0.122, +0.078) |
 
 - **With the question held fixed, Italian is not measurably weaker.** Recall@5 differs by
   −0.020 and the interval includes 0; Italian finds fewer expected provisions in its top
   5 in 7 pairs and more in 5 (all expected in the top 5: English alone 4, Italian alone 2,
-  McNemar p = 0.69). The factual gap on `test` (−0.118) lies outside the factual interval
-  here (−0.076, +0.026), so the language does not explain it; the Italian `test` questions
-  themselves (other provisions, other wording) are the likely cause. Confirming that
-  would mean reading `test` items, which this phase does not do.
-- **The candidates are not the problem.** Dense, lexical and fused candidates find as much
-  in Italian as in English, lexical slightly more. The stored `dev` runs had suggested a
-  weaker Italian dense search (0.48 against 0.60), but on different questions. The Italian
-  text-search configuration therefore needs no change (the planned token check, Task 9,
-  was not run: there is no Italian lexical loss to explain).
-- **Where Italian loses, it is mostly the reranker.** Of the 12 expected provisions the
-  Italian top 5 misses while the English one finds them, 8 were among the Italian
-  candidates (3 of them fused higher than in English) and were pushed below 5 by the
-  reranker; 4 never reached the candidates, all in multi-hop pairs (`mh-0019`, `mh-0111`,
-  `mh-0120`). MRR is about 0.05 lower in Italian in both directions and both types: a
-  consistent but small hint that `bge-reranker-v2-m3` ranks Italian slightly lower; every
-  interval includes 0.
+  McNemar p = 0.69). "Not measurably weaker" is not "as good": the interval leaves room
+  for an Italian loss of up to about 0.07. The factual gap on `test` (−0.118, 55 English
+  and 49 Italian items, different questions, so not paired and itself uncertain) is
+  larger than this `dev` factual interval (−0.076, +0.026) allows, which points to the
+  Italian `test` questions (other provisions, other wording) more than to the language;
+  confirming it would mean reading `test` items, which this phase does not do.
+- **The candidates are about as good in Italian, but not everywhere.** Over all pairs,
+  dense, lexical and fused find as much in Italian as in English. Provision by provision
+  the stages differ both ways: lexical finds 11 expected provisions in English only and 14
+  in Italian only, dense 7 and 4, fused 7 and 9. On the 30 multi-hop pairs Italian dense
+  finds less: dense@50 0.739 against 0.817, −0.078 (−0.144, −0.017), the one interval in
+  the report that excludes 0 (one of many computed, so it may be chance). The stored `dev`
+  runs had suggested a weaker Italian dense search (0.48 against 0.60) on different
+  questions; here it shows only on multi-hop pairs.
+- **Where Italian loses, the reranker counts more than the candidates.** In the 7 pairs
+  Italian loses, 8 expected provisions are in the English top 5 and not in the Italian
+  one: 5 were among the Italian candidates and reranked below 5 (1 of them fused higher
+  than in English), 3 never reached the candidates, all in multi-hop pairs (`mh-0019`,
+  `mh-0111`, `mh-0120`). MRR is about 0.05 lower in Italian in both directions and both
+  types: a consistent but small hint that `bge-reranker-v2-m3` ranks Italian slightly
+  lower; every interval includes 0.
 - **Translating costs a little.** The translated side of a pair, in either direction,
-  finds less than the original: recall@5 −0.034 (−0.086, +0.013). The originals were
-  written while reading the provision in their language, so they share its words.
+  finds less than the original: recall@5 −0.034 (−0.086, +0.013), MRR −0.015 (−0.078,
+  +0.050). The originals were written while reading the provision in their language, so
+  they share its words.
 
-Not done, by the design's checkpoint ("if the losses sit in the reranker rather than in the
-candidates, neither `bge-m3` nor a text-search change can recover them"): the text-search
-check and the `bge-m3` embedder runs. `test` was not used. What could still move Italian is
-the reranker (a different model, or a per-language one), which is left to the author.
+The rows by type and the translated-against-original comparison are in the same report
+file. **Paused at the design's checkpoint, for the author.** The plan stops here until the
+author decides; the author was away, so the text-search check (Task 9), the `bge-m3` runs
+(Task 10) and any `test` run were not made. Both stay open: the 11 lexical misses meet the
+text-search check's trigger, and the 3 provisions that never reached the candidates, with
+the weaker Italian dense search on multi-hop pairs, are what an embedder change could
+recover. The 5 lost at the reranker could move only with a reranker change.
 
 **Pin top 3 in Italian** (report only; `dev-it-e5-base-hybrid_rerank-c50-xpin3-stages.json`
 against the Italian items of the baseline): multi-hop recall@5 unchanged at 0.511 (3 items

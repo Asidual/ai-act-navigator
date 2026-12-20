@@ -51,7 +51,8 @@ Weak points, as an interviewer would probe them:
 6. **Italian is weaker and unreported.** Recall@5 0.929 in English, 0.786 in Italian (63
    items each); 9 of the 14 multi-hop items are Italian. _2026-12-20:_ on 74 `dev`
    questions asked in both languages, Italian is not measurably weaker (recall@5 −0.020,
-   interval −0.074 to +0.027); the `test` gap comes from the Italian questions.
+   interval −0.074 to +0.027); the `test` gap points to the Italian questions more than
+   to the language, though that gap has its own uncertainty.
 7. **Latency.** 19 s per answer (p50), of which ~11.5 s is the CPU reranker; nothing reaches
    the user before the rerank ends. _Phase D, 2026-12-17:_ bfloat16 reranker (rerank p50
    4.3 s on `test`, same ranking), `dev` answers p50 12.2 s, first token 10.6 s, the fused
@@ -94,7 +95,7 @@ no-Docker rules.
 | Return the parent article when several hits share it | Multi-hop pairs that are two paragraphs of one article | Recall@5 multi-hop | S |
 | _Done 2026-12-10:_ built and measured on `dev` English; not adopted (pin top 3 found the same multi-hop items with less text) | | `eval/results/notes.md` | |
 | Italian diagnosis: dense and lexical per language; try `bge-m3`; check the Italian text-search configuration | Weak point 6 | `by_lang` in the run files | S–M |
-| _Done 2026-12-20:_ 74 translated `dev` pairs (golden v4) traced stage by stage: candidates as good in Italian, recall@5 −0.020 (interval includes 0), losses mostly at the reranker; `bge-m3` and the text-search change not tried (nothing for them to recover) | | `eval/results/notes.md`, Italian diagnosis | |
+| _Paused 2026-12-20, for the author:_ 74 translated `dev` pairs (golden v4) traced stage by stage: recall@5 −0.020 (interval includes 0); Italian dense finds less on multi-hop pairs; of 8 lost provisions 5 at the reranker, 3 never candidates. Text-search check and `bge-m3` not run yet: the author decides | | `eval/results/notes.md`, Italian diagnosis | |
 | Source check v2: judge the passages as a set, never refuse when several are partly relevant; keep the precision gain (0.517 → 0.558) | The `filter` failure | `dev` v2, confirmed once on `test` v2 | S |
 | Citation of the paragraph, not the point, when a claim rests on the lead-in | Citation correctness | Faithfulness judge | S |
 
@@ -153,7 +154,7 @@ no-Docker rules.
 | What happened with the source check? | Gain on `dev` did not hold on `test`; reported and reverted; `test` is now used, so v2 follows |
 | Why does the relevance gate not work? | The reranker scores topicality, not answerability; the unanswerables are on-topic by construction |
 | Why is multi-hop at 0.50? | Single-shot retrieval; cross-references are parsed but unused at query time; only 14 items |
-| Why is Italian worse? | Not the language: asked the same questions, Italian matches English within the interval (−0.020 recall@5 on 74 translated `dev` pairs); the `test` gap comes from the Italian questions. What Italian loses, the reranker loses |
+| Why is Italian worse? | Asked the same questions (74 translated `dev` pairs), Italian is not measurably weaker (recall@5 −0.020, interval −0.074 to +0.027), so the `test` gap points to the Italian `test` questions; what Italian does lose is mostly reordered by the reranker, and its dense search finds less on multi-hop pairs |
 | 19 s is slow: what would you do? | Done in phase D: bfloat16 reranker (same ranking on `test`), candidates streamed first; 12.2 s p50 on `dev`. int8 (PyTorch and ONNX) lost items and was rejected |
 | Why LangGraph for a linear pipeline? | The retry loop, and groundwork for the assessment agent with human approval |
 | What breaks with concurrent users? | Not the database any more (a pool since 2026-12-18); one local model and a CPU reranker, on which requests queue |

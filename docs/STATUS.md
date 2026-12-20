@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet); 518 backend tests incl. 37 db, 61 frontend
+Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet); 523 backend tests incl. 37 db, 61 frontend
 
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
@@ -128,17 +128,20 @@ audited by Claude agents, not a person; `golden translate`); `eval retrieval --s
 records where each expected provision sits in the dense, lexical, fused and reranked
 lists; `eval lang-pairs` compares the two sides of each pair; `eval lang-gate` holds the
 gate and the adoption rule. Result (`eval/results/notes.md`): with the question held
-fixed, Italian is not measurably weaker (recall@5 −0.020, interval −0.074 to +0.027), the
-candidates are as good in Italian, and what Italian loses is mostly reordered by the
-reranker (MRR −0.05, not significant). The `test` factual gap (0.827 against 0.945) lies
-outside that interval, so it comes from the Italian `test` questions, not the language. By
-the design's checkpoint the `bge-m3` and text-search runs were not made and `test` was not
-used; pin top 3 does not help Italian on `dev`. The CI baseline was rescored on v4, same
-numbers.
+fixed, Italian is not measurably weaker (recall@5 −0.020, interval −0.074 to +0.027).
+Candidates are about as good in Italian overall, but Italian dense search finds less on
+multi-hop pairs (dense@50 −0.078, interval −0.144 to −0.017). Of the 8 expected
+provisions Italian loses, 5 are reranked below the top 5 and 3 never reach the
+candidates. The `test` factual gap (0.827 against 0.945, different questions) points to
+the Italian `test` questions more than to the language. Paused at the design's checkpoint:
+the text-search check, the `bge-m3` runs and any `test` run wait for the author's
+decision. Pin top 3 does not help Italian on `dev`. The CI baseline was rescored on v4,
+with the same numbers.
 
-Next: phase E (the guided assessment), or the rest of phase C (source check v2,
-paragraph-level citation; for Italian, only a reranker change could still move it). Italian; the judge needs
-more negative examples or a thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
+Next: the author's decision on the Italian follow-up (text-search check, `bge-m3`, or a
+reranker change), then phase E (the guided assessment), or the rest of phase C (source
+check v2, paragraph-level citation). The answer judge needs more negative examples or a
+thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
 
