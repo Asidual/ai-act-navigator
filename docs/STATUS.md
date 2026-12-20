@@ -5,6 +5,49 @@ Update this file whenever a milestone step lands.
 
 Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet; `request-traces` stacked on it); 540 backend tests incl. 37 db, 61 frontend
 
+## To review (author) — work done alone on 2026-12-20
+
+Everything below was decided or left open while the author was away. Tick an item once
+reviewed; the record of each step is in the git-ignored ledgers
+`.superpowers/sdd/2026-12-20-italian-diagnosis/progress.md` and
+`.superpowers/sdd/request-traces/progress.md`.
+
+Decisions only the author can take:
+
+- [ ] Italian follow-up (diagnosis paused at its checkpoint): the text-search check (11
+      provisions found by English lexical search only, 14 by Italian only), `bge-m3`
+      (~2.3 GB download; Italian dense search finds less on multi-hop pairs), a reranker
+      change (5 of 8 lost provisions), or nothing.
+- [ ] Branches, both local and unpushed: `italian-diagnosis` (15 commits on `main`), then
+      `request-traces` (on top of it): merge, push and open pull requests, or keep.
+- [ ] Golden item `mh-0116`: Opus notes its reference answer lists Annex VIII section A
+      points that disagree with Article 49(4)(a); fixing it means a golden v5.
+- [ ] Reading the Italian `test` questions to confirm that they, not the language, explain
+      the `test` gap (the diagnosis did not touch `test`).
+- [ ] GitHub Support ticket to purge the old PDF (drafted 2026-12-19), if not sent yet.
+
+Calls made alone, to confirm or overturn:
+
+- [ ] Golden v4 audit by Claude agents only (54 approved by Sonnet, 20 fixed by Opus);
+      `eval/golden/audit-v4.jsonl`.
+- [ ] The CI baseline rescored on v4 instead of re-taken from a CI run (same numbers).
+- [ ] Commits on the new branch `request-traces` without an explicit OK.
+- [ ] Trace log design: off by default, keeps the question but not the answer, chunk ids for
+      the passages shown, answers the client abandons are not traced.
+
+Deferred minor findings of the two final reviews:
+
+- [ ] `eval lang-pairs`: the lost stage uses ranks before expansion, so runs with
+      `--expand`/`--parent` can be mislabelled; stages a run lacks read as 0; unapproved
+      pairs are dropped without being listed as skipped; `--within` is 50 whatever the
+      run's candidates.
+- [ ] `golden translate`: an empty or non-JSON reply is cached, so a rerun repeats it.
+- [ ] `eval rescore --file` run twice overwrites `rescored_from_golden`.
+- [ ] `eval lang-pairs`, `lang-gate`: no check that the runs share golden set, manifest
+      and commit.
+- [ ] `/v1/search` now always returns `"stages": null`.
+- [ ] Trace log: the source check's model call has its time but no token counts.
+
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
 Design: `docs/superpowers/specs/2026-12-03-m1b-cited-answers-design.md`.
