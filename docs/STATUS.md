@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet; `request-traces` stacked on it); 540 backend tests incl. 37 db, 61 frontend
+Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet; `request-traces` stacked on it); 556 backend tests incl. 37 db, 61 frontend
 
 ## To review (author) — work done alone on 2026-12-20
 
@@ -40,18 +40,19 @@ Calls made alone, to confirm or overturn:
 - [ ] Trace log design: off by default, keeps the question but not the answer, chunk ids for
       the passages shown, answers the client abandons are not traced.
 
-Deferred minor findings of the two final reviews:
+Deferred minor findings of the two final reviews (fixed 2026-12-20 after the author's
+go-ahead, each with a test that failed first; review the commit `fix(eval): deferred
+review findings of the Italian diagnosis`):
 
-- [ ] `eval lang-pairs`: the lost stage uses ranks before expansion, so runs with
-      `--expand`/`--parent` can be mislabelled; stages a run lacks read as 0; unapproved
-      pairs are dropped without being listed as skipped; `--within` is 50 whatever the
-      run's candidates.
-- [ ] `golden translate`: an empty or non-JSON reply is cached, so a rerun repeats it.
-- [ ] `eval rescore --file` run twice overwrites `rescored_from_golden`.
-- [ ] `eval lang-pairs`, `lang-gate`: no check that the runs share golden set, manifest
-      and commit.
-- [ ] `/v1/search` now always returns `"stages": null`.
-- [ ] Trace log: the source check's model call has its time but no token counts.
+- [ ] Fixed: `eval lang-pairs` counts losses on the final top 5 (after any expansion),
+      refuses runs without fused and rerank lists or scored on another golden set, lists
+      pairs the audit left out as skipped, and takes the run's candidate window.
+- [ ] Fixed: `golden translate` records a reply with no JSON but asks again on a rerun.
+- [ ] Fixed: `eval rescore --file` leaves a run already on the current set alone.
+- [ ] Fixed: `eval lang-gate` refuses runs on a different golden set or corpus manifest.
+- [ ] Fixed: `/v1/search` leaves out the eval trace (`stages`).
+- [ ] Still open: the trace log has the source check's time but no token counts (the
+      grader returns text only; changing that touches the source check; off by default).
 
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
