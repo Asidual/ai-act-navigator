@@ -147,6 +147,44 @@ def generate_multihop_cmd(
 
 
 @app.command()
+def translate(
+    split: str = typer.Option("dev", help="Split whose approved answerable items are translated."),
+    model: str = typer.Option("ollama_chat/gemma4:26b", help="LiteLLM model id of the translator."),
+    out: Path = typer.Option(None, help="Candidates file (default eval/golden/candidates-v4)."),
+):
+    """Translate every approved answerable item of `split` into the other language (golden
+    v4 candidates: drafts, ids tr-<source id>, same provisions) and append them to `out`.
+
+    Sources already translated in `out` are skipped. Every model reply is kept in
+    `<out>.calls.jsonl`, so an interrupted run resumes when the same command is rerun.
+    Candidates join the set only through `golden apply-audit --add`."""
+    from navigator.corpus.build import load_provisions
+    from navigator.golden.generate import cached_complete, litellm_complete
+    from navigator.golden.schema import load_golden, save_golden
+    from navigator.golden.translate import translate_items, translation_sources
+
+    settings = get_settings()
+    out = out or _golden_path().with_name("candidates-v4.jsonl")
+    candidates = load_golden(out)
+    done = {c.translation_of for c in candidates}
+    sources = [
+        s for s in translation_sources(load_golden(_golden_path()), split) if s.id not in done
+    ]
+
+    def complete(model_id: str, prompt: str) -> str:
+        return litellm_complete(model_id, prompt, max_tokens=1024, timeout=240, temperature=0.0)
+
+    cached = cached_complete(complete, out.with_suffix(".calls.jsonl"))
+    typer.echo(f"{len(sources)} items to translate ({len(done)} already in {out})")
+    new, failed = translate_items(sources, load_provisions(settings.corpus_dir), cached, model)
+    save_golden(out, candidates + new)
+    typer.echo(
+        f"kept {len(new)}, failed {len(failed)}" + (f": {', '.join(failed)}" if failed else "")
+    )
+    typer.echo(f"{len(candidates) + len(new)} candidates in {out}")
+
+
+@app.command()
 def review():
     """Review drafts one by one: a approve, c contested, r reject, e edit, s skip, q quit."""
     from navigator.corpus.build import load_provisions

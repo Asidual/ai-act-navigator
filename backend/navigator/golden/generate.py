@@ -236,6 +236,7 @@ def litellm_complete(
     think: bool | None = False,
     max_tokens: int | None = None,
     timeout: float | None = None,
+    temperature: float = 0.3,
 ) -> str:
     """Call a local model through LiteLLM (e.g. `ollama_chat/gemma4:26b`). No paid APIs.
 
@@ -252,7 +253,7 @@ def litellm_complete(
     response = litellm.completion(
         model=model,
         messages=[{"role": "user", "content": prompt}],
-        temperature=0.3,
+        temperature=temperature,
         num_ctx=NUM_CTX,
         **extra,
     )

@@ -330,6 +330,28 @@ def test_litellm_complete_passes_token_and_time_limits_only_when_given(monkeypat
     assert seen["max_tokens"] == 800 and seen["timeout"] == 180
 
 
+def test_litellm_complete_temperature_defaults_to_0_3(monkeypatch):
+    import litellm
+
+    from navigator.golden.generate import litellm_complete
+
+    seen = {}
+
+    class Response:
+        choices = [type("C", (), {"message": type("M", (), {"content": "ok"})()})()]
+
+    def fake_completion(**kwargs):
+        seen.clear()
+        seen.update(kwargs)
+        return Response()
+
+    monkeypatch.setattr(litellm, "completion", fake_completion)
+    litellm_complete("ollama_chat/x", "hi")
+    assert seen["temperature"] == 0.3
+    litellm_complete("ollama_chat/x", "hi", temperature=0.0)
+    assert seen["temperature"] == 0.0
+
+
 def test_cached_complete_reuses_replies_across_runs(tmp_path):
     from navigator.golden.generate import cached_complete
 
