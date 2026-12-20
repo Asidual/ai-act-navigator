@@ -10,8 +10,9 @@ Digital Omnibus on AI, later GDPR, NIS2, Italian Law 132/2025). Cited Q&A with a
 a guided AI Act assessment with human confirmation. Quality, cost and latency are measured.
 
 - Design (approved): `docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md`
-- Current design: `docs/superpowers/specs/2026-12-17-demo-transparency-design.md` (interview
-  demo; run sheet `docs/DEMO.md`). Last plan: `docs/superpowers/plans/2026-12-11-phase-d-latency.md` (phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
+- Current design: `docs/superpowers/specs/2026-12-20-italian-diagnosis-design.md` (Italian
+  diagnosis on translated `dev` pairs; paused at its checkpoint for the author). Interview
+  demo: `2026-12-17-demo-transparency-design.md`, run sheet `docs/DEMO.md`. Last plan: `docs/superpowers/plans/2026-12-20-italian-diagnosis.md` (phase D: `2026-12-11-phase-d-latency.md`, phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
 - Status and next steps: `docs/STATUS.md`
 - Roadmap (path so far, weak points, next phases): `docs/ROADMAP.md`
 - Setup on a new machine, every download listed: `docs/SETUP.md`
@@ -66,8 +67,8 @@ backend/navigator/   Python package (uv project in backend/)
   index/             Postgres schema, embedders, indexing (pgembed or any Postgres URL)
   retrieval/         dense + lexical search, RRF fusion, cross-encoder rerank
   answer/            cited answers: LangGraph graph, source grader, prompt, citation check, labels
-  golden/            golden-set schema, writer + blind-judge generator, review
-  eval/              retrieval and answer metrics, eval runs, report, regression gate
+  golden/            golden-set schema, writer + blind-judge generator, translation, audit, review
+  eval/              retrieval and answer metrics, eval runs, report, regression gate, language pairs
   api/               FastAPI app (/v1/search, /v1/ask as Server-Sent Events, /v1/system, /v1/provision)
 backend/tests/       pytest; markers: db (needs Postgres), corpus (needs raw files)
 frontend/            web UI: Vite + React + TypeScript (Architecture, Ask with trace, search explorer)
