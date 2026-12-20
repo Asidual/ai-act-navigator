@@ -122,7 +122,7 @@ no-Docker rules.
 | What | Moves | Measured by | Effort |
 |---|---|---|---|
 | Structured per-request traces (node timings, prompt hash, tokens) to JSONL or OpenTelemetry, until Langfuse is possible | Observability without Docker | Trace per request | S |
-| _Done 2026-12-20 (branch `request-traces`):_ `TRACE_LOG=<file>` appends one JSON line per `/v1/ask` answer: settings, prompt sha, chunks shown, provisions cited, step timings, LLM calls with reported tokens, diagnostics, errors; off by default, a write failure never breaks the answer | | `tests/test_api_ask.py`, `tests/answer/test_tracelog.py` | |
+| _Done 2026-12-20 (branch `request-traces`):_ `TRACE_LOG=<file>` appends one JSON line per `/v1/ask` answer: settings, prompt sha, chunks shown, provisions cited, step timings, answer-model calls with reported tokens, diagnostics, errors; off by default, a trace failure never costs the answer | | `tests/test_api_ask.py`, `tests/answer/test_tracelog.py` | |
 | Connection pool for the API | Concurrency | Parallel-request test | S |
 | _Done 2026-12-18:_ `psycopg_pool`, at most 4 connections, one borrowed per query (none held while reranking), dropped connections replaced; db tests for parallel searches and a terminated connection | | `tests/retrieval/test_search_db.py` | |
 | Commit the retrieval baseline so the CI gate runs (needs a push) | Weak point 8 | Gate on a pull request | S |

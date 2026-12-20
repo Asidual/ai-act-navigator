@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet; `request-traces` stacked on it); 530 backend tests incl. 37 db, 61 frontend
+Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet; `request-traces` stacked on it); 540 backend tests incl. 37 db, 61 frontend
 
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
@@ -141,8 +141,8 @@ with the same numbers.
 Request traces (roadmap phase F, branch `request-traces`, stacked on `italian-diagnosis`,
 2026-12-20): `TRACE_LOG=<file>` makes the API append one JSON line per `/v1/ask` answer
 (`navigator/answer/tracelog.py`; settings, prompt sha, chunks shown, provisions cited,
-step timings, LLM calls with the tokens Ollama reported, diagnostics, errors). Off by
-default; checked once against the real API and gemma4 (cold start, 1937 prompt and 133
+step timings, answer-model calls with the tokens Ollama reported, diagnostics, errors).
+Off by default; reviewed (two fixes: any trace failure is dropped, `TRACE_LOG=off` means off); checked once against the real API and gemma4 (cold start, 1937 prompt and 133
 completion tokens reported).
 
 Next: the author's decision on the Italian follow-up (text-search check, `bge-m3`, or a

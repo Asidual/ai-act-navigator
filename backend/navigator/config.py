@@ -3,6 +3,7 @@
 from pathlib import Path
 from typing import Literal
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -55,6 +56,16 @@ class Settings(BaseSettings):
     # provisions shown and cited, errors), until Langfuse can run: `TRACE_LOG=logs/traces.jsonl`.
     # Off by default. See navigator/answer/tracelog.py.
     trace_log: Path | None = None
+
+    @field_validator("trace_log", mode="before")
+    @classmethod
+    def _trace_log_off(cls, value):
+        """Blank, `off`, `none`, `false` and `0` turn the trace log off, as `off` does for
+        the other settings; otherwise `Path` would take them as file names."""
+        if isinstance(value, str) and value.strip().lower() in ("", "off", "none", "false", "0"):
+            return None
+        return value
+
     # Model files made locally (the ONNX export of the reranker); outside the repository.
     models_dir: Path = Path.home() / ".cache" / "navigator" / "models"
     corpus_dir: Path = REPO_ROOT / "corpus"

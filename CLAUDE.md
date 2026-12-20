@@ -67,7 +67,7 @@ backend/navigator/   Python package (uv project in backend/)
   corpus/            fetch (Cellar), parsers, cross-references, chunker, build
   index/             Postgres schema, embedders, indexing (pgembed or any Postgres URL)
   retrieval/         dense + lexical search, RRF fusion, cross-encoder rerank
-  answer/            cited answers: LangGraph graph, source grader, prompt, citation check, labels
+  answer/            cited answers: LangGraph graph, source grader, prompt, citation check, labels, trace log
   golden/            golden-set schema, writer + blind-judge generator, translation, audit, review
   eval/              retrieval and answer metrics, eval runs, report, regression gate, language pairs
   api/               FastAPI app (/v1/search, /v1/ask as Server-Sent Events, /v1/system, /v1/provision)

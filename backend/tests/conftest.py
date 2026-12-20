@@ -52,3 +52,9 @@ def db_conn(database_url):
         conn.execute(f"DROP SCHEMA {schema} CASCADE")
         conn.commit()
         conn.close()
+
+
+@pytest.fixture(autouse=True)
+def _no_trace_log_from_the_shell(monkeypatch):
+    """A `TRACE_LOG` left in the shell (docs/SETUP.md) must not send test answers to it."""
+    monkeypatch.delenv("TRACE_LOG", raising=False)

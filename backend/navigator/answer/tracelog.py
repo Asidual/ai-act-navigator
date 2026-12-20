@@ -5,8 +5,8 @@ the setting `TRACE_LOG` (a file path). Each line holds what the answer went thro
 search settings, the answer-prompt version (`prompt_sha`), the provisions shown and cited,
 the step timings, the LLM calls with the tokens Ollama reported (never estimated), the
 diagnostics and any error. The question is kept (the log is local and git-ignored); the
-answer text is not, since it is in the response. A trace that cannot be written is
-logged and dropped: it never breaks the answer.
+answer text is not, since it is in the response. The API writes traces through a guard:
+a trace that cannot be made or written is logged and dropped, never costs the answer.
 """
 
 import hashlib
@@ -54,11 +54,15 @@ def finish_trace(trace: dict[str, Any], result: "AnswerResult") -> dict[str, Any
         "top_relevance": result.top_relevance,
         "passages": [{"chunk_id": h.chunk_id, "relevance": h.relevance} for h in result.passages],
         "citations": [c.provision_id for c in result.citations],
+        "graded": result.graded,
+        "relevant": result.relevant,  # passages the source check kept (None: not graded)
         "coverage": result.coverage,
         "timings_ms": result.timings_ms,
         "marks_ms": result.marks_ms,
         "calls": [c.model_dump() for c in result.calls],
-        "diagnostics": [{"kind": d.kind, "severity": d.severity} for d in result.diagnostics],
+        "diagnostics": [
+            {"kind": d.kind, "severity": d.severity, "stage": d.stage} for d in result.diagnostics
+        ],
         "faults": result.faults,
     }
 
@@ -78,10 +82,3 @@ class TraceLog:
             self.path.parent.mkdir(parents=True, exist_ok=True)
             with self.path.open("a", encoding="utf-8", newline="\n") as f:
                 f.write(line)
-
-    def safe_write(self, record: dict[str, Any]) -> None:
-        """`write`, but a failure is logged instead of raised."""
-        try:
-            self.write(record)
-        except OSError:
-            log.warning("trace not written to %s", self.path, exc_info=True)

@@ -93,7 +93,40 @@ def get_trace_log() -> TraceLog | None:
     from navigator.config import get_settings
 
     path = get_settings().trace_log
-    return TraceLog(path) if path else None
+    return TraceLog(path) if path is not None else None
+
+
+def _trace(trace_log: TraceLog | None, make: Callable[[], dict]) -> None:
+    """Write one trace line. Any failure, in making the line or in writing it, is logged
+    and dropped: tracing never costs an answer."""
+    if trace_log is None:
+        return
+    try:
+        trace_log.write(make())
+    except Exception:
+        log.warning("trace not written", exc_info=True)
+
+
+def _trace_settings(
+    mode: str, request: "AskRequest", answer_model: str, threshold: float, grading: dict,
+    search_options: Callable[[str], dict], faults: list[str],
+) -> dict:  # fmt: skip
+    """The settings of one answer, as data. A search setting that does not parse is noted,
+    not raised: the answer then fails in-band, as it does with tracing off."""
+    grade = "off" if grading.get("grader") is None else (
+        "partial" if grading.get("partial") else "filter"
+    )  # fmt: skip
+    try:
+        search = {
+            key: value.model_dump() if isinstance(value, BaseModel) else value
+            for key, value in search_options(request.lang).items()
+        }
+    except Exception as error:
+        search = {"invalid": str(error)}
+    return {
+        "mode": mode, "candidates": request.candidates, "model": answer_model,
+        "threshold": threshold, "grade": grade, "search": search, "faults": faults,
+    }  # fmt: skip
 
 
 def get_threshold() -> float:
@@ -140,14 +173,16 @@ def _events(
             elif name == "graded":
                 yield _sse(name, event["grade"] or {"relevant": None, "coverage": None})
             else:
-                if trace_log and trace is not None:
-                    trace_log.safe_write(finish_trace(trace, event["result"]))
-                yield _sse(name, event["result"].model_dump())
+                result = event["result"]
+                chunk = _sse(name, result.model_dump())
+                if trace is not None:
+                    _trace(trace_log, lambda result=result: finish_trace(trace, result))
+                yield chunk
     except Exception as error:  # the stream has started: report in-band, not as a 500
         log.exception("answer failed")
         detail = MODEL_DOWN if _model_down(error) else f"Answer failed: {error}"
-        if trace_log and trace is not None:
-            trace_log.safe_write({**trace, "error": detail})
+        if trace is not None:
+            _trace(trace_log, lambda: {**trace, "error": detail})
         yield _sse("error", {"detail": detail})
 
 
@@ -206,12 +241,10 @@ def ask(
         search_options=search_options, mode=mode, faults=faults, **grading,
     )  # fmt: skip
     trace = None
-    if trace_log:
-        settings = {
-            "mode": mode, "candidates": request.candidates, "model": answer_model,
-            "threshold": threshold, "grade": grading.get("grader") is not None,
-            "search": search_options(request.lang),
-        }  # fmt: skip
+    if trace_log is not None:
+        settings = _trace_settings(
+            mode, request, answer_model, threshold, grading, search_options, faults
+        )
         trace = new_trace(request.question, request.lang, settings)
     return StreamingResponse(
         event_stream(request, graph, trace_log, trace),

@@ -144,10 +144,13 @@ switches in Ask. Off by default; without it the API refuses faults. Nothing to d
 
 Request traces: start the API with `TRACE_LOG=logs/traces.jsonl` (PowerShell:
 `$env:TRACE_LOG="logs/traces.jsonl"`; a relative path is from the folder the API starts in)
-to append one JSON line per `/v1/ask` answer: search settings, answer-prompt version, chunks
-shown and provisions cited, step timings, LLM calls with the tokens Ollama reported,
-diagnostics, errors. The question is kept, the answer text is not. Off by default; `logs/`
-is git-ignored. A stand-in for Langfuse, which needs Docker. Nothing to download.
+to append one JSON line per `/v1/ask` answer: settings (search, source check, demo faults),
+answer-prompt version, chunks shown, what the source check kept, provisions cited, step
+timings, the answer-model calls with the tokens Ollama reported (the source check's call
+has its time only), diagnostics, errors. The question is kept, the answer text is not.
+Off by default, and blank, `off`, `none`, `false` or `0` keep it off; `logs/` is
+git-ignored. A trace that cannot be made or written is logged and dropped, never costs the
+answer. A stand-in for Langfuse, which needs Docker. Nothing to download.
 
 ## 8. Optional: Docker
 
