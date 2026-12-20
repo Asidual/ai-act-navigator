@@ -279,21 +279,29 @@ def rescore(
     archive: str = typer.Option(
         "golden-v1", help="Folder in eval/results that keeps the runs as first scored."
     ),
+    file: Path = typer.Option(
+        None, help="Rescore only this retrieval run file, in place (e.g. the CI baseline)."
+    ),
 ):
     """Score every stored run against the current golden set, without calling any model:
     retrieval runs keep their hits, answer runs their answers. Runs scored on another
-    version of the set are first copied, unchanged, to eval/results/<archive>/."""
+    version of the set are first copied, unchanged, to eval/results/<archive>/. With
+    --file, only that retrieval run is rescored, in place (git keeps the old one)."""
     import shutil
 
     from navigator.eval.answers import AnswerRun
     from navigator.eval.answers import rescore as rescore_answers
-    from navigator.eval.retrieval import EvalRun
+    from navigator.eval.retrieval import EvalRun, rescore_file
     from navigator.eval.retrieval import rescore as rescore_retrieval
     from navigator.golden.schema import load_golden
 
     settings = get_settings()
     golden_path = settings.eval_dir / "golden" / "qa.jsonl"
     golden, sha = load_golden(golden_path), _sha256(golden_path)
+    if file is not None:
+        new = rescore_file(file, golden, sha)
+        typer.echo(f"{file}: {json.dumps(new.metrics)}")
+        return
     results = settings.eval_dir / "results"
     kinds = [
         (results, EvalRun, rescore_retrieval),

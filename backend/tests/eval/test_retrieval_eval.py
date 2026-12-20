@@ -239,3 +239,23 @@ def test_paired_change_on_mrr():
     assert change["n"] == 2
     assert change["change"] == 0.25
     assert change["gained"] == 1 and change["lost"] == 0
+
+
+def test_rescore_file_rewrites_one_run_in_place(tmp_path):
+    from navigator.eval.retrieval import EvalRun, rescore_file
+
+    run = run_retrieval_eval([item(1)], FakeRetriever({"question 1": ["x"]}), "hybrid", ks=(1,))
+    run.meta.update({"split": "test", "golden_sha256": "old"})
+    path = tmp_path / "baseline.json"
+    path.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    other = tmp_path / "other.json"
+    other.write_text("untouched", encoding="utf-8")
+    golden = [item(1, expected=["x"])]  # the new set: the stored hit now answers it
+
+    new = rescore_file(path, golden, "new")
+
+    saved = EvalRun.model_validate_json(path.read_text(encoding="utf-8"))
+    assert saved == new
+    assert saved.meta["golden_sha256"] == "new" and saved.meta["rescored_from_golden"] == "old"
+    assert saved.metrics["recall@1"] == 1.0
+    assert other.read_text(encoding="utf-8") == "untouched"

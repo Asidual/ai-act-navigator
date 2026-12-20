@@ -4,6 +4,7 @@ import subprocess
 from collections import defaultdict
 from collections.abc import Iterable
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import numpy as np
@@ -280,3 +281,11 @@ def rescore(run: EvalRun, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
             "items": results,
         }
     )
+
+
+def rescore_file(path: Path, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
+    """`rescore` one run file in place (e.g. the CI baseline, `eval/baselines/`); git keeps
+    the old version."""
+    run = rescore(EvalRun.model_validate_json(path.read_text(encoding="utf-8")), golden, golden_sha)
+    path.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+    return run
