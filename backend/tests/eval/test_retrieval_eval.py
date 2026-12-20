@@ -1,4 +1,4 @@
-from navigator.eval.retrieval import run_retrieval_eval, select_items
+from navigator.eval.retrieval import ItemResult, run_retrieval_eval, select_items
 from navigator.golden.schema import GoldenItem
 from navigator.retrieval.search import Hit, SearchResult
 
@@ -309,3 +309,18 @@ def test_a_run_without_stages_still_loads():
     baseline = Path(__file__).parents[3] / "eval" / "baselines" / "retrieval_fast.json"
     old = EvalRun.model_validate_json(baseline.read_text(encoding="utf-8"))
     assert old.items and all(r.stages is None for r in old.items)
+
+
+def test_paired_change_by_language():
+    from navigator.eval.retrieval import EvalRun, paired_change
+
+    def result(gid, lang, recall):
+        return ItemResult(id=gid, lang=lang, type="factual", expected=["x"], hits=[],
+                          first_rank=None, recall={"recall@5": recall}, rr=recall,
+                          timings_ms={})  # fmt: skip
+
+    a = EvalRun(items=[result("qa-0001", "it", 0.0), result("qa-0002", "en", 1.0)])
+    b = EvalRun(items=[result("qa-0001", "it", 1.0), result("qa-0002", "en", 0.0)])
+    assert paired_change(a, b, lang="it")["change"] == 1.0
+    assert paired_change(a, b, lang="en")["change"] == -1.0
+    assert paired_change(a, b)["n"] == 2

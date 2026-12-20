@@ -103,8 +103,10 @@ def paired_change(
     key: str = "recall@5",
     type: str | None = None,
     pair: str | None = None,
+    lang: str | None = None,
 ) -> dict[str, Any]:
-    """`b` against `a` on the items both runs scored (optionally one type, one pair kind),
+    """`b` against `a` on the items both runs scored (optionally one type, one pair kind,
+    one language),
     for `key` = a recall@k or `mrr` (each item's reciprocal rank):
     the means, the change b - a with its paired-bootstrap 95 % interval, and how many items
     fell (`lost`) or rose (`gained`)."""
@@ -119,6 +121,7 @@ def paired_change(
         if r.id in first
         and (type is None or r.type == type)
         and (pair is None or (r.pair or "v1") == pair)
+        and (lang is None or r.lang == lang)
     ]
     if not shared:
         return {"n": 0}

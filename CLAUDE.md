@@ -104,6 +104,7 @@ uv run navigator eval retrieval --split dev --contextual           # the '+ctx' 
 uv run navigator eval retrieval --split dev --lang en --expand-top 3 --expand-placement pin [--parent]  # phase C options
 uv run navigator eval retrieval --split dev --stages   # also each expected provision's rank in the dense, lexical, fused and reranked lists
 uv run navigator eval lang-pairs --run ../eval/results/X-stages.json   # English vs Italian on the translated dev pairs, by stage
+uv run navigator eval lang-gate --rule dev|adoption [--lang it] --a BASE.json --b NEW.json   # Italian work: dev gate / test rule, fixed in code
 uv run navigator eval compare --a A.json --b B.json --type multi_hop [--pair xref] [--key mrr]  # paired change, 95 % interval
 uv sync --extra onnx && uv run navigator index export-reranker  # ONNX reranker keys (~2 min, files in ~/.cache/navigator/models)
 uv run navigator eval rerank-bench --split dev   # every reranker key on the same candidates, ~70 min -> eval/results/rerank-bench/

@@ -375,6 +375,29 @@ def lang_pairs_cmd(
     typer.echo(f"\n{len(result['losses'])} pairs where Italian finds less -> {out}")
 
 
+@app.command("lang-gate")
+def lang_gate_cmd(
+    a: Path = typer.Option(..., help="Baseline retrieval run."),
+    b: Path = typer.Option(..., help="Candidate run, on the same split."),
+    rule: str = typer.Option("dev", help="dev: the gate for a test run; adoption: the test rule."),
+    lang: str = typer.Option("it", help="Language the adoption rule judges (adoption only)."),
+):
+    """The Italian work's `dev` gate or `test` adoption rule, fixed before the runs (design
+    2026-12-20): prints the numbers and the verdict."""
+    from navigator.eval.langpairs import adoption_rule, dev_gate
+    from navigator.eval.retrieval import EvalRun
+    from navigator.golden.schema import load_golden
+
+    base, new = (EvalRun.model_validate_json(p.read_text(encoding="utf-8")) for p in (a, b))
+    if rule == "dev":
+        golden = load_golden(get_settings().eval_dir / "golden" / "qa.jsonl")
+        typer.echo(json.dumps(dev_gate(base, new, golden)))
+    elif rule == "adoption":
+        typer.echo(json.dumps(adoption_rule(base, new, lang)))
+    else:
+        raise typer.BadParameter("rule must be dev or adoption", param_hint="--rule")
+
+
 @app.command()
 def report():
     """Regenerate eval/results/README.md from the run files."""

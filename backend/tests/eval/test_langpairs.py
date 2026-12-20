@@ -1,6 +1,6 @@
 import pytest
 
-from navigator.eval.langpairs import LangPair, lang_pairs, pair_report
+from navigator.eval.langpairs import LangPair, adoption_rule, dev_gate, lang_pairs, pair_report
 from navigator.eval.retrieval import EvalRun, ItemResult
 from navigator.golden.schema import GoldenItem, split_for
 
@@ -140,3 +140,87 @@ def test_run_without_stages_is_refused():
     plain.items[1].stages = None
     with pytest.raises(ValueError, match="--stages"):
         pair_report(plain, golden)
+
+
+# The dev gate and the test adoption rule (design, "Calls made after the builder check")
+
+
+def runs(changes, golden_extra=()):
+    """Two runs over the given items: (id, lang, origin, recall@5 before, after)."""
+    base, new, golden = [], [], list(golden_extra)
+    for gid, lang, origin, before, after in changes:
+        base.append(r(gid, lang, before, before))
+        new.append(r(gid, lang, after, after))
+        golden.append(
+            g(gid, lang, translation_of=gid.removeprefix("tr-") if origin == "translated" else None)
+        )
+    return EvalRun(items=base), EvalRun(items=new), golden
+
+
+def test_gate_passes_at_exactly_two_italian_items():
+    base, new, golden = runs([
+        ("qa-0001", "it", "generated", 0, 1), ("tr-qa-0002", "it", "translated", 0, 1),
+        ("qa-0003", "en", "generated", 1, 1),
+    ])  # fmt: skip
+    gate = dev_gate(base, new, golden)
+    assert gate == {"it_net": 2.0, "it_originals_net": 1.0, "en_gross_loss": 0.0, "passes": True}
+
+
+def test_gate_fails_below_two_italian_items():
+    base, new, golden = runs([
+        ("qa-0001", "it", "generated", 0, 1), ("tr-qa-0002", "it", "translated", 0, 0.5),
+    ])  # fmt: skip
+    gate = dev_gate(base, new, golden)
+    assert gate["it_net"] == 1.5 and gate["passes"] is False
+
+
+def test_gate_counts_a_half_multi_hop_gain_as_half():
+    base, new, golden = runs([
+        ("qa-0001", "it", "generated", 0, 1), ("tr-qa-0002", "it", "translated", 0, 0.5),
+        ("tr-qa-0003", "it", "translated", 0.5, 1),
+    ])  # fmt: skip
+    assert dev_gate(base, new, golden)["it_net"] == 2.0
+
+
+def test_gate_fails_when_italian_originals_lose():
+    base, new, golden = runs([
+        ("tr-qa-0001", "it", "translated", 0, 1), ("tr-qa-0002", "it", "translated", 0, 1),
+        ("tr-qa-0003", "it", "translated", 0, 1), ("qa-0004", "it", "generated", 1, 0.5),
+    ])  # fmt: skip
+    gate = dev_gate(base, new, golden)
+    assert gate["it_net"] == 2.5 and gate["it_originals_net"] == -0.5
+    assert gate["passes"] is False
+
+
+def test_gate_counts_english_losses_gross():
+    italian = [("qa-0001", "it", "generated", 0, 1), ("qa-0002", "it", "generated", 0, 1)]
+    base, new, golden = runs(italian + [
+        ("qa-0003", "en", "generated", 1, 0), ("qa-0004", "en", "generated", 0, 1),
+    ])  # fmt: skip
+    gate = dev_gate(base, new, golden)
+    assert gate["en_gross_loss"] == 1.0 and gate["passes"] is True  # a gain does not offset
+    base, new, golden = runs(italian + [
+        ("qa-0003", "en", "generated", 1, 0), ("qa-0004", "en", "generated", 1, 0.5),
+    ])  # fmt: skip
+    assert dev_gate(base, new, golden)["en_gross_loss"] == 1.5
+    assert dev_gate(base, new, golden)["passes"] is False
+
+
+def test_adoption_needs_the_interval_above_zero():
+    up = [(f"qa-{n:04d}", "it", "generated", 0, 1) for n in range(1, 11)]
+    base, new, _ = runs(up)
+    rule = adoption_rule(base, new, "it")
+    assert rule["n"] == 10 and rule["change"] == 1.0 and rule["ci"][0] > 0
+    assert rule["adopted"] is True
+    mixed = [(f"qa-{n:04d}", "it", "generated", n % 2, (n + 1) % 2) for n in range(1, 11)]
+    base, new, _ = runs(mixed)
+    rule = adoption_rule(base, new, "it")
+    assert rule["ci"][0] <= 0 and rule["adopted"] is False
+
+
+def test_adoption_fails_when_the_other_language_loses_more_than_one_item():
+    up = [(f"qa-{n:04d}", "it", "generated", 0, 1) for n in range(1, 11)]
+    down = [("qa-0101", "en", "generated", 1, 0), ("qa-0102", "en", "generated", 1, 0.5)]
+    base, new, _ = runs(up + down)
+    rule = adoption_rule(base, new, "it")
+    assert rule["other_gross_loss"] == 1.5 and rule["adopted"] is False

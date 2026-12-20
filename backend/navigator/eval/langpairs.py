@@ -14,12 +14,17 @@ from typing import Any, Literal
 import numpy as np
 from pydantic import BaseModel
 
-from navigator.eval.retrieval import EvalRun, ItemResult
+from navigator.eval.retrieval import EvalRun, ItemResult, paired_change
 from navigator.eval.stats import mcnemar, paired_bootstrap_diff
 from navigator.golden.schema import GoldenItem
 
 CANDIDATE_STAGES = ("dense", "lexical", "fused")
 TOP = 5
+# The dev gate and the test adoption rule, fixed before the runs they judge (design,
+# "Calls made after the builder check"), counted on recall@5 in items.
+IT_NET_MIN = 2.0  # Italian: summed per-item change over all answerable Italian dev items
+IT_ORIGINALS_NET_MIN = 0.0  # the Italian items written in Italian must not lose overall
+OTHER_GROSS_LOSS_MAX = 1.0  # the other language: summed drops of the items that fell
 
 
 class LangPair(BaseModel):
@@ -132,3 +137,56 @@ def pair_report(run: EvalRun, golden: list[GoldenItem], within: int = 50) -> dic
         "groups": {key: _group(sides, within) for key, sides in groups.items()},
         "losses": losses,
     }
+
+
+def _shared(base: EvalRun, new: EvalRun) -> list[tuple[ItemResult, ItemResult]]:
+    first = {r.id: r for r in base.items}
+    return [(first[r.id], r) for r in new.items if r.id in first]
+
+
+def _change(pairs: list[tuple[ItemResult, ItemResult]]) -> list[float]:
+    return [b.recall["recall@5"] - a.recall["recall@5"] for a, b in pairs]
+
+
+def _gross_loss(pairs: list[tuple[ItemResult, ItemResult]]) -> float:
+    return round(sum(-d for d in _change(pairs) if d < 0), 6)
+
+
+def dev_gate(base: EvalRun, new: EvalRun, golden: list[GoldenItem]) -> dict[str, Any]:
+    """Does `new` earn a `test` run? Italian gains at least two items net over all its
+    answerable `dev` items, its original (not translated) items do not lose overall, and
+    English loses at most one item gross."""
+    origin = {g.id: g.origin for g in golden}
+    pairs = _shared(base, new)
+    italian = [(a, b) for a, b in pairs if b.lang == "it"]
+    originals = [(a, b) for a, b in italian if origin.get(b.id) != "translated"]
+    gate = {
+        "it_net": round(sum(_change(italian)), 6),
+        "it_originals_net": round(sum(_change(originals)), 6),
+        "en_gross_loss": _gross_loss([(a, b) for a, b in pairs if b.lang == "en"]),
+    }
+    gate["passes"] = (
+        gate["it_net"] >= IT_NET_MIN
+        and gate["it_originals_net"] >= IT_ORIGINALS_NET_MIN
+        and gate["en_gross_loss"] <= OTHER_GROSS_LOSS_MAX
+    )
+    return gate
+
+
+def adoption_rule(base: EvalRun, new: EvalRun, lang: str) -> dict[str, Any]:
+    """The `test` rule for one language: adopted if the paired bootstrap 95 % interval of
+    that language's recall@5 change lies above 0 and the other language loses at most one
+    item gross. (Not named `test_*`: pytest would collect it.)"""
+    change = paired_change(base, new, key="recall@5", lang=lang)
+    other = [(a, b) for a, b in _shared(base, new) if b.lang != lang]
+    rule = {
+        "lang": lang,
+        "n": change["n"],
+        "change": change.get("change"),
+        "ci": change.get("ci"),
+        "other_gross_loss": _gross_loss(other),
+    }
+    rule["adopted"] = bool(
+        change["n"] and change["ci"][0] > 0 and rule["other_gross_loss"] <= OTHER_GROSS_LOSS_MAX
+    )
+    return rule
