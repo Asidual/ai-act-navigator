@@ -14,14 +14,19 @@ reviewed; the record of each step is in the git-ignored ledgers
 
 Decisions only the author can take:
 
-- [ ] Italian follow-up (diagnosis paused at its checkpoint): the text-search check (11
-      provisions found by English lexical search only, 14 by Italian only), `bge-m3`
-      (~2.3 GB download; Italian dense search finds less on multi-hop pairs), a reranker
-      change (5 of 8 lost provisions), or nothing.
+- [ ] Italian follow-up (diagnosis paused at its checkpoint): the text-search check is
+      done (`eval ts-check`: Italian question words and verb/noun stems, 2 items each, no
+      recall@5 loss behind them; plan addendum, nothing built); left: dropping Italian
+      question words or a stemming change (addendum), `bge-m3` (~2.3 GB download; Italian
+      dense search finds less on multi-hop pairs), a reranker change (5 of 8 lost
+      provisions), or nothing.
 - [ ] Branches, both local and unpushed: `italian-diagnosis` (15 commits on `main`), then
       `request-traces` (on top of it): merge, push and open pull requests, or keep.
-- [ ] Golden item `mh-0116`: Opus notes its reference answer lists Annex VIII section A
-      points that disagree with Article 49(4)(a); fixing it means a golden v5.
+- [ ] Golden item `tr-mh-0116` (checked 2026-12-20): the English and Italian official
+      texts of Article 49(4)(a) differ (OJ 2024 and consolidated); `mh-0116` is right for
+      English, its translation repeats the English list against the Italian text. Fix in a
+      golden v5 (Italian reference answer), and check whether an Italian corrigendum
+      exists (`eval/results/notes.md`, golden v4).
 - [ ] Reading the Italian `test` questions to confirm that they, not the language, explain
       the `test` gap (the diagnosis did not touch `test`).
 - [ ] GitHub Support ticket to purge the old PDF (drafted 2026-12-19), if not sent yet.

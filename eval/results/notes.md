@@ -560,6 +560,18 @@ Found on the way, not changed: Opus notes that the reference answer of `mh-0116`
 English) lists Annex VIII section A points that disagree with Article 49(4)(a). The
 translation stays faithful to its source; the source item is left for a later audit.
 
+Checked against the raw official texts (2026-12-20): the two language versions of Article
+49(4)(a) differ, in the Official Journal of 2024 (`corpus/raw/aia-oj.*.xhtml`) as in the
+consolidated text (`aia-consolidated.*.xhtml`). English: "Section A, points 1 to 10, of
+Annex VIII, with the exception of points 6, 8 and 9" (points 1-5, 7, 10). Italian:
+"all'allegato VIII, sezione A, punti da 1 a 5 e punti 8 e 9", the same list as point (b).
+The Digital Omnibus touches Article 49(2), not paragraph 4. So `mh-0116` is right for the
+English text, and its translation `tr-mh-0116` is wrong for the Italian one: its reference
+answer repeats the English list, which the Italian provision does not say. Whether a
+corrigendum of the Italian version exists was not checked (none is in the corpus). The
+fix belongs in a golden v5: the Italian reference answer should follow the Italian text.
+Retrieval scores are not affected (the provisions are the same).
+
 ## Italian diagnosis on translated pairs (`dev`, golden v4, 2026-12-20)
 
 Question: is Italian retrieval weaker than English, or are the Italian questions harder?
