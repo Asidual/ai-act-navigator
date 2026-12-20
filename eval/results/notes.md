@@ -559,3 +559,63 @@ items are listed as not retrieved.
 Found on the way, not changed: Opus notes that the reference answer of `mh-0116` (v3,
 English) lists Annex VIII section A points that disagree with Article 49(4)(a). The
 translation stays faithful to its source; the source item is left for a later audit.
+
+## Italian diagnosis on translated pairs (`dev`, golden v4, 2026-12-20)
+
+Question: is Italian retrieval weaker than English, or are the Italian questions harder?
+On `test` (v3, bf16 reranker) factual recall@5 is 0.945 in English and 0.827 in Italian,
+but the two languages hold different questions. Here each of the 74 `dev` pairs is one
+question in both languages with the same expected provisions (golden v4). The set is
+synthetic; the translations are by `gemma4:26b`, audited by Claude agents, not a person,
+and translated questions are not written from scratch. Run:
+`eval/results/dev-e5-base-hybrid_rerank-c50-stages.json` (`e5-base`, bf16 reranker, 50
+candidates, no expansion, at `bbf7b61`); report: `eval/results/lang-pairs/` (same name).
+Stage columns: share of expected provisions among the 50 candidates of that stage.
+
+| Pairs (n) | stage | English | Italian | Italian − English (95 % interval) |
+|---|---|---|---|---|
+| all (74) | dense@50 | 0.872 | 0.874 | +0.002 (−0.047, +0.061) |
+| | lexical@50 | 0.721 | 0.750 | +0.029 (−0.065, +0.122) |
+| | fused@50 | 0.860 | 0.887 | +0.027 (−0.038, +0.099) |
+| | recall@5 | 0.714 | 0.694 | −0.020 (−0.074, +0.027) |
+| | MRR | 0.644 | 0.594 | −0.050 (−0.112, +0.013) |
+| English source → Italian (53) | recall@5 | 0.676 | 0.638 | −0.038 (−0.104, +0.028) |
+| | MRR | 0.628 | 0.583 | −0.045 (−0.117, +0.028) |
+| Italian source → English (21) | recall@5 | 0.809 | 0.833 | +0.024 (0.000, +0.071) |
+| | MRR | 0.684 | 0.621 | −0.063 (−0.188, +0.063) |
+| factual (44) | recall@5 | 0.837 | 0.818 | −0.019 (−0.076, +0.026) |
+| multi-hop (30) | recall@5 | 0.533 | 0.511 | −0.022 (−0.122, +0.078) |
+
+- **With the question held fixed, Italian is not measurably weaker.** Recall@5 differs by
+  −0.020 and the interval includes 0; Italian finds fewer expected provisions in its top
+  5 in 7 pairs and more in 5 (all expected in the top 5: English alone 4, Italian alone 2,
+  McNemar p = 0.69). The factual gap on `test` (−0.118) lies outside the factual interval
+  here (−0.076, +0.026), so the language does not explain it; the Italian `test` questions
+  themselves (other provisions, other wording) are the likely cause. Confirming that
+  would mean reading `test` items, which this phase does not do.
+- **The candidates are not the problem.** Dense, lexical and fused candidates find as much
+  in Italian as in English, lexical slightly more. The stored `dev` runs had suggested a
+  weaker Italian dense search (0.48 against 0.60), but on different questions. The Italian
+  text-search configuration therefore needs no change (the planned token check, Task 9,
+  was not run: there is no Italian lexical loss to explain).
+- **Where Italian loses, it is mostly the reranker.** Of the 12 expected provisions the
+  Italian top 5 misses while the English one finds them, 8 were among the Italian
+  candidates (often ranked higher than in English) and were pushed below 5 by the
+  reranker; 4 never reached the candidates, all in multi-hop pairs (`mh-0019`, `mh-0111`,
+  `mh-0120`). MRR is about 0.05 lower in Italian in both directions and both types: a
+  consistent but small hint that `bge-reranker-v2-m3` ranks Italian slightly lower; every
+  interval includes 0.
+- **Translating costs a little.** The translated side of a pair, in either direction,
+  finds less than the original: recall@5 −0.034 (−0.086, +0.013). The originals were
+  written while reading the provision in their language, so they share its words.
+
+Not done, by the design's checkpoint ("if the losses sit in the reranker rather than in the
+candidates, neither `bge-m3` nor a text-search change can recover them"): the text-search
+check and the `bge-m3` embedder runs. `test` was not used. What could still move Italian is
+the reranker (a different model, or a per-language one), which is left to the author.
+
+**Pin top 3 in Italian** (report only; `dev-it-e5-base-hybrid_rerank-c50-xpin3-stages.json`
+against the Italian items of the baseline): multi-hop recall@5 unchanged at 0.511 (3 items
+gained, 3 lost; `xref` +0.071 with 3 gained and 1 lost, `same_article` −0.067), factual
+0.818 → 0.773 (2 lost, none gained), total p50 5.1 s. Unlike English on `test`, nothing
+here argues for adding Italian to `search_expand_langs`.
