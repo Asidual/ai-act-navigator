@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-18 (phase D done: bfloat16 reranker; interview demo built) · `main` (all work so far merged from `m1a-ai-act-retrieval` on 2026-12-18; 442 backend tests incl. 32 db, 38 frontend)
+Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet); 518 backend tests incl. 37 db, 61 frontend
 
 ## Milestone 1b — cited answers (plan: `docs/superpowers/plans/2026-12-03-m1b-cited-answers.md`)
 
@@ -120,8 +120,24 @@ push of `main`). Commit ids changed; the ids recorded in run files and notes bef
 are mapped in `eval/results/commit-map.md`. Old commits stay reachable on GitHub through the
 pull requests opened before the rewrite until GitHub removes them.
 
-Next: phase E (the guided assessment), or the rest of phase C (Italian diagnosis, source
-check v2, paragraph-level citation). Italian; the judge needs
+Italian diagnosis (roadmap phase C; design
+`docs/superpowers/specs/2026-12-20-italian-diagnosis-design.md`, plan
+`docs/superpowers/plans/2026-12-20-italian-diagnosis.md`), 2026-12-20: golden v4 adds a
+translation of every answerable `dev` item into the other language (74 pairs, `gemma4`,
+audited by Claude agents, not a person; `golden translate`); `eval retrieval --stages`
+records where each expected provision sits in the dense, lexical, fused and reranked
+lists; `eval lang-pairs` compares the two sides of each pair; `eval lang-gate` holds the
+gate and the adoption rule. Result (`eval/results/notes.md`): with the question held
+fixed, Italian is not measurably weaker (recall@5 −0.020, interval −0.074 to +0.027), the
+candidates are as good in Italian, and what Italian loses is mostly reordered by the
+reranker (MRR −0.05, not significant). The `test` factual gap (0.827 against 0.945) lies
+outside that interval, so it comes from the Italian `test` questions, not the language. By
+the design's checkpoint the `bge-m3` and text-search runs were not made and `test` was not
+used; pin top 3 does not help Italian on `dev`. The CI baseline was rescored on v4, same
+numbers.
+
+Next: phase E (the guided assessment), or the rest of phase C (source check v2,
+paragraph-level citation; for Italian, only a reranker change could still move it). Italian; the judge needs
 more negative examples or a thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
 
 ## Milestone 1a — AI Act retrieval (plan: `docs/superpowers/plans/2026-12-02-m1a-ai-act-retrieval.md`)
