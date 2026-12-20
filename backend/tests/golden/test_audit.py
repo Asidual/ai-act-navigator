@@ -139,3 +139,61 @@ def test_add_needs_a_decision_per_candidate_and_no_other():
         add_audited([], [candidate(1), candidate(2)], {"mh-0001": mh_decision()})
     with pytest.raises(ValueError, match="not a candidate"):
         add_audited([], [candidate(1)], {"mh-0001": mh_decision(), "mh-0009": mh_decision(9)})
+
+
+# Golden v4: translated candidates
+
+
+def tr_candidate(source=None):
+    src = source or golden()
+    tid = f"tr-{src.id}"
+    return GoldenItem(
+        id=tid, lang="it", question="Quali pratiche sono vietate?", type=src.type,
+        expected_provisions=list(src.expected_provisions), origin="translated",
+        status="draft", split=split_for(tid), reference_answer="L'articolo 5.",
+        translation_of=src.id, notes="translated by m from qa-0001",
+    )  # fmt: skip
+
+
+def tr_decision(cand, **kw):
+    fields = dict(id=cand.id, status="approved", type=cand.type,
+                  expected_provisions=list(cand.expected_provisions),
+                  acceptable_provisions=list(cand.acceptable_provisions),
+                  decided_by="sonnet")  # fmt: skip
+    fields.update(kw)
+    return AuditDecision(**fields)
+
+
+def test_a_corrected_question_replaces_the_question():
+    d = decision(question="Which practices does the Act ban?", changes=["question"])
+    [new] = apply_audit([golden()], {d.id: d}, "v4")
+    assert new.question == "Which practices does the Act ban?"
+    assert "audit v4 by Claude agents (sonnet): question" in new.notes
+
+
+def test_without_a_corrected_question_the_question_stays():
+    [new] = apply_audit([golden()], {"qa-0001": decision()}, "v4")
+    assert new.question == golden().question
+
+
+def test_a_translated_factual_candidate_is_added():
+    cand = tr_candidate()
+    items = add_audited([golden()], [cand], {cand.id: tr_decision(cand)}, "v4")
+    assert [i.id for i in items] == ["qa-0001", "tr-qa-0001"]
+    assert items[-1].status == "approved" and items[-1].translation_of == "qa-0001"
+    assert "audit v4 by Claude agents (sonnet)" in items[-1].notes
+
+
+def test_a_translated_candidate_cannot_change_its_labels():
+    cand = tr_candidate()
+    for change in ({"expected_provisions": ["aia/art_6"]}, {"type": "recital"},
+                   {"acceptable_provisions": ["aia/rct_29"]}):  # fmt: skip
+        with pytest.raises(ValueError, match="keeps its source's labels"):
+            add_audited([golden()], [cand], {cand.id: tr_decision(cand, **change)}, "v4")
+
+
+def test_a_rejected_translation_may_differ_and_is_kept_as_rejected():
+    cand = tr_candidate()
+    d = tr_decision(cand, status="rejected", changes=["rejected"])
+    [_, new] = add_audited([golden()], [cand], {cand.id: d}, "v4")
+    assert new.status == "rejected"

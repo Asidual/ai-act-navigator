@@ -24,6 +24,7 @@ class AuditDecision(BaseModel):
     expected_provisions: list[str]
     acceptable_provisions: list[str] = Field(default_factory=list)
     reference_answer: str | None = None  # None: keep v1's (or the fixed statement)
+    question: str | None = None  # a corrected question (golden v4 translations); None: keep
     decided_by: Literal["sonnet", "opus"]
     changes: list[str] = Field(default_factory=list)  # what differs from v1, for the notes
     note: str = ""
@@ -58,6 +59,7 @@ def apply_audit(
         out.append(
             item.model_copy(
                 update={
+                    "question": d.question or item.question,
                     "status": d.status,
                     "type": d.type,
                     "expected_provisions": d.expected_provisions,
@@ -76,17 +78,28 @@ def add_audited(
     decisions: dict[str, AuditDecision],
     version: str = "v3",
 ) -> list[GoldenItem]:
-    """The set with the audited candidates appended (golden v3: new multi-hop items).
+    """The set with the audited candidates appended (golden v3: new multi-hop items; v4:
+    translations of `dev` items).
 
-    Items already in the set are left as they are. An approved candidate must still be a
-    multi-hop question that needs two provisions: one a single provision answers is
-    rejected by the audit, not retyped."""
+    Items already in the set are left as they are. An approved multi-hop candidate must
+    still need two provisions: one a single provision answers is rejected by the audit, not
+    retyped. An approved translation keeps its labels, which are its source's: the audit
+    checks the wording, not the provisions."""
     present = {i.id for i in items}
     if clash := [c.id for c in candidates if c.id in present]:
         raise ValueError(f"already in the set: {', '.join(clash)}")
     if extra := sorted(set(decisions) - {c.id for c in candidates}):
         raise ValueError(f"audit decisions for ids that are not a candidate: {', '.join(extra)}")
+    by_id = {c.id: c for c in candidates}
     for d in decisions.values():
-        if d.status == "approved" and (d.type != "multi_hop" or len(d.expected_provisions) < 2):
+        if d.status != "approved":
+            continue
+        c = by_id[d.id]
+        if c.origin == "translated":
+            same = (d.type, d.expected_provisions, d.acceptable_provisions) == (
+                c.type, c.expected_provisions, c.acceptable_provisions)  # fmt: skip
+            if not same:
+                raise ValueError(f"{d.id}: a translation keeps its source's labels")
+        elif d.type != "multi_hop" or len(d.expected_provisions) < 2:
             raise ValueError(f"{d.id}: an approved candidate needs two provisions, multi-hop")
     return items + apply_audit(candidates, decisions, version)

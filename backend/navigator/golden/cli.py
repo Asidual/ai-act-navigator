@@ -234,12 +234,15 @@ def apply_audit_cmd(
     add: Path = typer.Option(
         None, help="Candidates the audit decides on; they are appended, the set is kept."
     ),
-    version: str = typer.Option(None, help="Audit version in the notes (default v2, v3 --add)."),
+    version: str = typer.Option(
+        None, help="Audit version in the notes (default v2, v3 with --add; v4: pass it)."
+    ),
 ):
     """Build the next version of the set from an audit; the old set and its FROZEN.json are
     kept in eval/golden/<archive>/. Without --add the audit decides every item of the set
-    (v1 -> v2); with --add it decides the candidates, which are appended (v2 -> v3). Run
-    `golden validate` and `golden freeze` after it."""
+    (v1 -> v2); with --add it decides the candidates, which are appended (v2 -> v3 with the
+    multi-hop candidates; v3 -> v4 with `--add candidates-v4.jsonl --archive v3 --version
+    v4`, the translations). Run `golden validate` and `golden freeze` after it."""
     import shutil
 
     from navigator.golden.audit import add_audited, apply_audit, load_audit
