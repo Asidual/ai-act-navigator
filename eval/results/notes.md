@@ -600,7 +600,7 @@ Stage columns: share of expected provisions among the 50 candidates of that stag
   was not run: there is no Italian lexical loss to explain).
 - **Where Italian loses, it is mostly the reranker.** Of the 12 expected provisions the
   Italian top 5 misses while the English one finds them, 8 were among the Italian
-  candidates (often ranked higher than in English) and were pushed below 5 by the
+  candidates (3 of them fused higher than in English) and were pushed below 5 by the
   reranker; 4 never reached the candidates, all in multi-hop pairs (`mh-0019`, `mh-0111`,
   `mh-0120`). MRR is about 0.05 lower in Italian in both directions and both types: a
   consistent but small hint that `bge-reranker-v2-m3` ranks Italian slightly lower; every
