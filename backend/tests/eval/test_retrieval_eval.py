@@ -142,6 +142,20 @@ def test_rescore_drops_stage_ranks_when_the_expected_provisions_change():
     assert new.items[1].stages is None  # ranks of the old provisions: dropped, not kept stale
 
 
+def test_rescore_file_leaves_a_run_already_on_the_golden_set_alone(tmp_path):
+    from navigator.eval.retrieval import EvalRun, rescore_file
+
+    run = run_retrieval_eval([item(1)], FakeRetriever({"question 1": ["x"]}), "hybrid", ks=(1,))
+    run.meta.update({"split": "test", "golden_sha256": "old"})
+    path = tmp_path / "baseline.json"
+    path.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8")
+    golden = [item(1, expected=["x"])]
+    rescore_file(path, golden, "new")
+    again = rescore_file(path, golden, "new")  # run twice: the first record stays
+    saved = EvalRun.model_validate_json(path.read_text(encoding="utf-8"))
+    assert again == saved and saved.meta["rescored_from_golden"] == "old"
+
+
 TWO = ["aia/art_6/par_2", "aia/anx_III"]
 
 

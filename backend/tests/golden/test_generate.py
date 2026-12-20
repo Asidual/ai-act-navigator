@@ -375,3 +375,22 @@ def test_cached_complete_reuses_replies_across_runs(tmp_path):
     assert second("m", "a") == "reply to a" and second("other", "a") == "reply to a"
     assert calls[-1] == ("other", "a") and len(calls) == 3
     assert len(path.read_text(encoding="utf-8").splitlines()) == 2  # failures are not kept
+
+
+def test_cached_complete_asks_again_for_replies_it_should_not_keep(tmp_path):
+    from navigator.golden.generate import cached_complete
+
+    replies = iter(["not json", '{"ok": 1}'])
+    calls = []
+
+    def complete(model, prompt):
+        calls.append(prompt)
+        return next(replies)
+
+    path = tmp_path / "calls.jsonl"
+    usable = lambda reply: reply.startswith("{")  # noqa: E731
+    assert cached_complete(complete, path, keep=usable)("m", "a") == "not json"
+    rerun = cached_complete(complete, path, keep=usable)  # the bad reply is not reused
+    assert rerun("m", "a") == '{"ok": 1}' and rerun("m", "a") == '{"ok": 1}'
+    assert len(calls) == 2
+    assert len(path.read_text(encoding="utf-8").splitlines()) == 2  # both kept as a record

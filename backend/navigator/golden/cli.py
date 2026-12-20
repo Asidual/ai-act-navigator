@@ -159,7 +159,7 @@ def translate(
     `<out>.calls.jsonl`, so an interrupted run resumes when the same command is rerun.
     Candidates join the set only through `golden apply-audit --add`."""
     from navigator.corpus.build import load_provisions
-    from navigator.golden.generate import cached_complete, litellm_complete
+    from navigator.golden.generate import _json_object, cached_complete, litellm_complete
     from navigator.golden.schema import load_golden, save_golden
     from navigator.golden.translate import translate_items, translation_sources
 
@@ -174,7 +174,10 @@ def translate(
     def complete(model_id: str, prompt: str) -> str:
         return litellm_complete(model_id, prompt, max_tokens=1024, timeout=240, temperature=0.0)
 
-    cached = cached_complete(complete, out.with_suffix(".calls.jsonl"))
+    # a reply with no JSON object is recorded but asked again on the next run
+    cached = cached_complete(
+        complete, out.with_suffix(".calls.jsonl"), keep=lambda reply: bool(_json_object(reply))
+    )
     typer.echo(f"{len(sources)} items to translate ({len(done)} already in {out})")
     new, failed = translate_items(sources, load_provisions(settings.corpus_dir), cached, model)
     save_golden(out, candidates + new)

@@ -260,10 +260,13 @@ def litellm_complete(
     return response.choices[0].message.content or ""
 
 
-def cached_complete(complete: Complete, path: Path) -> Complete:
+def cached_complete(
+    complete: Complete, path: Path, keep: Callable[[str], bool] | None = None
+) -> Complete:
     """`complete` with its replies kept in `path` (JSONL), keyed by model and prompt, so an
     interrupted generation run resumes without repeating finished calls. Failed calls are
-    not kept. The file is also a record of every reply the models gave."""
+    not kept. The file is also a record of every reply the models gave. `keep`: replies it
+    rejects (e.g. not JSON) are recorded but never reused, so a rerun asks again."""
     import hashlib
 
     def key(model: str, prompt: str) -> str:
@@ -274,16 +277,19 @@ def cached_complete(complete: Complete, path: Path) -> Complete:
         for line in path.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 row = json.loads(line)
-                cache[row["key"]] = row["reply"]
+                if keep is None or keep(row["reply"]):
+                    cache[row["key"]] = row["reply"]
 
     def call(model: str, prompt: str) -> str:
         k = key(model, prompt)
-        if k not in cache:
-            reply = complete(model, prompt)
+        if k in cache:
+            return cache[k]
+        reply = complete(model, prompt)
+        if keep is None or keep(reply):
             cache[k] = reply
-            path.parent.mkdir(parents=True, exist_ok=True)
-            with path.open("a", encoding="utf-8", newline="\n") as f:
-                f.write(json.dumps({"key": k, "model": model, "reply": reply}) + "\n")
-        return cache[k]
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps({"key": k, "model": model, "reply": reply}) + "\n")
+        return reply
 
     return call

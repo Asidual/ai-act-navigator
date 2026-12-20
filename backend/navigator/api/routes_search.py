@@ -62,7 +62,7 @@ def missing_index_detail(model: str) -> str:
     return f"Index '{model}' has no embeddings. Build it with: {command}"
 
 
-@router.get("/search", response_model=SearchResult)
+@router.get("/search", response_model=SearchResult, response_model_exclude={"stages"})
 def search(
     q: str = Query(..., min_length=1, max_length=1000),
     lang: Literal["en", "it"] = "en",

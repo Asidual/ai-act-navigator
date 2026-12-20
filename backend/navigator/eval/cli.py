@@ -343,7 +343,9 @@ def compare(
 def lang_pairs_cmd(
     run: Path = typer.Option(..., help="A retrieval run made with --stages."),
     out: Path = typer.Option(None, help="Report file (default eval/results/lang-pairs/<run>)."),
-    within: int = typer.Option(50, help="Candidate window of the dense, lexical, fused stages."),
+    within: int = typer.Option(
+        None, help="Candidate window of the dense, lexical, fused stages (default: the run's)."
+    ),
 ):
     """English against Italian on the translated pairs of the golden set, stage by stage,
     with the Italian - English difference and its paired 95 % interval."""
@@ -355,7 +357,8 @@ def lang_pairs_cmd(
     traced = EvalRun.model_validate_json(run.read_text(encoding="utf-8"))
     golden = load_golden(settings.eval_dir / "golden" / "qa.jsonl")
     try:
-        result = pair_report(traced, golden, within)
+        golden_sha = _sha256(settings.eval_dir / "golden" / "qa.jsonl")
+        result = pair_report(traced, golden, within, golden_sha)
     except ValueError as exc:
         raise typer.BadParameter(str(exc), param_hint="--run") from exc
     result = {"run": run.name, "run_meta": traced.meta, **result}
@@ -434,13 +437,16 @@ def lang_gate_cmd(
     from navigator.golden.schema import load_golden
 
     base, new = (EvalRun.model_validate_json(p.read_text(encoding="utf-8")) for p in (a, b))
-    if rule == "dev":
-        golden = load_golden(get_settings().eval_dir / "golden" / "qa.jsonl")
-        typer.echo(json.dumps(dev_gate(base, new, golden)))
-    elif rule == "adoption":
-        typer.echo(json.dumps(adoption_rule(base, new, lang)))
-    else:
-        raise typer.BadParameter("rule must be dev or adoption", param_hint="--rule")
+    try:
+        if rule == "dev":
+            golden = load_golden(get_settings().eval_dir / "golden" / "qa.jsonl")
+            typer.echo(json.dumps(dev_gate(base, new, golden)))
+        elif rule == "adoption":
+            typer.echo(json.dumps(adoption_rule(base, new, lang)))
+        else:
+            raise typer.BadParameter("rule must be dev or adoption", param_hint="--rule")
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--b") from exc
 
 
 @app.command()

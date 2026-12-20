@@ -304,7 +304,11 @@ def rescore(run: EvalRun, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
 
 def rescore_file(path: Path, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
     """`rescore` one run file in place (e.g. the CI baseline, `eval/baselines/`); git keeps
-    the old version."""
-    run = rescore(EvalRun.model_validate_json(path.read_text(encoding="utf-8")), golden, golden_sha)
+    the old version. A run already scored on `golden_sha` is left as it is, so running it
+    twice keeps the record of the set it was rescored from."""
+    stored = EvalRun.model_validate_json(path.read_text(encoding="utf-8"))
+    if stored.meta.get("golden_sha256") == golden_sha:
+        return stored
+    run = rescore(stored, golden, golden_sha)
     path.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
     return run

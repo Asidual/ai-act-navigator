@@ -29,16 +29,28 @@ def found(rank, expected=(A,)):
     return {s: dict.fromkeys(expected, rank) for s in ("dense", "lexical", "fused", "rerank")}
 
 
-def r(gid, lang, recall5, rr, stages=None, expected=(A,), type_="factual"):
+def final_hits(stages):
+    """Final hits in the order of the rerank ranks (a run without expansion); provisions on
+    one rank take the next places."""
+    hits: list[str] = []
+    ranked = sorted((k, p) for p, k in (stages or {}).get("rerank", {}).items() if k)
+    for k, pid in ranked:
+        hits += [f"aia/other_{i}" for i in range(len(hits), k - 1)]
+        hits.append(pid)
+    return hits
+
+
+def r(gid, lang, recall5, rr, stages=None, expected=(A,), type_="factual", hits=None):
+    stages = found(1, expected) if stages is None else stages
     return ItemResult(
-        id=gid, lang=lang, type=type_, expected=list(expected), hits=[], first_rank=None,
-        recall={"recall@5": recall5}, rr=rr, timings_ms={},
-        stages=found(1, expected) if stages is None else stages,
+        id=gid, lang=lang, type=type_, expected=list(expected),
+        hits=final_hits(stages) if hits is None else hits, first_rank=None,
+        recall={"recall@5": recall5}, rr=rr, timings_ms={}, stages=stages,
     )  # fmt: skip
 
 
-def run(*items):
-    return EvalRun(items=list(items))
+def run(*items, **meta):
+    return EvalRun(items=list(items), meta=meta)
 
 
 def test_pairs_are_approved_translations_with_approved_sources():
@@ -187,6 +199,53 @@ def test_run_without_stages_is_refused():
         pair_report(plain, golden)
 
 
+def test_a_provision_pinned_into_the_final_top_5_is_not_lost():
+    expected = (A, B)
+    golden = pair("qa-0001", "en", expected=expected)
+    it_stages = found(1, expected) | {"fused": {A: 3, B: 7}, "rerank": {A: 9, B: 12}}
+    pinned = ["aia/other", "aia/other", "aia/other", A, "aia/other"]  # expansion pinned A
+    report = pair_report(
+        run(
+            r("qa-0001", "en", 1.0, 1.0, expected=expected),
+            r("tr-qa-0001", "it", 0.5, 0.25, expected=expected, stages=it_stages, hits=pinned),
+        ),
+        golden,
+    )
+    [loss] = report["losses"]
+    assert loss["it_lost_at"] == {B: "rerank"}
+
+
+def test_run_without_a_rerank_stage_is_refused():
+    golden = pair("qa-0001", "en")
+    stages = {s: {A: 1} for s in ("dense", "lexical", "fused")}  # a hybrid run, no rerank
+    hybrid = run(
+        r("qa-0001", "en", 1, 1, stages=stages), r("tr-qa-0001", "it", 1, 1, stages=stages)
+    )
+    with pytest.raises(ValueError, match="hybrid_rerank"):
+        pair_report(hybrid, golden)
+
+
+def test_pairs_left_out_by_the_audit_are_listed_as_skipped():
+    golden = pair("qa-0001", "en") + pair("qa-0002", "en", tr_status="rejected")
+    report = pair_report(run(r("qa-0001", "en", 1, 1), r("tr-qa-0001", "it", 1, 1)), golden)
+    assert report["skipped"] == ["tr-qa-0002"]
+
+
+def test_window_defaults_to_the_runs_candidates():
+    golden = pair("qa-0001", "en")
+    report = pair_report(
+        run(r("qa-0001", "en", 1, 1), r("tr-qa-0001", "it", 1, 1), candidates=20), golden
+    )
+    assert report["within"] == 20 and "dense@20" in report["groups"]["all"]
+
+
+def test_a_run_scored_on_another_golden_set_is_refused():
+    golden = pair("qa-0001", "en")
+    old = run(r("qa-0001", "en", 1, 1), r("tr-qa-0001", "it", 1, 1), golden_sha256="old")
+    with pytest.raises(ValueError, match="rescore"):
+        pair_report(old, golden, golden_sha="new")
+
+
 # The dev gate and the test adoption rule (design, "Calls made after the builder check")
 
 
@@ -269,3 +328,12 @@ def test_adoption_fails_when_the_other_language_loses_more_than_one_item():
     base, new, _ = runs(up + down)
     rule = adoption_rule(base, new, "it")
     assert rule["other_gross_loss"] == 1.5 and rule["adopted"] is False
+
+
+def test_gate_and_rule_refuse_runs_on_different_inputs():
+    base, new, golden = runs([("qa-0001", "it", "generated", 0, 1)])
+    base.meta, new.meta = {"golden_sha256": "a"}, {"golden_sha256": "b"}
+    with pytest.raises(ValueError, match="golden"):
+        dev_gate(base, new, golden)
+    with pytest.raises(ValueError, match="golden"):
+        adoption_rule(base, new, "it")

@@ -149,3 +149,8 @@ def test_search_without_expansion_when_off_lexical_or_italian():
     http.get("/v1/search", params={"q": "x", "lang": "en", "mode": "lexical"})
     http.get("/v1/search", params={"q": "x", "lang": "it"})
     assert [b.calls[0]["options"] for b in built] == [{}, {}, {}]
+
+
+def test_search_response_leaves_out_the_eval_trace():
+    body = client()[0].get("/v1/search", params={"q": "subliminal", "lang": "en"}).json()
+    assert "stages" not in body  # only `eval retrieval --stages` records it

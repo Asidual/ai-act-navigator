@@ -14,6 +14,8 @@ from typing import Any, Literal
 import numpy as np
 from pydantic import BaseModel
 
+from navigator.eval.gate import SAME_INPUTS
+from navigator.eval.metrics import covers
 from navigator.eval.retrieval import EvalRun, ItemResult, paired_change
 from navigator.eval.stats import mcnemar, paired_bootstrap_diff
 from navigator.golden.schema import GoldenItem
@@ -98,8 +100,10 @@ def _translation(pairs: list[tuple[ItemResult, ItemResult]]) -> dict[str, Any]:
 
 
 def _in_top(item: ItemResult, pid: str) -> bool:
-    rank = item.stages.get("rerank", {}).get(pid)
-    return rank is not None and rank <= TOP
+    """The provision is covered by one of the final top 5 hits (after any expansion), by the
+    recall rule."""
+    whole = [not p for p in item.partial] if item.partial else [True] * len(item.hits)
+    return any(covers(h, pid, w) for h, w in list(zip(item.hits, whole, strict=True))[:TOP])
 
 
 def _lost_at(it: ItemResult, en: ItemResult, window: int) -> dict[str, str]:
@@ -116,19 +120,36 @@ def _lost_at(it: ItemResult, en: ItemResult, window: int) -> dict[str, str]:
     return out
 
 
-def pair_report(run: EvalRun, golden: list[GoldenItem], within: int = 50) -> dict[str, Any]:
-    """Paired English-Italian comparison by stage over the pairs scored on both sides."""
+def pair_report(
+    run: EvalRun, golden: list[GoldenItem], within: int | None = None, golden_sha: str | None = None
+) -> dict[str, Any]:
+    """Paired English-Italian comparison by stage over the pairs scored on both sides.
+    `within`: the candidate window, by default the run's candidates; `golden_sha`: the set's
+    sha, which the run must have been scored on."""
+    scored_on = run.meta.get("golden_sha256")
+    if golden_sha and scored_on and scored_on != golden_sha:
+        raise ValueError(
+            f"run scored on golden {scored_on[:8]}, the set is {golden_sha[:8]}: rescore it "
+            "(eval rescore --file)"
+        )
     results = {r.id: r for r in run.items}
     if any(r.stages is None for r in results.values()):
         raise ValueError("run has no stage trace; rerun eval retrieval with --stages")
+    if any(not {"fused", "rerank"} <= r.stages.keys() for r in results.values()):
+        raise ValueError("stage trace has no fused or rerank list: lang-pairs needs a "
+                         "hybrid_rerank run")  # fmt: skip
+    within = within or int(run.meta.get("candidates") or 50)
     questions = {g.id: g.question for g in golden}
     groups: dict[str, list[tuple[ItemResult, ItemResult]]] = {
         "all": [],
         "en>it": [],
         "it>en": [],
     }
-    skipped, losses, source_translation = [], [], []
-    for p in lang_pairs(golden):
+    paired = lang_pairs(golden)
+    kept = {p.translation for p in paired}
+    skipped = [g.id for g in golden if g.origin == "translated" and g.id not in kept]
+    losses, source_translation = [], []
+    for p in paired:
         if p.source not in results or p.translation not in results:
             skipped.append(p.translation)
             continue
@@ -177,10 +198,20 @@ def _gross_loss(pairs: list[tuple[ItemResult, ItemResult]]) -> float:
     return round(sum(-d for d in _change(pairs) if d < 0), 6)
 
 
+def _same_inputs(base: EvalRun, new: EvalRun) -> None:
+    for key in SAME_INPUTS:
+        if base.meta.get(key) != new.meta.get(key):
+            raise ValueError(
+                f"{key.removesuffix('_sha256')} differs ({base.meta.get(key)} vs "
+                f"{new.meta.get(key)}): runs on different inputs are not comparable"
+            )
+
+
 def dev_gate(base: EvalRun, new: EvalRun, golden: list[GoldenItem]) -> dict[str, Any]:
     """Does `new` earn a `test` run? Italian gains at least two items net over all its
     answerable `dev` items, its original (not translated) items do not lose overall, and
     English loses at most one item gross."""
+    _same_inputs(base, new)
     origin = {g.id: g.origin for g in golden}
     pairs = _shared(base, new)
     italian = [(a, b) for a, b in pairs if b.lang == "it"]
@@ -202,6 +233,7 @@ def adoption_rule(base: EvalRun, new: EvalRun, lang: str) -> dict[str, Any]:
     """The `test` rule for one language: adopted if the paired bootstrap 95 % interval of
     that language's recall@5 change lies above 0 and the other language loses at most one
     item gross. (Not named `test_*`: pytest would collect it.)"""
+    _same_inputs(base, new)
     change = paired_change(base, new, key="recall@5", lang=lang)
     other = [(a, b) for a, b in _shared(base, new) if b.lang != lang]
     rule = {
