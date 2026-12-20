@@ -4,7 +4,7 @@
     "fast": false,
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3",
-    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
+    "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base",
@@ -18,7 +18,7 @@
     ],
     "date": "2026-12-08T01:05:46+00:00",
     "git_sha": "ae8e30b96873bbb32a3422b441cb96a255523c0a",
-    "rescored_from_golden": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "rescored_from_golden": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
     "not_retrieved": [
       "mh-0002",
       "mh-0003",
@@ -182,7 +182,8 @@
         "rerank": 11591.14
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0002",
@@ -227,7 +228,8 @@
         "rerank": 7556.5
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0003",
@@ -272,7 +274,8 @@
         "rerank": 9879.05
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0006",
@@ -317,7 +320,8 @@
         "rerank": 10470.21
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0007",
@@ -362,7 +366,8 @@
         "rerank": 8175.06
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0008",
@@ -407,7 +412,8 @@
         "rerank": 7466.06
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0009",
@@ -452,7 +458,8 @@
         "rerank": 10521.37
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0010",
@@ -500,7 +507,8 @@
         "rerank": 10930.59
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0011",
@@ -545,7 +553,8 @@
         "rerank": 8872.43
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0012",
@@ -590,7 +599,8 @@
         "rerank": 10151.55
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0014",
@@ -635,7 +645,8 @@
         "rerank": 8476.0
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0015",
@@ -680,7 +691,8 @@
         "rerank": 8853.04
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0016",
@@ -725,7 +737,8 @@
         "rerank": 7687.96
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0018",
@@ -770,7 +783,8 @@
         "rerank": 9695.65
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0019",
@@ -815,7 +829,8 @@
         "rerank": 9606.11
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0020",
@@ -860,7 +875,8 @@
         "rerank": 8054.04
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0022",
@@ -906,7 +922,8 @@
         "rerank": 9202.54
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0025",
@@ -951,7 +968,8 @@
         "rerank": 10952.3
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0027",
@@ -996,7 +1014,8 @@
         "rerank": 9719.18
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0028",
@@ -1041,7 +1060,8 @@
         "rerank": 9572.86
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0029",
@@ -1087,7 +1107,8 @@
         "rerank": 8795.29
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0032",
@@ -1132,7 +1153,8 @@
         "rerank": 8438.17
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0034",
@@ -1178,7 +1200,8 @@
         "rerank": 8851.17
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0035",
@@ -1223,7 +1246,8 @@
         "rerank": 9655.84
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0036",
@@ -1269,7 +1293,8 @@
         "rerank": 8970.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0037",
@@ -1314,7 +1339,8 @@
         "rerank": 9101.32
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0039",
@@ -1359,7 +1385,8 @@
         "rerank": 8451.63
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0040",
@@ -1405,7 +1432,8 @@
         "rerank": 9840.84
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0041",
@@ -1450,7 +1478,8 @@
         "rerank": 8545.23
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0043",
@@ -1495,7 +1524,8 @@
         "rerank": 9381.91
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0045",
@@ -1540,7 +1570,8 @@
         "rerank": 9908.93
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0046",
@@ -1585,7 +1616,8 @@
         "rerank": 8268.64
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0047",
@@ -1630,7 +1662,8 @@
         "rerank": 7829.21
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0049",
@@ -1675,7 +1708,8 @@
         "rerank": 9396.88
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0050",
@@ -1720,7 +1754,8 @@
         "rerank": 8262.27
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0052",
@@ -1765,7 +1800,8 @@
         "rerank": 10124.69
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0053",
@@ -1810,7 +1846,8 @@
         "rerank": 8627.28
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0054",
@@ -1855,7 +1892,8 @@
         "rerank": 10456.55
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0056",
@@ -1900,7 +1938,8 @@
         "rerank": 7835.25
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0057",
@@ -1945,7 +1984,8 @@
         "rerank": 8690.47
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0058",
@@ -1990,7 +2030,8 @@
         "rerank": 8955.49
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0059",
@@ -2035,7 +2076,8 @@
         "rerank": 9418.29
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0061",
@@ -2080,7 +2122,8 @@
         "rerank": 9260.24
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0062",
@@ -2125,7 +2168,8 @@
         "rerank": 8979.94
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0064",
@@ -2170,7 +2214,8 @@
         "rerank": 9899.05
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0065",
@@ -2215,7 +2260,8 @@
         "rerank": 9438.06
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0067",
@@ -2260,7 +2306,8 @@
         "rerank": 10120.17
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0069",
@@ -2305,7 +2352,8 @@
         "rerank": 7856.36
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0071",
@@ -2350,7 +2398,8 @@
         "rerank": 8163.11
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0072",
@@ -2395,7 +2444,8 @@
         "rerank": 10382.96
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0075",
@@ -2440,7 +2490,8 @@
         "rerank": 10998.25
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0076",
@@ -2485,7 +2536,8 @@
         "rerank": 8271.92
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0077",
@@ -2530,7 +2582,8 @@
         "rerank": 11068.67
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0078",
@@ -2576,7 +2629,8 @@
         "rerank": 10448.62
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0079",
@@ -2621,7 +2675,8 @@
         "rerank": 11885.36
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0080",
@@ -2666,7 +2721,8 @@
         "rerank": 7855.44
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0081",
@@ -2711,7 +2767,8 @@
         "rerank": 11117.62
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0082",
@@ -2756,7 +2813,8 @@
         "rerank": 9785.17
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0083",
@@ -2802,7 +2860,8 @@
         "rerank": 8407.82
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0085",
@@ -2847,7 +2906,8 @@
         "rerank": 9864.86
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0087",
@@ -2892,7 +2952,8 @@
         "rerank": 10488.78
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0090",
@@ -2938,7 +2999,8 @@
         "rerank": 8127.54
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0091",
@@ -2983,7 +3045,8 @@
         "rerank": 10560.84
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0092",
@@ -3028,7 +3091,8 @@
         "rerank": 12047.04
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0093",
@@ -3073,7 +3137,8 @@
         "rerank": 10497.95
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0094",
@@ -3119,7 +3184,8 @@
         "rerank": 10776.79
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0095",
@@ -3164,7 +3230,8 @@
         "rerank": 9305.96
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0096",
@@ -3209,7 +3276,8 @@
         "rerank": 11688.73
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0097",
@@ -3254,7 +3322,8 @@
         "rerank": 12260.16
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0098",
@@ -3299,7 +3368,8 @@
         "rerank": 11273.77
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0099",
@@ -3344,7 +3414,8 @@
         "rerank": 10083.77
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0100",
@@ -3389,7 +3460,8 @@
         "rerank": 8362.9
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0101",
@@ -3434,7 +3506,8 @@
         "rerank": 8819.36
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0103",
@@ -3479,7 +3552,8 @@
         "rerank": 10286.68
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0104",
@@ -3524,7 +3598,8 @@
         "rerank": 10138.32
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0105",
@@ -3569,7 +3644,8 @@
         "rerank": 11441.12
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0106",
@@ -3614,7 +3690,8 @@
         "rerank": 10511.11
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0109",
@@ -3660,7 +3737,8 @@
         "rerank": 11039.43
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0113",
@@ -3705,7 +3783,8 @@
         "rerank": 11176.29
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0114",
@@ -3750,7 +3829,8 @@
         "rerank": 7866.49
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0118",
@@ -3795,7 +3875,8 @@
         "rerank": 10960.33
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0119",
@@ -3840,7 +3921,8 @@
         "rerank": 11134.47
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0120",
@@ -3885,7 +3967,8 @@
         "rerank": 9760.57
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0121",
@@ -3930,7 +4013,8 @@
         "rerank": 9281.7
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0123",
@@ -3976,7 +4060,8 @@
         "rerank": 12472.61
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0125",
@@ -4021,7 +4106,8 @@
         "rerank": 10953.79
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0126",
@@ -4066,7 +4152,8 @@
         "rerank": 10058.68
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0129",
@@ -4112,7 +4199,8 @@
         "rerank": 10181.99
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0130",
@@ -4157,7 +4245,8 @@
         "rerank": 10320.98
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0131",
@@ -4202,7 +4291,8 @@
         "rerank": 9560.64
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0134",
@@ -4248,7 +4338,8 @@
         "rerank": 11092.59
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0135",
@@ -4293,7 +4384,8 @@
         "rerank": 12440.79
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0136",
@@ -4338,7 +4430,8 @@
         "rerank": 9685.86
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0137",
@@ -4383,7 +4476,8 @@
         "rerank": 10094.95
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0138",
@@ -4428,7 +4522,8 @@
         "rerank": 10607.49
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0139",
@@ -4473,7 +4568,8 @@
         "rerank": 10057.04
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0140",
@@ -4519,7 +4615,8 @@
         "rerank": 12019.83
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0141",
@@ -4564,7 +4661,8 @@
         "rerank": 11434.49
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0142",
@@ -4609,7 +4707,8 @@
         "rerank": 8989.57
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0144",
@@ -4654,7 +4753,8 @@
         "rerank": 9839.3
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0147",
@@ -4699,7 +4799,8 @@
         "rerank": 14327.52
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0149",
@@ -4744,7 +4845,8 @@
         "rerank": 10858.24
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0150",
@@ -4789,7 +4891,8 @@
         "rerank": 10189.93
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0151",
@@ -4834,7 +4937,8 @@
         "rerank": 9535.54
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0152",
@@ -4879,7 +4983,8 @@
         "rerank": 10167.52
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0153",
@@ -4924,7 +5029,8 @@
         "rerank": 10035.7
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0154",
@@ -4969,7 +5075,8 @@
         "rerank": 10741.32
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0155",
@@ -5014,7 +5121,8 @@
         "rerank": 10408.3
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0160",
@@ -5059,7 +5167,8 @@
         "rerank": 10722.22
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0162",
@@ -5104,7 +5213,8 @@
         "rerank": 11038.01
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0163",
@@ -5149,7 +5259,8 @@
         "rerank": 12911.24
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0164",
@@ -5194,7 +5305,8 @@
         "rerank": 10185.7
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0165",
@@ -5239,7 +5351,8 @@
         "rerank": 10377.76
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0166",
@@ -5284,7 +5397,8 @@
         "rerank": 12749.51
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0167",
@@ -5329,7 +5443,8 @@
         "rerank": 11722.46
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0168",
@@ -5375,7 +5490,8 @@
         "rerank": 11247.71
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0169",
@@ -5420,7 +5536,8 @@
         "rerank": 13206.24
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0170",
@@ -5465,7 +5582,8 @@
         "rerank": 12301.43
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0171",
@@ -5510,7 +5628,8 @@
         "rerank": 12398.9
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0172",
@@ -5555,7 +5674,8 @@
         "rerank": 12761.97
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0174",
@@ -5601,7 +5721,8 @@
         "rerank": 12615.02
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0176",
@@ -5646,7 +5767,8 @@
         "rerank": 12417.64
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0182",
@@ -5691,7 +5813,8 @@
         "rerank": 9722.44
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0187",
@@ -5736,7 +5859,8 @@
         "rerank": 11221.64
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0194",
@@ -5783,7 +5907,8 @@
         "rerank": 11351.67
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0196",
@@ -5829,7 +5954,8 @@
         "rerank": 9432.98
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0197",
@@ -5874,7 +6000,8 @@
         "rerank": 9834.93
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0202",
@@ -5920,7 +6047,8 @@
         "rerank": 9004.11
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0213",
@@ -5966,7 +6094,8 @@
         "rerank": 10153.0
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0221",
@@ -6011,7 +6140,8 @@
         "rerank": 11586.13
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     }
   ]
 }

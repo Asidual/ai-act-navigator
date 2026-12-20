@@ -7,11 +7,11 @@
     "reranker": "bge-reranker-v2-m3",
     "candidates": 50,
     "grade": "filter",
-    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
+    "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "git_sha": "9778573f06d8cbe865847b6a867e7b481fecf46a",
     "created": "2026-12-04T09:44:07.167711+00:00",
-    "rescored_from_golden": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87"
+    "rescored_from_golden": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee"
   },
   "threshold": 0.0,
   "metrics": {
@@ -29,7 +29,13 @@
     "citation_precision": 0.7456,
     "citation_recall": 0.8753,
     "latency_p50_ms": 20003.5,
-    "latency_p95_ms": 24008.4
+    "latency_p95_ms": 24008.4,
+    "first_candidates_p50_ms": null,
+    "first_candidates_p95_ms": null,
+    "first_passages_p50_ms": null,
+    "first_passages_p95_ms": null,
+    "first_token_p50_ms": null,
+    "first_token_p95_ms": null
   },
   "sweep": [
     {
@@ -47,7 +53,13 @@
       "citation_precision": 0.7456,
       "citation_recall": 0.8753,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.01,
@@ -64,7 +76,13 @@
       "citation_precision": 0.7456,
       "citation_recall": 0.8753,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.02,
@@ -81,7 +99,13 @@
       "citation_precision": 0.7435,
       "citation_recall": 0.8743,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.05,
@@ -98,7 +122,13 @@
       "citation_precision": 0.7413,
       "citation_recall": 0.8732,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.1,
@@ -115,7 +145,13 @@
       "citation_precision": 0.7413,
       "citation_recall": 0.8732,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.2,
@@ -132,7 +168,13 @@
       "citation_precision": 0.7391,
       "citation_recall": 0.8722,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.3,
@@ -149,7 +191,13 @@
       "citation_precision": 0.7367,
       "citation_recall": 0.8688,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.5,
@@ -166,7 +214,13 @@
       "citation_precision": 0.7392,
       "citation_recall": 0.8776,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.7,
@@ -183,7 +237,13 @@
       "citation_precision": 0.7388,
       "citation_recall": 0.8824,
       "latency_p50_ms": 20003.5,
-      "latency_p95_ms": 24008.4
+      "latency_p95_ms": 24008.4,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     }
   ],
   "items": [
@@ -221,7 +281,8 @@
       "acceptable": [
         "aia/art_5/par_4",
         "aia/art_5/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0002",
@@ -252,7 +313,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_20/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0003",
@@ -288,7 +350,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_101/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0006",
@@ -318,7 +381,8 @@
         "generate": 2219.92
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0007",
@@ -349,7 +413,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_45/par_3"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0008",
@@ -382,7 +447,8 @@
       "acceptable": [
         "aia/art_31/par_4",
         "aia/art_31/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0009",
@@ -413,7 +479,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_52/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0010",
@@ -449,7 +516,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_5/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0011",
@@ -478,7 +546,8 @@
         "generate": 2131.77
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0012",
@@ -511,7 +580,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_95/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0014",
@@ -542,7 +612,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_76/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0015",
@@ -574,7 +645,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/art_113"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0016",
@@ -611,7 +683,8 @@
         "aia/art_73/par_2",
         "aia/art_73/par_6",
         "aia/art_26/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0018",
@@ -643,7 +716,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_7/par_3"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0019",
@@ -672,7 +746,8 @@
         "generate": 1466.0
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0020",
@@ -702,7 +777,8 @@
         "generate": 3067.31
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0022",
@@ -738,7 +814,8 @@
         "aia/art_9/par_1",
         "aia/art_16/pt_a",
         "aia/art_72/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0025",
@@ -767,7 +844,8 @@
         "generate": 1824.38
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0027",
@@ -796,7 +874,8 @@
         "generate": 1150.09
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0028",
@@ -829,7 +908,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_72/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0029",
@@ -866,7 +946,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_11/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0032",
@@ -897,7 +978,8 @@
         "generate": 1870.21
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0034",
@@ -933,7 +1015,8 @@
         "aia/art_48/par_2",
         "aia/art_48/par_4",
         "aia/art_48/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0035",
@@ -964,7 +1047,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_62/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0036",
@@ -995,7 +1079,8 @@
         "generate": 2340.28
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0037",
@@ -1026,7 +1111,8 @@
         "generate": 3397.08
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0039",
@@ -1064,7 +1150,8 @@
       "acceptable": [
         "aia/art_99/par_6",
         "aia/art_99/par_7"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0040",
@@ -1095,7 +1182,8 @@
       "acceptable": [
         "aia/art_79/par_2",
         "aia/art_16/pt_j"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0041",
@@ -1128,7 +1216,8 @@
       "acceptable": [
         "aia/art_17/par_2",
         "aia/art_63/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0043",
@@ -1157,7 +1246,8 @@
         "generate": 1290.89
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0045",
@@ -1186,7 +1276,8 @@
         "generate": 1610.91
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0046",
@@ -1218,7 +1309,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_85"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0047",
@@ -1251,7 +1343,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/rct_139"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0049",
@@ -1280,7 +1373,8 @@
         "generate": 1635.71
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0050",
@@ -1314,7 +1408,8 @@
       "acceptable": [
         "aia/art_28/par_3",
         "aia/art_28/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0052",
@@ -1346,7 +1441,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/art_63/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0053",
@@ -1375,7 +1471,8 @@
         "generate": 1289.59
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0054",
@@ -1404,7 +1501,8 @@
         "generate": 1283.29
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0056",
@@ -1433,7 +1531,8 @@
         "generate": 1105.09
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0057",
@@ -1465,7 +1564,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_6/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0058",
@@ -1497,7 +1597,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_6/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0059",
@@ -1529,7 +1630,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_6/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0061",
@@ -1562,7 +1664,8 @@
       "acceptable": [
         "aia/art_6/par_2",
         "aia/rct_58"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0062",
@@ -1594,7 +1697,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/anx_VIII/sec_B/pt_8"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0064",
@@ -1626,7 +1730,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_6/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0065",
@@ -1661,7 +1766,8 @@
       "acceptable": [
         "aia/anx_IV/pt_2/pt_g",
         "aia/art_13/par_3/pt_b/pt_ii"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0067",
@@ -1693,7 +1799,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/rct_62"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0069",
@@ -1729,7 +1836,8 @@
         "aia/anx_VII/pt_3",
         "aia/anx_VII/pt_4",
         "aia/anx_VII/pt_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0071",
@@ -1763,7 +1871,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/anx_VII/pt_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0072",
@@ -1799,7 +1908,8 @@
       "acceptable": [
         "aia/art_5/par_1/pt_d",
         "aia/art_6/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0075",
@@ -1831,7 +1941,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/anx_IV/pt_1/pt_b"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0076",
@@ -1863,7 +1974,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_47/par_4"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0077",
@@ -1892,7 +2004,8 @@
         "generate": 3957.82
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0078",
@@ -1929,7 +2042,8 @@
         "aia/rct_35",
         "aia/art_5/par_1/pt_h",
         "aia/art_5/par_4"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0079",
@@ -1962,7 +2076,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/rct_11"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0080",
@@ -1994,7 +2109,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/rct_66"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0081",
@@ -2023,7 +2139,8 @@
         "generate": 1818.08
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0082",
@@ -2054,7 +2171,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_111/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0083",
@@ -2089,7 +2207,8 @@
       "acceptable": [
         "aia/rct_73",
         "aia/art_14/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0085",
@@ -2120,7 +2239,8 @@
         "generate": 2505.49
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0087",
@@ -2156,7 +2276,8 @@
         "aia/art_3/pt_36",
         "aia/art_3/pt_41",
         "aia/anx_III/pt_1/pt_a"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0090",
@@ -2192,7 +2313,8 @@
         "aia/rct_74",
         "aia/art_13/par_2",
         "aia/art_13/par_3/pt_b/pt_ii"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0091",
@@ -2224,7 +2346,8 @@
       "acceptable": [
         "aia/art_21/par_1",
         "aia/art_21/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0092",
@@ -2262,7 +2385,8 @@
       "acceptable": [
         "aia/art_100/par_2",
         "aia/art_100/par_3"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0093",
@@ -2298,7 +2422,8 @@
         "aia/art_70/par_1",
         "aia/art_70/par_6",
         "aia/art_57/par_4"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0094",
@@ -2326,7 +2451,8 @@
         "generate": 1290.34
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0095",
@@ -2356,7 +2482,8 @@
         "generate": 1888.24
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0096",
@@ -2385,7 +2512,8 @@
         "generate": 1730.39
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0097",
@@ -2414,7 +2542,8 @@
         "generate": 2645.42
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0098",
@@ -2448,7 +2577,8 @@
         "aia/art_98/par_2",
         "aia/rct_135",
         "aiomni/rct_41"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0099",
@@ -2481,7 +2611,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_57/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0100",
@@ -2513,7 +2644,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/rct_150"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0101",
@@ -2544,7 +2676,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_99/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0103",
@@ -2573,7 +2706,8 @@
         "generate": 2357.0
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0104",
@@ -2602,7 +2736,8 @@
         "generate": 1135.99
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0105",
@@ -2638,7 +2773,8 @@
         "aia/rct_171",
         "aia/art_86/par_2",
         "aia/art_86/par_3"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0106",
@@ -2669,7 +2805,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_99/par_6"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0109",
@@ -2706,7 +2843,8 @@
         "aia/art_59/par_1/pt_f",
         "aia/art_59/par_1/pt_g",
         "aia/art_59/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0113",
@@ -2740,7 +2878,8 @@
         "aia/art_79/par_2",
         "aia/art_79/par_9",
         "aia/art_99/par_4"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0114",
@@ -2775,7 +2914,8 @@
       "acceptable": [
         "aia/art_28/par_4",
         "aia/art_28/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0118",
@@ -2808,7 +2948,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_46/par_7"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0119",
@@ -2840,7 +2981,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/rct_11"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0120",
@@ -2874,7 +3016,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_57/par_7"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0121",
@@ -2903,7 +3046,8 @@
         "generate": 3100.17
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0123",
@@ -2933,7 +3077,8 @@
         "generate": 1930.86
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0125",
@@ -2966,7 +3111,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/art_41/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0126",
@@ -3003,7 +3149,8 @@
         "aia/art_74/par_14",
         "aia/art_77/par_4",
         "aia/art_70/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0129",
@@ -3032,7 +3179,8 @@
       "coverage": "none",
       "acceptable": [
         "aia/art_60/par_6"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0130",
@@ -3061,7 +3209,8 @@
         "generate": 2644.93
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0131",
@@ -3094,7 +3243,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/art_78/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0134",
@@ -3127,7 +3277,8 @@
         "aia/art_6/par_4",
         "aia/art_71/par_2",
         "aia/art_71/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0135",
@@ -3156,7 +3307,8 @@
         "generate": 1702.68
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0136",
@@ -3187,7 +3339,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_65/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0137",
@@ -3217,7 +3370,8 @@
         "generate": 2975.08
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0138",
@@ -3246,7 +3400,8 @@
         "generate": 4457.92
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0139",
@@ -3276,7 +3431,8 @@
         "generate": 2274.4
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0140",
@@ -3311,7 +3467,8 @@
         "generate": 5425.71
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0141",
@@ -3340,7 +3497,8 @@
         "generate": 1227.07
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0142",
@@ -3375,7 +3533,8 @@
         "aia/art_60a/par_1",
         "aia/art_60a/par_3",
         "aia/art_60a/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0144",
@@ -3407,7 +3566,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/art_47/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0147",
@@ -3436,7 +3596,8 @@
         "generate": 3821.41
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0149",
@@ -3466,7 +3627,8 @@
       "acceptable": [
         "aia/anx_X/pt_5/pt_b",
         "aia/art_111/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0150",
@@ -3500,7 +3662,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/anx_XI/sec_1/pt_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0151",
@@ -3534,7 +3697,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/anx_IV/pt_2/pt_g"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0152",
@@ -3563,7 +3727,8 @@
         "generate": 1870.49
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0153",
@@ -3594,7 +3759,8 @@
         "generate": 2586.67
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0154",
@@ -3626,7 +3792,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/anx_XII/pt_1/pt_a"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0155",
@@ -3657,7 +3824,8 @@
         "generate": 4027.19
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0160",
@@ -3690,7 +3858,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/anx_VIII/sec_B/pt_4"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0162",
@@ -3727,7 +3896,8 @@
         "aia/anx_XI/sec_1/pt_2/pt_b",
         "aia/anx_XI/sec_1/pt_2/pt_c",
         "aia/anx_XII/pt_2/pt_c"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0163",
@@ -3760,7 +3930,8 @@
       "acceptable": [
         "aia/rct_1",
         "aia/art_1/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0164",
@@ -3798,7 +3969,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/rct_168"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0165",
@@ -3832,7 +4004,8 @@
         "aia/rct_128",
         "aia/art_3/pt_23",
         "aia/anx_VII/pt_4"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0166",
@@ -3863,7 +4036,8 @@
       "coverage": "full",
       "acceptable": [
         "aiomni/rct_34"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0167",
@@ -3892,7 +4066,8 @@
         "generate": 1839.47
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0168",
@@ -3926,7 +4101,8 @@
         "aia/art_89/par_1",
         "aia/art_88/par_2",
         "aia/rct_162"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0169",
@@ -3958,7 +4134,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/rct_127"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0170",
@@ -3991,7 +4168,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/rct_170"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0171",
@@ -4023,7 +4201,8 @@
         "generate": 4177.19
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0172",
@@ -4053,7 +4232,8 @@
         "generate": 3170.88
       },
       "coverage": "full",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0174",
@@ -4089,7 +4269,8 @@
         "aia/rct_9",
         "aia/rct_10",
         "aia/art_2/par_9"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0176",
@@ -4124,7 +4305,8 @@
         "aia/art_86/par_2",
         "aia/art_86/par_3",
         "aia/rct_171"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0177",
@@ -4148,7 +4330,8 @@
         "grade": 6654.58
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0178",
@@ -4172,7 +4355,8 @@
         "grade": 5832.72
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0179",
@@ -4196,7 +4380,8 @@
         "grade": 6175.24
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0180",
@@ -4220,7 +4405,8 @@
         "grade": 6066.37
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0181",
@@ -4247,7 +4433,8 @@
         "generate": 1613.0
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0182",
@@ -4276,7 +4463,8 @@
         "generate": 1494.03
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0183",
@@ -4300,7 +4488,8 @@
         "grade": 6377.48
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0184",
@@ -4324,7 +4513,8 @@
         "grade": 6399.11
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0185",
@@ -4348,7 +4538,8 @@
         "grade": 5423.39
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0186",
@@ -4372,7 +4563,8 @@
         "grade": 5342.16
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0187",
@@ -4408,7 +4600,8 @@
       "coverage": "full",
       "acceptable": [
         "aia/art_47/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0191",
@@ -4432,7 +4625,8 @@
         "grade": 6049.03
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0194",
@@ -4462,7 +4656,8 @@
       "coverage": "none",
       "acceptable": [
         "aia/art_43/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0196",
@@ -4492,7 +4687,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/art_58/par_2/pt_a"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0197",
@@ -4523,7 +4719,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/art_76/par_3/pt_a"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0201",
@@ -4547,7 +4744,8 @@
         "grade": 6016.53
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0202",
@@ -4581,7 +4779,8 @@
       "acceptable": [
         "aia/art_29/par_3",
         "aia/art_30/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0206",
@@ -4605,7 +4804,8 @@
         "grade": 6295.88
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0208",
@@ -4629,7 +4829,8 @@
         "grade": 6117.23
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0209",
@@ -4653,7 +4854,8 @@
         "grade": 6146.81
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0211",
@@ -4677,7 +4879,8 @@
         "grade": 6299.87
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0212",
@@ -4702,7 +4905,8 @@
         "generate": 996.72
       },
       "coverage": "partial",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0213",
@@ -4731,7 +4935,8 @@
       "coverage": "none",
       "acceptable": [
         "aia/art_71/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0218",
@@ -4755,7 +4960,8 @@
         "grade": 8035.3
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0219",
@@ -4779,7 +4985,8 @@
         "grade": 7582.08
       },
       "coverage": "none",
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0221",
@@ -4808,7 +5015,8 @@
       "coverage": "partial",
       "acceptable": [
         "aia/art_49/par_2"
-      ]
+      ],
+      "marks_ms": {}
     }
   ]
 }

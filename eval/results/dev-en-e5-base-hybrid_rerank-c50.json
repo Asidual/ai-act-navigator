@@ -5,7 +5,7 @@
     "lang": "en",
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3",
-    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
+    "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base",
@@ -20,7 +20,31 @@
       8
     ],
     "date": "2026-12-09T13:59:49+00:00",
-    "git_sha": "fad4bf2456f11810141de1e690a598e5bbe2358f"
+    "git_sha": "fad4bf2456f11810141de1e690a598e5bbe2358f",
+    "rescored_from_golden": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
+    "not_retrieved": [
+      "tr-qa-0102",
+      "tr-qa-0107",
+      "tr-qa-0108",
+      "tr-qa-0110",
+      "tr-qa-0112",
+      "tr-qa-0115",
+      "tr-qa-0116",
+      "tr-qa-0117",
+      "tr-qa-0122",
+      "tr-qa-0124",
+      "tr-qa-0128",
+      "tr-qa-0132",
+      "tr-qa-0133",
+      "tr-qa-0145",
+      "tr-qa-0148",
+      "tr-qa-0156",
+      "tr-qa-0158",
+      "tr-qa-0159",
+      "tr-qa-0161",
+      "tr-qa-0173",
+      "tr-qa-0175"
+    ]
   },
   "metrics": {
     "n": 53.0,
@@ -153,7 +177,8 @@
         "rerank": 13063.83
       },
       "pair": null,
-      "chars5": 1114.4
+      "chars5": 1114.4,
+      "stages": null
     },
     {
       "id": "qa-0005",
@@ -198,7 +223,8 @@
         "rerank": 8224.92
       },
       "pair": null,
-      "chars5": 228.8
+      "chars5": 228.8,
+      "stages": null
     },
     {
       "id": "qa-0013",
@@ -243,7 +269,8 @@
         "rerank": 8180.3
       },
       "pair": null,
-      "chars5": 655.8
+      "chars5": 655.8,
+      "stages": null
     },
     {
       "id": "qa-0017",
@@ -288,7 +315,8 @@
         "rerank": 10520.64
       },
       "pair": null,
-      "chars5": 805.4
+      "chars5": 805.4,
+      "stages": null
     },
     {
       "id": "qa-0021",
@@ -333,7 +361,8 @@
         "rerank": 11523.65
       },
       "pair": null,
-      "chars5": 1005.0
+      "chars5": 1005.0,
+      "stages": null
     },
     {
       "id": "qa-0023",
@@ -378,7 +407,8 @@
         "rerank": 8875.52
       },
       "pair": null,
-      "chars5": 516.8
+      "chars5": 516.8,
+      "stages": null
     },
     {
       "id": "qa-0024",
@@ -423,7 +453,8 @@
         "rerank": 11619.0
       },
       "pair": null,
-      "chars5": 1042.4
+      "chars5": 1042.4,
+      "stages": null
     },
     {
       "id": "qa-0026",
@@ -468,7 +499,8 @@
         "rerank": 10908.24
       },
       "pair": null,
-      "chars5": 950.2
+      "chars5": 950.2,
+      "stages": null
     },
     {
       "id": "qa-0030",
@@ -513,7 +545,8 @@
         "rerank": 11206.58
       },
       "pair": null,
-      "chars5": 702.0
+      "chars5": 702.0,
+      "stages": null
     },
     {
       "id": "qa-0031",
@@ -558,7 +591,8 @@
         "rerank": 9907.48
       },
       "pair": null,
-      "chars5": 774.4
+      "chars5": 774.4,
+      "stages": null
     },
     {
       "id": "qa-0038",
@@ -603,7 +637,8 @@
         "rerank": 11864.39
       },
       "pair": null,
-      "chars5": 948.4
+      "chars5": 948.4,
+      "stages": null
     },
     {
       "id": "qa-0042",
@@ -648,7 +683,8 @@
         "rerank": 7095.64
       },
       "pair": null,
-      "chars5": 570.0
+      "chars5": 570.0,
+      "stages": null
     },
     {
       "id": "qa-0044",
@@ -693,7 +729,8 @@
         "rerank": 12790.16
       },
       "pair": null,
-      "chars5": 914.0
+      "chars5": 914.0,
+      "stages": null
     },
     {
       "id": "qa-0048",
@@ -738,7 +775,8 @@
         "rerank": 11549.72
       },
       "pair": null,
-      "chars5": 691.8
+      "chars5": 691.8,
+      "stages": null
     },
     {
       "id": "qa-0051",
@@ -785,7 +823,8 @@
         "rerank": 10745.82
       },
       "pair": null,
-      "chars5": 1223.4
+      "chars5": 1223.4,
+      "stages": null
     },
     {
       "id": "qa-0060",
@@ -830,7 +869,8 @@
         "rerank": 11000.1
       },
       "pair": null,
-      "chars5": 733.2
+      "chars5": 733.2,
+      "stages": null
     },
     {
       "id": "qa-0063",
@@ -876,7 +916,8 @@
         "rerank": 9435.63
       },
       "pair": null,
-      "chars5": 997.0
+      "chars5": 997.0,
+      "stages": null
     },
     {
       "id": "qa-0066",
@@ -921,7 +962,8 @@
         "rerank": 12023.36
       },
       "pair": null,
-      "chars5": 809.8
+      "chars5": 809.8,
+      "stages": null
     },
     {
       "id": "qa-0068",
@@ -966,7 +1008,8 @@
         "rerank": 12502.73
       },
       "pair": null,
-      "chars5": 971.2
+      "chars5": 971.2,
+      "stages": null
     },
     {
       "id": "qa-0070",
@@ -1011,7 +1054,8 @@
         "rerank": 11861.68
       },
       "pair": null,
-      "chars5": 907.8
+      "chars5": 907.8,
+      "stages": null
     },
     {
       "id": "qa-0074",
@@ -1056,7 +1100,8 @@
         "rerank": 11482.66
       },
       "pair": null,
-      "chars5": 961.8
+      "chars5": 961.8,
+      "stages": null
     },
     {
       "id": "qa-0084",
@@ -1102,7 +1147,8 @@
         "rerank": 9784.14
       },
       "pair": null,
-      "chars5": 508.0
+      "chars5": 508.0,
+      "stages": null
     },
     {
       "id": "qa-0088",
@@ -1147,7 +1193,8 @@
         "rerank": 11853.57
       },
       "pair": null,
-      "chars5": 1209.2
+      "chars5": 1209.2,
+      "stages": null
     },
     {
       "id": "qa-0089",
@@ -1192,7 +1239,8 @@
         "rerank": 10261.54
       },
       "pair": null,
-      "chars5": 857.6
+      "chars5": 857.6,
+      "stages": null
     },
     {
       "id": "mh-0014",
@@ -1238,7 +1286,8 @@
         "rerank": 13417.77
       },
       "pair": "xref",
-      "chars5": 1035.6
+      "chars5": 1035.6,
+      "stages": null
     },
     {
       "id": "mh-0019",
@@ -1285,7 +1334,8 @@
         "rerank": 11194.47
       },
       "pair": "xref",
-      "chars5": 762.2
+      "chars5": 762.2,
+      "stages": null
     },
     {
       "id": "mh-0020",
@@ -1331,7 +1381,8 @@
         "rerank": 13005.03
       },
       "pair": "xref",
-      "chars5": 1126.0
+      "chars5": 1126.0,
+      "stages": null
     },
     {
       "id": "mh-0023",
@@ -1377,7 +1428,8 @@
         "rerank": 12126.67
       },
       "pair": "same_article",
-      "chars5": 900.6
+      "chars5": 900.6,
+      "stages": null
     },
     {
       "id": "mh-0025",
@@ -1423,7 +1475,8 @@
         "rerank": 11037.34
       },
       "pair": "same_article",
-      "chars5": 384.8
+      "chars5": 384.8,
+      "stages": null
     },
     {
       "id": "mh-0034",
@@ -1469,7 +1522,8 @@
         "rerank": 11268.98
       },
       "pair": "same_article",
-      "chars5": 1155.8
+      "chars5": 1155.8,
+      "stages": null
     },
     {
       "id": "mh-0035",
@@ -1515,7 +1569,8 @@
         "rerank": 10471.91
       },
       "pair": "same_article",
-      "chars5": 882.4
+      "chars5": 882.4,
+      "stages": null
     },
     {
       "id": "mh-0038",
@@ -1561,7 +1616,8 @@
         "rerank": 13514.92
       },
       "pair": "same_article",
-      "chars5": 770.8
+      "chars5": 770.8,
+      "stages": null
     },
     {
       "id": "mh-0055",
@@ -1607,7 +1663,8 @@
         "rerank": 12511.57
       },
       "pair": "xref",
-      "chars5": 883.0
+      "chars5": 883.0,
+      "stages": null
     },
     {
       "id": "mh-0063",
@@ -1653,7 +1710,8 @@
         "rerank": 12470.54
       },
       "pair": "xref",
-      "chars5": 994.0
+      "chars5": 994.0,
+      "stages": null
     },
     {
       "id": "mh-0065",
@@ -1699,7 +1757,8 @@
         "rerank": 9669.43
       },
       "pair": "xref",
-      "chars5": 735.0
+      "chars5": 735.0,
+      "stages": null
     },
     {
       "id": "mh-0067",
@@ -1745,7 +1804,8 @@
         "rerank": 12271.94
       },
       "pair": "xref",
-      "chars5": 887.8
+      "chars5": 887.8,
+      "stages": null
     },
     {
       "id": "mh-0068",
@@ -1791,7 +1851,8 @@
         "rerank": 12009.92
       },
       "pair": "xref",
-      "chars5": 583.4
+      "chars5": 583.4,
+      "stages": null
     },
     {
       "id": "mh-0069",
@@ -1837,7 +1898,8 @@
         "rerank": 10254.13
       },
       "pair": "xref",
-      "chars5": 868.2
+      "chars5": 868.2,
+      "stages": null
     },
     {
       "id": "mh-0076",
@@ -1883,7 +1945,8 @@
         "rerank": 10112.8
       },
       "pair": "same_article",
-      "chars5": 856.0
+      "chars5": 856.0,
+      "stages": null
     },
     {
       "id": "mh-0083",
@@ -1929,7 +1992,8 @@
         "rerank": 9962.45
       },
       "pair": "same_article",
-      "chars5": 836.2
+      "chars5": 836.2,
+      "stages": null
     },
     {
       "id": "mh-0098",
@@ -1975,7 +2039,8 @@
         "rerank": 11214.43
       },
       "pair": "xref",
-      "chars5": 669.8
+      "chars5": 669.8,
+      "stages": null
     },
     {
       "id": "mh-0106",
@@ -2021,7 +2086,8 @@
         "rerank": 11611.75
       },
       "pair": "xref",
-      "chars5": 788.0
+      "chars5": 788.0,
+      "stages": null
     },
     {
       "id": "mh-0111",
@@ -2067,7 +2133,8 @@
         "rerank": 12406.77
       },
       "pair": "xref",
-      "chars5": 983.4
+      "chars5": 983.4,
+      "stages": null
     },
     {
       "id": "mh-0116",
@@ -2113,7 +2180,8 @@
         "rerank": 11368.68
       },
       "pair": "xref",
-      "chars5": 945.0
+      "chars5": 945.0,
+      "stages": null
     },
     {
       "id": "mh-0120",
@@ -2159,7 +2227,8 @@
         "rerank": 12473.71
       },
       "pair": "xref",
-      "chars5": 875.4
+      "chars5": 875.4,
+      "stages": null
     },
     {
       "id": "mh-0138",
@@ -2205,7 +2274,8 @@
         "rerank": 9477.7
       },
       "pair": "same_article",
-      "chars5": 862.0
+      "chars5": 862.0,
+      "stages": null
     },
     {
       "id": "mh-0141",
@@ -2251,7 +2321,8 @@
         "rerank": 10013.57
       },
       "pair": "same_article",
-      "chars5": 884.4
+      "chars5": 884.4,
+      "stages": null
     },
     {
       "id": "mh-0142",
@@ -2297,7 +2368,8 @@
         "rerank": 8556.96
       },
       "pair": "same_article",
-      "chars5": 655.6
+      "chars5": 655.6,
+      "stages": null
     },
     {
       "id": "mh-0144",
@@ -2343,7 +2415,8 @@
         "rerank": 11184.43
       },
       "pair": "same_article",
-      "chars5": 1080.0
+      "chars5": 1080.0,
+      "stages": null
     },
     {
       "id": "mh-0145",
@@ -2389,7 +2462,8 @@
         "rerank": 9601.04
       },
       "pair": "same_article",
-      "chars5": 1111.4
+      "chars5": 1111.4,
+      "stages": null
     },
     {
       "id": "mh-0148",
@@ -2435,7 +2509,8 @@
         "rerank": 8730.95
       },
       "pair": "same_article",
-      "chars5": 697.0
+      "chars5": 697.0,
+      "stages": null
     },
     {
       "id": "mh-0152",
@@ -2481,7 +2556,8 @@
         "rerank": 10734.5
       },
       "pair": "same_article",
-      "chars5": 900.8
+      "chars5": 900.8,
+      "stages": null
     },
     {
       "id": "mh-0158",
@@ -2527,7 +2603,8 @@
         "rerank": 9250.77
       },
       "pair": "same_article",
-      "chars5": 922.2
+      "chars5": 922.2,
+      "stages": null
     }
   ]
 }

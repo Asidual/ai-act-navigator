@@ -6,11 +6,11 @@
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3",
     "candidates": 50,
-    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
+    "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "git_sha": "e129779c82b9f21c4302db35e54e1184c56fcf1b",
     "created": "2026-12-03T15:45:20.893866+00:00",
-    "rescored_from_golden": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87"
+    "rescored_from_golden": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee"
   },
   "threshold": 0.0,
   "metrics": {
@@ -28,7 +28,13 @@
     "citation_precision": 0.7204,
     "citation_recall": 0.8741,
     "latency_p50_ms": 18506.1,
-    "latency_p95_ms": 23747.5
+    "latency_p95_ms": 23747.5,
+    "first_candidates_p50_ms": null,
+    "first_candidates_p95_ms": null,
+    "first_passages_p50_ms": null,
+    "first_passages_p95_ms": null,
+    "first_token_p50_ms": null,
+    "first_token_p95_ms": null
   },
   "sweep": [
     {
@@ -46,7 +52,13 @@
       "citation_precision": 0.7204,
       "citation_recall": 0.8741,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.01,
@@ -63,7 +75,13 @@
       "citation_precision": 0.7204,
       "citation_recall": 0.8741,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.02,
@@ -80,7 +98,13 @@
       "citation_precision": 0.7204,
       "citation_recall": 0.8741,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.05,
@@ -97,7 +121,13 @@
       "citation_precision": 0.7204,
       "citation_recall": 0.8741,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.1,
@@ -114,7 +144,13 @@
       "citation_precision": 0.7204,
       "citation_recall": 0.8741,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.2,
@@ -131,7 +167,13 @@
       "citation_precision": 0.7204,
       "citation_recall": 0.8741,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.3,
@@ -148,7 +190,13 @@
       "citation_precision": 0.7204,
       "citation_recall": 0.8741,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.5,
@@ -165,7 +213,13 @@
       "citation_precision": 0.7074,
       "citation_recall": 0.8682,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     },
     {
       "threshold": 0.7,
@@ -182,7 +236,13 @@
       "citation_precision": 0.6932,
       "citation_recall": 0.8618,
       "latency_p50_ms": 18506.1,
-      "latency_p95_ms": 23747.5
+      "latency_p95_ms": 23747.5,
+      "first_candidates_p50_ms": null,
+      "first_candidates_p95_ms": null,
+      "first_passages_p50_ms": null,
+      "first_passages_p95_ms": null,
+      "first_token_p50_ms": null,
+      "first_token_p95_ms": null
     }
   ],
   "items": [
@@ -212,7 +272,8 @@
         "generate": 48373.5
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0005",
@@ -240,7 +301,8 @@
         "generate": 5220.45
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0013",
@@ -271,7 +333,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_100/par_6"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0017",
@@ -308,7 +371,8 @@
       "acceptable": [
         "aia/art_26/par_8",
         "aia/art_27/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0021",
@@ -339,7 +403,8 @@
       "acceptable": [
         "aia/art_80/par_6",
         "aia/art_83/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0023",
@@ -370,7 +435,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_24/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0024",
@@ -398,7 +464,8 @@
         "generate": 6636.71
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0026",
@@ -430,7 +497,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_58/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0030",
@@ -464,7 +532,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_56/par_6"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0031",
@@ -493,7 +562,8 @@
         "generate": 6933.65
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0038",
@@ -525,7 +595,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_26/par_11"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0042",
@@ -561,7 +632,8 @@
         "aia/art_36/par_6",
         "aia/art_36/par_7",
         "aia/art_36/par_9"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0044",
@@ -590,7 +662,8 @@
         "generate": 7401.16
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0048",
@@ -622,7 +695,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_22/par_3/pt_c"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0051",
@@ -654,7 +728,8 @@
         "generate": 8577.19
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0060",
@@ -687,7 +762,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_29/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0063",
@@ -720,7 +796,8 @@
       "coverage": null,
       "acceptable": [
         "aia/anx_XIV/pt_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0066",
@@ -748,7 +825,8 @@
         "generate": 6400.26
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0068",
@@ -776,7 +854,8 @@
         "generate": 7233.51
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0070",
@@ -806,7 +885,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_6/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0074",
@@ -834,7 +914,8 @@
         "generate": 7521.53
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0084",
@@ -873,7 +954,8 @@
         "aia/rct_67",
         "aia/art_10/par_1",
         "aia/art_10/par_4"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0088",
@@ -905,7 +987,8 @@
       "acceptable": [
         "aia/art_5/par_1/pt_b",
         "aia/rct_29"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0089",
@@ -937,7 +1020,8 @@
       "acceptable": [
         "aia/rct_117",
         "aia/art_55/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0102",
@@ -971,7 +1055,8 @@
         "aia/art_77/par_4",
         "aia/art_78/par_2",
         "aia/art_70/par_5"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0107",
@@ -999,7 +1084,8 @@
         "generate": 6766.74
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0108",
@@ -1031,7 +1117,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_57/par_14"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0110",
@@ -1067,7 +1154,8 @@
         "aia/art_9/par_5",
         "aia/art_9/par_6",
         "aia/art_9/par_8"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0112",
@@ -1097,7 +1185,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_28/par_2"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0115",
@@ -1132,7 +1221,8 @@
         "aia/art_80/par_4",
         "aia/art_79/par_2",
         "aia/art_79/par_9"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0116",
@@ -1163,7 +1253,8 @@
       "acceptable": [
         "aia/art_23/par_5",
         "aia/art_23/par_7"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0117",
@@ -1191,7 +1282,8 @@
         "generate": 6257.71
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0122",
@@ -1226,7 +1318,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_54/par_3"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0124",
@@ -1254,7 +1347,8 @@
         "generate": 7092.27
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0128",
@@ -1288,7 +1382,8 @@
         "aia/anx_I/sec_A",
         "aia/art_60/par_4",
         "aia/art_60/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0132",
@@ -1322,7 +1417,8 @@
         "aia/art_56/par_8",
         "aia/art_27/par_5",
         "aia/art_95/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0133",
@@ -1350,7 +1446,8 @@
         "generate": 7580.96
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0145",
@@ -1385,7 +1482,8 @@
         "aia/anx_XII/pt_2",
         "aia/anx_XI/sec_1/pt_1",
         "aia/art_53/par_1/pt_a"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0148",
@@ -1417,7 +1515,8 @@
       "coverage": null,
       "acceptable": [
         "aia/anx_IV/pt_2/pt_f"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0156",
@@ -1454,7 +1553,8 @@
       "coverage": null,
       "acceptable": [
         "aia/art_6/par_1a"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0158",
@@ -1485,7 +1585,8 @@
       "coverage": null,
       "acceptable": [
         "aia/anx_VII/pt_3/pt_f"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0159",
@@ -1513,7 +1614,8 @@
         "generate": 7842.89
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0161",
@@ -1548,7 +1650,8 @@
       "coverage": null,
       "acceptable": [
         "aia/anx_VIII/sec_B/pt_8"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0173",
@@ -1588,7 +1691,8 @@
         "aia/art_60a/par_6",
         "aiomni/rct_27",
         "aia/rct_141"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0175",
@@ -1622,7 +1726,8 @@
       "acceptable": [
         "aia/rct_66",
         "aia/art_8/par_1"
-      ]
+      ],
+      "marks_ms": {}
     },
     {
       "id": "qa-0188",
@@ -1649,7 +1754,8 @@
         "generate": 6874.31
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0189",
@@ -1673,7 +1779,8 @@
         "generate": 5972.46
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0190",
@@ -1697,7 +1804,8 @@
         "generate": 5945.15
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0192",
@@ -1721,7 +1829,8 @@
         "generate": 5717.96
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0193",
@@ -1745,7 +1854,8 @@
         "generate": 5299.33
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0199",
@@ -1769,7 +1879,8 @@
         "generate": 6020.22
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0203",
@@ -1797,7 +1908,8 @@
         "generate": 8125.08
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0204",
@@ -1821,7 +1933,8 @@
         "generate": 6207.81
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0205",
@@ -1845,7 +1958,8 @@
         "generate": 5842.43
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0207",
@@ -1869,7 +1983,8 @@
         "generate": 6213.02
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0210",
@@ -1893,7 +2008,8 @@
         "generate": 5841.17
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     },
     {
       "id": "qa-0214",
@@ -1920,7 +2036,8 @@
         "generate": 8348.77
       },
       "coverage": null,
-      "acceptable": []
+      "acceptable": [],
+      "marks_ms": {}
     }
   ]
 }

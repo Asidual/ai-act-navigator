@@ -540,3 +540,22 @@ fast tests never load a reranker and the retrieval gate is not active yet.
 The history was rewritten to remove a third-party PDF; the commit ids quoted above and the
 `git_sha` of the run files are those of the old history. `commit-map.md` maps each of them
 to the same commit today.
+
+## Golden v4: translated `dev` pairs (2026-12-20)
+
+For the Italian diagnosis (design `docs/superpowers/specs/2026-12-20-italian-diagnosis-design.md`)
+every approved answerable `dev` item of v3 was translated into the other language by
+`gemma4:26b` (74 of 74 replies usable): 53 English → Italian, 21 Italian → English, with the
+source's provisions. Audit by Claude agents, not a person (`eval/golden/audit-v4.jsonl`):
+Sonnet approved 54 as they were and flagged 20; Opus fixed all 20 (5 questions, 11
+reference answers, 4 both) and rejected none. The question fixes mostly undo wording copied
+from the provision where the source used everyday words (e.g. "venderli" had become
+"placing them on the market"), the bias the audit was there to catch. Translated items are
+`dev` only; `test` is unchanged, and so are the 40 items of the CI baseline, which was
+rescored on v4 with the same numbers (recall@5 0.867, MRR 0.693). Stored runs were rescored
+on v4 (no model calls, originals in `eval/results/golden-v3/`): no number moved; the new
+items are listed as not retrieved.
+
+Found on the way, not changed: Opus notes that the reference answer of `mh-0116` (v3,
+English) lists Annex VIII section A points that disagree with Article 49(4)(a). The
+translation stays faithful to its source; the source item is left for a later audit.

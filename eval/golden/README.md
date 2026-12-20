@@ -91,3 +91,33 @@ text answered alone.
 
 New `mh-` items split 50/50 between `dev` and `test` (id hash), so `test` holds enough of
 them to report on; other items keep the 30/70 split.
+
+## Version 4: translated `dev` pairs (Italian diagnosis, 2026-12-20)
+
+Italian retrieval is weaker than English on `test`, but Italian and English items are
+different questions, so language and difficulty were mixed, and `dev` held only 21
+answerable Italian items. Version 4 translates every approved answerable `dev` item of
+version 3 into the other language: 53 English → Italian, 21 Italian → English. A
+translation keeps its source's type, `pair` kind and provisions (provision ids are the
+same in both languages), so each pair differs only in language (design:
+`docs/superpowers/specs/2026-12-20-italian-diagnosis-design.md`).
+
+- `navigator golden translate --split dev` (Ollama running): `gemma4:26b`, temperature 0,
+  sees the source question and answer and the target-language text of the expected
+  provisions, for the official terms only (prompt
+  `backend/navigator/golden/prompts/translate.md`). Every reply is kept in
+  `candidates-v4.calls.jsonl`. All 74 came back.
+- Items: id `tr-<source id>`, `origin: translated`, `translation_of: <source id>`, the
+  source's split (all `dev`).
+- Audit by Claude agents, not a person (`audit-v4.jsonl`): one Sonnet agent per batch of
+  ten checked meaning, naturalness, official terms, no hint added from the provision text,
+  and the reference answer; it approved 54 and proposed fixes for 20. Opus decided the 20:
+  all fixed (5 questions, 11 reference answers, 4 both), none rejected. Several question
+  fixes undo wording copied from the provision where the source used everyday words.
+  The audit checks the wording only: the provisions are the source's, audited in v2/v3.
+- `navigator golden apply-audit --audit ../eval/golden/audit-v4.jsonl --add
+  ../eval/golden/candidates-v4.jsonl --archive v3 --version v4` appended them (version 3
+  kept in `v3/`).
+
+Translated questions are not written from scratch: every table that uses them says so,
+and the pairs serve to compare the two languages, not to report a language's level.

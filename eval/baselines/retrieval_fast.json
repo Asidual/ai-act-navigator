@@ -5,7 +5,7 @@
     "lang": null,
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3",
-    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
+    "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
     "golden_frozen": true,
     "manifest_sha256": "6ad595cf66eb21b39f358e5e2f586e6b77765c46118777646fb07a648fb53b14",
     "index_model": "e5-base",
@@ -20,7 +20,9 @@
       8
     ],
     "date": "2026-12-18T11:47:50+00:00",
-    "git_sha": "97fc2050bd2dd4d85fc43b6be8a56bfbc482f2ca"
+    "git_sha": "97fc2050bd2dd4d85fc43b6be8a56bfbc482f2ca",
+    "rescored_from_golden": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
+    "not_retrieved": []
   },
   "metrics": {
     "n": 40.0,
@@ -180,7 +182,8 @@
         "rerank": 33250.32
       },
       "pair": null,
-      "chars5": 643.4
+      "chars5": 643.4,
+      "stages": null
     },
     {
       "id": "qa-0006",
@@ -225,7 +228,8 @@
         "rerank": 46237.47
       },
       "pair": null,
-      "chars5": 691.4
+      "chars5": 691.4,
+      "stages": null
     },
     {
       "id": "qa-0008",
@@ -270,7 +274,8 @@
         "rerank": 33905.14
       },
       "pair": null,
-      "chars5": 500.0
+      "chars5": 500.0,
+      "stages": null
     },
     {
       "id": "qa-0009",
@@ -315,7 +320,8 @@
         "rerank": 47762.19
       },
       "pair": null,
-      "chars5": 1011.0
+      "chars5": 1011.0,
+      "stages": null
     },
     {
       "id": "qa-0014",
@@ -360,7 +366,8 @@
         "rerank": 41113.75
       },
       "pair": null,
-      "chars5": 747.0
+      "chars5": 747.0,
+      "stages": null
     },
     {
       "id": "qa-0025",
@@ -405,7 +412,8 @@
         "rerank": 51180.76
       },
       "pair": null,
-      "chars5": 858.2
+      "chars5": 858.2,
+      "stages": null
     },
     {
       "id": "qa-0032",
@@ -450,7 +458,8 @@
         "rerank": 39808.43
       },
       "pair": null,
-      "chars5": 740.0
+      "chars5": 740.0,
+      "stages": null
     },
     {
       "id": "qa-0046",
@@ -495,7 +504,8 @@
         "rerank": 38736.04
       },
       "pair": null,
-      "chars5": 999.6
+      "chars5": 999.6,
+      "stages": null
     },
     {
       "id": "qa-0052",
@@ -540,7 +550,8 @@
         "rerank": 47418.6
       },
       "pair": null,
-      "chars5": 897.6
+      "chars5": 897.6,
+      "stages": null
     },
     {
       "id": "qa-0054",
@@ -585,7 +596,8 @@
         "rerank": 50940.24
       },
       "pair": null,
-      "chars5": 453.6
+      "chars5": 453.6,
+      "stages": null
     },
     {
       "id": "qa-0062",
@@ -630,7 +642,8 @@
         "rerank": 42325.44
       },
       "pair": null,
-      "chars5": 890.2
+      "chars5": 890.2,
+      "stages": null
     },
     {
       "id": "qa-0067",
@@ -675,7 +688,8 @@
         "rerank": 48926.89
       },
       "pair": null,
-      "chars5": 859.4
+      "chars5": 859.4,
+      "stages": null
     },
     {
       "id": "qa-0069",
@@ -720,7 +734,8 @@
         "rerank": 38456.06
       },
       "pair": null,
-      "chars5": 1037.4
+      "chars5": 1037.4,
+      "stages": null
     },
     {
       "id": "qa-0072",
@@ -765,7 +780,8 @@
         "rerank": 50508.3
       },
       "pair": null,
-      "chars5": 914.0
+      "chars5": 914.0,
+      "stages": null
     },
     {
       "id": "qa-0079",
@@ -810,7 +826,8 @@
         "rerank": 54450.15
       },
       "pair": null,
-      "chars5": 791.4
+      "chars5": 791.4,
+      "stages": null
     },
     {
       "id": "qa-0087",
@@ -855,7 +872,8 @@
         "rerank": 48467.28
       },
       "pair": null,
-      "chars5": 1005.2
+      "chars5": 1005.2,
+      "stages": null
     },
     {
       "id": "qa-0096",
@@ -900,7 +918,8 @@
         "rerank": 54184.07
       },
       "pair": null,
-      "chars5": 765.2
+      "chars5": 765.2,
+      "stages": null
     },
     {
       "id": "qa-0104",
@@ -945,7 +964,8 @@
         "rerank": 47564.88
       },
       "pair": null,
-      "chars5": 771.0
+      "chars5": 771.0,
+      "stages": null
     },
     {
       "id": "qa-0105",
@@ -990,7 +1010,8 @@
         "rerank": 55714.55
       },
       "pair": null,
-      "chars5": 1130.6
+      "chars5": 1130.6,
+      "stages": null
     },
     {
       "id": "qa-0125",
@@ -1035,7 +1056,8 @@
         "rerank": 45670.62
       },
       "pair": null,
-      "chars5": 590.0
+      "chars5": 590.0,
+      "stages": null
     },
     {
       "id": "qa-0126",
@@ -1080,7 +1102,8 @@
         "rerank": 44705.85
       },
       "pair": null,
-      "chars5": 766.2
+      "chars5": 766.2,
+      "stages": null
     },
     {
       "id": "qa-0130",
@@ -1125,7 +1148,8 @@
         "rerank": 50704.16
       },
       "pair": null,
-      "chars5": 928.8
+      "chars5": 928.8,
+      "stages": null
     },
     {
       "id": "qa-0135",
@@ -1170,7 +1194,8 @@
         "rerank": 57824.8
       },
       "pair": null,
-      "chars5": 1050.6
+      "chars5": 1050.6,
+      "stages": null
     },
     {
       "id": "qa-0137",
@@ -1215,7 +1240,8 @@
         "rerank": 49150.96
       },
       "pair": null,
-      "chars5": 1068.6
+      "chars5": 1068.6,
+      "stages": null
     },
     {
       "id": "qa-0140",
@@ -1261,7 +1287,8 @@
         "rerank": 53384.21
       },
       "pair": null,
-      "chars5": 821.4
+      "chars5": 821.4,
+      "stages": null
     },
     {
       "id": "qa-0152",
@@ -1306,7 +1333,8 @@
         "rerank": 47354.24
       },
       "pair": null,
-      "chars5": 936.6
+      "chars5": 936.6,
+      "stages": null
     },
     {
       "id": "qa-0153",
@@ -1351,7 +1379,8 @@
         "rerank": 47546.37
       },
       "pair": null,
-      "chars5": 978.6
+      "chars5": 978.6,
+      "stages": null
     },
     {
       "id": "qa-0162",
@@ -1396,7 +1425,8 @@
         "rerank": 48656.39
       },
       "pair": null,
-      "chars5": 778.8
+      "chars5": 778.8,
+      "stages": null
     },
     {
       "id": "qa-0172",
@@ -1441,7 +1471,8 @@
         "rerank": 53368.97
       },
       "pair": null,
-      "chars5": 948.0
+      "chars5": 948.0,
+      "stages": null
     },
     {
       "id": "qa-0176",
@@ -1486,7 +1517,8 @@
         "rerank": 58527.09
       },
       "pair": null,
-      "chars5": 1073.0
+      "chars5": 1073.0,
+      "stages": null
     },
     {
       "id": "qa-0182",
@@ -1531,7 +1563,8 @@
         "rerank": 43166.44
       },
       "pair": null,
-      "chars5": 501.0
+      "chars5": 501.0,
+      "stages": null
     },
     {
       "id": "qa-0194",
@@ -1578,7 +1611,8 @@
         "rerank": 49018.92
       },
       "pair": null,
-      "chars5": 1085.8
+      "chars5": 1085.8,
+      "stages": null
     },
     {
       "id": "mh-0003",
@@ -1624,7 +1658,8 @@
         "rerank": 43014.42
       },
       "pair": "xref",
-      "chars5": 1184.6
+      "chars5": 1184.6,
+      "stages": null
     },
     {
       "id": "mh-0017",
@@ -1670,7 +1705,8 @@
         "rerank": 42811.71
       },
       "pair": "xref",
-      "chars5": 953.8
+      "chars5": 953.8,
+      "stages": null
     },
     {
       "id": "mh-0036",
@@ -1717,7 +1753,8 @@
         "rerank": 44116.4
       },
       "pair": "same_article",
-      "chars5": 452.2
+      "chars5": 452.2,
+      "stages": null
     },
     {
       "id": "mh-0095",
@@ -1764,7 +1801,8 @@
         "rerank": 45599.33
       },
       "pair": "xref",
-      "chars5": 1078.4
+      "chars5": 1078.4,
+      "stages": null
     },
     {
       "id": "mh-0101",
@@ -1810,7 +1848,8 @@
         "rerank": 57824.71
       },
       "pair": "xref",
-      "chars5": 780.6
+      "chars5": 780.6,
+      "stages": null
     },
     {
       "id": "mh-0124",
@@ -1856,7 +1895,8 @@
         "rerank": 43087.92
       },
       "pair": "same_article",
-      "chars5": 1251.2
+      "chars5": 1251.2,
+      "stages": null
     },
     {
       "id": "mh-0134",
@@ -1902,7 +1942,8 @@
         "rerank": 55662.19
       },
       "pair": "same_article",
-      "chars5": 906.8
+      "chars5": 906.8,
+      "stages": null
     },
     {
       "id": "mh-0147",
@@ -1948,7 +1989,8 @@
         "rerank": 53556.63
       },
       "pair": "same_article",
-      "chars5": 521.4
+      "chars5": 521.4,
+      "stages": null
     }
   ]
 }

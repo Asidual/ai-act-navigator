@@ -4,7 +4,7 @@
     "fast": false,
     "embedder": "e5-base",
     "reranker": "none",
-    "golden_sha256": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
+    "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base",
@@ -18,7 +18,7 @@
     ],
     "date": "2026-12-03T10:30:08+00:00",
     "git_sha": "c764f82e7472e2be4b3d7a3907b8a18acef14b5a-dirty",
-    "rescored_from_golden": "4f51fe1cc468b8324f81ea8177c72a61debc93ee45ce6eda05aa81a28005df87",
+    "rescored_from_golden": "a60e05ba321b2f9f3c14e32f315fabf66e9ed3e4fcea528a744f57b156dcc1ee",
     "not_retrieved": [
       "mh-0014",
       "mh-0019",
@@ -48,7 +48,81 @@
       "mh-0145",
       "mh-0148",
       "mh-0152",
-      "mh-0158"
+      "mh-0158",
+      "tr-mh-0014",
+      "tr-mh-0019",
+      "tr-mh-0020",
+      "tr-mh-0023",
+      "tr-mh-0025",
+      "tr-mh-0034",
+      "tr-mh-0035",
+      "tr-mh-0038",
+      "tr-mh-0055",
+      "tr-mh-0063",
+      "tr-mh-0065",
+      "tr-mh-0067",
+      "tr-mh-0068",
+      "tr-mh-0069",
+      "tr-mh-0076",
+      "tr-mh-0083",
+      "tr-mh-0098",
+      "tr-mh-0106",
+      "tr-mh-0111",
+      "tr-mh-0116",
+      "tr-mh-0120",
+      "tr-mh-0138",
+      "tr-mh-0141",
+      "tr-mh-0142",
+      "tr-mh-0144",
+      "tr-mh-0145",
+      "tr-mh-0148",
+      "tr-mh-0152",
+      "tr-mh-0158",
+      "tr-qa-0004",
+      "tr-qa-0005",
+      "tr-qa-0013",
+      "tr-qa-0017",
+      "tr-qa-0021",
+      "tr-qa-0023",
+      "tr-qa-0024",
+      "tr-qa-0026",
+      "tr-qa-0030",
+      "tr-qa-0031",
+      "tr-qa-0038",
+      "tr-qa-0042",
+      "tr-qa-0044",
+      "tr-qa-0048",
+      "tr-qa-0051",
+      "tr-qa-0060",
+      "tr-qa-0063",
+      "tr-qa-0066",
+      "tr-qa-0068",
+      "tr-qa-0070",
+      "tr-qa-0074",
+      "tr-qa-0084",
+      "tr-qa-0088",
+      "tr-qa-0089",
+      "tr-qa-0102",
+      "tr-qa-0107",
+      "tr-qa-0108",
+      "tr-qa-0110",
+      "tr-qa-0112",
+      "tr-qa-0115",
+      "tr-qa-0116",
+      "tr-qa-0117",
+      "tr-qa-0122",
+      "tr-qa-0124",
+      "tr-qa-0128",
+      "tr-qa-0132",
+      "tr-qa-0133",
+      "tr-qa-0145",
+      "tr-qa-0148",
+      "tr-qa-0156",
+      "tr-qa-0158",
+      "tr-qa-0159",
+      "tr-qa-0161",
+      "tr-qa-0173",
+      "tr-qa-0175"
     ]
   },
   "metrics": {
@@ -171,7 +245,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0005",
@@ -215,7 +290,8 @@
         "fuse": 0.07
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0013",
@@ -259,7 +335,8 @@
         "fuse": 0.06
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0017",
@@ -303,7 +380,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0021",
@@ -347,7 +425,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0023",
@@ -391,7 +470,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0024",
@@ -435,7 +515,8 @@
         "fuse": 0.11
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0026",
@@ -479,7 +560,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0030",
@@ -523,7 +605,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0031",
@@ -567,7 +650,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0038",
@@ -611,7 +695,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0042",
@@ -655,7 +740,8 @@
         "fuse": 0.06
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0044",
@@ -699,7 +785,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0048",
@@ -743,7 +830,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0051",
@@ -789,7 +877,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0060",
@@ -833,7 +922,8 @@
         "fuse": 0.07
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0063",
@@ -878,7 +968,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0066",
@@ -922,7 +1013,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0068",
@@ -966,7 +1058,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0070",
@@ -1010,7 +1103,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0074",
@@ -1054,7 +1148,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0084",
@@ -1099,7 +1194,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0088",
@@ -1143,7 +1239,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0089",
@@ -1187,7 +1284,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0102",
@@ -1231,7 +1329,8 @@
         "fuse": 0.11
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0107",
@@ -1275,7 +1374,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0108",
@@ -1319,7 +1419,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0110",
@@ -1364,7 +1465,8 @@
         "fuse": 0.13
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0112",
@@ -1408,7 +1510,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0115",
@@ -1452,7 +1555,8 @@
         "fuse": 0.12
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0116",
@@ -1496,7 +1600,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0117",
@@ -1540,7 +1645,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0122",
@@ -1584,7 +1690,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0124",
@@ -1628,7 +1735,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0128",
@@ -1672,7 +1780,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0132",
@@ -1716,7 +1825,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0133",
@@ -1760,7 +1870,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0145",
@@ -1804,7 +1915,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0148",
@@ -1848,7 +1960,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0156",
@@ -1892,7 +2005,8 @@
         "fuse": 0.08
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0158",
@@ -1936,7 +2050,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0159",
@@ -1980,7 +2095,8 @@
         "fuse": 0.12
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0161",
@@ -2024,7 +2140,8 @@
         "fuse": 0.09
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0173",
@@ -2068,7 +2185,8 @@
         "fuse": 0.07
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     },
     {
       "id": "qa-0175",
@@ -2112,7 +2230,8 @@
         "fuse": 0.1
       },
       "pair": null,
-      "chars5": null
+      "chars5": null,
+      "stages": null
     }
   ]
 }

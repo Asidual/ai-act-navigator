@@ -98,7 +98,10 @@ uv run navigator golden freeze --version 2 --audit eval/golden/audit-v2.jsonl
 uv run navigator golden generate-multihop --n 120 --seed 13 --kinds xref,same_article  # English multi-hop candidates (qwen3 writes, gemma4 judges); resumable
 uv run navigator golden translate --split dev   # golden v4 candidates: dev items in the other language (gemma4); resumable
 uv run navigator golden apply-audit --audit ../eval/golden/audit-v3.jsonl --archive v2 --add ../eval/golden/candidates-v3.jsonl  # v2 -> v3
+uv run navigator golden apply-audit --audit ../eval/golden/audit-v4.jsonl --add ../eval/golden/candidates-v4.jsonl --archive v3 --version v4  # v3 -> v4 (translated dev pairs)
+uv run navigator golden freeze --version 4 --audit eval/golden/audit-v4.jsonl
 uv run navigator eval rescore             # stored runs on the current golden set, no model calls
+uv run navigator eval rescore --file ../eval/baselines/retrieval_fast.json   # one run file in place (the CI baseline)
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
 uv run navigator eval retrieval --split dev --contextual           # the '+ctx' index
 uv run navigator eval retrieval --split dev --lang en --expand-top 3 --expand-placement pin [--parent]  # phase C options
