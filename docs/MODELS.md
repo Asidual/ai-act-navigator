@@ -5,8 +5,7 @@ behaves on the reference machine (AMD Ryzen AI MAX PRO 390, Radeon 8050S iGPU, 4
 Windows 11). All run locally and cost nothing; none is called through a paid API.
 
 Architecture figures come from the model files on this machine (`ollama show --verbose`,
-the Hugging Face `config.json` and `model.safetensors` header), except for `bge-m3`, which is
-not downloaded. Speeds and scores come from
+the Hugging Face `config.json` and `model.safetensors` header). Speeds and scores come from
 `docs/STATUS.md` and `eval/results/`; they are measurements on this machine, not vendor
 figures. Release dates and the stronger alternatives come from the publishers' pages
 and are listed under Sources. Download sizes and install commands are in `docs/SETUP.md`.
@@ -21,7 +20,7 @@ Update this file whenever a model is added, replaced or removed.
 | `BAAI/bge-reranker-v2-m3` | March 2024 | cross-encoder reranker; relevance % in the UI | CPU, sentence-transformers (bfloat16) | 2.2 GB | Apache-2.0 | in use (default, key `-bf16`) |
 | `gemma4:26b` | 31 March 2026 | golden-set writer; chunk contexts; answers from milestone 1b | iGPU, Ollama | 18 GB | Apache-2.0 | in use |
 | `qwen3:30b-a3b-instruct-2507-q4_K_M` | 29-30 July 2025 | blind judge of the golden set | iGPU, Ollama | 18 GB | Apache-2.0 | in use |
-| `BAAI/bge-m3` | 30 January 2024 | embeddings (alternative to e5) | CPU | ~2.3 GB | MIT | candidate, not downloaded |
+| `BAAI/bge-m3` | 30 January 2024 | embeddings (alternative to e5) | CPU | ~2.3 GB | MIT | tried on `dev` 2026-12-20, not adopted |
 | `qwen3:30b` | April 2025 | was the judge | iGPU, Ollama | ~19 GB | Apache-2.0 | rejected, removed |
 | `hash-64` | — | deterministic stand-in embedder for tests | CPU, no download | — | project code | tests only |
 
@@ -52,6 +51,21 @@ Qwen3 release, from memory and not checked.
   corpus answers, still 0.73-0.74 for an unrelated question ("What is the capital of
   France?"). The UI therefore shows cosine as a raw number, never as a percentage.
 
+
+## Embedder: `BAAI/bge-m3` (key `bge-m3`), tried, not adopted
+
+- **Architecture:** XLM-RoBERTa large encoder (the model the reranker is built on), dense
+  output only here (no sparse or multi-vector), 1024-dimension vectors, L2-normalised; no
+  prefixes.
+- **Speed (CPU):** 2583 chunks in 359 s (+72 s model load); one question p50 82 ms on
+  the `dev` run (e5-base: 23 ms); the eval process held 3.7 GB resident with it and the
+  reranker loaded.
+- **Quality (dev, golden v4, synthetic):** with the reranker, recall@5 Italian 0.691
+  (e5-base 0.694), English 0.714 (same). It finds more Italian multi-hop provisions among
+  the candidates and fewer factual ones; it failed the Italian gate fixed before the run
+  (`eval/results/notes.md`, Italian diagnosis).
+- **Disk:** 4.3 GB in the Hugging Face cache here (Windows without symlinks stores files
+  twice); safe to delete if it is not tried again.
 ## Reranker: `BAAI/bge-reranker-v2-m3` (default key `bge-reranker-v2-m3-bf16`)
 
 - **Architecture:** cross-encoder on XLM-RoBERTa large (from bge-m3), 24 layers, hidden

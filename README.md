@@ -226,7 +226,7 @@ All open models, run locally on the reference machine (AMD Ryzen AI Max PRO 390,
 
 - The LLMs are called with thinking off: with it on, gemma4 reasons at length on every call, is several times slower and can return an empty answer.
 - The reranker can run as PyTorch fp32, bfloat16 (the default since phase D), dynamic int8, or ONNX Runtime fp32 / int8 (`navigator index export-reranker`). bfloat16 became the default because it passed the rule fixed before the runs: no item lost on `dev`, the same answers on `dev`, lost ≤ gained on `test` ([eval/results/notes.md](eval/results/notes.md), phase D); both int8 variants lost items.
-- `BAAI/bge-m3` is wired as an alternative embedder but not benchmarked yet; `hash-64` is a deterministic stand-in used only by the tests.
+- `BAAI/bge-m3` was tried as the embedder on `dev` (2026-12-20) and not adopted: it did not improve Italian retrieval ([eval/results/notes.md](eval/results/notes.md)); `hash-64` is a deterministic stand-in used only by the tests.
 
 ## Interview demo
 

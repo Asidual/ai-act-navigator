@@ -14,12 +14,12 @@ reviewed; the record of each step is in the git-ignored ledgers
 
 Decisions only the author can take:
 
-- [ ] Italian follow-up (diagnosis paused at its checkpoint): the text-search check is
-      done (`eval ts-check`: Italian question words and verb/noun stems, 2 items each, no
-      recall@5 loss behind them; plan addendum, nothing built); left: dropping Italian
-      question words or a stemming change (addendum), `bge-m3` (~2.3 GB download; Italian
-      dense search finds less on multi-hop pairs), a reranker change (5 of 8 lost
-      provisions), or nothing.
+- [ ] Italian follow-up: the text-search check is done (`eval ts-check`: Italian question
+      words and verb/noun stems, 2 items each, no recall@5 loss behind them; plan
+      addendum, nothing built) and `bge-m3` failed the `dev` gate (Italian net −0.17 items,
+      needed +2; no `test` run). Left: dropping Italian question words or a stemming
+      change (addendum), a reranker change (5 of 8 lost provisions), or closing the
+      Italian work here.
 - [ ] Branches, both local and unpushed: `italian-diagnosis` (15 commits on `main`), then
       `request-traces` (on top of it): merge, push and open pull requests, or keep.
 - [ ] Golden item `tr-mh-0116` (checked 2026-12-20): the English and Italian official
@@ -182,9 +182,11 @@ Candidates are about as good in Italian overall, but Italian dense search finds 
 multi-hop pairs (dense@50 −0.078, interval −0.144 to −0.017). Of the 8 expected
 provisions Italian loses, 5 are reranked below the top 5 and 3 never reach the
 candidates. The `test` factual gap (0.827 against 0.945, different questions) points to
-the Italian `test` questions more than to the language. Paused at the design's checkpoint:
-the text-search check, the `bge-m3` runs and any `test` run wait for the author's
-decision. Pin top 3 does not help Italian on `dev`. The CI baseline was rescored on v4,
+the Italian `test` questions more than to the language. After the checkpoint, on the
+author's go-ahead: the text-search check (`eval ts-check`) found two small causes (Italian
+question words kept as terms, verb/noun stems), and `bge-m3` failed the `dev` gate
+(Italian recall@5 0.694 → 0.691; it finds more multi-hop and fewer factual provisions);
+`e5-base` stays, no `test` run. Pin top 3 does not help Italian on `dev`. The CI baseline was rescored on v4,
 with the same numbers.
 
 Request traces (roadmap phase F, branch `request-traces`, stacked on `italian-diagnosis`,
@@ -194,8 +196,8 @@ step timings, answer-model calls with the tokens Ollama reported, diagnostics, e
 Off by default; reviewed (two fixes: any trace failure is dropped, `TRACE_LOG=off` means off); checked once against the real API and gemma4 (cold start, 1937 prompt and 133
 completion tokens reported).
 
-Next: the author's decision on the Italian follow-up (text-search check, `bge-m3`, or a
-reranker change), then phase E (the guided assessment), or the rest of phase C (source
+Next: the author's decision on the Italian follow-up (the text-search addendum, a
+reranker change, or closing it), then phase E (the guided assessment), or the rest of phase C (source
 check v2, paragraph-level citation). The answer judge needs more negative examples or a
 thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
 

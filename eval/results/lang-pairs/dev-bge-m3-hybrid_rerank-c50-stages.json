@@ -1,0 +1,694 @@
+{
+  "run": "dev-bge-m3-hybrid_rerank-c50-stages.json",
+  "run_meta": {
+    "split": "dev",
+    "fast": false,
+    "lang": null,
+    "embedder": "bge-m3",
+    "reranker": "bge-reranker-v2-m3-bf16",
+    "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
+    "golden_frozen": true,
+    "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
+    "index_model": "bge-m3",
+    "mode": "hybrid_rerank",
+    "candidates": 50,
+    "expand": null,
+    "parent": false,
+    "stages": true,
+    "ks": [
+      1,
+      3,
+      5,
+      8
+    ],
+    "date": "2026-12-20T18:24:10+00:00",
+    "git_sha": "cfef14799654fad3169d12734d49d0aa0884af58"
+  },
+  "n_pairs": 74,
+  "skipped": [],
+  "within": 50,
+  "groups": {
+    "all": {
+      "n": 74,
+      "dense@50": {
+        "en": 0.9009,
+        "it": 0.8761,
+        "diff": -0.0248,
+        "ci": [
+          -0.0676,
+          0.0135
+        ]
+      },
+      "lexical@50": {
+        "en": 0.7207,
+        "it": 0.75,
+        "diff": 0.0293,
+        "ci": [
+          -0.0653,
+          0.1216
+        ]
+      },
+      "fused@50": {
+        "en": 0.9077,
+        "it": 0.8761,
+        "diff": -0.0315,
+        "ci": [
+          -0.0968,
+          0.0293
+        ]
+      },
+      "recall@5": {
+        "en": 0.714,
+        "it": 0.6914,
+        "diff": -0.0225,
+        "ci": [
+          -0.0811,
+          0.027
+        ]
+      },
+      "mrr": {
+        "en": 0.6504,
+        "it": 0.5845,
+        "diff": -0.0659,
+        "ci": [
+          -0.1249,
+          -0.0081
+        ]
+      },
+      "all5_mcnemar": {
+        "a_only": 4,
+        "b_only": 2,
+        "p": 0.6875
+      }
+    },
+    "en>it": {
+      "n": 53,
+      "dense@50": {
+        "en": 0.8805,
+        "it": 0.8553,
+        "diff": -0.0252,
+        "ci": [
+          -0.0755,
+          0.0314
+        ]
+      },
+      "lexical@50": {
+        "en": 0.6855,
+        "it": 0.7358,
+        "diff": 0.0503,
+        "ci": [
+          -0.0566,
+          0.1509
+        ]
+      },
+      "fused@50": {
+        "en": 0.8711,
+        "it": 0.8553,
+        "diff": -0.0157,
+        "ci": [
+          -0.0943,
+          0.0629
+        ]
+      },
+      "recall@5": {
+        "en": 0.6761,
+        "it": 0.6352,
+        "diff": -0.0409,
+        "ci": [
+          -0.1132,
+          0.0283
+        ]
+      },
+      "mrr": {
+        "en": 0.628,
+        "it": 0.5684,
+        "diff": -0.0596,
+        "ci": [
+          -0.1319,
+          0.015
+        ]
+      },
+      "all5_mcnemar": {
+        "a_only": 4,
+        "b_only": 2,
+        "p": 0.6875
+      }
+    },
+    "it>en": {
+      "n": 21,
+      "dense@50": {
+        "en": 0.9524,
+        "it": 0.9286,
+        "diff": -0.0238,
+        "ci": [
+          -0.0714,
+          0.0
+        ]
+      },
+      "lexical@50": {
+        "en": 0.8095,
+        "it": 0.7857,
+        "diff": -0.0238,
+        "ci": [
+          -0.2143,
+          0.1667
+        ]
+      },
+      "fused@50": {
+        "en": 1.0,
+        "it": 0.9286,
+        "diff": -0.0714,
+        "ci": [
+          -0.1905,
+          0.0
+        ]
+      },
+      "recall@5": {
+        "en": 0.8095,
+        "it": 0.8333,
+        "diff": 0.0238,
+        "ci": [
+          0.0,
+          0.0714
+        ]
+      },
+      "mrr": {
+        "en": 0.7068,
+        "it": 0.625,
+        "diff": -0.0818,
+        "ci": [
+          -0.1922,
+          0.0209
+        ]
+      },
+      "all5_mcnemar": {
+        "a_only": 0,
+        "b_only": 0,
+        "p": 1.0
+      }
+    },
+    "factual": {
+      "n": 44,
+      "dense@50": {
+        "en": 0.9583,
+        "it": 0.9394,
+        "diff": -0.0189,
+        "ci": [
+          -0.0492,
+          0.0
+        ]
+      },
+      "lexical@50": {
+        "en": 0.7689,
+        "it": 0.8295,
+        "diff": 0.0606,
+        "ci": [
+          -0.0682,
+          0.197
+        ]
+      },
+      "fused@50": {
+        "en": 0.9811,
+        "it": 0.9394,
+        "diff": -0.0417,
+        "ci": [
+          -0.0947,
+          0.0
+        ]
+      },
+      "recall@5": {
+        "en": 0.8371,
+        "it": 0.8182,
+        "diff": -0.0189,
+        "ci": [
+          -0.0758,
+          0.0265
+        ]
+      },
+      "mrr": {
+        "en": 0.6506,
+        "it": 0.5926,
+        "diff": -0.058,
+        "ci": [
+          -0.1294,
+          0.0112
+        ]
+      },
+      "all5_mcnemar": {
+        "a_only": 1,
+        "b_only": 0,
+        "p": 1.0
+      }
+    },
+    "multi_hop": {
+      "n": 30,
+      "dense@50": {
+        "en": 0.8167,
+        "it": 0.7833,
+        "diff": -0.0333,
+        "ci": [
+          -0.1167,
+          0.0667
+        ]
+      },
+      "lexical@50": {
+        "en": 0.65,
+        "it": 0.6333,
+        "diff": -0.0167,
+        "ci": [
+          -0.1333,
+          0.1
+        ]
+      },
+      "fused@50": {
+        "en": 0.8,
+        "it": 0.7833,
+        "diff": -0.0167,
+        "ci": [
+          -0.15,
+          0.1167
+        ]
+      },
+      "recall@5": {
+        "en": 0.5333,
+        "it": 0.5056,
+        "diff": -0.0278,
+        "ci": [
+          -0.139,
+          0.0722
+        ]
+      },
+      "mrr": {
+        "en": 0.65,
+        "it": 0.5725,
+        "diff": -0.0775,
+        "ci": [
+          -0.1849,
+          0.0178
+        ]
+      },
+      "all5_mcnemar": {
+        "a_only": 3,
+        "b_only": 2,
+        "p": 1.0
+      }
+    }
+  },
+  "translation": {
+    "n": 74,
+    "recall@5": {
+      "original": 0.7207,
+      "translated": 0.6847,
+      "diff": -0.036,
+      "ci": [
+        -0.0924,
+        0.0135
+      ]
+    },
+    "mrr": {
+      "original": 0.6271,
+      "translated": 0.6077,
+      "diff": -0.0194,
+      "ci": [
+        -0.0817,
+        0.0407
+      ]
+    }
+  },
+  "losses": [
+    {
+      "en_id": "qa-0042",
+      "it_id": "tr-qa-0042",
+      "direction": "en>it",
+      "expected": [
+        "aia/art_36/par_5"
+      ],
+      "en_question": "What happens if a notified body's status is suspended or withdrawn?",
+      "it_question": "Cosa succede se lo stato di un organismo notificato viene sospeso o ritirato?",
+      "en_recall@5": 1.0,
+      "it_recall@5": 0.0,
+      "it_lost_at": {
+        "aia/art_36/par_5": "rerank"
+      },
+      "en_stages": {
+        "dense": {
+          "aia/art_36/par_5": 1
+        },
+        "lexical": {
+          "aia/art_36/par_5": 2
+        },
+        "fused": {
+          "aia/art_36/par_5": 1
+        },
+        "rerank": {
+          "aia/art_36/par_5": 2
+        }
+      },
+      "it_stages": {
+        "dense": {
+          "aia/art_36/par_5": 8
+        },
+        "lexical": {
+          "aia/art_36/par_5": 1
+        },
+        "fused": {
+          "aia/art_36/par_5": 4
+        },
+        "rerank": {
+          "aia/art_36/par_5": 6
+        }
+      }
+    },
+    {
+      "en_id": "qa-0051",
+      "it_id": "tr-qa-0051",
+      "direction": "en>it",
+      "expected": [
+        "aia/art_43/par_1",
+        "aia/art_43/par_2",
+        "aia/art_43/par_3"
+      ],
+      "en_question": "If we are developing a high-risk AI system, do we need to involve an external third-party organization to certify it?",
+      "it_question": "Se stiamo sviluppando un sistema di IA ad alto rischio, dobbiamo coinvolgere un'organizzazione terza esterna per certificarlo?",
+      "en_recall@5": 0.3333333333333333,
+      "it_recall@5": 0.0,
+      "it_lost_at": {
+        "aia/art_43/par_3": "candidates"
+      },
+      "en_stages": {
+        "dense": {
+          "aia/art_43/par_1": 28,
+          "aia/art_43/par_2": 31,
+          "aia/art_43/par_3": null
+        },
+        "lexical": {
+          "aia/art_43/par_1": null,
+          "aia/art_43/par_2": null,
+          "aia/art_43/par_3": 5
+        },
+        "fused": {
+          "aia/art_43/par_1": 49,
+          "aia/art_43/par_2": null,
+          "aia/art_43/par_3": 15
+        },
+        "rerank": {
+          "aia/art_43/par_1": 26,
+          "aia/art_43/par_2": null,
+          "aia/art_43/par_3": 2
+        }
+      },
+      "it_stages": {
+        "dense": {
+          "aia/art_43/par_1": 9,
+          "aia/art_43/par_2": null,
+          "aia/art_43/par_3": null
+        },
+        "lexical": {
+          "aia/art_43/par_1": 42,
+          "aia/art_43/par_2": 47,
+          "aia/art_43/par_3": 35
+        },
+        "fused": {
+          "aia/art_43/par_1": 25,
+          "aia/art_43/par_2": null,
+          "aia/art_43/par_3": null
+        },
+        "rerank": {
+          "aia/art_43/par_1": 19,
+          "aia/art_43/par_2": null,
+          "aia/art_43/par_3": null
+        }
+      }
+    },
+    {
+      "en_id": "mh-0019",
+      "it_id": "tr-mh-0019",
+      "direction": "en>it",
+      "expected": [
+        "aia/art_20/par_1",
+        "aia/art_20/par_2",
+        "aia/art_44/par_3"
+      ],
+      "en_question": "If a company discovers that its high-risk AI system is no longer compliant with EU regulations, what must it do and what happens to its certificate?",
+      "it_question": "Se un'azienda scopre che il suo sistema di IA ad alto rischio non \u00e8 pi\u00f9 conforme ai regolamenti dell'UE, cosa deve fare e cosa succede al suo certificato?",
+      "en_recall@5": 1.0,
+      "it_recall@5": 0.6666666666666666,
+      "it_lost_at": {
+        "aia/art_20/par_2": "rerank"
+      },
+      "en_stages": {
+        "dense": {
+          "aia/art_20/par_1": 1,
+          "aia/art_20/par_2": 3,
+          "aia/art_44/par_3": 12
+        },
+        "lexical": {
+          "aia/art_20/par_1": null,
+          "aia/art_20/par_2": null,
+          "aia/art_44/par_3": null
+        },
+        "fused": {
+          "aia/art_20/par_1": 20,
+          "aia/art_20/par_2": 22,
+          "aia/art_44/par_3": 31
+        },
+        "rerank": {
+          "aia/art_20/par_1": 2,
+          "aia/art_20/par_2": 3,
+          "aia/art_44/par_3": 1
+        }
+      },
+      "it_stages": {
+        "dense": {
+          "aia/art_20/par_1": 4,
+          "aia/art_20/par_2": 1,
+          "aia/art_44/par_3": 5
+        },
+        "lexical": {
+          "aia/art_20/par_1": null,
+          "aia/art_20/par_2": null,
+          "aia/art_44/par_3": null
+        },
+        "fused": {
+          "aia/art_20/par_1": 21,
+          "aia/art_20/par_2": 17,
+          "aia/art_44/par_3": 22
+        },
+        "rerank": {
+          "aia/art_20/par_1": 2,
+          "aia/art_20/par_2": 9,
+          "aia/art_44/par_3": 1
+        }
+      }
+    },
+    {
+      "en_id": "mh-0076",
+      "it_id": "tr-mh-0076",
+      "direction": "en>it",
+      "expected": [
+        "aia/art_73/par_6",
+        "aia/art_73/par_7"
+      ],
+      "en_question": "What must a company do after reporting a serious incident involving their AI system, and who else needs to be informed?",
+      "it_question": "Cosa deve fare un'azienda dopo aver segnalato un incidente grave che coinvolge il proprio sistema di IA e chi altro deve essere informato?",
+      "en_recall@5": 1.0,
+      "it_recall@5": 0.5,
+      "it_lost_at": {
+        "aia/art_73/par_7": "rerank"
+      },
+      "en_stages": {
+        "dense": {
+          "aia/art_73/par_6": 2,
+          "aia/art_73/par_7": 7
+        },
+        "lexical": {
+          "aia/art_73/par_6": 1,
+          "aia/art_73/par_7": 13
+        },
+        "fused": {
+          "aia/art_73/par_6": 2,
+          "aia/art_73/par_7": 9
+        },
+        "rerank": {
+          "aia/art_73/par_6": 1,
+          "aia/art_73/par_7": 5
+        }
+      },
+      "it_stages": {
+        "dense": {
+          "aia/art_73/par_6": 1,
+          "aia/art_73/par_7": 8
+        },
+        "lexical": {
+          "aia/art_73/par_6": 27,
+          "aia/art_73/par_7": null
+        },
+        "fused": {
+          "aia/art_73/par_6": 6,
+          "aia/art_73/par_7": 27
+        },
+        "rerank": {
+          "aia/art_73/par_6": 1,
+          "aia/art_73/par_7": 15
+        }
+      }
+    },
+    {
+      "en_id": "mh-0111",
+      "it_id": "tr-mh-0111",
+      "direction": "en>it",
+      "expected": [
+        "aia/art_75c/par_5/pt_b",
+        "aia/art_75c/par_4/pt_b"
+      ],
+      "en_question": "What happens if a company fails to provide requested information to the AI Office when it has been formally ordered to do so?",
+      "it_question": "Cosa succede se un'azienda non fornisce le informazioni richieste all'Ufficio per l'IA dopo aver ricevuto un ordine formale in tal senso?",
+      "en_recall@5": 1.0,
+      "it_recall@5": 0.0,
+      "it_lost_at": {
+        "aia/art_75c/par_5/pt_b": "candidates",
+        "aia/art_75c/par_4/pt_b": "candidates"
+      },
+      "en_stages": {
+        "dense": {
+          "aia/art_75c/par_5/pt_b": 31,
+          "aia/art_75c/par_4/pt_b": 7
+        },
+        "lexical": {
+          "aia/art_75c/par_5/pt_b": 19,
+          "aia/art_75c/par_4/pt_b": null
+        },
+        "fused": {
+          "aia/art_75c/par_5/pt_b": 13,
+          "aia/art_75c/par_4/pt_b": 21
+        },
+        "rerank": {
+          "aia/art_75c/par_5/pt_b": 2,
+          "aia/art_75c/par_4/pt_b": 1
+        }
+      },
+      "it_stages": {
+        "dense": {
+          "aia/art_75c/par_5/pt_b": null,
+          "aia/art_75c/par_4/pt_b": 33
+        },
+        "lexical": {
+          "aia/art_75c/par_5/pt_b": 38,
+          "aia/art_75c/par_4/pt_b": null
+        },
+        "fused": {
+          "aia/art_75c/par_5/pt_b": null,
+          "aia/art_75c/par_4/pt_b": null
+        },
+        "rerank": {
+          "aia/art_75c/par_5/pt_b": null,
+          "aia/art_75c/par_4/pt_b": null
+        }
+      }
+    },
+    {
+      "en_id": "mh-0120",
+      "it_id": "tr-mh-0120",
+      "direction": "en>it",
+      "expected": [
+        "aia/art_84/par_2",
+        "aia/art_84/par_1"
+      ],
+      "en_question": "Can independent experts be consulted by EU authorities to help assess AI systems, and who is responsible for choosing the organizations that provide this support?",
+      "it_question": "Le autorit\u00e0 dell'UE possono consultare esperti indipendenti per aiutare a valutare i sistemi di IA e chi \u00e8 responsabile della scelta delle organizzazioni che forniscono tale supporto?",
+      "en_recall@5": 0.5,
+      "it_recall@5": 0.0,
+      "it_lost_at": {
+        "aia/art_84/par_2": "rerank"
+      },
+      "en_stages": {
+        "dense": {
+          "aia/art_84/par_2": 12,
+          "aia/art_84/par_1": null
+        },
+        "lexical": {
+          "aia/art_84/par_2": 28,
+          "aia/art_84/par_1": null
+        },
+        "fused": {
+          "aia/art_84/par_2": 7,
+          "aia/art_84/par_1": null
+        },
+        "rerank": {
+          "aia/art_84/par_2": 4,
+          "aia/art_84/par_1": null
+        }
+      },
+      "it_stages": {
+        "dense": {
+          "aia/art_84/par_2": 3,
+          "aia/art_84/par_1": 18
+        },
+        "lexical": {
+          "aia/art_84/par_2": null,
+          "aia/art_84/par_1": null
+        },
+        "fused": {
+          "aia/art_84/par_2": 12,
+          "aia/art_84/par_1": 32
+        },
+        "rerank": {
+          "aia/art_84/par_2": 11,
+          "aia/art_84/par_1": 45
+        }
+      }
+    },
+    {
+      "en_id": "mh-0145",
+      "it_id": "tr-mh-0145",
+      "direction": "en>it",
+      "expected": [
+        "aia/art_61/par_1",
+        "aia/art_61/par_2"
+      ],
+      "en_question": "What must a company ensure before testing an AI system in real-world conditions with people, to make sure participants are properly informed and protected?",
+      "it_question": "Cosa deve garantire un'azienda prima di testare un sistema di IA in condizioni reali con delle persone, per assicurarsi che i partecipanti siano adeguatamente informati e protetti?",
+      "en_recall@5": 0.5,
+      "it_recall@5": 0.0,
+      "it_lost_at": {
+        "aia/art_61/par_1": "rerank"
+      },
+      "en_stages": {
+        "dense": {
+          "aia/art_61/par_1": 7,
+          "aia/art_61/par_2": 45
+        },
+        "lexical": {
+          "aia/art_61/par_1": 8,
+          "aia/art_61/par_2": 13
+        },
+        "fused": {
+          "aia/art_61/par_1": 5,
+          "aia/art_61/par_2": 14
+        },
+        "rerank": {
+          "aia/art_61/par_1": 4,
+          "aia/art_61/par_2": 26
+        }
+      },
+      "it_stages": {
+        "dense": {
+          "aia/art_61/par_1": 30,
+          "aia/art_61/par_2": null
+        },
+        "lexical": {
+          "aia/art_61/par_1": 3,
+          "aia/art_61/par_2": 20
+        },
+        "fused": {
+          "aia/art_61/par_1": 9,
+          "aia/art_61/par_2": 37
+        },
+        "rerank": {
+          "aia/art_61/par_1": 7,
+          "aia/art_61/par_2": 47
+        }
+      }
+    }
+  ]
+}

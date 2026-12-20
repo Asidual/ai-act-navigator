@@ -50,7 +50,7 @@ store. Status as of the last update of this file:
 | Model | Source | Size | Used for | Status |
 |---|---|---|---|---|
 | `intfloat/multilingual-e5-base` | Hugging Face (MIT) | 1.1 GB | embeddings (candidate) | downloaded |
-| `BAAI/bge-m3` | Hugging Face (MIT) | ~2.3 GB | embeddings (candidate) | not yet |
+| `BAAI/bge-m3` | Hugging Face (MIT) | ~2.3 GB (4.3 GB in the cache on Windows) | embeddings, tried on `dev`, not adopted (optional) | downloaded 2026-12-20 |
 | `BAAI/bge-reranker-v2-m3` | Hugging Face (Apache-2.0) | 2.2 GB | cross-encoder reranker | downloaded |
 | `gemma4:26b` | Ollama | 18 GB | cited answers, golden-set writer, contextual retrieval | already on the machine (`ollama pull gemma4:26b`) |
 | `qwen3:30b-a3b-instruct-2507-q4_K_M` | Ollama | ~18 GB | golden-set blind judge (no thinking) | downloaded (`ollama pull qwen3:30b-a3b-instruct-2507-q4_K_M`) |
@@ -87,6 +87,10 @@ uv run navigator corpus build
 uv run navigator index build --embedder e5-base      # first run downloads the model
 uv run navigator search "Who must carry out a fundamental rights impact assessment?" --lang en
 ```
+
+Optional, to repeat the `bge-m3` comparison (downloads the model, ~7 min on CPU):
+`uv run navigator index build --embedder bge-m3`, then `uv run navigator eval retrieval
+--split dev --embedder bge-m3 --stages`.
 
 Optional, the contextual index (`e5-base+ctx`, ~3 min on CPU) from the committed contexts:
 

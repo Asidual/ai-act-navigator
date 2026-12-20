@@ -631,10 +631,12 @@ Stage columns: share of expected provisions among the 50 candidates of that stag
 The rows by type and the translated-against-original comparison are in the same report
 file. **Paused at the design's checkpoint, for the author.** The plan stops here until the
 author decides; the author was away, so the text-search check (Task 9), the `bge-m3` runs
-(Task 10) and any `test` run were not made. Both stay open: the 11 lexical misses meet the
-text-search check's trigger, and the 3 provisions that never reached the candidates, with
-the weaker Italian dense search on multi-hop pairs, are what an embedder change could
-recover. The 5 lost at the reranker could move only with a reranker change.
+(Task 10) and any `test` run were not made at first. Both were open: the 11 lexical misses
+met the text-search check's trigger, and the 3 provisions that never reached the
+candidates, with the weaker Italian dense search on multi-hop pairs, were what an embedder
+change could recover. The 5 lost at the reranker could move only with a reranker change.
+Both were then run on the author's go-ahead (below): the text-search check found two
+small causes, and `bge-m3` failed the gate.
 
 **Text-search check (2026-12-20, author's go-ahead).** `navigator eval ts-check --run
 ../eval/results/dev-e5-base-hybrid_rerank-c50-stages.json` →
@@ -674,6 +676,42 @@ twice, only just and without any recall@5 loss behind either: the question words
 would enter the candidates) and the verb/noun stems (2 items, effect not measured). The
 options they would justify (off by default, judged by the `dev` gate) are written as an
 addendum to the plan and wait for the author; nothing was built.
+
+**`bge-m3` on `dev` (2026-12-20, author's go-ahead): the gate fails, no `test` run.**
+Same settings as the baseline (hybrid, 50 candidates, bf16 reranker, no expansion), only
+the embedder changed: `eval/results/dev-bge-m3-hybrid_rerank-c50-stages.json` (at
+`cfef147`; the baseline is at `bbf7b61`, and the search code did not change between the
+two) and its pair report in `eval/results/lang-pairs/`. The gate fixed before the run
+(`eval lang-gate --rule dev`, `navigator/eval/langpairs.py`):
+
+| Gate term | `bge-m3` against `e5-base` | Needed |
+|---|---|---|
+| Italian, net change over its 74 answerable `dev` items | −0.17 items | at least +2 |
+| Italian items written in Italian (21) | 0 | at least 0 |
+| English, gross loss | 0 items | at most 1 |
+
+- **Recall@5** Italian 0.694 → 0.691, English 0.714 → 0.714; **MRR** Italian 0.594 →
+  0.585, English 0.644 → 0.650 (both run files, `by_lang`).
+- **What it was meant to fix, it partly fixes.** Italian dense@50 on the 30 multi-hop
+  pairs rises 0.739 → 0.783, and two of the three provisions that never reached the
+  Italian candidates now do: in `tr-mh-0019` `aia/art_44/par_3` goes to dense 5 and
+  rerank 1 (recall@5 0.33 → 0.67); in `tr-mh-0120` `aia/art_84/par_2` reaches fused 12
+  but the reranker leaves it at 11.
+- **It loses elsewhere.** Italian dense@50 on the 44 factual pairs falls 0.966 → 0.939
+  (English rises 0.909 → 0.958), and `tr-mh-0111` drops from 0.5 to 0 (its other
+  expected provision falls out of the top 5). The pairs Italian loses are still 7, with
+  the same split: 5 provisions reranked below 5, 3 never among the candidates.
+- **Cost:** 1024-dimension vectors; index built in 359 s after a 72 s model load (e5-base:
+  129 s + 35 s); question embedding p50 82 ms against 23 ms, total search p50 4.5 s
+  against 4.2 s; the eval process held 3.7 GB resident (6.7 GB private) with `bge-m3` and
+  the reranker loaded; 4.3 GB in the Hugging Face cache on this machine (no symlinks on
+  Windows, so files are stored twice).
+
+So the embedder is not what holds Italian back on these questions: a better multilingual
+embedder moves single provisions both ways and the reranker decides the rest. By the plan
+(Task 10 step 5) the diagnosis stops here; `e5-base` stays the embedder. The `bge-m3`
+embeddings stay in the local database (`index build` does not remove other models), and
+the model can be deleted from the cache.
 
 **Pin top 3 in Italian** (report only; `dev-it-e5-base-hybrid_rerank-c50-xpin3-stages.json`
 against the Italian items of the baseline): multi-hop recall@5 unchanged at 0.511 (3 items
