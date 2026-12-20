@@ -49,6 +49,27 @@ def reciprocal_rank(
     return 0.0
 
 
+def stage_ranks(
+    chunk_ids: list[str], expected: list[str], partial: set[str]
+) -> dict[str, int | None]:
+    """For each expected provision, the rank (from 1) of the first chunk in `chunk_ids` that
+    covers it, by the recall rule (chunks in `partial` cover only their own provision or its
+    ancestors); None when no chunk does. A chunk id is `<provision id>#<lang>[~n]`."""
+    pids = [c.split("#", 1)[0] for c in chunk_ids]
+    whole = [c not in partial for c in chunk_ids]
+    return {
+        e: next(
+            (
+                rank
+                for rank, (h, w) in enumerate(zip(pids, whole, strict=True), 1)
+                if covers(h, e, w)
+            ),
+            None,
+        )
+        for e in expected
+    }
+
+
 def partial_chunk_ids(chunks: list[Chunk]) -> set[str]:
     """Chunks that do not hold their provision's whole text: intro chunks (a chunk of a
     descendant provision exists in the same language) and every part of a split leaf."""

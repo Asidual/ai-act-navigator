@@ -1,6 +1,6 @@
 import pytest
 
-from navigator.eval.metrics import covers, recall_at_k, reciprocal_rank
+from navigator.eval.metrics import covers, recall_at_k, reciprocal_rank, stage_ranks
 
 
 @pytest.mark.parametrize(
@@ -71,3 +71,18 @@ def test_partial_chunk_ids():
         "aia/art_6/par_1#en",
         "aia/art_6/par_1#en~2",
     }
+
+
+def test_stage_ranks_follow_the_recall_rule():
+    ids = ["aia/art_9#it", "aia/art_5/par_1#it~2", "aia/art_5#it", "aia/art_5/par_1/pt_a#it"]
+    partial = {"aia/art_5/par_1#it~2", "aia/art_5#it"}  # a split-leaf part, an intro chunk
+    expected = ["aia/art_5/par_1/pt_a", "aia/art_5/par_1", "aia/art_10"]
+    assert stage_ranks(ids, expected, partial) == {
+        "aia/art_5/par_1/pt_a": 4,  # the part and the intro chunk do not hold the point
+        "aia/art_5/par_1": 2,  # a part of the paragraph's own chunk covers the paragraph
+        "aia/art_10": None,
+    }
+
+
+def test_stage_ranks_of_an_empty_stage():
+    assert stage_ranks([], ["aia/art_5"], set()) == {"aia/art_5": None}

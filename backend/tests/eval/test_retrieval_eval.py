@@ -259,3 +259,53 @@ def test_rescore_file_rewrites_one_run_in_place(tmp_path):
     assert saved.meta["golden_sha256"] == "new" and saved.meta["rescored_from_golden"] == "old"
     assert saved.metrics["recall@1"] == 1.0
     assert other.read_text(encoding="utf-8") == "untouched"
+
+
+class TraceRetriever(FakeRetriever):
+    """Also returns fixed stage lists (chunk ids) when asked for a trace."""
+
+    def __init__(self, answers, stages):
+        super().__init__(answers)
+        self.stages = stages
+
+    def search(self, query, lang, mode="hybrid_rerank", k=8, candidates=50, **options):
+        result = super().search(query, lang, mode, k, candidates, **options)
+        if options.get("trace"):
+            result.stages = self.stages
+        return result
+
+
+def test_run_records_stages_when_asked():
+    stages = {
+        "dense": ["aia/art_9#en"],
+        "lexical": ["aia/art_6/par_2#en"],
+        "fused": ["aia/art_9#en", "aia/art_1#en", "aia/art_6/par_2#en"],
+        "rerank": ["aia/art_6/par_2#en", "aia/art_9#en", "aia/art_1#en"],
+    }
+    retriever = TraceRetriever({"question 1": ["aia/art_6/par_2"]}, stages)
+    run = run_retrieval_eval([item(1)], retriever, "hybrid_rerank", ks=(1,), stages=True)
+    assert retriever.options == {"trace": True}
+    assert run.meta["stages"] is True
+    assert run.items[0].stages == {
+        "dense": {"aia/art_6/par_2": None},
+        "lexical": {"aia/art_6/par_2": 1},
+        "fused": {"aia/art_6/par_2": 3},
+        "rerank": {"aia/art_6/par_2": 1},
+    }
+
+
+def test_no_stages_unless_asked():
+    retriever = TraceRetriever({"question 1": ["aia/art_6/par_2"]}, {"dense": []})
+    run = run_retrieval_eval([item(1)], retriever, "hybrid", ks=(1,))
+    assert "trace" not in retriever.options
+    assert run.items[0].stages is None and run.meta["stages"] is False
+
+
+def test_a_run_without_stages_still_loads():
+    from pathlib import Path
+
+    from navigator.eval.retrieval import EvalRun
+
+    baseline = Path(__file__).parents[3] / "eval" / "baselines" / "retrieval_fast.json"
+    old = EvalRun.model_validate_json(baseline.read_text(encoding="utf-8"))
+    assert old.items and all(r.stages is None for r in old.items)

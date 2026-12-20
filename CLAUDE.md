@@ -102,6 +102,7 @@ uv run navigator eval rescore             # stored runs on the current golden se
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
 uv run navigator eval retrieval --split dev --contextual           # the '+ctx' index
 uv run navigator eval retrieval --split dev --lang en --expand-top 3 --expand-placement pin [--parent]  # phase C options
+uv run navigator eval retrieval --split dev --stages   # also each expected provision's rank in the dense, lexical, fused and reranked lists
 uv run navigator eval compare --a A.json --b B.json --type multi_hop [--pair xref] [--key mrr]  # paired change, 95 % interval
 uv sync --extra onnx && uv run navigator index export-reranker  # ONNX reranker keys (~2 min, files in ~/.cache/navigator/models)
 uv run navigator eval rerank-bench --split dev   # every reranker key on the same candidates, ~70 min -> eval/results/rerank-bench/

@@ -40,6 +40,10 @@ class Hit(BaseModel):
 class SearchResult(BaseModel):
     hits: list[Hit]
     timings_ms: dict[str, float]
+    # With `trace`: chunk ids in rank order per stage the mode computes ("dense", "lexical",
+    # "fused": the top `candidates` after fusion, "rerank": those candidates reranked,
+    # before any expansion). None otherwise.
+    stages: dict[str, list[str]] | None = None
 
 
 def dense_search(
@@ -127,6 +131,7 @@ class Retriever:
         expand: Expand | None = None,
         parent: bool = False,
         progress: Callable[[dict], None] | None = None,
+        trace: bool = False,
     ) -> SearchResult:
         """Rank chunks for `query`. With `relevance`, the `k` shown hits also get their raw
         `cosine` in this index and, when a reranker exists, a cross-encoder `relevance`;
@@ -144,7 +149,10 @@ class Retriever:
         `{"stage": "rerank", "detail": {"candidates", "reranker"}}` right after fusion
         (how many fused candidates the cross-encoder scores, and which one),
         `{"stage": "expand", "detail": {"top", "references"}}` before the expansion looks
-        the references up (hits followed, distinct references they hold)."""
+        the references up (hits followed, distinct references they hold).
+
+        `trace` returns the ranked chunk ids of every stage in `SearchResult.stages` (eval
+        runs with `--stages`), at no extra cost."""
         if parent and self.articles is None:
             raise ValueError("parent merging needs article texts (Retriever(articles=...))")
         if mode not in MODES:
@@ -162,6 +170,7 @@ class Retriever:
             return value
 
         rankings: list[list[str]] = []
+        stages: dict[str, list[str]] = {}
         qvec = None
         if mode != "lexical":
             qvec = timed("embed", self.embedder.embed_query, query)
@@ -169,11 +178,14 @@ class Retriever:
                 rankings.append(
                     timed("dense", dense_search, conn, qvec, self.index_model, lang, candidates)
                 )
+            stages["dense"] = rankings[-1]
         if mode != "dense":
             with borrow(self.conn) as conn:
                 rankings.append(timed("lexical", lexical_search, conn, query, lang, candidates))
+            stages["lexical"] = rankings[-1]
         if mode.startswith("hybrid"):
             scored = timed("fuse", rrf_fuse, rankings)
+            stages["fused"] = [doc for doc, _ in scored[:candidates]]
         else:
             scored = [(doc, 1.0 / rank) for rank, doc in enumerate(rankings[0], start=1)]
         rows = self._rows([doc for doc, _ in scored[:candidates]])
@@ -191,6 +203,7 @@ class Retriever:
             texts = [rows[i][2] for i in ids]
             scores = timed("rerank", self.reranker.score, query, texts)
             scored = sorted(zip(ids, scores, strict=True), key=lambda x: -x[1])
+            stages["rerank"] = [doc for doc, _ in scored]
             if expand is not None:
                 start = time.perf_counter()
                 scored = self._expand(query, lang, scored, rows, expand, k, progress)
@@ -234,7 +247,11 @@ class Retriever:
             ]  # fmt: skip
             hits = merge_parents(hits + later, self.articles, lang, k)
             timings["parent"] = (time.perf_counter() - start) * 1000
-        return SearchResult(hits=hits, timings_ms={key: round(v, 2) for key, v in timings.items()})
+        return SearchResult(
+            hits=hits,
+            timings_ms={key: round(v, 2) for key, v in timings.items()},
+            stages=stages if trace else None,
+        )
 
     def _expand(
         self,

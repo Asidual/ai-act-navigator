@@ -38,6 +38,9 @@ def retrieval(
     parent: bool = typer.Option(
         False, "--parent", help="Merge hits of one short article into the article."
     ),
+    stages: bool = typer.Option(
+        False, "--stages", help="Record each expected provision's rank in every search stage."
+    ),
     out: Path = typer.Option(None, help="Run file (default eval/results/<split>-...json)."),
 ):
     """Run the approved golden items of one split through the retriever and save the run."""
@@ -90,14 +93,14 @@ def retrieval(
         )  # fmt: skip
         run = run_retrieval_eval(
             items, retriever, mode, candidates=candidates, meta=meta, partial=partial,
-            expand=expand, parent=parent,
+            expand=expand, parent=parent, stages=stages,
         )  # fmt: skip
     if out is None:
         ctx = "+ctx" if contextual else ""
         name = (
             f"{split}{'-fast' if fast else ''}{'-' + lang if lang else ''}-{embedder}{ctx}"
             f"-{mode}-c{candidates}{'-' + expand.label if expand else ''}"
-            f"{'-parent' if parent else ''}.json"
+            f"{'-parent' if parent else ''}{'-stages' if stages else ''}.json"
         )
         out = settings.eval_dir / "results" / name
     out.parent.mkdir(parents=True, exist_ok=True)

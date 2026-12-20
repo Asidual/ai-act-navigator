@@ -321,3 +321,23 @@ def test_a_pool_replaces_a_connection_the_server_dropped(db_conn, database_url, 
             assert conn.info.backend_pid != pid
     finally:
         pool.close()
+
+
+def test_trace_gives_every_stage(retriever):
+    r = retriever.search(
+        "biometric identification", "en", mode="hybrid_rerank", k=5, candidates=10, trace=True
+    )
+    assert set(r.stages) == {"dense", "lexical", "fused", "rerank"}
+    assert sorted(r.stages["rerank"]) == sorted(r.stages["fused"])
+    assert len(r.stages["dense"]) <= 10 and len(r.stages["fused"]) <= 10
+    assert [h.chunk_id for h in r.hits] == r.stages["rerank"][:5]
+
+
+def test_trace_in_dense_mode_has_only_dense(retriever):
+    r = retriever.search("biometric identification", "en", mode="dense", k=3, trace=True)
+    assert set(r.stages) == {"dense"}
+    assert [h.chunk_id for h in r.hits] == r.stages["dense"][:3]
+
+
+def test_no_trace_by_default(retriever):
+    assert retriever.search("biometric identification", "en", mode="hybrid", k=3).stages is None

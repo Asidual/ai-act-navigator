@@ -11,7 +11,7 @@ import numpy as np
 from pydantic import BaseModel, Field
 
 from navigator.config import REPO_ROOT
-from navigator.eval.metrics import recall_at_k, reciprocal_rank
+from navigator.eval.metrics import recall_at_k, reciprocal_rank, stage_ranks
 from navigator.eval.stats import paired_bootstrap_diff
 from navigator.golden.schema import GoldenItem
 
@@ -29,6 +29,9 @@ class ItemResult(BaseModel):
     timings_ms: dict[str, float]
     pair: str | None = None  # golden v3 multi-hop pair kind
     chars5: float | None = None  # mean characters of the top 5 passages (None: not recorded)
+    # With `--stages`: per stage ("dense", "lexical", "fused", "rerank"), the rank of each
+    # expected provision in that stage's list (None: absent). None: not recorded.
+    stages: dict[str, dict[str, int | None]] | None = None
 
 
 class EvalRun(BaseModel):
@@ -156,12 +159,14 @@ def run_retrieval_eval(
     partial: set[str] | None = None,
     expand=None,
     parent: bool = False,
+    stages: bool = False,
 ) -> EvalRun:
     """Score approved, answerable items; contested items are listed, never scored.
 
     `partial`: chunk ids that do not hold their provision's whole text (see
     `metrics.partial_chunk_ids`); they match only their own provision or its ancestors.
-    `expand` (`retrieval.expand.Expand`) and `parent` are passed to the search when set."""
+    `expand` (`retrieval.expand.Expand`) and `parent` are passed to the search when set.
+    `stages` records where each expected provision sits in every stage of the search."""
     partial = partial or set()
     scored = [i for i in items if i.status == "approved" and i.type != "unanswerable"]
     contested = [i.id for i in items if i.status == "contested"]
@@ -171,6 +176,8 @@ def run_retrieval_eval(
         options["expand"] = expand
     if parent:
         options["parent"] = True
+    if stages:
+        options["trace"] = True
     results: list[ItemResult] = []
     for item in scored:
         found = retriever.search(
@@ -198,6 +205,12 @@ def run_retrieval_eval(
                 chars5=float(np.mean([len(h.passage) for h in found.hits[:5]]))
                 if found.hits
                 else 0.0,
+                stages={
+                    stage: stage_ranks(ids, item.expected_provisions, partial)
+                    for stage, ids in found.stages.items()
+                }
+                if stages and found.stages is not None
+                else None,
             )
         )
     groups: dict[str, dict[str, list[ItemResult]]] = {"lang": {}, "type": {}}
@@ -211,6 +224,7 @@ def run_retrieval_eval(
             "candidates": candidates,
             "expand": expand.model_dump() if expand is not None else None,
             "parent": parent,
+            "stages": stages,
             "ks": list(ks),
             "date": datetime.now(UTC).isoformat(timespec="seconds"),
             "git_sha": git_sha(),
