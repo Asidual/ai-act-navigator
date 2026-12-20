@@ -372,6 +372,15 @@ def lang_pairs_cmd(
                     f"  {metric:12} en {v['en']:.3f}  it {v['it']:.3f}  "
                     f"diff {v['diff']:+.3f}  [{lo:+.3f}, {hi:+.3f}]"
                 )
+    t = result["translation"]
+    typer.echo(f"\ntranslated against original (n={t['n']})")
+    for metric in ("recall@5", "mrr"):
+        if metric in t:
+            v, (lo, hi) = t[metric], t[metric]["ci"]
+            typer.echo(
+                f"  {metric:12} original {v['original']:.3f}  translated {v['translated']:.3f}  "
+                f"diff {v['diff']:+.3f}  [{lo:+.3f}, {hi:+.3f}]"
+            )
     typer.echo(f"\n{len(result['losses'])} pairs where Italian finds less -> {out}")
 
 

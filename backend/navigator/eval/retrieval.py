@@ -264,6 +264,8 @@ def rescore(run: EvalRun, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
                     "first_rank": round(1 / rr) if rr else None,
                     "recall": recall,
                     "rr": rr,
+                    # stage ranks are of the provisions expected when the run was made
+                    "stages": r.stages if g.expected_provisions == r.expected else None,
                 }
             )
         )

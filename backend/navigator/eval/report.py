@@ -47,6 +47,19 @@ def _sha(sha: str) -> str:
     return sha[:7] + ("-dirty" if sha.endswith("-dirty") else "")
 
 
+TRANSLATED_NOTE = (
+    "\n(tr.): questions translated from the other language (golden v4, `dev` only); they "
+    "compare the two languages on the same question and do not measure either language's "
+    "level.\n"
+)
+
+
+def _n(count: int | float, run: EvalRun) -> str:
+    """The item count, with how many of the items are translations, if any."""
+    translated = sum(i.id.startswith("tr-") for i in run.items)
+    return f"{int(count)} ({translated} tr.)" if translated else str(int(count))
+
+
 def _row(name: str, run: EvalRun) -> str:
     m, meta = run.metrics, run.meta
     total = run.latency_ms.get("total", {})
@@ -57,7 +70,7 @@ def _row(name: str, run: EvalRun) -> str:
         meta.get("reranker", "?"),
         meta.get("mode", "?"),
         str(meta.get("candidates", "?")),
-        str(int(m.get("n", 0))),
+        _n(m.get("n", 0), run),
         *(_num(m.get(f"recall@{k}")) for k in (1, 3, 5, 8)),
         _num(m.get("mrr")),
         f"{total['p50']:.0f}" if "p50" in total else "–",
@@ -188,7 +201,7 @@ def _how_sure(runs: dict[str, EvalRun], answers: dict[str, AnswerRun]) -> str:
             r5 = [i.recall.get("recall@5", 0.0) for i in r.items]
             rr = [i.rr for i in r.items]
             parts.append(
-                f"| {name} | {len(r.items)} | {_ci(np.mean(r5), bootstrap_ci(r5))} "
+                f"| {name} | {_n(len(r.items), r)} | {_ci(np.mean(r5), bootstrap_ci(r5))} "
                 f"| {_ci(np.mean(rr), bootstrap_ci(rr))} |\n"
             )
     if answers:
@@ -412,6 +425,8 @@ def render_report(
     parts.append(_how_sure(runs, answers or {}))
     parts.append(_review(reviews or []))
     parts.append(_judge(*(judges or ({}, []))))
+    if any(i.id.startswith("tr-") for r in runs.values() for i in r.items):
+        parts.append(TRANSLATED_NOTE)
     if any(r.meta.get("golden_frozen") is False for r in runs.values()):
         parts.append(
             "\n(not final): the golden set was not frozen (or changed) when the run was made; "

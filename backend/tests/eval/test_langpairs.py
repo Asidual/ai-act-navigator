@@ -29,9 +29,9 @@ def found(rank, expected=(A,)):
     return {s: dict.fromkeys(expected, rank) for s in ("dense", "lexical", "fused", "rerank")}
 
 
-def r(gid, lang, recall5, rr, stages=None, expected=(A,)):
+def r(gid, lang, recall5, rr, stages=None, expected=(A,), type_="factual"):
     return ItemResult(
-        id=gid, lang=lang, type="factual", expected=list(expected), hits=[], first_rank=None,
+        id=gid, lang=lang, type=type_, expected=list(expected), hits=[], first_rank=None,
         recall={"recall@5": recall5}, rr=rr, timings_ms={},
         stages=found(1, expected) if stages is None else stages,
     )  # fmt: skip
@@ -89,6 +89,35 @@ def test_direction_groups_split_the_pairs():
     assert report["groups"]["it>en"]["recall@5"]["diff"] == -1.0
 
 
+def test_pairs_are_also_grouped_by_question_type():
+    golden = pair("qa-0001", "en") + pair("qa-0002", "en")
+    report = pair_report(
+        run(
+            r("qa-0001", "en", 1, 1), r("tr-qa-0001", "it", 1, 1),
+            r("qa-0002", "en", 1, 1, type_="multi_hop"),
+            r("tr-qa-0002", "it", 0.5, 1, type_="multi_hop"),
+        ),
+        golden,
+    )  # fmt: skip
+    assert report["groups"]["factual"]["n"] == 1
+    assert report["groups"]["multi_hop"]["recall@5"]["it"] == 0.5
+
+
+def test_translated_side_is_compared_with_the_original():
+    golden = pair("qa-0001", "en") + pair("qa-0002", "it")
+    report = pair_report(
+        run(
+            r("qa-0001", "en", 1, 1), r("tr-qa-0001", "it", 0, 0),
+            r("qa-0002", "it", 1, 1), r("tr-qa-0002", "en", 0.5, 0.5),
+        ),
+        golden,
+    )  # fmt: skip
+    t = report["translation"]
+    assert t["n"] == 2
+    assert (t["recall@5"]["original"], t["recall@5"]["translated"]) == (1.0, 0.25)
+    assert t["recall@5"]["diff"] == -0.75 and len(t["mrr"]["ci"]) == 2
+
+
 def test_a_stage_beyond_the_window_counts_as_missed():
     golden = pair("qa-0001", "en")
     report = pair_report(
@@ -117,6 +146,22 @@ def test_loss_is_classified_by_stage():
     assert (loss["en_id"], loss["it_id"], loss["direction"]) == ("qa-0001", "tr-qa-0001", "en>it")
     assert loss["it_lost_at"] == {A: "candidates", B: "rerank"}
     assert loss["it_question"] == "question tr-qa-0001" and loss["it_stages"] == it_stages
+
+
+def test_a_provision_english_misses_too_is_not_an_italian_loss():
+    expected = (A, B)
+    golden = pair("qa-0001", "en", expected=expected)
+    en_stages = found(1, expected) | {"rerank": {A: 2, B: 12}}  # English misses B too
+    it_stages = found(1, expected) | {"fused": {A: 9, B: None}, "rerank": {A: 8, B: None}}
+    report = pair_report(
+        run(
+            r("qa-0001", "en", 0.5, 0.5, expected=expected, stages=en_stages),
+            r("tr-qa-0001", "it", 0.0, 0.0, expected=expected, stages=it_stages),
+        ),
+        golden,
+    )
+    [loss] = report["losses"]
+    assert loss["it_lost_at"] == {A: "rerank"}
 
 
 def test_no_loss_when_italian_does_as_well():

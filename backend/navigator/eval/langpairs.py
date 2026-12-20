@@ -80,14 +80,36 @@ def _group(sides: list[tuple[ItemResult, ItemResult]], window: int) -> dict[str,
     return out
 
 
-def _lost_at(it: ItemResult, window: int) -> dict[str, str]:
-    """For each expected provision the Italian top 5 misses: never among the `window` fused
-    candidates ("candidates"), or among them but reranked below the top 5 ("rerank")."""
-    fused, rerank = it.stages.get("fused", {}), it.stages.get("rerank", {})
+def _translation(pairs: list[tuple[ItemResult, ItemResult]]) -> dict[str, Any]:
+    """The translated side of each pair against its original, whatever the language: what
+    translating a question costs (or gains)."""
+    out: dict[str, Any] = {"n": len(pairs)}
+    if not pairs:
+        return out
+    for metric, value in (("recall@5", lambda x: x.recall["recall@5"]), ("mrr", lambda x: x.rr)):
+        original, translated = [value(s) for s, _ in pairs], [value(t) for _, t in pairs]
+        out[metric] = {
+            "original": round(float(np.mean(original)), 4),
+            "translated": round(float(np.mean(translated)), 4),
+            "diff": round(float(np.mean(translated) - np.mean(original)), 4),
+            "ci": paired_bootstrap_diff(translated, original),
+        }
+    return out
+
+
+def _in_top(item: ItemResult, pid: str) -> bool:
+    rank = item.stages.get("rerank", {}).get(pid)
+    return rank is not None and rank <= TOP
+
+
+def _lost_at(it: ItemResult, en: ItemResult, window: int) -> dict[str, str]:
+    """For each expected provision the English top 5 finds and the Italian one misses: never
+    among the `window` fused Italian candidates ("candidates"), or among them but reranked
+    below the top 5 ("rerank"). A provision both sides miss is not an Italian loss."""
+    fused = it.stages.get("fused", {})
     out = {}
     for pid in it.expected:
-        rank = rerank.get(pid)
-        if rank is not None and rank <= TOP:
+        if _in_top(it, pid) or not _in_top(en, pid):
             continue
         first = fused.get(pid)
         out[pid] = "candidates" if first is None or first > window else "rerank"
@@ -105,15 +127,17 @@ def pair_report(run: EvalRun, golden: list[GoldenItem], within: int = 50) -> dic
         "en>it": [],
         "it>en": [],
     }
-    skipped, losses = [], []
+    skipped, losses, source_translation = [], [], []
     for p in lang_pairs(golden):
         if p.source not in results or p.translation not in results:
             skipped.append(p.translation)
             continue
         a, b = results[p.source], results[p.translation]
+        source_translation.append((a, b))
         en, it = (a, b) if a.lang == "en" else (b, a)
         groups["all"].append((en, it))
         groups[p.direction].append((en, it))
+        groups.setdefault(en.type, []).append((en, it))
         if it.recall["recall@5"] < en.recall["recall@5"]:
             losses.append(
                 {
@@ -125,7 +149,7 @@ def pair_report(run: EvalRun, golden: list[GoldenItem], within: int = 50) -> dic
                     "it_question": questions.get(it.id, ""),
                     "en_recall@5": en.recall["recall@5"],
                     "it_recall@5": it.recall["recall@5"],
-                    "it_lost_at": _lost_at(it, within),
+                    "it_lost_at": _lost_at(it, en, within),
                     "en_stages": en.stages,
                     "it_stages": it.stages,
                 }
@@ -135,6 +159,7 @@ def pair_report(run: EvalRun, golden: list[GoldenItem], within: int = 50) -> dic
         "skipped": skipped,
         "within": within,
         "groups": {key: _group(sides, within) for key, sides in groups.items()},
+        "translation": _translation(source_translation),
         "losses": losses,
     }
 

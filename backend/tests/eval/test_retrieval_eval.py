@@ -129,6 +129,19 @@ def test_rescore_uses_stored_hits_with_the_labels_of_a_new_golden_set():
     assert new.latency_ms == run.latency_ms
 
 
+def test_rescore_drops_stage_ranks_when_the_expected_provisions_change():
+    from navigator.eval.retrieval import rescore
+
+    stages = {"rerank": {"aia/art_6/par_2": 1}}
+    run = run_retrieval_eval(
+        [item(1), item(2)], FakeRetriever({}), "hybrid", ks=(1,), meta={"golden_sha256": "old"}
+    )
+    run.items = [r.model_copy(update={"stages": stages}) for r in run.items]
+    new = rescore(run, [item(1), item(2, expected=["aia/art_9"])], "new")
+    assert new.items[0].stages == stages  # same labels: the ranks still hold
+    assert new.items[1].stages is None  # ranks of the old provisions: dropped, not kept stale
+
+
 TWO = ["aia/art_6/par_2", "aia/anx_III"]
 
 

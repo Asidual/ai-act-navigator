@@ -392,3 +392,16 @@ def test_report_shows_first_passages_and_first_token():
                          "first_token_p50_ms": 4800.0, "first_token_p95_ms": 7000.0})  # fmt: skip
     text = render_report({}, notes="", answers={"dev-a": run_})
     assert "| 2.1 / 3.4 |" in text and "| 4.8 / 7.0 |" in text
+
+
+def test_report_marks_runs_that_hold_translated_items():
+    paired = run_with_items([1.0, 0.0, 1.0, 1.0], split="dev")
+    paired.items[2].id, paired.items[3].id = "tr-q0", "tr-q1"
+    paired.metrics["n"] = 4
+    text = render_report({"dev-pairs": paired, "dev-plain": run()}, notes="")
+    assert "| 4 (2 tr.) |" in text  # the results table
+    section = text[text.index("## How sure") :]
+    assert "| dev-pairs | 4 (2 tr.) |" in section
+    assert "| 30 |" in text  # a run without translations keeps its plain count
+    assert "(tr.): questions translated from the other language" in text
+    assert "(tr.)" not in render_report({"dev-plain": run()}, notes="")
