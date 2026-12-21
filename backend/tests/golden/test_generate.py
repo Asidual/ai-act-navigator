@@ -394,3 +394,46 @@ def test_cached_complete_asks_again_for_replies_it_should_not_keep(tmp_path):
     assert rerun("m", "a") == '{"ok": 1}' and rerun("m", "a") == '{"ok": 1}'
     assert len(calls) == 2
     assert len(path.read_text(encoding="utf-8").splitlines()) == 2  # both kept as a record
+
+
+# --- golden v5: recital candidates ----------------------------------------------------
+
+
+def test_generate_only_the_kinds_asked():
+    items = generate(
+        corpus(), 6, fake_complete(), WRITER, JUDGE, seed=7, kinds={"recital"}, id_prefix="rc"
+    )
+    assert len(items) == 6 and sum(i.lang == "en" for i in items) == 3
+    assert all(
+        i.type == "recital" and i.expected_provisions[0].startswith("aia/rct_") for i in items
+    )
+    assert [i.id for i in items] == [f"rc-{n:04d}" for n in range(1, 7)]
+    assert all(i.split == "dev" for i in items)
+
+
+def test_generate_refuses_an_unknown_kind():
+    import pytest
+
+    with pytest.raises(ValueError, match="kind"):
+        generate(corpus(), 2, fake_complete(), WRITER, JUDGE, seed=7, kinds={"preamble"})
+
+
+def test_next_number_counts_only_its_own_prefix():
+    from navigator.golden.generate import next_number
+
+    ids = ["qa-0007", "qa-0221", "tr-qa-0300", "mh-0158", "rc-0004"]
+    assert next_number(ids, "qa") == 222
+    assert next_number(ids, "rc") == 5
+    assert next_number(ids, "xx") == 1
+
+
+def test_used_in_any_language_takes_both_languages_and_acceptable_provisions():
+    from navigator.golden.generate import used_in_any_language
+
+    item = GoldenItem(
+        id="qa-0077", lang="en", question="Why?", type="recital",
+        expected_provisions=["aia/rct_176"], acceptable_provisions=["aia/rct_66"],
+        origin="generated", status="approved", split=split_for("qa-0077"),
+    )  # fmt: skip
+    used = used_in_any_language([item])
+    assert {("en", "aia/rct_176"), ("it", "aia/rct_176"), ("it", "aia/rct_66")} <= used

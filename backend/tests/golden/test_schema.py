@@ -228,3 +228,8 @@ def test_validate_flags_translation_of_on_another_origin():
     bad = item(2, translation_of="qa-0001")
     errors = validate_golden([item(1), bad], KNOWN)
     assert any("translation_of on a hand item" in e for e in errors)
+
+
+def test_recital_candidate_ids_are_always_dev():
+    assert {split_for(f"rc-{i:04d}") for i in range(1, 101)} == {"dev"}
+    assert split_for("qa-0077") == "test"  # the other prefixes keep their split

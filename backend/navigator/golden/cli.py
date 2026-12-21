@@ -27,25 +27,43 @@ def generate(
     ),
     seed: int = typer.Option(7),
     think: bool = typer.Option(False, help="Let thinking models reason first (slower)."),
+    kinds: str = typer.Option(
+        "", help="Provision kinds to ask about, comma-separated (article, annex, recital); all."
+    ),
+    prefix: str = typer.Option("qa", help="Id prefix of the new items (rc: golden v5, dev)."),
+    out: Path = typer.Option(
+        None, help="Write candidates to this file (for `apply-audit --add`), not to the set."
+    ),
 ):
     """Generate golden items with a local writer model and a blind judge; append them.
 
     Provisions already used by existing items are skipped, so the command can be re-run
-    (with another --seed) to top the set up."""
+    (with another --seed) to top the set up. With --out the items are candidates for the
+    next version: they go to that file, every reply is kept in `<out>.calls.jsonl` (rerun
+    to resume), and no provision the set or the file uses, in either language, is asked
+    about again. Golden v5: `--kinds recital --prefix rc --n 60 --unanswerable 0 --seed 21
+    --out ../eval/golden/candidates-v5.jsonl`."""
     import time
 
     from navigator.corpus.build import load_provisions
-    from navigator.golden.generate import generate as run
     from navigator.golden.generate import (
+        cached_complete,
         generate_unanswerable,
         litellm_complete,
+        next_number,
+        used_in_any_language,
         used_provisions,
     )
+    from navigator.golden.generate import generate as run
     from navigator.golden.schema import load_golden, save_golden
 
+    chosen = {k.strip() for k in kinds.split(",") if k.strip()} or None
+    if out is not None and unanswerable > 0:
+        raise typer.BadParameter("candidates are answerable only: pass --unanswerable 0")
     settings = get_settings()
     path = _golden_path()
     items = load_golden(path)
+    candidates = load_golden(out) if out is not None and out.exists() else []
     provisions = load_provisions(settings.corpus_dir)
     started, calls = time.perf_counter(), [0]
 
@@ -56,10 +74,23 @@ def generate(
         return litellm_complete(model, prompt, think=think)
 
     def next_id() -> int:
-        return max((int(i.id.split("-")[1]) for i in items), default=0) + 1
+        return next_number([i.id for i in items + candidates], prefix)
 
     common = dict(approve=approve, exclude=used_provisions(items))
-    new = run(provisions, n, complete, writer, judge, seed, start_id=next_id(), **common)
+    if out is not None:
+        common["exclude"] = used_in_any_language(items + candidates)
+        complete = cached_complete(complete, out.with_suffix(".calls.jsonl"))
+    try:
+        new = run(
+            provisions, n, complete, writer, judge, seed, start_id=next_id(), kinds=chosen,
+            id_prefix=prefix, **common,
+        )  # fmt: skip
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc), param_hint="--kinds") from exc
+    if out is not None:
+        save_golden(out, candidates + new)
+        typer.echo(f"kept {len(new)} of {n} attempts; {len(candidates) + len(new)} in {out}")
+        return
     items += new
     save_golden(path, items)
     typer.echo(f"answerable: {len(new)} kept out of {n} attempts")

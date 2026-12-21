@@ -10,7 +10,7 @@ Survivors are approved automatically (marked with AUTO_NOTE) or kept as drafts f
 import json
 import random
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Collection, Iterable
 from pathlib import Path
 
 from navigator.corpus.model import Provision
@@ -57,17 +57,25 @@ def _candidates(
     return pools
 
 
-def _sample(pools: dict[str, list[Provision]], n: int, rng: random.Random) -> list[Provision]:
+def _sample(
+    pools: dict[str, list[Provision]],
+    n: int,
+    rng: random.Random,
+    kinds: Collection[str] | None = None,
+) -> list[Provision]:
+    """`n` provisions, by kind in the shares of KIND_SHARE (among `kinds` only, if given)."""
+    shares = {k: s for k, s in KIND_SHARE.items() if kinds is None or k in kinds}
+    total = 1.0 if kinds is None else sum(shares.values())
     for pool in pools.values():
         pool.sort(key=lambda p: p.id)
         rng.shuffle(pool)
-    quotas = {kind: round(n * share) for kind, share in KIND_SHARE.items()}
-    quotas["article"] += n - sum(quotas.values())
+    quotas = {kind: round(n * share / total) for kind, share in shares.items()}
+    quotas[next(iter(quotas))] += n - sum(quotas.values())
     picked: list[Provision] = []
     for kind, quota in quotas.items():
         picked += pools[kind][:quota]
         pools[kind] = pools[kind][quota:]
-    leftovers = [p for kind in KIND_SHARE for p in pools[kind]]
+    leftovers = [p for kind in shares for p in pools[kind]]
     picked += leftovers[: n - len(picked)]
     return picked
 
@@ -82,17 +90,23 @@ def generate(
     start_id: int = 1,
     approve: bool = True,
     exclude: set[tuple[str, str]] | None = None,
+    kinds: Collection[str] | None = None,
+    id_prefix: str = "qa",
 ) -> list[GoldenItem]:
     """Up to `n` items, half English and half Italian; failed or rejected ones are dropped.
 
-    `exclude` holds (lang, provision id) pairs that are never sampled (already used)."""
+    `exclude` holds (lang, provision id) pairs that are never sampled (already used).
+    `kinds` limits the provisions sampled (e.g. `{"recital"}` for golden v5); ids are
+    `<id_prefix>-NNNN`."""
+    if kinds is not None and (unknown := set(kinds) - set(KIND_SHARE)):
+        raise ValueError(f"unknown provision kind {sorted(unknown)}: use {', '.join(KIND_SHARE)}")
     rng = random.Random(seed)
     by_key = {(p.lang, p.id): p for p in provisions}
     writer_tpl = (PROMPTS / "writer.md").read_text(encoding="utf-8")
     judge_tpl = (PROMPTS / "judge.md").read_text(encoding="utf-8")
     plan: list[tuple[str, list[Provision]]] = []
     for lang, count in (("en", n - n // 2), ("it", n // 2)):
-        for p in _sample(_candidates(provisions, lang, exclude or set()), count, rng):
+        for p in _sample(_candidates(provisions, lang, exclude or set()), count, rng, kinds):
             refs = [r for r in p.cross_refs if (lang, r) in by_key]
             if p.kind == "article" and refs and rng.random() < MULTI_HOP_SHARE:
                 plan.append(("multi_hop", [p, by_key[(lang, rng.choice(refs))]]))
@@ -129,7 +143,7 @@ def generate(
         checks = ("answerable", "natural", "self_contained", "answer_supported")
         if not verdict or not all(verdict.get(c) is True for c in checks):
             continue
-        item_id = f"qa-{start_id + len(items):04d}"
+        item_id = f"{id_prefix}-{start_id + len(items):04d}"
         items.append(
             GoldenItem(
                 id=item_id,
@@ -217,6 +231,21 @@ def generate_unanswerable(
             )
         )
     return items
+
+
+def next_number(ids: Iterable[str], prefix: str) -> int:
+    """The number after the highest `<prefix>-NNNN` id; other prefixes (`tr-qa-...`) are not
+    counted."""
+    pattern = re.compile(rf"{re.escape(prefix)}-(\d+)")
+    numbers = [int(m.group(1)) for i in ids if (m := pattern.fullmatch(i))]
+    return max(numbers, default=0) + 1
+
+
+def used_in_any_language(items: list[GoldenItem]) -> set[tuple[str, str]]:
+    """Every provision an item expects or accepts, in both languages: candidates for a new
+    version (golden v5) never reuse one, even in the other language."""
+    ids = {pid for i in items for pid in i.expected_provisions + i.acceptable_provisions}
+    return {(lang, pid) for pid in ids for lang in LANGUAGE}
 
 
 def used_provisions(items: list[GoldenItem]) -> set[tuple[str, str]]:

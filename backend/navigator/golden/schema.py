@@ -16,9 +16,12 @@ PairKind = Literal["xref", "same_article", "same_section"]
 def split_for(item_id: str) -> Literal["dev", "test"]:
     """Deterministic dev/test split from the item id: 30/70, or 50/50 for the multi-hop
     items of golden v3 (ids `mh-...`), so that `dev` has enough of them to tune on. A
-    translation of golden v4 (`tr-<source id>`) takes its source's split."""
+    translation of golden v4 (`tr-<source id>`) takes its source's split. The recital
+    questions of golden v5 (`rc-...`) are all `dev`: `test` keeps the items it had."""
     if item_id.startswith("tr-"):
         return split_for(item_id[3:])
+    if item_id.startswith("rc-"):
+        return "dev"
     share = 5 if item_id.startswith("mh-") else 3
     return "dev" if int(hashlib.sha256(item_id.encode()).hexdigest(), 16) % 10 < share else "test"
 
