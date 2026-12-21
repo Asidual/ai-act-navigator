@@ -245,6 +245,10 @@ def run_answer_eval(
             results.append(done[golden.id])
             continue
         result = graph_module.answer(golden.question, golden.lang, graph)
+        # with the source check on, the prompt holds only the passages the grader kept
+        seen = result.passages
+        if result.relevant is not None:
+            seen = [result.passages[n - 1] for n in result.relevant if 0 < n <= len(seen)]
         results.append(
             AnswerItemResult(
                 id=golden.id,
@@ -262,8 +266,8 @@ def run_answer_eval(
                 coverage=result.coverage,
                 acceptable=golden.acceptable_provisions,
                 marks_ms=result.marks_ms,
-                shown=[h.provision_id for h in result.passages],
-                shown_partial=[h.chunk_id in partial for h in result.passages],
+                shown=[h.provision_id for h in seen],
+                shown_partial=[h.chunk_id in partial for h in seen],
             )  # fmt: skip
         )
         if checkpoint:

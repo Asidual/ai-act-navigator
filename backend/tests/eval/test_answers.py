@@ -322,3 +322,21 @@ def test_answer_items_can_leave_out_the_translations():
     assert [i.id for i in select_answer_items(items, "dev")] == ["qa-1", "tr-qa-1"]
     assert [i.id for i in select_answer_items(items, "dev", originals=True)] == ["qa-1"]
     assert [i.id for i in select_answer_items(items, "dev", limit=1)] == ["qa-1"]
+
+
+def test_graded_runs_record_only_the_passages_the_grader_kept(monkeypatch):
+    import navigator.answer.graph as graph_module
+    from navigator.eval.answers import run_answer_eval
+    from navigator.retrieval.search import Hit
+
+    def hit(n):
+        return Hit(chunk_id=f"aia/art_{n}#en", provision_id=f"aia/art_{n}", heading="h",
+                   text="t", score=1.0, rank=n)  # fmt: skip
+
+    def answer(question, lang, graph):
+        result = _fake_answer([])(question, lang, graph)
+        return result.model_copy(update={"passages": [hit(1), hit(2), hit(3)], "relevant": [3, 1]})
+
+    monkeypatch.setattr(graph_module, "answer", answer)
+    [result] = run_answer_eval(_golden(1), None, {"split": "test"}).items
+    assert result.shown == ["aia/art_3", "aia/art_1"]  # the prompt's passages, in its order

@@ -7,6 +7,7 @@ cite more of them over three runs a side without answering what it should refuse
 rule). The thresholds come from the committed `dev` runs of today's configuration: they
 refuse 10 of 12 unanswerable questions and answer 70-72 of 74 answerable ones."""
 
+import json
 from typing import Any
 
 import numpy as np
@@ -20,6 +21,14 @@ from navigator.golden.schema import GoldenItem
 REFUSED_MIN = 9 / 12  # unanswerable questions refused, mean over the runs
 ANSWERED_MIN = 70 / 74  # answerable questions answered, mean over the runs
 PRECISION_MIN = 0.60  # citation precision, mean over the runs
+RUNS = 3  # answer runs a side: runs of one configuration differ by 1-3 items
+EPS = 1e-9  # the shares are compared unrounded: 70 of 74 is exactly ANSWERED_MIN
+
+# What the candidate changes; everything else in the runs' meta must match
+CANDIDATE = {"passages", "search_max_recitals"}
+# Meta that differs between two runs of one setup
+RETRIEVAL_RUN = {"ks", "shown_k", "date", "git_sha", "rescored_from_golden", "not_retrieved"}
+ANSWER_RUN = {"created", "git_sha"}
 
 
 def _same_inputs(runs: list[dict[str, Any]]) -> None:
@@ -32,12 +41,26 @@ def _same_inputs(runs: list[dict[str, Any]]) -> None:
             )
 
 
+def _same_setup(metas: list[dict[str, Any]], free: set[str]) -> None:
+    """Every meta key outside `free` has one value across the runs."""
+    for key in sorted({k for meta in metas for k in meta} - free):
+        values = {json.dumps(meta.get(key), sort_keys=True) for meta in metas}
+        if len(values) > 1:
+            raise ValueError(f"{key} differs between the runs ({sorted(values)}): not one setup")
+
+
 def retrieval_rule(base: EvalRun, new: EvalRun, golden: list[GoldenItem]) -> dict[str, Any]:
     """`recall@shown` of `new` against `base`, paired over questions: passes if it rises,
-    its 95 % interval lies above 0 and no item loses."""
-    _same_inputs([base.meta, new.meta])
-    if any("recall@shown" not in run.metrics for run in (base, new)):
+    its 95 % interval lies above 0 and no item loses. The two runs must score the same
+    items with the same setup but for the passages and the recital cap."""
+    if any(
+        not run.meta.get("as_answered") or "recall@shown" not in run.metrics for run in (base, new)
+    ):
         raise ValueError("both runs need recall@shown: make them with eval retrieval --as-answered")
+    _same_inputs([base.meta, new.meta])
+    if {r.id for r in base.items} != {r.id for r in new.items}:
+        raise ValueError("the runs scored different items: use the same split, language, subset")
+    _same_setup([base.meta, new.meta], RETRIEVAL_RUN | CANDIDATE)
     change = paired_change(base, new, key="recall@shown", groups=question_groups(golden))
     passes = change["change"] > 0 and change["ci"][0] > 0 and change["lost"] == 0
     return {**change, "passes": bool(passes)}
@@ -60,9 +83,21 @@ def answer_rule(base: list[AnswerRun], new: list[AnswerRun]) -> dict[str, Any]:
     runs refuse at least 9 of 12 unanswerable questions, answer at least 70 of 74
     answerable ones and keep citation precision at 0.60 or more, on average."""
     runs = base + new
-    if not base or not new:
-        raise ValueError("the answer rule needs runs on both sides")
+    if len(base) < RUNS or len(new) < RUNS:
+        raise ValueError(
+            f"the answer rule needs {RUNS} runs a side (three), not {len(base)} and {len(new)}"
+        )
+    if any(not run.meta.get("originals") for run in runs):
+        raise ValueError("the answer rule takes runs made with eval answers --originals")
+    for side in (base, new):
+        if len({run.meta.get("created") for run in side}) < len(side):
+            raise ValueError("the runs of a side must be distinct runs, not one file twice")
     _same_inputs([run.meta for run in runs])
+    for side in (base, new):
+        _same_setup([run.meta for run in side], ANSWER_RUN)
+    _same_setup([run.meta for run in runs], ANSWER_RUN | CANDIDATE)
+    if len({run.threshold for run in runs}) > 1:
+        raise ValueError("the runs are reported at different thresholds")
     if (
         any(not run.items for run in runs)
         or len({tuple(sorted(i.id for i in run.items)) for run in runs}) > 1
@@ -80,13 +115,12 @@ def answer_rule(base: list[AnswerRun], new: list[AnswerRun]) -> dict[str, Any]:
         "lost": sum(y < x for x, y in zip(xs, ys, strict=True)),
         "gained": sum(y > x for x, y in zip(xs, ys, strict=True)),
     }
-    shares = {
-        key: {
-            "a": round(float(np.mean(list(_per_item(base, key).values()))), 4),
-            "b": round(float(np.mean(list(_per_item(new, key).values()))), 4),
-        }
+    raw = {
+        key: {side: float(np.mean(list(_per_item(runs_, key).values())))
+              for side, runs_ in (("a", base), ("b", new))}
         for key in ("refused_unanswerable", "answered_answerable")
-    }
+    }  # fmt: skip
+    shares = {key: {side: round(v, 4) for side, v in sides.items()} for key, sides in raw.items()}
     precision = {side: _mean_metric(runs_, "citation_precision")
                  for side, runs_ in (("a", base), ("b", new))}  # fmt: skip
     first_token = {side: _mean_metric(runs_, "first_token_p50_ms")
@@ -94,9 +128,9 @@ def answer_rule(base: list[AnswerRun], new: list[AnswerRun]) -> dict[str, Any]:
     passes = (
         recall["change"] > 0
         and recall["ci"][0] > 0
-        and shares["refused_unanswerable"]["b"] >= REFUSED_MIN
-        and shares["answered_answerable"]["b"] >= ANSWERED_MIN
-        and (precision["b"] or 0.0) >= PRECISION_MIN
+        and raw["refused_unanswerable"]["b"] >= REFUSED_MIN - EPS
+        and raw["answered_answerable"]["b"] >= ANSWERED_MIN - EPS
+        and (precision["b"] or 0.0) >= PRECISION_MIN - EPS
     )
     return {
         "runs": {"a": len(base), "b": len(new)},

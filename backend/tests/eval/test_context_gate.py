@@ -1,3 +1,5 @@
+import itertools
+
 import pytest
 
 from navigator.eval.answers import AnswerItemResult, AnswerRun, answer_metrics
@@ -6,6 +8,7 @@ from navigator.eval.retrieval import EvalRun, ItemResult
 from navigator.golden.schema import GoldenItem
 
 META = {"golden_sha256": "g", "manifest_sha256": "m"}
+RETRIEVAL_META = {**META, "as_answered": True, "embedder": "e5-base", "candidates": 50}
 
 # The retrieval rule: recall@shown over questions, no item lost
 
@@ -17,7 +20,7 @@ def retrieval_run(values: dict[str, float], **meta) -> EvalRun:
         for i, v in values.items()
     ]  # fmt: skip
     mean = sum(values.values()) / len(values)
-    return EvalRun(meta={**META, **meta}, metrics={"recall@shown": mean}, items=items)
+    return EvalRun(meta={**RETRIEVAL_META, **meta}, metrics={"recall@shown": mean}, items=items)
 
 
 def golden(ids):
@@ -78,15 +81,27 @@ def answer(id, right=True, abstained=False, extra=0, type="factual"):
     )  # fmt: skip
 
 
-def answer_run(right=10, abstained=0, extra=0, refused=4, **meta):
-    items = [answer(f"a{n}", right=n < right, abstained=n >= 20 - abstained, extra=extra)
-             for n in range(20)]  # fmt: skip
-    items += [answer(f"u{n}", type="unanswerable", abstained=n < refused) for n in range(4)]
-    return AnswerRun(meta={**META, **meta}, metrics=answer_metrics(items, 0.0), items=items)
+RUN_DATES = itertools.count()
+
+
+def answer_run(right=10, abstained=0, extra=0, refused=4, answerable=20, unanswerable=4, **meta):
+    items = [
+        answer(f"a{n}", right=n < right, abstained=n >= answerable - abstained, extra=extra)
+        for n in range(answerable)
+    ]
+    items += [
+        answer(f"u{n}", type="unanswerable", abstained=n < refused) for n in range(unanswerable)
+    ]
+    meta = {**META, "originals": True, "model": "m", "created": f"run-{next(RUN_DATES)}", **meta}
+    return AnswerRun(meta=meta, metrics=answer_metrics(items, 0.0), items=items)
+
+
+def runs(n=3, **kwargs):
+    return [answer_run(**kwargs) for _ in range(n)]
 
 
 def test_an_answer_candidate_that_cites_better_passes():
-    verdict = answer_rule([answer_run()] * 3, [answer_run(right=18)] * 3)
+    verdict = answer_rule(runs(), runs(right=18))
     assert verdict["citation_recall_all"]["change"] == pytest.approx(0.4)
     assert verdict["citation_recall_all"]["ci"][0] > 0
     assert verdict["refused_unanswerable"]["b"] == 1.0 and verdict["passes"]
@@ -102,12 +117,63 @@ def test_an_answer_candidate_that_cites_better_passes():
     ],
 )
 def test_an_answer_candidate_failing_one_term_fails(candidate):
-    assert not answer_rule([answer_run()] * 3, [answer_run(**candidate)] * 3)["passes"]
+    assert not answer_rule(runs(), runs(**candidate))["passes"]
 
 
 def test_answer_rule_refuses_runs_on_different_items_or_inputs():
-    short = answer_run().model_copy(update={"items": answer_run().items[:-1]})
+    short = runs()
+    short[0] = short[0].model_copy(update={"items": short[0].items[:-1]})
     with pytest.raises(ValueError, match="items"):
-        answer_rule([answer_run()], [short])
+        answer_rule(runs(), short)
     with pytest.raises(ValueError, match="manifest"):
-        answer_rule([answer_run()], [answer_run(manifest_sha256="other")])
+        answer_rule(runs(), runs(manifest_sha256="other"))
+
+
+# Review fixes: the thresholds hold at their boundary; the runs compared are comparable
+
+
+def test_answer_rule_passes_at_exactly_70_of_74_answered_and_9_of_12_refused():
+    base = runs(right=30, answerable=74, unanswerable=12, refused=10)
+    edge = runs(right=60, abstained=4, answerable=74, unanswerable=12, refused=9)
+    verdict = answer_rule(base, edge)
+    assert verdict["answered_answerable"]["b"] == pytest.approx(70 / 74, abs=1e-4)
+    assert verdict["refused_unanswerable"]["b"] == 0.75 and verdict["passes"]
+    below = runs(right=60, abstained=5, answerable=74, unanswerable=12, refused=9)
+    assert not answer_rule(base, below)["passes"]
+    fewer_refused = runs(right=60, abstained=4, answerable=74, unanswerable=12, refused=8)
+    assert not answer_rule(base, fewer_refused)["passes"]
+
+
+def test_answer_rule_needs_three_distinct_runs_a_side():
+    with pytest.raises(ValueError, match="three"):
+        answer_rule(runs(1), runs(1, right=18))
+    same = answer_run(right=18)
+    with pytest.raises(ValueError, match="distinct"):
+        answer_rule(runs(), [same, same, same])
+
+
+def test_answer_rule_needs_runs_without_the_translations():
+    with pytest.raises(ValueError, match="originals"):
+        answer_rule(runs(), runs(right=18, originals=False))
+
+
+def test_answer_rule_refuses_runs_with_another_setup():
+    with pytest.raises(ValueError, match="model"):
+        answer_rule(runs(), runs(right=18, model="other"))
+    mixed = runs(2, right=18) + runs(1, right=18, passages=12)
+    with pytest.raises(ValueError, match="passages"):
+        answer_rule(runs(), mixed)
+    assert answer_rule(runs(passages=8), runs(right=18, passages=12))["passes"]
+
+
+def test_retrieval_rule_refuses_runs_on_other_items_or_setups():
+    base = retrieval_run(dict.fromkeys(IDS, 0.5))
+    with pytest.raises(ValueError, match="items"):
+        retrieval_rule(base, retrieval_run(dict.fromkeys(IDS[:5], 1.0)), golden(IDS))
+    with pytest.raises(ValueError, match="candidates"):
+        retrieval_rule(base, retrieval_run(dict.fromkeys(IDS, 1.0), candidates=20), golden(IDS))
+    not_answered = retrieval_run(dict.fromkeys(IDS, 1.0), as_answered=None)
+    with pytest.raises(ValueError, match="as-answered"):
+        retrieval_rule(base, not_answered, golden(IDS))
+    new = retrieval_run(dict.fromkeys(IDS, 1.0), passages=12, search_max_recitals=2, shown_k=12)
+    assert retrieval_rule(base, new, golden(IDS))["passes"]
