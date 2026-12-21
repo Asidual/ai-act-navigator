@@ -41,6 +41,11 @@ class AnswerItemResult(BaseModel):
     # ms from the start to the provisional list, the reranked passages and the first answer
     # text (phase D); empty in runs made before
     marks_ms: dict[str, float] = Field(default_factory=dict)
+    # The passages the model was shown, as provision ids in order, and whether each chunk
+    # lacks part of its provision's text (`metrics.partial_chunk_ids`); None in runs made
+    # before 2026-12-21 (gap analysis, E1)
+    shown: list[str] | None = None
+    shown_partial: list[bool] | None = None
 
 
 class AnswerRun(BaseModel):
@@ -54,6 +59,32 @@ class AnswerRun(BaseModel):
 def _abstains(item: AnswerItemResult, threshold: float) -> bool:
     gated = item.top_relevance is None or item.top_relevance < threshold
     return item.abstained or gated
+
+
+def _shown(item: AnswerItemResult, expected: str) -> bool:
+    """Was `expected` among the passages the model was shown (by the recall rule)?"""
+    partial = item.shown_partial or [False] * len(item.shown or [])
+    return any(
+        covers(p, expected, not part) for p, part in zip(item.shown or [], partial, strict=True)
+    )
+
+
+def _cited_share(item: AnswerItemResult) -> float:
+    return sum(any(covers(c, e) for c in item.cited) for e in item.expected) / len(item.expected)
+
+
+def _shown_metrics(answerable: list[AnswerItemResult], threshold: float) -> dict[str, float | None]:
+    """Share of expected provisions shown to the model, and share of those it cited when
+    it answered; None when the run did not record the passages shown."""
+    scored = [i for i in answerable if i.expected]
+    if not scored or any(i.shown is None for i in scored):
+        return {"shown_recall": None, "cited_when_shown": None}
+    shown = [sum(_shown(i, e) for e in i.expected) / len(i.expected) for i in scored]
+    pairs = [
+        (i, e) for i in scored if not _abstains(i, threshold) for e in i.expected if _shown(i, e)
+    ]
+    cited = [float(any(covers(c, e) for c in i.cited)) for i, e in pairs]
+    return {"shown_recall": _mean(shown), "cited_when_shown": _mean(cited)}
 
 
 def _mean(values: list[float]) -> float | None:
@@ -114,6 +145,12 @@ def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str,
         for i in answered
     ]
     recall = list(outcomes["citation_recall"].values())
+    # every answerable item: a refusal, or an answer citing nothing, counts 0
+    recall_all = [
+        _cited_share(i) if not _abstains(i, threshold) and i.cited else 0.0
+        for i in answerable
+        if i.expected
+    ]
     totals = [sum(i.timings_ms.values()) for i in items]
     both = abstain_u is not None and answer_a is not None
     return {
@@ -129,6 +166,8 @@ def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str,
         "citation_valid_rate": valid,
         "citation_precision": _mean(precision),
         "citation_recall": _mean(recall),
+        "citation_recall_all": _mean(recall_all),
+        **_shown_metrics(answerable, threshold),
         "latency_p50_ms": round(float(np.percentile(totals, 50)), 1) if totals else 0.0,
         "latency_p95_ms": round(float(np.percentile(totals, 95)), 1) if totals else 0.0,
         **_mark_percentiles(items),
@@ -164,16 +203,32 @@ def _load_checkpoint(path: Path, key: dict[str, Any]) -> dict[str, "AnswerItemRe
     return {item.id: item for item in done}
 
 
+def select_answer_items(
+    golden: Iterable[GoldenItem], split: str, limit: int = 0, originals: bool = False
+) -> list[GoldenItem]:
+    """The approved items of `split` to answer; `originals` leaves out the translated
+    pairs of golden v4, so a run stays on the items of the runs made before them."""
+    items = [
+        i for i in golden
+        if i.status == "approved" and i.split == split
+        and not (originals and i.origin == "translated")
+    ]  # fmt: skip
+    return items[:limit] if limit else items
+
+
 def run_answer_eval(
     items: list[GoldenItem],
     graph,
     meta: dict[str, Any],
     progress=None,
     checkpoint: Path | None = None,
+    partial: set[str] | None = None,
 ) -> AnswerRun:
     """Answer every item. With `checkpoint`, each result is appended to that file as soon
     as it is ready, so an interrupted run resumes where it stopped; the caller removes it
-    once the run file is written."""
+    once the run file is written. `partial`: chunk ids that lack part of their provision's
+    text, to mark the passages shown."""
+    partial = partial or set()
     from navigator.answer import graph as graph_module
 
     key = {**meta, "git_sha": git_sha()}
@@ -206,6 +261,8 @@ def run_answer_eval(
                 coverage=result.coverage,
                 acceptable=golden.acceptable_provisions,
                 marks_ms=result.marks_ms,
+                shown=[h.provision_id for h in result.passages],
+                shown_partial=[h.chunk_id in partial for h in result.passages],
             )  # fmt: skip
         )
         if checkpoint:

@@ -238,3 +238,87 @@ def test_answer_runs_keep_the_latency_marks(monkeypatch):
     run = run_answer_eval(_golden(2), None, {"split": "test"})
     assert [i.marks_ms for i in run.items] == [{"first_passages_ms": 42.0}] * 2
     assert run.metrics["first_passages_p50_ms"] == 42.0
+
+
+# What the model was shown (gap analysis 2026-12-21, E1)
+
+
+def shown_item(id, expected, shown, cited, partial=None, abstained=False):
+    return item(id, expected=expected, cited=cited, abstained=abstained).model_copy(
+        update={"shown": list(shown), "shown_partial": partial or [False] * len(shown)}
+    )
+
+
+def test_shown_recall_and_cited_when_shown():
+    items = [
+        shown_item("s1", ["aia/art_1", "aia/art_2"], ["aia/art_1", "aia/art_9"], ["aia/art_1"]),
+        shown_item("s2", ["aia/art_3"], ["aia/art_3"], ["aia/art_9"]),  # shown, not cited
+        shown_item("s3", ["aia/art_4"], ["aia/art_9"], ["aia/art_9"]),  # never shown
+    ]
+    m = answer_metrics(items, 0.0)
+    assert m["shown_recall"] == pytest.approx((0.5 + 1 + 0) / 3, abs=1e-4)
+    assert m["cited_when_shown"] == pytest.approx(1 / 2)
+
+
+def test_a_refusal_counts_zero_in_citation_recall_over_all_answerable():
+    assert answer_metrics(ITEMS, 0.0)["citation_recall_all"] == pytest.approx(3 / 5)
+    assert answer_metrics(ITEMS, 0.05)["citation_recall_all"] == pytest.approx(2 / 5)
+    assert answer_metrics(ITEMS, 0.0)["citation_recall"] == pytest.approx(1.0)  # unchanged
+
+
+def test_runs_without_the_passages_shown_report_none():
+    m = answer_metrics(ITEMS, 0.0)
+    assert m["shown_recall"] is None and m["cited_when_shown"] is None
+    old = AnswerItemResult.model_validate_json(item("x").model_dump_json(exclude={"shown"}))
+    assert old.shown is None
+
+
+def test_a_partial_chunk_shown_does_not_cover_a_provision_below_it():
+    expected = ["aia/art_5/par_1/pt_a"]
+    whole = shown_item("w", expected, ["aia/art_5/par_1"], [], partial=[False])
+    part = shown_item("p", expected, ["aia/art_5/par_1"], [], partial=[True])
+    assert answer_metrics([whole], 0.0)["shown_recall"] == 1.0
+    assert answer_metrics([part], 0.0)["shown_recall"] == 0.0
+
+
+def test_answer_runs_record_the_passages_shown(monkeypatch):
+    import navigator.answer.graph as graph_module
+    from navigator.eval.answers import run_answer_eval
+    from navigator.retrieval.search import Hit
+
+    def hit(chunk_id, provision_id):
+        return Hit(chunk_id=chunk_id, provision_id=provision_id, heading="h", text="t",
+                   score=1.0, rank=1)  # fmt: skip
+
+    def answer(question, lang, graph):
+        result = _fake_answer([])(question, lang, graph)
+        passages = [hit("aia/art_1#en", "aia/art_1"), hit("aia/rct_2#en~2", "aia/rct_2")]
+        return result.model_copy(update={"passages": passages})
+
+    monkeypatch.setattr(graph_module, "answer", answer)
+    run = run_answer_eval(_golden(1), None, {"split": "test"}, partial={"aia/rct_2#en~2"})
+    [result] = run.items
+    assert result.shown == ["aia/art_1", "aia/rct_2"]
+    assert result.shown_partial == [False, True]
+    assert run.metrics["shown_recall"] == 1.0
+
+
+def test_answer_items_can_leave_out_the_translations():
+    from navigator.eval.answers import select_answer_items
+    from navigator.golden.schema import GoldenItem
+
+    def golden(id, origin, split="dev", status="approved"):
+        source = id[3:] if origin == "translated" else None
+        return GoldenItem(id=id, lang="en", question="q", type="factual",
+                          expected_provisions=["aia/art_1"], origin=origin, status=status,
+                          split=split, translation_of=source)  # fmt: skip
+
+    items = [
+        golden("qa-1", "generated"),
+        golden("tr-qa-1", "translated"),
+        golden("qa-2", "generated", status="rejected"),
+        golden("qa-3", "generated", "test"),
+    ]
+    assert [i.id for i in select_answer_items(items, "dev")] == ["qa-1", "tr-qa-1"]
+    assert [i.id for i in select_answer_items(items, "dev", originals=True)] == ["qa-1"]
+    assert [i.id for i in select_answer_items(items, "dev", limit=1)] == ["qa-1"]

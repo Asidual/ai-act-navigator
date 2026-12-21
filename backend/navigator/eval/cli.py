@@ -117,6 +117,9 @@ def answers(
     grade: str = typer.Option(
         None, help="Source check: off, filter or partial (default from settings)."
     ),
+    originals: bool = typer.Option(
+        False, "--originals", help="Leave out the translated pairs (golden v4): the 86 dev items."
+    ),
     out: Path = typer.Option(None, help="Run file (default eval/results/answers/<split>-...)."),
 ):
     """Answer the golden questions of one split (relevance gate off) and save the run with a
@@ -124,8 +127,9 @@ def answers(
     from navigator.answer.grade import grading_options
     from navigator.answer.graph import build_answer_graph
     from navigator.answer.llm import ollama_stream
-    from navigator.eval.answers import run_answer_eval
-    from navigator.eval.retrieval import select_items
+    from navigator.corpus.build import load_chunks
+    from navigator.eval.answers import run_answer_eval, select_answer_items
+    from navigator.eval.metrics import partial_chunk_ids
     from navigator.golden.schema import load_golden
     from navigator.index.db import connect
     from navigator.index.embed import get_embedder
@@ -139,13 +143,11 @@ def answers(
     if mode not in ("off", "filter", "partial"):
         raise typer.BadParameter("--grade is off, filter or partial")
     golden_path = settings.eval_dir / "golden" / "qa.jsonl"
-    items = [i for i in select_items(load_golden(golden_path), split, False)
-             if i.status == "approved"]  # fmt: skip
-    if limit:
-        items = items[:limit]
+    items = select_answer_items(load_golden(golden_path), split, limit, originals)
     meta = {
         "split": split,
         "limit": limit,
+        "originals": originals,
         "model": settings.answer_model,
         "embedder": settings.embedder,
         "reranker": settings.reranker,
@@ -154,6 +156,8 @@ def answers(
         "search_expand": settings.search_expand,
         "search_expand_langs": settings.search_expand_langs,
         "search_parent": settings.search_parent,
+        "passages": settings.answer_passages,
+        "search_max_recitals": settings.search_max_recitals,
         "golden_sha256": _sha256(golden_path),
         "manifest_sha256": _sha256(settings.corpus_dir / "manifest.json"),
     }
@@ -169,7 +173,11 @@ def answers(
         tag += ("-" + expand.label if expand else "") + (
             "-parent" if settings.search_parent else ""
         )
-        suffix = tag + (f"-n{limit}" if limit else "")
+        if settings.answer_passages != 8:
+            tag += f"-k{settings.answer_passages}"
+        if settings.search_max_recitals is not None:
+            tag += f"-rcap{settings.search_max_recitals}"
+        suffix = tag + ("-orig" if originals else "") + (f"-n{limit}" if limit else "")
         out = (
             settings.eval_dir
             / "results"
@@ -191,7 +199,10 @@ def answers(
             search_options=settings.search_options,
             **grading_options(mode, settings.answer_model),
         )  # fmt: skip
-        run = run_answer_eval(items, graph, meta, progress=progress, checkpoint=checkpoint)
+        partial = partial_chunk_ids(load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl"))
+        run = run_answer_eval(
+            items, graph, meta, progress=progress, checkpoint=checkpoint, partial=partial
+        )
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(run.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
     checkpoint.unlink(missing_ok=True)
