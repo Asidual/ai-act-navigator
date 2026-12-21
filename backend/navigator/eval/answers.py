@@ -95,7 +95,8 @@ def _mean(values: list[float]) -> float | None:
 def answer_outcomes(items: list[AnswerItemResult], threshold: float) -> dict[str, dict]:
     """Per-item outcomes behind the headline metrics, keyed by item id, so two runs on
     the same items can be compared item by item: unanswerable refused, answerable
-    answered, and citation recall of each answer that cites something."""
+    answered, citation recall of each answer that cites something, and citation recall of
+    every answerable item (a refusal, or an answer citing nothing, counts 0)."""
     unanswerable = [i for i in items if i.type == "unanswerable"]
     answerable = [i for i in items if i.type != "unanswerable"]
     answered = [i for i in answerable if not _abstains(i, threshold) and i.cited]
@@ -105,6 +106,11 @@ def answer_outcomes(items: list[AnswerItemResult], threshold: float) -> dict[str
         "citation_recall": {
             i.id: sum(any(covers(c, e) for c in i.cited) for e in i.expected) / len(i.expected)
             for i in answered
+            if i.expected
+        },
+        "citation_recall_all": {
+            i.id: _cited_share(i) if not _abstains(i, threshold) and i.cited else 0.0
+            for i in answerable
             if i.expected
         },
     }
@@ -145,12 +151,7 @@ def answer_metrics(items: list[AnswerItemResult], threshold: float) -> dict[str,
         for i in answered
     ]
     recall = list(outcomes["citation_recall"].values())
-    # every answerable item: a refusal, or an answer citing nothing, counts 0
-    recall_all = [
-        _cited_share(i) if not _abstains(i, threshold) and i.cited else 0.0
-        for i in answerable
-        if i.expected
-    ]
+    recall_all = list(outcomes["citation_recall_all"].values())
     totals = [sum(i.timings_ms.values()) for i in items]
     both = abstain_u is not None and answer_a is not None
     return {

@@ -1,0 +1,113 @@
+import pytest
+
+from navigator.eval.answers import AnswerItemResult, AnswerRun, answer_metrics
+from navigator.eval.context_gate import answer_rule, retrieval_rule
+from navigator.eval.retrieval import EvalRun, ItemResult
+from navigator.golden.schema import GoldenItem
+
+META = {"golden_sha256": "g", "manifest_sha256": "m"}
+
+# The retrieval rule: recall@shown over questions, no item lost
+
+
+def retrieval_run(values: dict[str, float], **meta) -> EvalRun:
+    items = [
+        ItemResult(id=i, lang="en", type="factual", expected=["x"], hits=[], first_rank=None,
+                   recall={"recall@shown": v}, rr=v, timings_ms={})
+        for i, v in values.items()
+    ]  # fmt: skip
+    mean = sum(values.values()) / len(values)
+    return EvalRun(meta={**META, **meta}, metrics={"recall@shown": mean}, items=items)
+
+
+def golden(ids):
+    return [
+        GoldenItem(id=i, lang="en", question="q", type="factual", expected_provisions=["x"],
+                   origin="generated", status="approved", split="dev")
+        for i in ids
+    ]  # fmt: skip
+
+
+IDS = [f"qa-{n}" for n in range(10)]
+
+
+def test_a_candidate_that_gains_and_loses_nothing_passes():
+    base = retrieval_run(dict.fromkeys(IDS, 0.5))
+    new = retrieval_run({i: 1.0 if n < 6 else 0.5 for n, i in enumerate(IDS)})
+    verdict = retrieval_rule(base, new, golden(IDS))
+    assert verdict["passes"] and verdict["gained"] == 6 and verdict["lost"] == 0
+    assert verdict["ci"][0] > 0 and verdict["n_groups"] == 10
+
+
+def test_a_candidate_that_loses_one_item_fails():
+    base = retrieval_run(dict.fromkeys(IDS, 0.5))
+    new = retrieval_run({i: 1.0 if n < 8 else (0.0 if n == 9 else 0.5) for n, i in enumerate(IDS)})
+    verdict = retrieval_rule(base, new, golden(IDS))
+    assert verdict["change"] > 0 and verdict["lost"] == 1 and not verdict["passes"]
+
+
+def test_retrieval_rule_needs_runs_as_answered():
+    base = retrieval_run(dict.fromkeys(IDS, 0.5))
+    plain = base.model_copy(update={"metrics": {"recall@5": 0.5}})
+    with pytest.raises(ValueError, match="as-answered"):
+        retrieval_rule(plain, base, golden(IDS))
+
+
+def test_retrieval_rule_refuses_runs_on_another_golden_set():
+    base = retrieval_run(dict.fromkeys(IDS, 0.5))
+    new = retrieval_run(dict.fromkeys(IDS, 1.0), golden_sha256="other")
+    with pytest.raises(ValueError, match="golden"):
+        retrieval_rule(base, new, golden(IDS))
+
+
+# The answer rule: three runs a side, citation recall over all answerable items
+
+
+def answer(id, right=True, abstained=False, extra=0, type="factual"):
+    if type == "unanswerable":
+        return AnswerItemResult(
+            id=id, lang="en", type=type, question="q", expected=[], answer="", reason="model",
+            abstained=abstained, top_relevance=0.9, cited=[] if abstained else ["aia/art_9"],
+            retried=False, timings_ms={"generate": 1.0},
+        )  # fmt: skip
+    cited = [] if abstained else ["aia/art_1" if right else "aia/art_9"] + ["aia/art_9"] * extra
+    return AnswerItemResult(
+        id=id, lang="en", type=type, question="q", expected=["aia/art_1"], answer="a",
+        reason="model" if abstained else "answered", abstained=abstained, top_relevance=0.9,
+        cited=cited, retried=False, timings_ms={"generate": 1.0},
+    )  # fmt: skip
+
+
+def answer_run(right=10, abstained=0, extra=0, refused=4, **meta):
+    items = [answer(f"a{n}", right=n < right, abstained=n >= 20 - abstained, extra=extra)
+             for n in range(20)]  # fmt: skip
+    items += [answer(f"u{n}", type="unanswerable", abstained=n < refused) for n in range(4)]
+    return AnswerRun(meta={**META, **meta}, metrics=answer_metrics(items, 0.0), items=items)
+
+
+def test_an_answer_candidate_that_cites_better_passes():
+    verdict = answer_rule([answer_run()] * 3, [answer_run(right=18)] * 3)
+    assert verdict["citation_recall_all"]["change"] == pytest.approx(0.4)
+    assert verdict["citation_recall_all"]["ci"][0] > 0
+    assert verdict["refused_unanswerable"]["b"] == 1.0 and verdict["passes"]
+
+
+@pytest.mark.parametrize(
+    "candidate",
+    [
+        {"right": 18, "refused": 2},  # refuses 2 of 4 unanswerable: below 9 of 12
+        {"right": 18, "abstained": 2},  # answers 18 of 20 answerable: below 70 of 74
+        {"right": 18, "extra": 2},  # precision 1/3 on the right answers: below 0.60
+        {"right": 10},  # no gain
+    ],
+)
+def test_an_answer_candidate_failing_one_term_fails(candidate):
+    assert not answer_rule([answer_run()] * 3, [answer_run(**candidate)] * 3)["passes"]
+
+
+def test_answer_rule_refuses_runs_on_different_items_or_inputs():
+    short = answer_run().model_copy(update={"items": answer_run().items[:-1]})
+    with pytest.raises(ValueError, match="items"):
+        answer_rule([answer_run()], [short])
+    with pytest.raises(ValueError, match="manifest"):
+        answer_rule([answer_run()], [answer_run(manifest_sha256="other")])
