@@ -244,3 +244,13 @@ def test_a_decision_on_an_item_of_the_set_fixes_it_and_nothing_else():
     assert items[0] == golden(1)
     assert items[1].reference_answer == "Fixed."
     assert items[1].notes.endswith("; audit v5 by Claude agents (opus): reference")
+
+
+def test_an_approved_recital_candidate_shares_no_provision_with_test():
+    test_id = next(n for n in range(1, 200) if split_for(f"qa-{n:04d}") == "test")
+    dev_id = next(n for n in range(1, 200) if split_for(f"qa-{n:04d}") == "dev")
+    shared = rc_decision(acceptable_provisions=["aia/art_5/par_1"])
+    with pytest.raises(ValueError, match="test"):
+        add_audited([golden(test_id)], [rc_candidate()], {"rc-0001": shared}, "v5")
+    items = add_audited([golden(dev_id)], [rc_candidate()], {"rc-0001": shared}, "v5")
+    assert items[-1].acceptable_provisions == ["aia/art_5/par_1"]

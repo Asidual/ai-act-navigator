@@ -60,6 +60,8 @@ def generate(
     chosen = {k.strip() for k in kinds.split(",") if k.strip()} or None
     if out is not None and unanswerable > 0:
         raise typer.BadParameter("candidates are answerable only: pass --unanswerable 0")
+    if out is None and prefix != "qa":  # items added to the set straight away are qa-NNNN
+        raise typer.BadParameter("another id prefix is for candidates: pass --out")
     settings = get_settings()
     path = _golden_path()
     items = load_golden(path)
