@@ -57,3 +57,22 @@ intervals treat 74 questions asked in two languages as 148 independent items.
   same 86 items as every committed one.
 - The answer gate uses means over three runs because committed runs of one configuration
   differ by 1-3 items.
+
+## Addendum (2026-12-21, after golden v5): a second candidate, 12 passages without a cap
+
+The first candidate failed the recital rule of golden v5 (`eval/results/notes.md`). The
+author asked to try 12 passages without a recital cap (`ANSWER_PASSAGES=12`, no
+`SEARCH_MAX_RECITALS`): its 12 passages contain today's 8, so no item can lose shown
+recall. Written before any run of it; the rules are the ones already in
+`navigator/eval/context_gate.py`, unchanged:
+
+1. `eval context-gate --rule recitals` on `eval retrieval --split dev --as-answered` runs of
+   golden v5 (base `...-answered-k8.json`, candidate `...-answered-k12.json`): the retrieval
+   rule (rises, interval above 0, no item lost) and no fall on the recital items.
+2. Only if 1 passes: `eval context-gate --rule answers` on three `eval answers --split dev
+   --originals` runs a side on golden v5 (99 items: 87 answerable, 12 unanswerable), base
+   and candidate interleaved, new base runs too (the v4 runs scored 86 items). Thresholds as
+   shares, as written: refused ≥ 9/12, answered ≥ 70/74 (≥ 83 of 87), precision ≥ 0.60,
+   citation recall over all answerable up with its interval above 0. Files
+   `dev-gemma4-26b-c50-xpin3-orig-v5-run{1,2,3}.json` and `...-xpin3-k12-orig-v5-run{1,2,3}.json`.
+3. Adoption as the default still needs a `test` run with the author's OK.
