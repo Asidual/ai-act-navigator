@@ -607,6 +607,9 @@ git commit -m "docs: Italian diagnosis in status and roadmap"
 
 ## Addendum (2026-12-20, after Task 9): Italian question words — proposal, not built
 
+**Not pursued:** the author closed the Italian work on 2026-12-21, after `bge-m3`
+failed the `dev` gate (Task 10). Tasks 11 and 12 were not run.
+
 Task 9 found one cause met by at least two items: Italian question and modal words kept as
 query terms (`tscheck.QUESTION_WORDS_IT`). Ranked without them, 2 of the 11 Italian lexical
 misses enter the 50 candidates; none of the 7 pairs Italian loses at recall@5 is among

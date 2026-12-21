@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-20 (phase C, Italian diagnosis on translated `dev` pairs; golden v4) · branch `italian-diagnosis` (not merged yet; `request-traces` stacked on it); 556 backend tests incl. 37 db, 61 frontend
+Last update: 2026-12-21 (phase C, Italian diagnosis on translated `dev` pairs, closed; golden v4) · branch `italian-diagnosis` (not merged yet; `request-traces` stacked on it); 556 backend tests incl. 37 db, 61 frontend
 
 ## To review (author) — work done alone on 2026-12-20
 
@@ -14,12 +14,10 @@ reviewed; the record of each step is in the git-ignored ledgers
 
 Decisions only the author can take:
 
-- [ ] Italian follow-up: the text-search check is done (`eval ts-check`: Italian question
-      words and verb/noun stems, 2 items each, no recall@5 loss behind them; plan
-      addendum, nothing built) and `bge-m3` failed the `dev` gate (Italian net −0.17 items,
-      needed +2; no `test` run). Left: dropping Italian question words or a stemming
-      change (addendum), a reranker change (5 of 8 lost provisions), or closing the
-      Italian work here.
+- [x] Italian follow-up: **closed by the author on 2026-12-21.** With the question held
+      fixed Italian is not measurably weaker; the text-search causes are small and
+      `bge-m3` failed the `dev` gate. The text-search addendum and a reranker change are
+      not pursued.
 - [ ] Branches, both local and unpushed: `italian-diagnosis` (15 commits on `main`), then
       `request-traces` (on top of it): merge, push and open pull requests, or keep.
 - [ ] Golden item `tr-mh-0116` (checked 2026-12-20): the English and Italian official
@@ -27,8 +25,7 @@ Decisions only the author can take:
       English, its translation repeats the English list against the Italian text. Fix in a
       golden v5 (Italian reference answer), and check whether an Italian corrigendum
       exists (`eval/results/notes.md`, golden v4).
-- [ ] Reading the Italian `test` questions to confirm that they, not the language, explain
-      the `test` gap (the diagnosis did not touch `test`).
+- [x] Reading the Italian `test` questions: dropped with the Italian work (2026-12-21).
 - [ ] GitHub Support ticket to purge the old PDF (drafted 2026-12-19), if not sent yet.
 
 Calls made alone, to confirm or overturn:
@@ -196,8 +193,9 @@ step timings, answer-model calls with the tokens Ollama reported, diagnostics, e
 Off by default; reviewed (two fixes: any trace failure is dropped, `TRACE_LOG=off` means off); checked once against the real API and gemma4 (cold start, 1937 prompt and 133
 completion tokens reported).
 
-Next: the author's decision on the Italian follow-up (the text-search addendum, a
-reranker change, or closing it), then phase E (the guided assessment), or the rest of phase C (source
+The Italian work was closed by the author on 2026-12-21: no further change for Italian.
+
+Next: phase E (the guided assessment), or the rest of phase C (source
 check v2, paragraph-level citation). The answer judge needs more negative examples or a
 thinking model before another try. Deferred review minors are listed in the final review notes of the branch.
 

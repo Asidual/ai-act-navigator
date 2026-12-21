@@ -863,7 +863,9 @@ two) and its pair report in `eval/results/lang-pairs/`. The gate fixed before th
 
 So the embedder is not what holds Italian back on these questions: a better multilingual
 embedder moves single provisions both ways and the reranker decides the rest. By the plan
-(Task 10 step 5) the diagnosis stops here; `e5-base` stays the embedder. The `bge-m3`
+(Task 10 step 5) the diagnosis stops here; `e5-base` stays the embedder. The author
+closed the Italian work on 2026-12-21: the text-search addendum and a reranker change are
+not pursued. The `bge-m3`
 embeddings stay in the local database (`index build` does not remove other models), and
 the model can be deleted from the cache.
 
