@@ -4,7 +4,7 @@
     "fast": false,
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3",
-    "golden_sha256": "6af17d76c846809a17aeeccf7ecbbfe9394283adfec6227dd2eaaec27d3ea236",
+    "golden_sha256": "aab0245b372cf8a5b3c27c164f8a2dfc30146f905d1130870115455afb746a0d",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base",
@@ -18,7 +18,7 @@
     ],
     "date": "2026-12-08T01:05:46+00:00",
     "git_sha": "ae8e30b96873bbb32a3422b441cb96a255523c0a",
-    "rescored_from_golden": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
+    "rescored_from_golden": "6af17d76c846809a17aeeccf7ecbbfe9394283adfec6227dd2eaaec27d3ea236",
     "not_retrieved": [
       "mh-0002",
       "mh-0003",

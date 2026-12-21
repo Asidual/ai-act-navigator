@@ -15,11 +15,11 @@
     "search_parent": false,
     "passages": 12,
     "search_max_recitals": 2,
-    "golden_sha256": "6af17d76c846809a17aeeccf7ecbbfe9394283adfec6227dd2eaaec27d3ea236",
+    "golden_sha256": "aab0245b372cf8a5b3c27c164f8a2dfc30146f905d1130870115455afb746a0d",
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "git_sha": "939cc584c37be7d2e87fe1af517fcd1dee6c56a2",
     "created": "2026-12-21T12:33:46.732361+00:00",
-    "rescored_from_golden": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686"
+    "rescored_from_golden": "6af17d76c846809a17aeeccf7ecbbfe9394283adfec6227dd2eaaec27d3ea236"
   },
   "threshold": 0.0,
   "metrics": {

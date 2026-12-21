@@ -771,3 +771,43 @@ It is **not adopted yet**: the defaults stay at 8 passages and no cap. Before ad
 the design: `dev` needs questions about recitals (it has none; the 10 recital items are
 all in `test`), since a cap can only lose there, and a `test` run needs the author's OK.
 The synthetic golden set and one model's answers limit all of the above.
+
+## Golden v5 and the recital rule: the candidate fails (`dev`, 2026-12-21)
+
+Golden v5 (design `docs/superpowers/specs/2026-12-21-golden-v5-design.md`) adds recital
+questions to `dev`, which had none, so that the answer-context candidate (12 passages, at
+most 2 recitals) could be judged where a recital cap can only lose. `golden generate
+--kinds recital --prefix rc` (gemma4 writes, qwen3 judges, prompts as v1) wrote 60
+candidates on recitals no item used, in either language; the judge kept all 60. Audit by
+Claude agents, not a person (`eval/golden/audit-v5.jsonl`): two Sonnet reviewers a batch,
+Opus on the 59 doubtful. 46 were rejected, mostly because an article answers the question
+(the v2 policy: then it is not a recital item). A final review found that one approved item
+(`rc-0058`) restated `test` item `qa-0174` with its provisions; it was rejected and v5
+rebuilt before any v5 run was read. **13 recital items in `dev` (7 Italian, 6 English).**
+`tr-mh-0116` now has an Italian reference answer that follows the Italian Article 49(4)(a)
+(Annex VIII section A, points 1-5, 8 and 9). `test` and the CI fast subset are unchanged;
+stored runs were rescored with no number moved (runs as scored on v4 in
+`eval/results/golden-v4/`).
+
+**Rule, fixed in code before the runs** (`eval context-gate --rule recitals`, commit
+`d3dea47`): on the recital items the mean `recall@shown` must not fall, and the retrieval
+rule of the answer-context gate (rises, interval above 0, no item lost) must still pass on
+all of `dev`. Two `eval retrieval --split dev --as-answered` runs at `8bcc08f`, rescored on
+the corrected v5 (`dev-e5-base-hybrid_rerank-c50-answered-k8.json`,
+`...-answered-k12-rcap2.json`; the v4 runs of the first verdict are in
+`eval/results/golden-v4/`):
+
+| | 8 passages | 12, ≤ 2 recitals | Rule |
+|---|---|---|---|
+| `recall@shown`, all 161 answerable `dev` items | 0.765 | 0.820 | +0.055 (+0.025, +0.088); 16 gained, **1 lost** |
+| `recall@shown`, the 13 recital items | 0.923 | 0.846 | −0.077: `rc-0038` lost |
+
+**The candidate fails.** `rc-0038` ("what are the risks of AI systems that rank people
+socially?") expects recital 31, which the 8 passages show as the third recital; the cap of
+2 drops it. The candidate still shows the article that prohibits social scoring (Art.
+5(1)(c), an acceptable provision), so the answer would cite the rule but not the reasons.
+The other 12 recital items keep their recital. The gap analysis had asked for at most one
+loss on 15 recital questions; the rule written for this candidate allowed none, and it is
+applied as written. The defaults stay at 8 passages and no cap; whether to try another
+candidate (12 passages without a cap cannot lose an item, by construction) is the
+author's call. The synthetic golden set and one embedder limit all of the above.

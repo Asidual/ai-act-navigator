@@ -5,7 +5,7 @@
     "lang": null,
     "embedder": "bge-m3",
     "reranker": "bge-reranker-v2-m3-bf16",
-    "golden_sha256": "6af17d76c846809a17aeeccf7ecbbfe9394283adfec6227dd2eaaec27d3ea236",
+    "golden_sha256": "aab0245b372cf8a5b3c27c164f8a2dfc30146f905d1130870115455afb746a0d",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "bge-m3",
@@ -22,7 +22,7 @@
     ],
     "date": "2026-12-20T18:24:10+00:00",
     "git_sha": "cfef14799654fad3169d12734d49d0aa0884af58",
-    "rescored_from_golden": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
+    "rescored_from_golden": "6af17d76c846809a17aeeccf7ecbbfe9394283adfec6227dd2eaaec27d3ea236",
     "not_retrieved": [
       "rc-0003",
       "rc-0004",
@@ -36,8 +36,7 @@
       "rc-0039",
       "rc-0045",
       "rc-0055",
-      "rc-0057",
-      "rc-0058"
+      "rc-0057"
     ]
   },
   "metrics": {

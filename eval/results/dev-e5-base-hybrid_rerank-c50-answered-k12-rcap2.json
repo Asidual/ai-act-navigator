@@ -5,7 +5,7 @@
     "lang": null,
     "embedder": "e5-base",
     "reranker": "bge-reranker-v2-m3-bf16",
-    "golden_sha256": "6af17d76c846809a17aeeccf7ecbbfe9394283adfec6227dd2eaaec27d3ea236",
+    "golden_sha256": "aab0245b372cf8a5b3c27c164f8a2dfc30146f905d1130870115455afb746a0d",
     "golden_frozen": true,
     "manifest_sha256": "12803a5a646fd344e75f58294c85f9607bc4b780ad74d62a9cabbe27eddc772f",
     "index_model": "e5-base",
@@ -31,18 +31,20 @@
     ],
     "shown_k": 12,
     "date": "2026-12-21T15:03:18+00:00",
-    "git_sha": "8bcc08f4e2f72e0ae249756ed8f25b8c68478b06"
+    "git_sha": "8bcc08f4e2f72e0ae249756ed8f25b8c68478b06",
+    "rescored_from_golden": "6af17d76c846809a17aeeccf7ecbbfe9394283adfec6227dd2eaaec27d3ea236",
+    "not_retrieved": []
   },
   "metrics": {
-    "n": 162.0,
-    "recall@1": 0.4084,
-    "recall@3": 0.6492,
-    "recall@5": 0.7377,
-    "recall@8": 0.7881,
-    "recall@12": 0.821,
-    "recall@shown": 0.821,
-    "mrr": 0.6465,
-    "chars@5": 836.6
+    "n": 161.0,
+    "recall@1": 0.4048,
+    "recall@3": 0.647,
+    "recall@5": 0.736,
+    "recall@8": 0.7867,
+    "recall@12": 0.8199,
+    "recall@shown": 0.8199,
+    "mrr": 0.6443,
+    "chars@5": 837.0
   },
   "by_lang": {
     "en": {
@@ -57,15 +59,15 @@
       "chars@5": 802.6
     },
     "it": {
-      "n": 82.0,
-      "recall@1": 0.3821,
-      "recall@3": 0.5894,
-      "recall@5": 0.7215,
-      "recall@8": 0.7907,
-      "recall@12": 0.8252,
-      "recall@shown": 0.8252,
-      "mrr": 0.6165,
-      "chars@5": 869.8
+      "n": 81.0,
+      "recall@1": 0.3745,
+      "recall@3": 0.5844,
+      "recall@5": 0.7181,
+      "recall@8": 0.7881,
+      "recall@12": 0.823,
+      "recall@shown": 0.823,
+      "mrr": 0.6118,
+      "chars@5": 870.9
     }
   },
   "by_type": {
@@ -92,15 +94,15 @@
       "chars@5": 868.2
     },
     "recital": {
-      "n": 14.0,
-      "recall@1": 0.7857,
-      "recall@3": 0.8571,
-      "recall@5": 0.8571,
-      "recall@8": 0.8571,
-      "recall@12": 0.8571,
-      "recall@shown": 0.8571,
-      "mrr": 0.8214,
-      "chars@5": 889.3
+      "n": 13.0,
+      "recall@1": 0.7692,
+      "recall@3": 0.8462,
+      "recall@5": 0.8462,
+      "recall@8": 0.8462,
+      "recall@12": 0.8462,
+      "recall@shown": 0.8462,
+      "mrr": 0.8077,
+      "chars@5": 897.7
     }
   },
   "by_pair": {
@@ -9334,62 +9336,6 @@
       },
       "pair": null,
       "chars5": 802.6,
-      "stages": null
-    },
-    {
-      "id": "rc-0058",
-      "lang": "it",
-      "type": "recital",
-      "expected": [
-        "aia/rct_45"
-      ],
-      "hits": [
-        "aia/rct_45",
-        "aia/art_78/par_1",
-        "aia/rct_10",
-        "aia/art_2/par_7",
-        "aia/art_74/par_2",
-        "aia/art_66/pt_h",
-        "aia/art_2/par_9",
-        "aia/art_40/par_3",
-        "aia/art_1/par_1",
-        "aia/art_66/pt_e/pt_iii",
-        "aia/art_74/par_9",
-        "aia/art_3/pt_50"
-      ],
-      "partial": [
-        false,
-        false,
-        true,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-      "first_rank": 1,
-      "recall": {
-        "recall@1": 1.0,
-        "recall@3": 1.0,
-        "recall@5": 1.0,
-        "recall@8": 1.0,
-        "recall@12": 1.0,
-        "recall@shown": 1.0
-      },
-      "rr": 1.0,
-      "timings_ms": {
-        "embed": 20.49,
-        "dense": 5.97,
-        "lexical": 7.37,
-        "fuse": 0.12,
-        "rerank": 4592.39
-      },
-      "pair": null,
-      "chars5": 781.2,
       "stages": null
     }
   ]
