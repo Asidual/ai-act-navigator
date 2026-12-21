@@ -42,14 +42,28 @@ def bootstrap_ci(values: list[float], seed: int = SEED) -> tuple[float, float] |
     return _percentiles(means)
 
 
-def paired_bootstrap_diff(a: list[float], b: list[float], seed: int = SEED) -> tuple[float, float]:
-    """95 % interval of mean(a - b) over the same items, resampling items in pairs."""
+def paired_bootstrap_diff(
+    a: list[float], b: list[float], seed: int = SEED, groups: list[str] | None = None
+) -> tuple[float, float]:
+    """95 % interval of mean(a - b) over the same items, resampling items in pairs. With
+    `groups` (one key per item), whole groups are resampled: the same question asked in
+    two languages is one observation, not two."""
     if len(a) != len(b):
         raise ValueError("paired scores need the same items in both runs")
+    if groups is not None and len(groups) != len(a):
+        raise ValueError("groups need one key per item")
     diff = np.asarray(a, dtype=float) - np.asarray(b, dtype=float)
     rng = np.random.default_rng(seed)
-    means = diff[rng.integers(0, len(diff), size=(BOOTSTRAP, len(diff)))].mean(axis=1)
-    return _percentiles(means)
+    if groups is None:
+        means = diff[rng.integers(0, len(diff), size=(BOOTSTRAP, len(diff)))].mean(axis=1)
+        return _percentiles(means)
+    keys = {key: n for n, key in enumerate(dict.fromkeys(groups))}
+    sums, counts = np.zeros(len(keys)), np.zeros(len(keys))
+    for key, d in zip(groups, diff, strict=True):
+        sums[keys[key]] += d
+        counts[keys[key]] += 1
+    draw = rng.integers(0, len(keys), size=(BOOTSTRAP, len(keys)))
+    return _percentiles(sums[draw].sum(axis=1) / counts[draw].sum(axis=1))
 
 
 def mcnemar(a: list[bool], b: list[bool]) -> dict[str, float]:

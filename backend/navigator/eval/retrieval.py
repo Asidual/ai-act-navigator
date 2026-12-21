@@ -2,7 +2,7 @@
 
 import subprocess
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -83,6 +83,8 @@ def _aggregate(results: list[ItemResult], ks: tuple[int, ...]) -> dict[str, floa
     out: dict[str, float] = {"n": len(results)}
     for k in ks:
         out[f"recall@{k}"] = round(float(np.mean([r.recall[f"recall@{k}"] for r in results])), 4)
+    if all("recall@shown" in r.recall for r in results):
+        out["recall@shown"] = round(float(np.mean([r.recall["recall@shown"] for r in results])), 4)
     out["mrr"] = round(float(np.mean([r.rr for r in results])), 4)
     if all(r.chars5 is not None for r in results):
         out["chars@5"] = round(float(np.mean([r.chars5 for r in results])), 1)
@@ -104,19 +106,22 @@ def paired_change(
     type: str | None = None,
     pair: str | None = None,
     lang: str | None = None,
+    groups: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     """`b` against `a` on the items both runs scored (optionally one type, one pair kind,
     one language),
     for `key` = a recall@k or `mrr` (each item's reciprocal rank):
     the means, the change b - a with its paired-bootstrap 95 % interval, and how many items
-    fell (`lost`) or rose (`gained`)."""
+    fell (`lost`) or rose (`gained`). With `groups` (item id -> question, see
+    `question_groups`; an id it lacks is its own question) the interval resamples
+    questions, and `n_groups` says how many there were."""
 
     def value(r: ItemResult) -> float:
         return r.rr if key == "mrr" else r.recall[key]
 
     first = {r.id: r for r in a.items}
     shared = [
-        (value(first[r.id]), value(r))
+        (value(first[r.id]), value(r), r.id)
         for r in b.items
         if r.id in first
         and (type is None or r.type == type)
@@ -125,16 +130,25 @@ def paired_change(
     ]
     if not shared:
         return {"n": 0}
-    xs, ys = [x for x, _ in shared], [y for _, y in shared]
-    return {
+    xs, ys = [x for x, _, _ in shared], [y for _, y, _ in shared]
+    keys = None if groups is None else [groups.get(i, i) for _, _, i in shared]
+    out = {
         "n": len(shared),
         "a": round(float(np.mean(xs)), 4),
         "b": round(float(np.mean(ys)), 4),
         "change": round(float(np.mean(ys) - np.mean(xs)), 4),
-        "ci": paired_bootstrap_diff(ys, xs),
-        "lost": sum(y < x for x, y in shared),
-        "gained": sum(y > x for x, y in shared),
+        "ci": paired_bootstrap_diff(ys, xs, groups=keys),
+        "lost": sum(y < x for x, y, _ in shared),
+        "gained": sum(y > x for x, y, _ in shared),
     }
+    if keys is not None:
+        out["n_groups"] = len(set(keys))
+    return out
+
+
+def question_groups(golden: Iterable[GoldenItem]) -> dict[str, str]:
+    """Item id -> the question it asks: a translation (golden v4) goes with its source."""
+    return {g.id: g.translation_of or g.id for g in golden}
 
 
 def _latency(results: list[ItemResult]) -> dict[str, dict[str, float]]:
@@ -152,6 +166,11 @@ def _latency(results: list[ItemResult]) -> dict[str, dict[str, float]]:
     }
 
 
+def _with_shown(recall: dict[str, float], shown_k: int | None) -> dict[str, float]:
+    """`recall` plus `recall@shown`, the recall at the passages the answer model is shown."""
+    return recall if shown_k is None else {**recall, "recall@shown": recall[f"recall@{shown_k}"]}
+
+
 def run_retrieval_eval(
     items: list[GoldenItem],
     retriever,
@@ -163,13 +182,22 @@ def run_retrieval_eval(
     expand=None,
     parent: bool = False,
     stages: bool = False,
+    options_for: Callable[[str], dict] | None = None,
+    shown_k: int | None = None,
 ) -> EvalRun:
     """Score approved, answerable items; contested items are listed, never scored.
 
     `partial`: chunk ids that do not hold their provision's whole text (see
     `metrics.partial_chunk_ids`); they match only their own provision or its ancestors.
     `expand` (`retrieval.expand.Expand`) and `parent` are passed to the search when set.
-    `stages` records where each expected provision sits in every stage of the search."""
+    `stages` records where each expected provision sits in every stage of the search.
+
+    `options_for(lang)` adds search options per language and `shown_k` is the number of
+    passages the answer model is shown: together they search as the answer path does
+    (`eval retrieval --as-answered`). The search then returns `shown_k` hits, the cutoffs
+    above it are dropped, and each item's `recall@shown` is its recall at `shown_k`."""
+    if shown_k is not None:
+        ks = tuple(sorted({k for k in ks if k <= shown_k} | {shown_k}))
     partial = partial or set()
     scored = [i for i in items if i.status == "approved" and i.type != "unanswerable"]
     contested = [i.id for i in items if i.status == "contested"]
@@ -183,9 +211,11 @@ def run_retrieval_eval(
         options["trace"] = True
     results: list[ItemResult] = []
     for item in scored:
+        extra = options_for(item.lang) if options_for is not None else {}
         found = retriever.search(
-            item.question, item.lang, mode=mode, k=k_max, candidates=candidates, **options
-        )
+            item.question, item.lang, mode=mode, k=k_max, candidates=candidates,
+            **options, **extra,
+        )  # fmt: skip
         pids = [h.provision_id for h in found.hits]
         flags = [h.chunk_id in partial for h in found.hits]
         whole = [not f for f in flags]
@@ -199,9 +229,13 @@ def run_retrieval_eval(
                 hits=pids,
                 partial=flags,
                 first_rank=round(1 / rr) if rr else None,
-                recall={
-                    f"recall@{k}": recall_at_k(pids, item.expected_provisions, k, whole) for k in ks
-                },
+                recall=_with_shown(
+                    {
+                        f"recall@{k}": recall_at_k(pids, item.expected_provisions, k, whole)
+                        for k in ks
+                    },
+                    shown_k,
+                ),  # fmt: skip
                 rr=rr,
                 timings_ms=found.timings_ms,
                 pair=item.pair,
@@ -229,6 +263,7 @@ def run_retrieval_eval(
             "parent": parent,
             "stages": stages,
             "ks": list(ks),
+            "shown_k": shown_k,
             "date": datetime.now(UTC).isoformat(timespec="seconds"),
             "git_sha": git_sha(),
         },
@@ -254,7 +289,10 @@ def rescore(run: EvalRun, golden: list[GoldenItem], golden_sha: str) -> EvalRun:
             continue
         whole = [not p for p in r.partial] if r.partial else None
         rr = reciprocal_rank(r.hits, g.expected_provisions, whole)
-        recall = {f"recall@{k}": recall_at_k(r.hits, g.expected_provisions, k, whole) for k in ks}
+        recall = _with_shown(
+            {f"recall@{k}": recall_at_k(r.hits, g.expected_provisions, k, whole) for k in ks},
+            run.meta.get("shown_k"),
+        )
         results.append(
             r.model_copy(
                 update={

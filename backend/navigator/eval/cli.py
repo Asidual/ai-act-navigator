@@ -41,6 +41,12 @@ def retrieval(
     stages: bool = typer.Option(
         False, "--stages", help="Record each expected provision's rank in every search stage."
     ),
+    as_answered: bool = typer.Option(
+        False,
+        "--as-answered",
+        help="Search as the answer path does (settings: expansion per language, "
+        "answer_passages, search_max_recitals) and report recall@shown.",
+    ),  # fmt: skip
     out: Path = typer.Option(None, help="Run file (default eval/results/<split>-...json)."),
 ):
     """Run the approved golden items of one split through the retriever and save the run."""
@@ -53,6 +59,12 @@ def retrieval(
     from navigator.retrieval.search import Retriever
 
     settings = get_settings()
+    if as_answered and (expand_top is not None or parent or mode != "hybrid_rerank"):
+        raise typer.BadParameter(
+            "--as-answered takes the search options from the settings, in hybrid_rerank: "
+            "leave out --expand-top, --parent and --mode",
+            param_hint="--as-answered",
+        )
     expand = None
     if expand_top is not None:
         expand = Expand(top=expand_top, max_added=expand_max, placement=expand_placement)
@@ -76,12 +88,21 @@ def retrieval(
         "manifest_sha256": _sha256(settings.corpus_dir / "manifest.json"),
         "index_model": f"{embedder}+ctx" if contextual else embedder,
     }
+    if as_answered:
+        meta |= {
+            "as_answered": True,
+            "search_expand": settings.search_expand,
+            "search_expand_langs": settings.search_expand_langs,
+            "search_parent": settings.search_parent,
+            "passages": settings.answer_passages,
+            "search_max_recitals": settings.search_max_recitals,
+        }
     from navigator.corpus.build import load_chunks
     from navigator.eval.metrics import partial_chunk_ids
 
     partial = partial_chunk_ids(load_chunks(settings.corpus_dir / "processed" / "chunks.jsonl"))
     articles = None
-    if parent:
+    if parent or (as_answered and settings.search_parent):
         from navigator.corpus.build import load_provisions
         from navigator.retrieval.parent import article_texts
 
@@ -94,13 +115,21 @@ def retrieval(
         run = run_retrieval_eval(
             items, retriever, mode, candidates=candidates, meta=meta, partial=partial,
             expand=expand, parent=parent, stages=stages,
+            options_for=settings.search_options if as_answered else None,
+            shown_k=settings.answer_passages if as_answered else None,
         )  # fmt: skip
     if out is None:
         ctx = "+ctx" if contextual else ""
+        answered = ""
+        if as_answered:
+            cap = settings.search_max_recitals
+            answered = f"-answered-k{settings.answer_passages}" + (
+                f"-rcap{cap}" if cap is not None else ""
+            )
         name = (
             f"{split}{'-fast' if fast else ''}{'-' + lang if lang else ''}-{embedder}{ctx}"
             f"-{mode}-c{candidates}{'-' + expand.label if expand else ''}"
-            f"{'-parent' if parent else ''}{'-stages' if stages else ''}.json"
+            f"{'-parent' if parent else ''}{answered}{'-stages' if stages else ''}.json"
         )
         out = settings.eval_dir / "results" / name
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -343,12 +372,24 @@ def compare(
     key: str = typer.Option("recall@5"),
     type: str = typer.Option(None, help="Only items of this type (e.g. multi_hop)."),
     pair: str = typer.Option(None, help="Only multi-hop items of this pair kind (or v1)."),
+    lang: str = typer.Option(None, help="Only items in this language (en, it)."),
+    by_question: bool = typer.Option(
+        False,
+        "--by-question",
+        help="Resample questions, not items: a translation goes with its source.",
+    ),  # fmt: skip
 ):
     """Paired change of one metric between two retrieval runs, with its 95 % interval."""
-    from navigator.eval.retrieval import EvalRun, paired_change
+    from navigator.eval.retrieval import EvalRun, paired_change, question_groups
+    from navigator.golden.schema import load_golden
 
     runs = [EvalRun.model_validate_json(p.read_text(encoding="utf-8")) for p in (a, b)]
-    typer.echo(json.dumps(paired_change(*runs, key=key, type=type, pair=pair)))
+    groups = None
+    if by_question:
+        groups = question_groups(load_golden(get_settings().eval_dir / "golden" / "qa.jsonl"))
+    typer.echo(
+        json.dumps(paired_change(*runs, key=key, type=type, pair=pair, lang=lang, groups=groups))
+    )
 
 
 @app.command("lang-pairs")

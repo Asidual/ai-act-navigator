@@ -351,3 +351,71 @@ def test_paired_change_by_language():
     assert paired_change(a, b, lang="it")["change"] == 1.0
     assert paired_change(a, b, lang="en")["change"] == -1.0
     assert paired_change(a, b)["n"] == 2
+
+
+# Retrieval as the answer path searches; intervals over questions (gap analysis E1, E2)
+
+
+def test_as_answered_searches_with_the_answer_options_and_passages():
+    retriever = FakeRetriever({"question 1": ["aia/rct_1", "aia/art_6/par_2", "aia/art_9"]})
+    seen = []
+
+    def options_for(lang):
+        seen.append(lang)
+        return {"max_recitals": 1}
+
+    run = run_retrieval_eval(
+        [item(1, lang="it")], retriever, "hybrid_rerank", options_for=options_for, shown_k=2
+    )
+    assert seen == ["it"] and retriever.options == {"max_recitals": 1}
+    assert retriever.calls[0][3] == 2  # searched for the passages shown, not for max(ks)
+    assert run.meta["ks"] == [1, 2] and run.meta["shown_k"] == 2
+    [result] = run.items
+    assert result.recall["recall@shown"] == result.recall["recall@2"] == 1.0
+    assert run.metrics["recall@shown"] == 1.0
+
+
+def test_shown_k_above_eight_keeps_the_usual_cutoffs():
+    run = run_retrieval_eval([item(1)], FakeRetriever({}), "hybrid_rerank", shown_k=12)
+    assert run.meta["ks"] == [1, 3, 5, 8, 12]
+
+
+def test_rescore_keeps_recall_at_shown():
+    from navigator.eval.retrieval import rescore
+
+    retriever = FakeRetriever({"question 1": ["aia/art_9", "aia/art_6/par_2"]})
+    run = run_retrieval_eval([item(1)], retriever, "hybrid_rerank", shown_k=2)
+    again = rescore(run, [item(1, expected=["aia/art_9"])], "new")
+    assert again.items[0].recall["recall@shown"] == 1.0
+    assert again.metrics["recall@shown"] == 1.0
+
+
+def test_question_groups_put_a_translation_with_its_source():
+    from navigator.eval.retrieval import question_groups
+
+    source = item(1)
+    translation = source.model_copy(
+        update={"id": "tr-qa-0001", "lang": "it", "origin": "translated",
+                "translation_of": "qa-0001"}
+    )  # fmt: skip
+    assert question_groups([source, translation]) == {"qa-0001": "qa-0001", "tr-qa-0001": "qa-0001"}
+
+
+def test_paired_change_over_questions_reports_the_groups():
+    from navigator.eval.retrieval import EvalRun, paired_change
+
+    def run(values):
+        return EvalRun(items=[
+            ItemResult(id=i, lang="en", type="factual", expected=["x"], hits=[], first_rank=None,
+                       recall={"recall@5": v}, rr=v, timings_ms={})
+            for i, v in values.items()
+        ])  # fmt: skip
+
+    a = run({"qa-1": 0.0, "tr-qa-1": 0.0, "qa-2": 1.0})
+    b = run({"qa-1": 1.0, "tr-qa-1": 1.0, "qa-2": 1.0})
+    groups = {"qa-1": "qa-1", "tr-qa-1": "qa-1", "qa-2": "qa-2"}
+    change = paired_change(a, b, groups=groups)
+    assert change["n"] == 3 and change["n_groups"] == 2 and change["gained"] == 2
+    assert "n_groups" not in paired_change(a, b)
+    unknown = paired_change(a, b, groups={"qa-1": "qa-1"})  # unknown ids are their own group
+    assert unknown["n_groups"] == 3

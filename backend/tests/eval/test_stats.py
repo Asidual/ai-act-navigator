@@ -45,3 +45,24 @@ def test_cohen_kappa_corrects_agreement_for_chance():
     assert cohen_kappa([True, False], [True, False]) == 1.0
     assert cohen_kappa([True, True], [True, True]) is None  # one class only: undefined
     assert cohen_kappa([], []) is None
+
+
+def test_grouped_bootstrap_equals_the_plain_one_when_every_group_has_one_item():
+    a, b = [1, 0, 1, 1, 0, 1, 1], [1, 1, 0, 1, 0, 0, 0]
+    groups = [f"g{i}" for i in range(len(a))]
+    assert paired_bootstrap_diff(a, b, groups=groups) == paired_bootstrap_diff(a, b)
+
+
+def test_a_question_asked_twice_widens_the_interval():
+    # the same question in two languages is one observation, not two
+    a, b = [1, 1, 0, 0, 0, 0, 1, 0], [0, 0, 0, 0, 0, 0, 0, 0]
+    as_items = paired_bootstrap_diff(a, b, groups=[f"g{i}" for i in range(8)])
+    as_questions = paired_bootstrap_diff(
+        a, b, groups=["q1", "q1", "q2", "q3", "q4", "q5", "q6", "q7"]
+    )
+    assert as_questions[1] - as_questions[0] > as_items[1] - as_items[0]
+
+
+def test_grouped_bootstrap_needs_one_group_per_item():
+    with pytest.raises(ValueError):
+        paired_bootstrap_diff([1.0, 0.0], [0.0, 0.0], groups=["g1"])
