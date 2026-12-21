@@ -3,7 +3,33 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-21 (phase C, Italian diagnosis on translated `dev` pairs, closed; golden v4) · branch `request-traces` (not merged yet; holds the Italian diagnosis too); 556 backend tests incl. 37 db, 61 frontend
+Last update: 2026-12-21 (phase C: gap analysis of search and answers; answer context passes the `dev` gate, not adopted) · branch `answer-context` on `request-traces` (neither merged nor pushed); 609 backend tests incl. 52 db or corpus, 61 frontend
+
+## To review (author) — answer context, 2026-12-21
+
+Asked by the author ("Procedi con i punti e tieni traccia"); ledger
+`.superpowers/sdd/2026-12-21-answer-context/progress.md`.
+
+- [ ] Gap analysis by Fable: `docs/gap-analysis-2026-12-21.md`, evidence in
+      `eval/results/gap-analysis/` (search, not the answer model, limits the answers).
+- [ ] Answer context (design `docs/superpowers/specs/2026-12-21-answer-context-design.md`):
+      12 passages with at most 2 recitals pass both `dev` rules (retrieval: shown recall
+      0.751 → 0.818, 16 gained, none lost; answers, 3 runs a side: citation recall over all
+      answerable 0.732 → 0.787, 9 of 12 unanswerable refused instead of 10). Settings
+      `ANSWER_PASSAGES`, `SEARCH_MAX_RECITALS`; defaults unchanged. `eval/results/notes.md`.
+- [ ] Decision: adopt it. By the design, first add questions about recitals to `dev` (a
+      golden v5, which can also fix `tr-mh-0116`), then a `test` run with your OK; the UI
+      text "the 8 passages" (`frontend/src/architecture.ts`) changes with the default.
+- [ ] Calls made alone: the design written and followed without a separate approval round;
+      the gate's thresholds as shares; the review's fixes to the gate (rounding, comparable
+      runs) applied after the runs and before the verdict.
+- [ ] Deferred minors of the final review: the cap is soft with short candidate lists or
+      `SEARCH_PARENT`; no test that a pinned recital counts against the cap; a grouped
+      interval over one question is a point; `--as-answered` files record `expand: null`;
+      `--as-answered` accepts `--contextual`; `context-gate` errors name `--b`.
+- [ ] Next from the gap analysis: "exact detail" refusals and `[NO_ANSWER]` inside a
+      sentence (A1, the price paid here on `qa-0188`), sub-question search for multi-hop
+      (G3), lists split into points (G4).
 
 ## To review (author) — work done alone on 2026-12-20
 

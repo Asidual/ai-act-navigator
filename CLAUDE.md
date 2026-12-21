@@ -10,9 +10,11 @@ Digital Omnibus on AI, later GDPR, NIS2, Italian Law 132/2025). Cited Q&A with a
 a guided AI Act assessment with human confirmation. Quality, cost and latency are measured.
 
 - Design (approved): `docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md`
-- Current design: `docs/superpowers/specs/2026-12-20-italian-diagnosis-design.md` (Italian
+- Current design: `docs/superpowers/specs/2026-12-21-answer-context-design.md` (12 passages,
+  at most 2 recitals: passes the `dev` gate, not adopted yet; from `docs/gap-analysis-2026-12-21.md`).
+  Before: `docs/superpowers/specs/2026-12-20-italian-diagnosis-design.md` (Italian
   diagnosis on translated `dev` pairs; paused at its checkpoint for the author). Interview
-  demo: `2026-12-17-demo-transparency-design.md`, run sheet `docs/DEMO.md`. Last plan: `docs/superpowers/plans/2026-12-20-italian-diagnosis.md` (phase D: `2026-12-11-phase-d-latency.md`, phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
+  demo: `2026-12-17-demo-transparency-design.md`, run sheet `docs/DEMO.md`. Last plan: `docs/superpowers/plans/2026-12-21-answer-context.md` (Italian diagnosis: `2026-12-20-italian-diagnosis.md`, phase D: `2026-12-11-phase-d-latency.md`, phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
 - Status and next steps: `docs/STATUS.md`
 - Roadmap (path so far, weak points, next phases): `docs/ROADMAP.md`
 - Setup on a new machine, every download listed: `docs/SETUP.md`
@@ -66,7 +68,7 @@ Scopes in use: `corpus`, `index`, `retrieval`, `answer`, `golden`, `eval`, `api`
 backend/navigator/   Python package (uv project in backend/)
   corpus/            fetch (Cellar), parsers, cross-references, chunker, build
   index/             Postgres schema, embedders, indexing (pgembed or any Postgres URL)
-  retrieval/         dense + lexical search, RRF fusion, cross-encoder rerank
+  retrieval/         dense + lexical search, RRF fusion, cross-encoder rerank, expansion, recital cap
   answer/            cited answers: LangGraph graph, source grader, prompt, citation check, labels, trace log
   golden/            golden-set schema, writer + blind-judge generator, translation, audit, review
   eval/              retrieval and answer metrics, eval runs, report, regression gate, language pairs
@@ -111,7 +113,9 @@ uv run navigator eval retrieval --split dev --stages   # also each expected prov
 uv run navigator eval lang-pairs --run ../eval/results/X-stages.json   # English vs Italian on the translated dev pairs, by stage
 uv run navigator eval ts-check --run ../eval/results/X-stages.json   # Italian lexical misses token by token (needs the index)
 uv run navigator eval lang-gate --rule dev|adoption [--lang it] --a BASE.json --b NEW.json   # Italian work: dev gate / test rule, fixed in code
-uv run navigator eval compare --a A.json --b B.json --type multi_hop [--pair xref] [--key mrr]  # paired change, 95 % interval
+uv run navigator eval compare --a A.json --b B.json --type multi_hop [--pair xref] [--key mrr] [--lang it] [--by-question]  # paired change, 95 % interval (--by-question: a translation goes with its source)
+uv run navigator eval retrieval --split dev --as-answered   # search as the answer path does (expansion per language, ANSWER_PASSAGES, SEARCH_MAX_RECITALS); recall@shown
+uv run navigator eval context-gate --rule retrieval|answers --a BASE.json [--a ...] --b NEW.json [--b ...]   # answer-context gate (design 2026-12-21)
 uv sync --extra onnx && uv run navigator index export-reranker  # ONNX reranker keys (~2 min, files in ~/.cache/navigator/models)
 uv run navigator eval rerank-bench --split dev   # every reranker key on the same candidates, ~70 min -> eval/results/rerank-bench/
 uv run navigator eval report              # regenerates eval/results/README.md
@@ -119,7 +123,7 @@ uv run navigator eval review-sheet --run ../eval/results/answers/X.json --out ..
 uv run navigator eval review-status --sheet ../eval/review/X.md   # a person ticks the boxes
 uv run navigator eval judge --run ../eval/results/answers/X.json [--only-reviewed ../eval/review/X.md] [--rubric v1|v2|v3]  # qwen3; resumable
 uv run navigator ask "question" --lang en  # cited answer or abstention (Ollama running)
-uv run navigator eval answers --split dev  # ~20 min -> eval/results/answers/*.json (--grade off|filter|partial); resumable
+uv run navigator eval answers --split dev [--originals]  # ~23 min on the 86 original items (--originals leaves out the translated pairs) -> eval/results/answers/*.json (--grade off|filter|partial); resumable
 uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50.json
 uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
 uv run uvicorn navigator.api.main:app     # API on :8000
