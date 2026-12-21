@@ -163,7 +163,12 @@ def test_answer_rule_refuses_runs_with_another_setup():
     mixed = runs(2, right=18) + runs(1, right=18, passages=12)
     with pytest.raises(ValueError, match="passages"):
         answer_rule(runs(), mixed)
-    assert answer_rule(runs(passages=8), runs(right=18, passages=12))["passes"]
+    verdict = answer_rule(runs(passages=8), runs(right=18, passages=12))
+    assert verdict["passes"]
+    assert verdict["setup"] == {
+        "a": {"passages": 8, "search_max_recitals": None},
+        "b": {"passages": 12, "search_max_recitals": None},
+    }
 
 
 def test_retrieval_rule_refuses_runs_on_other_items_or_setups():
@@ -176,4 +181,6 @@ def test_retrieval_rule_refuses_runs_on_other_items_or_setups():
     with pytest.raises(ValueError, match="as-answered"):
         retrieval_rule(base, not_answered, golden(IDS))
     new = retrieval_run(dict.fromkeys(IDS, 1.0), passages=12, search_max_recitals=2, shown_k=12)
-    assert retrieval_rule(base, new, golden(IDS))["passes"]
+    verdict = retrieval_rule(base, new, golden(IDS))
+    assert verdict["passes"]
+    assert verdict["setup"]["b"] == {"passages": 12, "search_max_recitals": 2}

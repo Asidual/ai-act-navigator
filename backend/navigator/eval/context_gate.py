@@ -49,6 +49,10 @@ def _same_setup(metas: list[dict[str, Any]], free: set[str]) -> None:
             raise ValueError(f"{key} differs between the runs ({sorted(values)}): not one setup")
 
 
+def _setup(meta: dict[str, Any]) -> dict[str, Any]:
+    return {key: meta.get(key) for key in sorted(CANDIDATE)}
+
+
 def retrieval_rule(base: EvalRun, new: EvalRun, golden: list[GoldenItem]) -> dict[str, Any]:
     """`recall@shown` of `new` against `base`, paired over questions: passes if it rises,
     its 95 % interval lies above 0 and no item loses. The two runs must score the same
@@ -63,7 +67,8 @@ def retrieval_rule(base: EvalRun, new: EvalRun, golden: list[GoldenItem]) -> dic
     _same_setup([base.meta, new.meta], RETRIEVAL_RUN | CANDIDATE)
     change = paired_change(base, new, key="recall@shown", groups=question_groups(golden))
     passes = change["change"] > 0 and change["ci"][0] > 0 and change["lost"] == 0
-    return {**change, "passes": bool(passes)}
+    setup = {"a": _setup(base.meta), "b": _setup(new.meta)}
+    return {**change, "setup": setup, "passes": bool(passes)}
 
 
 def _per_item(runs: list[AnswerRun], outcome: str) -> dict[str, float]:
@@ -134,6 +139,7 @@ def answer_rule(base: list[AnswerRun], new: list[AnswerRun]) -> dict[str, Any]:
     )
     return {
         "runs": {"a": len(base), "b": len(new)},
+        "setup": {"a": _setup(base[0].meta), "b": _setup(new[0].meta)},
         "citation_recall_all": recall,
         **shares,
         "citation_precision": precision,
