@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-21 (phase C: gap analysis of search and answers; answer context passes the `dev` gate, not adopted) · branch `answer-context` on `request-traces` (neither merged nor pushed); 609 backend tests incl. 52 db or corpus, 61 frontend
+Last update: 2026-12-21 (phase C: gap analysis of search and answers; answer context passes the `dev` gate, not adopted) · on `main` (merged locally 2026-12-21, not pushed); 609 backend tests incl. 52 db or corpus, 61 frontend
 
 ## To review (author) — answer context, 2026-12-21
 
@@ -44,9 +44,8 @@ Decisions only the author can take:
       fixed Italian is not measurably weaker; the text-search causes are small and
       `bge-m3` failed the `dev` gate. The text-search addendum and a reranker change are
       not pursued.
-- [ ] Branch `request-traces`, local and unpushed: the Italian diagnosis and the request
-      traces, on `main` (the branch `italian-diagnosis`, contained in it, was deleted on
-      2026-12-21): merge, push and open a pull request, or keep.
+- [x] Branches `request-traces` and `answer-context`: merged into `main` by fast-forward
+      on 2026-12-21 at the author's request, both deleted; `main` not pushed yet.
 - [ ] Golden item `tr-mh-0116` (checked 2026-12-20): the English and Italian official
       texts of Article 49(4)(a) differ (OJ 2024 and consolidated); `mh-0116` is right for
       English, its translation repeats the English list against the Italian text. Fix in a
