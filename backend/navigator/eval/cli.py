@@ -187,7 +187,8 @@ def answers(
         )  # fmt: skip
         graph = build_answer_graph(
             retriever, ollama_stream(settings.answer_model), threshold=0.0,
-            candidates=candidates, search_options=settings.search_options,
+            k=settings.answer_passages, candidates=candidates,
+            search_options=settings.search_options,
             **grading_options(mode, settings.answer_model),
         )  # fmt: skip
         run = run_answer_eval(items, graph, meta, progress=progress, checkpoint=checkpoint)

@@ -10,6 +10,7 @@ from pydantic import BaseModel
 
 from navigator.index.db import TS_CONFIG, borrow, has_embeddings
 from navigator.index.embed import Embedder
+from navigator.retrieval.compose import cap_recitals
 from navigator.retrieval.expand import (
     Expand,
     added_chunks,
@@ -132,6 +133,7 @@ class Retriever:
         parent: bool = False,
         progress: Callable[[dict], None] | None = None,
         trace: bool = False,
+        max_recitals: int | None = None,
     ) -> SearchResult:
         """Rank chunks for `query`. With `relevance`, the `k` shown hits also get their raw
         `cosine` in this index and, when a reranker exists, a cross-encoder `relevance`;
@@ -152,13 +154,20 @@ class Retriever:
         the references up (hits followed, distinct references they hold).
 
         `trace` returns the ranked chunk ids of every stage in `SearchResult.stages` (eval
-        runs with `--stages`), at no extra cost."""
+        runs with `--stages`), at no extra cost.
+
+        `max_recitals` caps the recital chunks among the `k` shown, after the expansion (see
+        `retrieval/compose.py`); it needs `hybrid_rerank`."""
         if parent and self.articles is None:
             raise ValueError("parent merging needs article texts (Retriever(articles=...))")
         if mode not in MODES:
             raise ValueError(f"unknown mode {mode!r}; expected one of {MODES}")
         if expand is not None and mode != "hybrid_rerank":
             raise ValueError("expansion needs mode 'hybrid_rerank'")
+        if max_recitals is not None and mode != "hybrid_rerank":
+            raise ValueError("the recital cap needs mode 'hybrid_rerank'")
+        if max_recitals is not None and max_recitals < 0:
+            raise ValueError("max_recitals must be 0 or more")
         if mode == "hybrid_rerank" and self.reranker is None:
             raise ValueError("mode 'hybrid_rerank' needs a reranker")
         timings: dict[str, float] = {}
@@ -208,6 +217,9 @@ class Retriever:
                 start = time.perf_counter()
                 scored = self._expand(query, lang, scored, rows, expand, k, progress)
                 timings["expand"] = (time.perf_counter() - start) * 1000
+            if max_recitals is not None:
+                provision = {doc: rows[doc][0] for doc, _ in scored}
+                scored = cap_recitals(scored, provision, k, max_recitals)
             shown = scored[:k]
         else:
             shown = scored[: min(k, candidates)]  # rows were loaded for the top `candidates`

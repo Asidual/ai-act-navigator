@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Literal
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -49,6 +49,12 @@ class Settings(BaseSettings):
     search_expand_langs: list[str] = ["en"]
     # Merge hits of one short article into the article: not adopted (dev, phase C).
     search_parent: bool = False
+    # Passages the answer model is shown, and at most how many of them may be recitals
+    # ("off": no cap; needs hybrid_rerank). Gap analysis 2026-12-21 (G1, G2): recitals fill
+    # over a third of the passages and expected provisions sit at ranks 9-15. Today's
+    # behaviour by default, until the `dev` gate (`eval context-gate`) says otherwise.
+    answer_passages: int = Field(8, ge=1)
+    search_max_recitals: int | None = Field(None, ge=0)
     # Interview demo: lets `/v1/ask` provoke faults on purpose (navigator/answer/faults.py).
     # Off by default; turn it on only for a demo (`DEMO_FAULTS=true`).
     demo_faults: bool = False
@@ -63,6 +69,14 @@ class Settings(BaseSettings):
         """Blank, `off`, `none`, `false` and `0` turn the trace log off, as `off` does for
         the other settings; otherwise `Path` would take them as file names."""
         if isinstance(value, str) and value.strip().lower() in ("", "off", "none", "false", "0"):
+            return None
+        return value
+
+    @field_validator("search_max_recitals", mode="before")
+    @classmethod
+    def _recital_cap_off(cls, value):
+        """Blank, `off`, `none` and `false` mean no cap (`0` is a cap: no recital)."""
+        if isinstance(value, str) and value.strip().lower() in ("", "off", "none", "false"):
             return None
         return value
 
@@ -82,6 +96,8 @@ class Settings(BaseSettings):
             options["expand"] = expand
         if self.search_parent:
             options["parent"] = True
+        if self.search_max_recitals is not None:
+            options["max_recitals"] = self.search_max_recitals
         return options
 
 

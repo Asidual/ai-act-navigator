@@ -182,6 +182,19 @@ def test_system_reports_live_facts(monkeypatch):
     assert "bad_citation" in facts["demo"]["keys"]
 
 
+def test_system_reports_the_answer_context_settings(monkeypatch):
+    monkeypatch.setattr(ollama, "loaded_models", lambda base=None: [])
+    app.dependency_overrides[get_conn] = lambda: StubConn()
+    app.dependency_overrides[get_settings] = lambda: Settings(
+        answer_passages=12, search_max_recitals=2
+    )
+    try:
+        settings = TestClient(app).get("/v1/system").json()["settings"]
+    finally:
+        app.dependency_overrides.clear()
+    assert (settings["passages"], settings["search_max_recitals"]) == (12, 2)
+
+
 def test_provision_shows_stored_chunks_with_a_pgvector_value():
     from pgvector import Vector
 

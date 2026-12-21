@@ -341,3 +341,38 @@ def test_trace_in_dense_mode_has_only_dense(retriever):
 
 def test_no_trace_by_default(retriever):
     assert retriever.search("biometric identification", "en", mode="hybrid", k=3).stages is None
+
+
+@pytest.fixture
+def recitals(db_conn):
+    """Three recitals that match the question better than two binding provisions."""
+    chunks = [
+        chunk("aia/rct_1", "Providers register high-risk systems in the EU database."),
+        chunk("aia/rct_2", "Providers register systems in the database before use."),
+        chunk("aiomni/rct_3", "Providers register systems."),
+        chunk("aia/art_49/par_1", "Providers shall register."),
+        chunk("aia/art_71/par_1", "The Commission sets up the database."),
+    ]
+    build_index(db_conn, chunks, HashEmbedder())
+    return Retriever(db_conn, HashEmbedder(), OverlapReranker())
+
+
+QUESTION = "Where do providers register high-risk systems in the database?"
+
+
+def test_recital_cap_gives_recital_places_to_the_next_chunks(recitals):
+    plain = [h.provision_id for h in recitals.search(QUESTION, "en", k=3).hits]
+    assert plain == ["aia/rct_1", "aia/rct_2", "aiomni/rct_3"]
+    capped = recitals.search(QUESTION, "en", k=3, max_recitals=1).hits
+    assert [h.provision_id for h in capped] == ["aia/rct_1", "aia/art_49/par_1", "aia/art_71/par_1"]
+    assert [h.rank for h in capped] == [1, 2, 3]
+
+
+def test_recital_cap_not_reached_changes_nothing(recitals):
+    plain = recitals.search(QUESTION, "en", k=3).hits
+    assert recitals.search(QUESTION, "en", k=3, max_recitals=3).hits == plain
+
+
+def test_recital_cap_needs_rerank_mode(recitals):
+    with pytest.raises(ValueError, match="hybrid_rerank"):
+        recitals.search(QUESTION, "en", mode="hybrid", max_recitals=1)

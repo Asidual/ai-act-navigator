@@ -109,7 +109,7 @@ def _trace(trace_log: TraceLog | None, make: Callable[[], dict]) -> None:
 
 def _trace_settings(
     mode: str, request: "AskRequest", answer_model: str, threshold: float, grading: dict,
-    search_options: Callable[[str], dict], faults: list[str],
+    search_options: Callable[[str], dict], faults: list[str], passages: int = 8,
 ) -> dict:  # fmt: skip
     """The settings of one answer, as data. A search setting that does not parse is noted,
     not raised: the answer then fails in-band, as it does with tracing off."""
@@ -124,7 +124,7 @@ def _trace_settings(
     except Exception as error:
         search = {"invalid": str(error)}
     return {
-        "mode": mode, "candidates": request.candidates, "model": answer_model,
+        "mode": mode, "candidates": request.candidates, "passages": passages, "model": answer_model,
         "threshold": threshold, "grade": grade, "search": search, "faults": faults,
     }  # fmt: skip
 
@@ -133,6 +133,13 @@ def get_threshold() -> float:
     from navigator.config import get_settings
 
     return get_settings().answer_threshold
+
+
+def get_passages() -> int:
+    """Passages the answer model is shown (`answer_passages`)."""
+    from navigator.config import get_settings
+
+    return get_settings().answer_passages
 
 
 def _sse(event: str, data: dict) -> str:
@@ -212,6 +219,7 @@ def ask(
     demo_faults: bool = Depends(get_demo_faults),
     answer_model: str = Depends(get_answer_model),
     trace_log: TraceLog | None = Depends(get_trace_log),
+    passages: int = Depends(get_passages),
 ) -> StreamingResponse:
     from navigator.answer.faults import DEAD_BASE, check_faults, with_bad_citation
 
@@ -237,13 +245,13 @@ def ask(
     if "bad_citation" in faults:
         complete = with_bad_citation(complete)
     graph = build_answer_graph(
-        retriever, complete, threshold=threshold, candidates=request.candidates,
+        retriever, complete, threshold=threshold, k=passages, candidates=request.candidates,
         search_options=search_options, mode=mode, faults=faults, **grading,
     )  # fmt: skip
     trace = None
     if trace_log is not None:
         settings = _trace_settings(
-            mode, request, answer_model, threshold, grading, search_options, faults
+            mode, request, answer_model, threshold, grading, search_options, faults, passages
         )
         trace = new_trace(request.question, request.lang, settings)
     return StreamingResponse(

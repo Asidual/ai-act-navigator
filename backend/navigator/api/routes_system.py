@@ -20,7 +20,6 @@ from navigator.index.db import as_array
 router = APIRouter(prefix="/v1", tags=["system"])
 
 SCENARIOS_FILE = REPO_ROOT / "demo" / "scenarios.json"
-PASSAGES = 8  # passages the answer graph gives the model (`build_answer_graph(k=8)`)
 CANDIDATES = 50  # fused candidates reranked (`AskRequest.candidates` default)
 _LEXEME = re.compile(r"'((?:[^']|'')+)'")
 
@@ -108,7 +107,8 @@ def system_facts(conn, settings: Settings) -> dict:
         "models": model_facts(settings),
         "settings": {
             "candidates": CANDIDATES,
-            "passages": PASSAGES,
+            "passages": settings.answer_passages,
+            "search_max_recitals": settings.search_max_recitals,
             "search_expand": settings.search_expand,
             "search_expand_langs": settings.search_expand_langs,
             "answer_grade": settings.answer_grade,

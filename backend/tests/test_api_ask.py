@@ -5,7 +5,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from navigator.api.main import app
-from navigator.api.routes_ask import get_complete, get_grading, get_threshold
+from navigator.api.routes_ask import get_complete, get_grading, get_passages, get_threshold
 from navigator.api.routes_search import get_retriever
 from navigator.retrieval.search import Hit, SearchResult
 
@@ -339,3 +339,14 @@ def test_trace_settings_are_data(http, tmp_path):
     assert trace["settings"]["grade"] == "partial" and trace["settings"]["faults"] == []
     assert trace["graded"] is True and trace["relevant"] == [2]
     assert all("stage" in d for d in trace["diagnostics"])
+
+
+def test_ask_shows_the_model_as_many_passages_as_set(http, tmp_path):
+    path = trace_to(tmp_path)
+    app.dependency_overrides[get_passages] = lambda: 3
+    use_model("Deployers ", "must [2].")
+    body = http.post("/v1/ask", json={"question": "Who?", "lang": "en"}).text
+    [hits] = [data["hits"] for name, data in events(body) if name == "passages"]
+    assert len(hits) == 3
+    [line] = path.read_text(encoding="utf-8").splitlines()
+    assert json.loads(line)["settings"]["passages"] == 3

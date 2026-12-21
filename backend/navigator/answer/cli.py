@@ -41,7 +41,8 @@ def ask(
         )  # fmt: skip
         graph = build_answer_graph(
             retriever, ollama_stream(settings.answer_model), threshold=gate,
-            candidates=candidates, search_options=settings.search_options,
+            k=settings.answer_passages, candidates=candidates,
+            search_options=settings.search_options,
             **grading_options(mode, settings.answer_model),
         )  # fmt: skip
         result = None
