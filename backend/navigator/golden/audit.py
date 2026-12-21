@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field
 
 from navigator.golden.generate import ABSTAIN
 from navigator.golden.schema import GoldenItem
+from navigator.retrieval.compose import is_recital
 
 
 class AuditDecision(BaseModel):
@@ -79,27 +80,39 @@ def add_audited(
     version: str = "v3",
 ) -> list[GoldenItem]:
     """The set with the audited candidates appended (golden v3: new multi-hop items; v4:
-    translations of `dev` items).
+    translations of `dev` items; v5: recital items).
 
-    Items already in the set are left as they are. An approved multi-hop candidate must
-    still need two provisions: one a single provision answers is rejected by the audit, not
-    retyped. An approved translation keeps its labels, which are its source's: the audit
-    checks the wording, not the provisions."""
+    A decision on an item already in the set fixes that item (golden v5: `tr-mh-0116`);
+    the other items are left as they are. An approved multi-hop candidate must still need
+    two provisions: one a single provision answers is rejected by the audit, not retyped.
+    An approved recital candidate stays a recital item, answered by recitals: one an
+    article answers is rejected. An approved translation keeps its labels, which are its
+    source's: the audit checks the wording, not the provisions."""
     present = {i.id for i in items}
     if clash := [c.id for c in candidates if c.id in present]:
         raise ValueError(f"already in the set: {', '.join(clash)}")
-    if extra := sorted(set(decisions) - {c.id for c in candidates}):
+    if extra := sorted(set(decisions) - {c.id for c in candidates} - present):
         raise ValueError(f"audit decisions for ids that are not a candidate: {', '.join(extra)}")
     by_id = {c.id: c for c in candidates}
     for d in decisions.values():
         if d.status != "approved":
             continue
-        c = by_id[d.id]
+        c = by_id.get(d.id)
+        if c is None:  # a fix of an item already in the set
+            continue
         if c.origin == "translated":
             same = (d.type, d.expected_provisions, d.acceptable_provisions) == (
                 c.type, c.expected_provisions, c.acceptable_provisions)  # fmt: skip
             if not same:
                 raise ValueError(f"{d.id}: a translation keeps its source's labels")
+        elif c.type == "recital":
+            recitals = d.expected_provisions and all(map(is_recital, d.expected_provisions))
+            if d.type != "recital" or not recitals:
+                raise ValueError(f"{d.id}: an approved recital candidate keeps a recital")
         elif d.type != "multi_hop" or len(d.expected_provisions) < 2:
             raise ValueError(f"{d.id}: an approved candidate needs two provisions, multi-hop")
-    return items + apply_audit(candidates, decisions, version)
+    fixed = [
+        apply_audit([i], {i.id: decisions[i.id]}, version)[0] if i.id in decisions else i
+        for i in items
+    ]
+    return fixed + apply_audit(candidates, decisions, version)

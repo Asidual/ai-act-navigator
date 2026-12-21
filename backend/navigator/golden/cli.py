@@ -276,7 +276,9 @@ def apply_audit_cmd(
     kept in eval/golden/<archive>/. Without --add the audit decides every item of the set
     (v1 -> v2); with --add it decides the candidates, which are appended (v2 -> v3 with the
     multi-hop candidates; v3 -> v4 with `--add candidates-v4.jsonl --archive v3 --version
-    v4`, the translations). Run `golden validate` and `golden freeze` after it."""
+    v4`, the translations; v4 -> v5 with `--add candidates-v5.jsonl --archive v4 --version
+    v5`, the recital items, where a decision on an item already in the set fixes it). Run
+    `golden validate` and `golden freeze` after it."""
     import shutil
 
     from navigator.golden.audit import add_audited, apply_audit, load_audit

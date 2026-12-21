@@ -197,3 +197,50 @@ def test_a_rejected_translation_may_differ_and_is_kept_as_rejected():
     d = tr_decision(cand, status="rejected", changes=["rejected"])
     [_, new] = add_audited([golden()], [cand], {cand.id: d}, "v4")
     assert new.status == "rejected"
+
+
+# Golden v5: recital candidates, and fixes of items already in the set
+
+
+def rc_candidate(i=1):
+    gid = f"rc-{i:04d}"
+    return GoldenItem(
+        id=gid, lang="it", question="Perché servono regole comuni?", type="recital",
+        expected_provisions=["aia/rct_3"], origin="generated", status="approved",
+        split=split_for(gid), reference_answer="Per evitare la frammentazione.",
+        notes="writer=gemma4; judge=qwen3; auto-approved by the judge; not reviewed by a person",
+    )  # fmt: skip
+
+
+def rc_decision(i=1, **kw):
+    fields = dict(id=f"rc-{i:04d}", type="recital", expected_provisions=["aia/rct_3"])
+    fields.update(kw)
+    return decision(**fields)
+
+
+def test_a_recital_candidate_is_added_as_a_dev_recital_item():
+    items = add_audited([golden()], [rc_candidate()], {"rc-0001": rc_decision()}, "v5")
+    assert items[0] == golden()
+    assert (items[1].type, items[1].split, items[1].status) == ("recital", "dev", "approved")
+    assert items[1].notes.endswith("; audit v5 by Claude agents (sonnet): no change")
+
+
+def test_an_approved_recital_candidate_must_keep_a_recital():
+    retyped = rc_decision(type="factual", expected_provisions=["aia/art_5/par_1"])
+    with pytest.raises(ValueError, match="recital"):
+        add_audited([], [rc_candidate()], {"rc-0001": retyped})
+    article = rc_decision(expected_provisions=["aia/art_5/par_1"])
+    with pytest.raises(ValueError, match="recital"):
+        add_audited([], [rc_candidate()], {"rc-0001": article})
+    rejected = rc_decision(status="rejected", type="factual", expected_provisions=["aia/art_5"])
+    assert add_audited([], [rc_candidate()], {"rc-0001": rejected})[0].status == "rejected"
+
+
+def test_a_decision_on_an_item_of_the_set_fixes_it_and_nothing_else():
+    fix = decision(2, reference_answer="Fixed.", decided_by="opus", changes=["reference"])
+    decisions = {"qa-0002": fix, "rc-0001": rc_decision()}
+    items = add_audited([golden(1), golden(2)], [rc_candidate()], decisions, "v5")
+    assert [i.id for i in items] == ["qa-0001", "qa-0002", "rc-0001"]
+    assert items[0] == golden(1)
+    assert items[1].reference_answer == "Fixed."
+    assert items[1].notes.endswith("; audit v5 by Claude agents (opus): reference")
