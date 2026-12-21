@@ -712,8 +712,8 @@ embedder moves single provisions both ways and the reranker decides the rest. By
 (Task 10 step 5) the diagnosis stops here; `e5-base` stays the embedder. The author
 closed the Italian work on 2026-12-21: the text-search addendum and a reranker change are
 not pursued. The `bge-m3`
-embeddings stay in the local database (`index build` does not remove other models), and
-the model can be deleted from the cache.
+embeddings and the model were removed from this machine on 2026-12-21; the run files keep
+the results.
 
 **Pin top 3 in Italian** (report only; `dev-it-e5-base-hybrid_rerank-c50-xpin3-stages.json`
 against the Italian items of the baseline): multi-hop recall@5 unchanged at 0.511 (3 items

@@ -20,7 +20,7 @@ Update this file whenever a model is added, replaced or removed.
 | `BAAI/bge-reranker-v2-m3` | March 2024 | cross-encoder reranker; relevance % in the UI | CPU, sentence-transformers (bfloat16) | 2.2 GB | Apache-2.0 | in use (default, key `-bf16`) |
 | `gemma4:26b` | 31 March 2026 | golden-set writer; chunk contexts; answers from milestone 1b | iGPU, Ollama | 18 GB | Apache-2.0 | in use |
 | `qwen3:30b-a3b-instruct-2507-q4_K_M` | 29-30 July 2025 | blind judge of the golden set | iGPU, Ollama | 18 GB | Apache-2.0 | in use |
-| `BAAI/bge-m3` | 30 January 2024 | embeddings (alternative to e5) | CPU | ~2.3 GB | MIT | tried on `dev` 2026-12-20, not adopted |
+| `BAAI/bge-m3` | 30 January 2024 | embeddings (alternative to e5) | CPU | ~2.3 GB | MIT | tried on `dev` 2026-12-20, not adopted; removed |
 | `qwen3:30b` | April 2025 | was the judge | iGPU, Ollama | ~19 GB | Apache-2.0 | rejected, removed |
 | `hash-64` | — | deterministic stand-in embedder for tests | CPU, no download | — | project code | tests only |
 
@@ -64,8 +64,9 @@ Qwen3 release, from memory and not checked.
   (e5-base 0.694), English 0.714 (same). It finds more Italian multi-hop provisions among
   the candidates and fewer factual ones; it failed the Italian gate fixed before the run
   (`eval/results/notes.md`, Italian diagnosis).
-- **Disk:** 4.3 GB in the Hugging Face cache here (Windows without symlinks stores files
-  twice); safe to delete if it is not tried again.
+- **Disk:** took 4.3 GB in the Hugging Face cache here (Windows without symlinks stores
+  files twice); removed on 2026-12-21 with its vectors in the local database. To try it
+  again: `navigator index build --embedder bge-m3` downloads it.
 ## Reranker: `BAAI/bge-reranker-v2-m3` (default key `bge-reranker-v2-m3-bf16`)
 
 - **Architecture:** cross-encoder on XLM-RoBERTa large (from bge-m3), 24 layers, hidden
@@ -87,7 +88,8 @@ Qwen3 release, from memory and not checked.
   batch 16, the reference), `-b32` / `-b50` (batch size), `-t24` (24 threads instead of
   torch's 12), `-bf16` (bfloat16 weights), `-int8` (PyTorch dynamic int8 on the Linear
   layers), `-onnx` (ONNX Runtime fp32) and `-onnx-int8` (ONNX Runtime, dynamic int8). The
-  ONNX files are exported locally (`navigator index export-reranker`, see `docs/SETUP.md`);
+  ONNX files are exported locally (`navigator index export-reranker`, see `docs/SETUP.md`;
+  removed from this machine on 2026-12-21, since no default key uses them);
   ONNX fp32 gives the same scores as PyTorch fp32 (largest difference 0.0000 on a padded
   batch of six pairs), int8 differs by up to 0.02-0.03 on that batch. Default: `-bf16`, the
   only candidate that lost no item on `dev` (`onnx-int8` lost 1, `int8` lost 4) and then

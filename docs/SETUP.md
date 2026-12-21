@@ -50,7 +50,7 @@ store. Status as of the last update of this file:
 | Model | Source | Size | Used for | Status |
 |---|---|---|---|---|
 | `intfloat/multilingual-e5-base` | Hugging Face (MIT) | 1.1 GB | embeddings (candidate) | downloaded |
-| `BAAI/bge-m3` | Hugging Face (MIT) | ~2.3 GB (4.3 GB in the cache on Windows) | embeddings, tried on `dev`, not adopted (optional) | downloaded 2026-12-20 |
+| `BAAI/bge-m3` | Hugging Face (MIT) | ~2.3 GB (4.3 GB in the cache on Windows) | embeddings, tried on `dev`, not adopted (optional) | removed 2026-12-21 |
 | `BAAI/bge-reranker-v2-m3` | Hugging Face (Apache-2.0) | 2.2 GB | cross-encoder reranker | downloaded |
 | `gemma4:26b` | Ollama | 18 GB | cited answers, golden-set writer, contextual retrieval | already on the machine (`ollama pull gemma4:26b`) |
 | `qwen3:30b-a3b-instruct-2507-q4_K_M` | Ollama | ~18 GB | golden-set blind judge (no thinking) | downloaded (`ollama pull qwen3:30b-a3b-instruct-2507-q4_K_M`) |
@@ -62,7 +62,8 @@ from the Hugging Face cache to ONNX on this machine and quantizes it to int8 (dy
 AVX-512 VNNI). Nothing is downloaded from a third party. Files, outside the repository, in
 `~/.cache/navigator/models/bge-reranker-v2-m3-onnx/` (setting `models_dir`):
 `onnx/model.onnx` + `.data` (fp32, 2.3 GB), `onnx/model_qint8_avx512_vnni.onnx` + `.data`
-(int8, 0.57 GB), the tokenizer (17 MB).
+(int8, 0.57 GB), the tokenizer (17 MB). Not kept on the reference machine (removed
+2026-12-21): the default reranker key, `-bf16`, does not use them.
 
 The final embedder/reranker choice comes from the benchmark in `eval/results/README.md`.
 What each model is, how it is configured here and how fast it runs: `docs/MODELS.md`.

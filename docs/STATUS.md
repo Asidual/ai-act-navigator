@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-21 (phase C, Italian diagnosis on translated `dev` pairs, closed; golden v4) · branch `italian-diagnosis` (not merged yet; `request-traces` stacked on it); 556 backend tests incl. 37 db, 61 frontend
+Last update: 2026-12-21 (phase C, Italian diagnosis on translated `dev` pairs, closed; golden v4) · branch `request-traces` (not merged yet; holds the Italian diagnosis too); 556 backend tests incl. 37 db, 61 frontend
 
 ## To review (author) — work done alone on 2026-12-20
 
@@ -18,8 +18,9 @@ Decisions only the author can take:
       fixed Italian is not measurably weaker; the text-search causes are small and
       `bge-m3` failed the `dev` gate. The text-search addendum and a reranker change are
       not pursued.
-- [ ] Branches, both local and unpushed: `italian-diagnosis` (15 commits on `main`), then
-      `request-traces` (on top of it): merge, push and open pull requests, or keep.
+- [ ] Branch `request-traces`, local and unpushed: the Italian diagnosis and the request
+      traces, on `main` (the branch `italian-diagnosis`, contained in it, was deleted on
+      2026-12-21): merge, push and open a pull request, or keep.
 - [ ] Golden item `tr-mh-0116` (checked 2026-12-20): the English and Italian official
       texts of Article 49(4)(a) differ (OJ 2024 and consolidated); `mh-0116` is right for
       English, its translation repeats the English list against the Italian text. Fix in a
