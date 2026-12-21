@@ -720,3 +720,54 @@ against the Italian items of the baseline): multi-hop recall@5 unchanged at 0.51
 gained, 3 lost; `xref` +0.071 with 3 gained and 1 lost, `same_article` −0.067), factual
 0.818 → 0.773 (2 lost, none gained), total p50 5.1 s. Unlike English on `test`, nothing
 here argues for adding Italian to `search_expand_langs`.
+
+## Answer context: 12 passages, at most 2 recitals (`dev`, golden v4, 2026-12-21)
+
+From the gap analysis (`docs/gap-analysis-2026-12-21.md`; evidence in
+`eval/results/gap-analysis/`): the answer model cites an expected provision when it is
+shown one and almost never otherwise, recitals fill 37 % of the 8 passages shown, and
+expected provisions sit at ranks 9-15. Design `docs/superpowers/specs/2026-12-21-answer-context-design.md`;
+the gate is `navigator/eval/context_gate.py`, committed at `872c3f2` before any run. A
+review then found that it compared rounded shares, so exactly 70 of 74 answered would
+have failed, and that it did not check the runs were comparable; both were fixed
+(`6aa3ebb`, `ad3e21e`) before the answer rule was applied, bringing the code to the
+thresholds the design had written down. The six answer runs were made at `939cc58`.
+
+**Retrieval rule: passes.** `eval retrieval --as-answered` on the 148 answerable `dev`
+items: share of expected provisions among the passages the model is shown (`recall@shown`)
+0.751 with 8 passages against 0.818 with 12 and at most 2 recitals, change +0.066,
+interval over the 74 questions +0.036 to +0.100, 16 items gained, none lost
+(`dev-e5-base-hybrid_rerank-c50-answered-k8.json`,
+`dev-e5-base-hybrid_rerank-c50-answered-k12-rcap2.json`). Factual 0.867 → 0.919,
+multi-hop 0.581 → 0.669. The gap analysis had simulated the same numbers on stored lists.
+
+**Answer rule: passes.** Three runs a side on the 86 original `dev` items
+(`eval/results/answers/dev-gemma4-26b-c50-xpin3-orig-run{1,2,3}.json` and
+`...-xpin3-k12-rcap2-orig-run{1,2,3}.json`), per-item mean over the runs:
+
+| Term | 8 passages | 12, ≤ 2 recitals | Rule |
+|---|---|---|---|
+| Citation recall, all 74 answerable (a refusal counts 0) | 0.732 | 0.787 | up, interval above 0: +0.055 (+0.012, +0.107) |
+| Unanswerable refused | 10 of 12 | 9 of 12 | at least 9 of 12 |
+| Answerable answered | 71.0 of 74 | 71.3 of 74 | at least 70 of 74 |
+| Citation precision | 0.670 | 0.692 | at least 0.60 |
+| Expected provisions shown (`shown_recall`) | 0.768 | 0.822 | reported |
+| Cited when shown | 0.960-0.973 | 0.963-0.976 | reported |
+| First token, p50 | 10.8 s | 11.1 s | reported |
+
+- Factual items 0.860 → 0.894, multi-hop 0.544 → 0.630.
+- 8 questions gain in every run (`qa-0084`, `qa-0132`, `mh-0063`, `mh-0116`, `mh-0138`,
+  `mh-0141`, `mh-0148`, and `mh-0142` in two runs of three), the ones the simulation named.
+  3 lose on the mean (`mh-0019`, `mh-0067`, `mh-0076`), each by a provision shown and not
+  cited in some runs: run-to-run variation more than a pattern.
+- The price is `qa-0188`, unanswerable, now answered in all three runs. Its answers end
+  "The provided passages do not specify a particular deadline … [NO_ANSWER]": the model
+  says the detail is not there, but the marker inside a sentence is not read as a refusal
+  (gap A1). The same two "exact detail" questions as always (`qa-0203`, `qa-0214`) are
+  answered on both sides.
+
+So on `dev` the candidate shows the model more of what it needs and the model cites it.
+It is **not adopted yet**: the defaults stay at 8 passages and no cap. Before adoption, by
+the design: `dev` needs questions about recitals (it has none; the 10 recital items are
+all in `test`), since a cap can only lose there, and a `test` run needs the author's OK.
+The synthetic golden set and one model's answers limit all of the above.
