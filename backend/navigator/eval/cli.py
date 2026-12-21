@@ -507,29 +507,34 @@ def context_gate_cmd(
     a: list[Path] = typer.Option(..., help="Baseline run(s): one retrieval run, or answer runs."),
     b: list[Path] = typer.Option(..., help="Candidate run(s), on the same items."),
     rule: str = typer.Option(
-        "retrieval", help="retrieval: recall@shown (runs --as-answered); answers: 3 runs a side."
+        "retrieval",
+        help="retrieval: recall@shown (runs --as-answered); recitals: the same plus the "
+        "recital questions of golden v5; answers: 3 runs a side.",
     ),
 ):
     """The answer-context gate, fixed before the runs (design 2026-12-21): prints the
     numbers and the verdict."""
     from navigator.eval.answers import AnswerRun
-    from navigator.eval.context_gate import answer_rule, retrieval_rule
+    from navigator.eval.context_gate import answer_rule, recital_rule, retrieval_rule
     from navigator.eval.retrieval import EvalRun
     from navigator.golden.schema import load_golden
 
     try:
-        if rule == "retrieval":
+        if rule in ("retrieval", "recitals"):
             if len(a) != 1 or len(b) != 1:
-                raise typer.BadParameter("the retrieval rule takes one run a side")
+                raise typer.BadParameter(f"the {rule} rule takes one run a side")
             base, new = (EvalRun.model_validate_json(p.read_text(encoding="utf-8"))
                          for p in (a[0], b[0]))  # fmt: skip
             golden = load_golden(get_settings().eval_dir / "golden" / "qa.jsonl")
-            verdict = retrieval_rule(base, new, golden)
+            judge = retrieval_rule if rule == "retrieval" else recital_rule
+            verdict = judge(base, new, golden)
         elif rule == "answers":
             load = [AnswerRun.model_validate_json(p.read_text(encoding="utf-8")) for p in a + b]
             verdict = answer_rule(load[: len(a)], load[len(a) :])
         else:
-            raise typer.BadParameter("rule must be retrieval or answers", param_hint="--rule")
+            raise typer.BadParameter(
+                "rule must be retrieval, recitals or answers", param_hint="--rule"
+            )
     except ValueError as exc:
         raise typer.BadParameter(str(exc), param_hint="--b") from exc
     typer.echo(json.dumps(verdict))

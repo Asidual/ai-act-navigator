@@ -71,6 +71,31 @@ def retrieval_rule(base: EvalRun, new: EvalRun, golden: list[GoldenItem]) -> dic
     return {**change, "setup": setup, "passes": bool(passes)}
 
 
+def recital_rule(base: EvalRun, new: EvalRun, golden: list[GoldenItem]) -> dict[str, Any]:
+    """Golden v5 (design `docs/superpowers/specs/2026-12-21-golden-v5-design.md`), fixed
+    before its runs: on the recital questions the mean `recall@shown` must not fall, and
+    the retrieval rule must still pass on every item. The retrieval rule already forbids
+    any item to lose, so the recital clause adds a separate view of those items: their
+    numbers and the ids that lose."""
+    retrieval = retrieval_rule(base, new, golden)  # refuses runs that are not comparable
+    recitals = paired_change(
+        base, new, key="recall@shown", type="recital", groups=question_groups(golden)
+    )
+    if not recitals.get("n"):
+        raise ValueError("the runs hold no recital item: score them on golden v5 or later")
+    before = {r.id: r.recall["recall@shown"] for r in base.items if r.type == "recital"}
+    lost_ids = sorted(
+        r.id for r in new.items
+        if r.type == "recital" and r.recall["recall@shown"] < before[r.id] - EPS
+    )  # fmt: skip
+    passes = recitals["change"] >= -EPS and retrieval["passes"]
+    return {
+        "recitals": {**recitals, "lost_ids": lost_ids},
+        "retrieval": retrieval,
+        "passes": bool(passes),
+    }
+
+
 def _per_item(runs: list[AnswerRun], outcome: str) -> dict[str, float]:
     """Mean over the runs of one per-item outcome."""
     values = [answer_outcomes(run.items, run.threshold)[outcome] for run in runs]

@@ -3,7 +3,7 @@ import itertools
 import pytest
 
 from navigator.eval.answers import AnswerItemResult, AnswerRun, answer_metrics
-from navigator.eval.context_gate import answer_rule, retrieval_rule
+from navigator.eval.context_gate import answer_rule, recital_rule, retrieval_rule
 from navigator.eval.retrieval import EvalRun, ItemResult
 from navigator.golden.schema import GoldenItem
 
@@ -184,3 +184,49 @@ def test_retrieval_rule_refuses_runs_on_other_items_or_setups():
     verdict = retrieval_rule(base, new, golden(IDS))
     assert verdict["passes"]
     assert verdict["setup"]["b"] == {"passages": 12, "search_max_recitals": 2}
+
+
+# Golden v5: the candidate on the recital questions (design 2026-12-21-golden-v5)
+
+RC = [f"rc-{n}" for n in range(4)]
+
+
+def with_recitals(values, **meta):
+    run = retrieval_run(values, **meta)
+    items = [i.model_copy(update={"type": "recital"}) if i.id in RC else i for i in run.items]
+    return run.model_copy(update={"items": items})
+
+
+def gains_on_factual(recital_values):
+    factual = {i: 1.0 if n < 6 else 0.5 for n, i in enumerate(IDS)}
+    return with_recitals({**factual, **recital_values}, passages=12, search_max_recitals=2)
+
+
+BASE = {**dict.fromkeys(IDS, 0.5), **dict.fromkeys(RC, 1.0)}
+
+
+def test_recital_rule_passes_when_the_recitals_hold_and_retrieval_passes():
+    verdict = recital_rule(with_recitals(BASE), gains_on_factual(dict.fromkeys(RC, 1.0)),
+                           golden(IDS + RC))  # fmt: skip
+    assert verdict["passes"] and verdict["retrieval"]["passes"]
+    assert verdict["recitals"]["n"] == 4 and verdict["recitals"]["change"] == 0
+    assert verdict["recitals"]["lost_ids"] == []
+
+
+def test_recital_rule_fails_and_names_the_recital_items_that_lose():
+    new = gains_on_factual({**dict.fromkeys(RC, 1.0), "rc-2": 0.0})
+    verdict = recital_rule(with_recitals(BASE), new, golden(IDS + RC))
+    assert not verdict["passes"] and verdict["recitals"]["change"] < 0
+    assert verdict["recitals"]["lost_ids"] == ["rc-2"]
+
+
+def test_recital_rule_fails_when_retrieval_fails_elsewhere():
+    new = with_recitals({**dict.fromkeys(IDS, 0.5), "qa-0": 0.0, **dict.fromkeys(RC, 1.0)})
+    verdict = recital_rule(with_recitals(BASE), new, golden(IDS + RC))
+    assert verdict["recitals"]["change"] == 0 and not verdict["passes"]
+
+
+def test_recital_rule_refuses_runs_without_recital_items():
+    with pytest.raises(ValueError, match="recital"):
+        recital_rule(retrieval_run(dict.fromkeys(IDS, 0.5)),
+                     retrieval_run(dict.fromkeys(IDS, 1.0)), golden(IDS))  # fmt: skip
