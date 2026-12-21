@@ -10,11 +10,13 @@ Digital Omnibus on AI, later GDPR, NIS2, Italian Law 132/2025). Cited Q&A with a
 a guided AI Act assessment with human confirmation. Quality, cost and latency are measured.
 
 - Design (approved): `docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md`
-- Current design: `docs/superpowers/specs/2026-12-21-answer-context-design.md` (12 passages,
-  at most 2 recitals: passes the `dev` gate, not adopted yet; from `docs/gap-analysis-2026-12-21.md`).
+- Current design: `docs/superpowers/specs/2026-12-21-golden-v5-design.md` (recital questions in
+  `dev`; the answer-context candidate fails its recital rule). Before:
+  `2026-12-21-answer-context-design.md` (12 passages, at most 2 recitals: passed the v4 `dev`
+  gate, not adopted; from `docs/gap-analysis-2026-12-21.md`).
   Before: `docs/superpowers/specs/2026-12-20-italian-diagnosis-design.md` (Italian
   diagnosis on translated `dev` pairs; paused at its checkpoint for the author). Interview
-  demo: `2026-12-17-demo-transparency-design.md`, run sheet `docs/DEMO.md`. Last plan: `docs/superpowers/plans/2026-12-21-answer-context.md` (Italian diagnosis: `2026-12-20-italian-diagnosis.md`, phase D: `2026-12-11-phase-d-latency.md`, phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
+  demo: `2026-12-17-demo-transparency-design.md`, run sheet `docs/DEMO.md`. Last plan: `docs/superpowers/plans/2026-12-21-golden-v5.md` (answer context: `2026-12-21-answer-context.md`, Italian diagnosis: `2026-12-20-italian-diagnosis.md`, phase D: `2026-12-11-phase-d-latency.md`, phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
 - Status and next steps: `docs/STATUS.md`
 - Roadmap (path so far, weak points, next phases): `docs/ROADMAP.md`
 - Setup on a new machine, every download listed: `docs/SETUP.md`
@@ -104,6 +106,9 @@ uv run navigator golden translate --split dev   # golden v4 candidates: dev item
 uv run navigator golden apply-audit --audit ../eval/golden/audit-v3.jsonl --archive v2 --add ../eval/golden/candidates-v3.jsonl  # v2 -> v3
 uv run navigator golden apply-audit --audit ../eval/golden/audit-v4.jsonl --add ../eval/golden/candidates-v4.jsonl --archive v3 --version v4  # v3 -> v4 (translated dev pairs)
 uv run navigator golden freeze --version 4 --audit eval/golden/audit-v4.jsonl
+uv run navigator golden generate --kinds recital --prefix rc --n 60 --unanswerable 0 --seed 21 --out ../eval/golden/candidates-v5.jsonl  # golden v5 candidates (dev only); resumable
+uv run navigator golden apply-audit --audit ../eval/golden/audit-v5.jsonl --add ../eval/golden/candidates-v5.jsonl --archive v4 --version v5  # v4 -> v5 (recital items; fixes tr-mh-0116)
+uv run navigator golden freeze --version 5 --audit eval/golden/audit-v5.jsonl
 uv run navigator eval rescore             # stored runs on the current golden set, no model calls
 uv run navigator eval rescore --file ../eval/baselines/retrieval_fast.json   # one run file in place (the CI baseline)
 uv run navigator eval retrieval --split dev --mode hybrid_rerank   # -> eval/results/*.json
@@ -115,7 +120,7 @@ uv run navigator eval ts-check --run ../eval/results/X-stages.json   # Italian l
 uv run navigator eval lang-gate --rule dev|adoption [--lang it] --a BASE.json --b NEW.json   # Italian work: dev gate / test rule, fixed in code
 uv run navigator eval compare --a A.json --b B.json --type multi_hop [--pair xref] [--key mrr] [--lang it] [--by-question]  # paired change, 95 % interval (--by-question: a translation goes with its source)
 uv run navigator eval retrieval --split dev --as-answered   # search as the answer path does (expansion per language, ANSWER_PASSAGES, SEARCH_MAX_RECITALS); recall@shown
-uv run navigator eval context-gate --rule retrieval|answers --a BASE.json [--a ...] --b NEW.json [--b ...]   # answer-context gate (design 2026-12-21)
+uv run navigator eval context-gate --rule retrieval|recitals|answers --a BASE.json [--a ...] --b NEW.json [--b ...]   # answer-context gate (designs 2026-12-21; recitals: golden v5)
 uv sync --extra onnx && uv run navigator index export-reranker  # ONNX reranker keys (~2 min, files in ~/.cache/navigator/models)
 uv run navigator eval rerank-bench --split dev   # every reranker key on the same candidates, ~70 min -> eval/results/rerank-bench/
 uv run navigator eval report              # regenerates eval/results/README.md

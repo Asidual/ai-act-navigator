@@ -3,7 +3,32 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-21 (phase C: gap analysis of search and answers; answer context passes the `dev` gate, not adopted) · on `main` (merged locally 2026-12-21, not pushed); 609 backend tests incl. 52 db or corpus, 61 frontend
+Last update: 2026-12-21 (golden v5: 13 recital questions in `dev`; the answer-context candidate fails its recital rule, not adopted) · branch `golden-v5`, merged into `main` locally, not pushed; 623 backend tests incl. 52 db or corpus, 61 frontend
+
+## To review (author) — golden v5, 2026-12-21
+
+Asked by the author ("si, va bene, procedi con il golden v5"); ledger
+`.superpowers/sdd/2026-12-21-golden-v5/progress.md`.
+
+- [ ] Golden v5 (`eval/golden/README.md`, version 5): 13 recital questions in `dev` (7 it,
+      6 en) of 60 generated; audit by Claude agents only; `rc-0058` rejected after the final
+      review (it restated `test` item `qa-0174`); `tr-mh-0116` fixed from the Italian text.
+- [ ] Verdict (`eval/results/notes.md`): the candidate (12 passages, at most 2 recitals)
+      **fails** the recital rule fixed before the runs: `rc-0038` loses recital 31, the
+      third recital in its list (the candidate still shows Art. 5(1)(c)). Elsewhere 16 items
+      gain. Defaults unchanged.
+- [ ] Decision: try another candidate on `dev`? 12 passages without a cap cannot lose an
+      item (its 12 contain the 8), simulated shown recall 0.751 → 0.786 on v4; it needs a
+      retrieval run and three answer runs a side (about 2.5 h). Or drop it and move to
+      the next gaps (`[NO_ANSWER]` inside a sentence; sub-question search).
+- [ ] Calls made alone: 60 candidates instead of 36 (low yield of v1 recital items); 14
+      then 13 approved instead of about 20; audit prompts rewritten (the v3 ones were not
+      kept); the recital rule implemented as approved although "no item lost" already
+      implies its recital clause.
+- [ ] Deferred minors of the final review: a fix decision could change an existing item's
+      labels silently; the recital rule does not refuse runs filtered by language; `--out`
+      keeps prefix `qa` unless `--prefix rc` is given; the `--out` exclusion drops
+      unanswerable seeds; `generate(kinds=set())` raises StopIteration.
 
 ## To review (author) — answer context, 2026-12-21
 
@@ -17,9 +42,8 @@ Asked by the author ("Procedi con i punti e tieni traccia"); ledger
       0.751 → 0.818, 16 gained, none lost; answers, 3 runs a side: citation recall over all
       answerable 0.732 → 0.787, 9 of 12 unanswerable refused instead of 10). Settings
       `ANSWER_PASSAGES`, `SEARCH_MAX_RECITALS`; defaults unchanged. `eval/results/notes.md`.
-- [ ] Decision: adopt it. By the design, first add questions about recitals to `dev` (a
-      golden v5, which can also fix `tr-mh-0116`), then a `test` run with your OK; the UI
-      text "the 8 passages" (`frontend/src/architecture.ts`) changes with the default.
+- [x] Decision: adopt it after recital questions in `dev` (golden v5, done 2026-12-21): the
+      candidate failed there, so it is not adopted (see golden v5 above).
 - [ ] Calls made alone: the design written and followed without a separate approval round;
       the gate's thresholds as shares; the review's fixes to the gate (rounding, comparable
       runs) applied after the runs and before the verdict.
@@ -46,7 +70,7 @@ Decisions only the author can take:
       not pursued.
 - [x] Branches `request-traces` and `answer-context`: merged into `main` by fast-forward
       on 2026-12-21 at the author's request, both deleted; `main` not pushed yet.
-- [ ] Golden item `tr-mh-0116` (checked 2026-12-20): the English and Italian official
+- [x] Golden item `tr-mh-0116` (checked 2026-12-20; fixed in golden v5, 2026-12-21): the English and Italian official
       texts of Article 49(4)(a) differ (OJ 2024 and consolidated); `mh-0116` is right for
       English, its translation repeats the English list against the Italian text. Fix in a
       golden v5 (Italian reference answer), and check whether an Italian corrigendum

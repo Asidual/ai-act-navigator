@@ -121,3 +121,28 @@ same in both languages), so each pair differs only in language (design:
 
 Translated questions are not written from scratch: every table that uses them says so,
 and the pairs serve to compare the two languages, not to report a language's level.
+
+## Version 5: recital questions in `dev` (2026-12-21)
+
+`dev` had no recital question (the one of v1 was rejected in v2), so a change that can only
+lose on recitals (the answer-context recital cap) could not be judged there. Version 5 adds
+them (design: `docs/superpowers/specs/2026-12-21-golden-v5-design.md`).
+
+- `navigator golden generate --kinds recital --prefix rc --n 60 --unanswerable 0 --seed 21
+  --out ../eval/golden/candidates-v5.jsonl` (Ollama running): the v1 writer and judge, same
+  prompts, recitals only, half per language, never a provision any item expects or
+  accepts, in either language. Ids `rc-NNNN` are always `dev`, so `test` keeps its items.
+  Every reply is in `candidates-v5.calls.jsonl`. The judge kept 60 of 60.
+- Audit by Claude agents, not a person (`audit-v5.jsonl`): per batch of ten, one Sonnet
+  agent checked the question and the reference answer against the recital, a second
+  searched the corpus for the provisions that answer it; Opus decided the 59 where they
+  disagreed or doubted. Policy as v2: if an article or annex alone answers the question it
+  is not a recital item and is rejected (not retyped); an approved item expects recitals
+  only. 46 rejected; a final review then rejected `rc-0058`, which restated `test` item
+  `qa-0174` with its provisions (`apply-audit` now refuses such an overlap). **13 recital
+  items in `dev`: 7 Italian, 6 English.**
+- The same audit fixes `tr-mh-0116`: its Italian reference answer now follows the Italian
+  text of Article 49(4)(a), which differs from the English one (`eval/results/notes.md`,
+  golden v4). A decision on an item already in the set is applied as a fix.
+- `navigator golden apply-audit --audit ../eval/golden/audit-v5.jsonl --add
+  ../eval/golden/candidates-v5.jsonl --archive v4 --version v5` (version 4 kept in `v4/`).
