@@ -1,0 +1,3407 @@
+{
+  "meta": {
+    "split": "dev",
+    "scratch_experiment": "12 passages shown, at most 2 recitals",
+    "model": "ollama_chat/gemma4:26b",
+    "reranker": "bge-reranker-v2-m3-bf16",
+    "candidates": 50,
+    "grade": "off",
+    "search_expand": "pin:3",
+    "search_expand_langs": [
+      "en"
+    ],
+    "golden_sha256": "c50e435ff6b37820efdc01d1eb18c46a350f28eaf9fbe4f11eda1728a18e1686",
+    "git_sha": "25e435061a65d8722caa699f989bb749a02a2da4",
+    "created": "2026-12-21T01:27:44.524150+00:00"
+  },
+  "threshold": 0.0,
+  "metrics": {
+    "threshold": 0.0,
+    "n": 86.0,
+    "n_unanswerable": 12.0,
+    "n_answerable": 74.0,
+    "n_answered": 71.0,
+    "abstain_on_unanswerable": 0.75,
+    "answer_on_answerable": 0.9595,
+    "balanced": 0.8548,
+    "abstain_or_partial_on_unanswerable": 0.75,
+    "partial_on_answerable": 0.0,
+    "citation_valid_rate": 1.0,
+    "citation_precision": 0.6935,
+    "citation_recall": 0.8169,
+    "latency_p50_ms": 12653.1,
+    "latency_p95_ms": 14792.9,
+    "first_candidates_p50_ms": 49.3,
+    "first_candidates_p95_ms": 65.5,
+    "first_passages_p50_ms": 4658.4,
+    "first_passages_p95_ms": 6278.4,
+    "first_token_p50_ms": 10915.2,
+    "first_token_p95_ms": 12434.4
+  },
+  "sweep": [
+    {
+      "threshold": 0.0,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 71.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9595,
+      "balanced": 0.8548,
+      "abstain_or_partial_on_unanswerable": 0.75,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.6935,
+      "citation_recall": 0.8169,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    },
+    {
+      "threshold": 0.01,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 71.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9595,
+      "balanced": 0.8548,
+      "abstain_or_partial_on_unanswerable": 0.75,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.6935,
+      "citation_recall": 0.8169,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    },
+    {
+      "threshold": 0.02,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 71.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9595,
+      "balanced": 0.8548,
+      "abstain_or_partial_on_unanswerable": 0.75,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.6935,
+      "citation_recall": 0.8169,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    },
+    {
+      "threshold": 0.05,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 71.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9595,
+      "balanced": 0.8548,
+      "abstain_or_partial_on_unanswerable": 0.75,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.6935,
+      "citation_recall": 0.8169,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    },
+    {
+      "threshold": 0.1,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 71.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9595,
+      "balanced": 0.8548,
+      "abstain_or_partial_on_unanswerable": 0.75,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.6935,
+      "citation_recall": 0.8169,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    },
+    {
+      "threshold": 0.2,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 71.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9595,
+      "balanced": 0.8548,
+      "abstain_or_partial_on_unanswerable": 0.75,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.6935,
+      "citation_recall": 0.8169,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    },
+    {
+      "threshold": 0.3,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 70.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9459,
+      "balanced": 0.8479,
+      "abstain_or_partial_on_unanswerable": 0.75,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.7034,
+      "citation_recall": 0.8286,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    },
+    {
+      "threshold": 0.5,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 68.0,
+      "abstain_on_unanswerable": 0.75,
+      "answer_on_answerable": 0.9189,
+      "balanced": 0.8345,
+      "abstain_or_partial_on_unanswerable": 0.75,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.6983,
+      "citation_recall": 0.8235,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    },
+    {
+      "threshold": 0.7,
+      "n": 86.0,
+      "n_unanswerable": 12.0,
+      "n_answerable": 74.0,
+      "n_answered": 64.0,
+      "abstain_on_unanswerable": 0.8333,
+      "answer_on_answerable": 0.8649,
+      "balanced": 0.8491,
+      "abstain_or_partial_on_unanswerable": 0.8333,
+      "partial_on_answerable": 0.0,
+      "citation_valid_rate": 1.0,
+      "citation_precision": 0.6977,
+      "citation_recall": 0.8203,
+      "latency_p50_ms": 12653.1,
+      "latency_p95_ms": 14792.9,
+      "first_candidates_p50_ms": 49.3,
+      "first_candidates_p95_ms": 65.5,
+      "first_passages_p50_ms": 4658.4,
+      "first_passages_p95_ms": 6278.4,
+      "first_token_p50_ms": 10915.2,
+      "first_token_p95_ms": 12434.4
+    }
+  ],
+  "items": [
+    {
+      "id": "qa-0004",
+      "lang": "en",
+      "type": "factual",
+      "question": "Can we skip some of the mandatory requirements for our high-risk AI system if we are already following other EU safety laws?",
+      "expected": [
+        "aia/art_2/par_13"
+      ],
+      "answer": "No, you cannot skip the mandatory requirements. Providers of high-risk AI systems must ensure that their systems comply with the requirements set out in Section 2 [12]. If a high-risk AI system is also subject to other Union harmonisation legislation that requires an EU declaration of conformity, a single EU declaration of conformity must be drawn up to cover all applicable Union law [4]. Furthermore, if the system is subject to other Union law that requires a CE marking, that marking must indicate that the high-risk AI system also fulfills the requirements of that other law [3]. While the requirements of this Regulation are intended to complement existing Union harmonisation legislation [1], more than one legal act may apply to a single product [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.8606036305427551,
+      "cited": [
+        "aia/art_16/pt_a",
+        "aia/art_47/par_3",
+        "aia/art_48/par_5",
+        "aia/rct_64"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 33.83,
+        "dense": 14.41,
+        "lexical": 11.92,
+        "fuse": 0.19,
+        "rerank": 4947.69,
+        "expand": 0.03,
+        "cosine": 1.7,
+        "generate": 8470.64
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 62.31,
+        "first_passages_ms": 5012.12,
+        "first_token_ms": 11291.77
+      }
+    },
+    {
+      "id": "qa-0005",
+      "lang": "en",
+      "type": "factual",
+      "question": "How long do members of the advisory forum serve in their roles?",
+      "expected": [
+        "aia/art_67/par_4"
+      ],
+      "answer": "The members of the advisory forum serve a term of office of two years [1]. This term may be extended by a maximum of four years [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9919379353523254,
+      "cited": [
+        "aia/art_67/par_4"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.33,
+        "dense": 6.26,
+        "lexical": 1.63,
+        "fuse": 0.09,
+        "rerank": 3069.35,
+        "expand": 2.36,
+        "cosine": 1.4,
+        "generate": 1344.67
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 35.8,
+        "first_passages_ms": 3109.24,
+        "first_token_ms": 3972.55
+      }
+    },
+    {
+      "id": "qa-0013",
+      "lang": "en",
+      "type": "factual",
+      "question": "Where does the money from fines and penalty payments go?",
+      "expected": [
+        "aia/art_75c/par_7"
+      ],
+      "answer": "Funds collected through the imposition of fines or periodic penalty payments under Article 75c shall contribute to the general budget of the Union [1]. Similarly, funds collected from fines imposed on Union institutions, bodies, offices, and agencies shall also contribute to the general budget of the Union [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9207897186279297,
+      "cited": [
+        "aia/art_75c/par_7",
+        "aia/art_100/par_6"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 20.5,
+        "dense": 6.2,
+        "lexical": 1.07,
+        "fuse": 0.09,
+        "rerank": 2982.56,
+        "expand": 0.02,
+        "cosine": 1.81,
+        "generate": 2573.58
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_100/par_6"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 28.9,
+        "first_passages_ms": 3013.76,
+        "first_token_ms": 4761.47
+      }
+    },
+    {
+      "id": "qa-0017",
+      "lang": "en",
+      "type": "factual",
+      "question": "If my organization is a public authority, what do I need to do before I start using a high-risk AI system?",
+      "expected": [
+        "aia/art_49/par_3"
+      ],
+      "answer": "If your organization is a public authority, you must register yourself, select the system, and register its use in the EU database before putting a high-risk AI system listed in Annex III into service or use, except for those listed in point 2 of Annex III [2]. If you find that the high-risk AI system you intend to use has not been registered in the EU database, you must not use it and must inform the provider or the distributor [7]. Additionally, if you are using a high-risk AI system at the workplace, you must inform affected workers and their representatives that they will be subject to its use [6]. Finally, as a body governed by public law, you must perform an assessment of the impact on fundamental rights that the use of certain high-risk AI systems may produce prior to deployment [5][8][9][10][11][12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.971563994884491,
+      "cited": [
+        "aia/art_49/par_3",
+        "aia/art_26/par_8",
+        "aia/art_26/par_7",
+        "aia/art_27/par_1/pt_f",
+        "aia/art_27/par_1/pt_d",
+        "aia/art_27/par_1/pt_a",
+        "aia/art_27/par_1/pt_b",
+        "aia/art_27/par_1/pt_e",
+        "aia/art_27/par_1/pt_c"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 21.93,
+        "dense": 6.1,
+        "lexical": 9.46,
+        "fuse": 0.11,
+        "rerank": 3923.67,
+        "expand": 1112.01,
+        "cosine": 1.5,
+        "generate": 9063.22
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_26/par_8",
+        "aia/art_27/par_1"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 39.1,
+        "first_passages_ms": 5076.67,
+        "first_token_ms": 11303.29
+      }
+    },
+    {
+      "id": "qa-0021",
+      "lang": "en",
+      "type": "factual",
+      "question": "What can authorities do if an AI system operator fails to fix a problem in a timely manner?",
+      "expected": [
+        "aia/art_79/par_5"
+      ],
+      "answer": "If an operator does not take adequate corrective action within the required period, the market surveillance authority can take provisional measures to prohibit or restrict the AI system from being made available on the national market or put into service [1]. The authority may also withdraw the product or the standalone AI system from the market or recall it [1]. Additionally, the authority must notify the Commission and other Member States of these measures without undue delay [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.8887588381767273,
+      "cited": [
+        "aia/art_79/par_5"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 21.77,
+        "dense": 5.91,
+        "lexical": 6.63,
+        "fuse": 0.09,
+        "rerank": 4153.31,
+        "expand": 144.78,
+        "cosine": 1.86,
+        "generate": 7415.9
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_80/par_6",
+        "aia/art_83/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 35.64,
+        "first_passages_ms": 4335.99,
+        "first_token_ms": 10399.77
+      }
+    },
+    {
+      "id": "qa-0023",
+      "lang": "en",
+      "type": "factual",
+      "question": "What steps must a distributor take to ensure a high-risk AI system is compliant before selling it?",
+      "expected": [
+        "aia/art_24/par_1"
+      ],
+      "answer": "Before making a high-risk AI system available on the market, distributors must verify that it has the required CE marking [1]. They must also check that the system is accompanied by instructions for use and a copy of the EU declaration of conformity [1]. Additionally, distributors must verify that the provider and the importer have complied with their specific obligations [1]. While the system is under their responsibility, distributors must ensure that storage or transport conditions do not jeopardize the system's compliance [5].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9921841025352478,
+      "cited": [
+        "aia/art_24/par_1",
+        "aia/art_24/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 22.55,
+        "dense": 6.17,
+        "lexical": 7.88,
+        "fuse": 0.09,
+        "rerank": 3214.06,
+        "expand": 321.87,
+        "cosine": 2.01,
+        "generate": 6982.64
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_24/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 37.81,
+        "first_passages_ms": 3576.21,
+        "first_token_ms": 9063.01
+      }
+    },
+    {
+      "id": "qa-0024",
+      "lang": "en",
+      "type": "factual",
+      "question": "How can a company providing general-purpose AI models with systemic risks prove they are meeting their legal requirements before official standards are available?",
+      "expected": [
+        "aia/art_55/par_2"
+      ],
+      "answer": "Providers of general-purpose AI models with systemic risk may use codes of practice to demonstrate they are meeting their obligations until a harmonised standard is published [2]. If a provider does not follow an approved code of practice or a European harmonised standard, they must demonstrate alternative adequate means of compliance for the Commission to assess [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9921841025352478,
+      "cited": [
+        "aia/art_55/par_2"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.62,
+        "dense": 6.42,
+        "lexical": 8.41,
+        "fuse": 0.1,
+        "rerank": 4656.57,
+        "expand": 722.39,
+        "cosine": 1.89,
+        "generate": 6978.49
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 42.98,
+        "first_passages_ms": 5424.26,
+        "first_token_ms": 11375.39
+      }
+    },
+    {
+      "id": "qa-0026",
+      "lang": "en",
+      "type": "factual",
+      "question": "What kind of rules will be set to ensure that AI regulatory sandboxes work the same way across the EU?",
+      "expected": [
+        "aia/art_58/par_1"
+      ],
+      "answer": "To ensure uniform implementation and economies of scale, common rules will be established for the implementation of AI regulatory sandboxes [1]. The Commission will adopt implementing acts that specify detailed arrangements for their establishment, development, operation, governance, and supervision [2]. These acts will include common principles regarding eligibility, selection criteria, application procedures, and the terms and conditions for participants [2]. Furthermore, these rules will ensure that administrative requirements are simple and streamlined across the Union to facilitate participation by SMEs and start-ups [6].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9755768775939941,
+      "cited": [
+        "aia/rct_139",
+        "aia/art_58/par_1",
+        "aia/art_58/par_2/pt_g"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.33,
+        "dense": 5.85,
+        "lexical": 6.95,
+        "fuse": 0.09,
+        "rerank": 4074.21,
+        "expand": 1100.94,
+        "cosine": 1.61,
+        "generate": 7547.53
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_58/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 39.37,
+        "first_passages_ms": 5216.61,
+        "first_token_ms": 11141.12
+      }
+    },
+    {
+      "id": "qa-0030",
+      "lang": "en",
+      "type": "factual",
+      "question": "How will the AI Office monitor whether companies are actually following the rules set out in the codes of practice?",
+      "expected": [
+        "aia/art_56/par_5"
+      ],
+      "answer": "The AI Office may take necessary actions to monitor whether providers of general-purpose AI models are complying with this Regulation, including their adherence to approved codes of practice [1]. To ensure this, the AI Office aims to have participants in the codes of practice report regularly on their implementation of commitments, the measures taken, and their outcomes [2]. These reporting commitments and key performance indicators should reflect the different sizes and capacities of the various participants [2]. Additionally, the AI Office and the Board aim to ensure that codes of practice contain specific objectives and measures, such as key performance indicators, to ensure those objectives are met [5].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9879462122917175,
+      "cited": [
+        "aia/art_89/par_1",
+        "aia/art_56/par_5",
+        "aia/art_56/par_4"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 20.82,
+        "dense": 6.36,
+        "lexical": 8.35,
+        "fuse": 0.09,
+        "rerank": 4106.06,
+        "expand": 0.03,
+        "cosine": 1.62,
+        "generate": 7974.89
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_56/par_6"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 36.97,
+        "first_passages_ms": 4145.1,
+        "first_token_ms": 10007.0
+      }
+    },
+    {
+      "id": "qa-0031",
+      "lang": "en",
+      "type": "factual",
+      "question": "Under what circumstances can the scientific panel notify the AI Office about a general-purpose AI model?",
+      "expected": [
+        "aia/art_90/par_1"
+      ],
+      "answer": "The scientific panel may provide a qualified alert to the AI Office if it suspects that a general-purpose AI model poses a concrete identifiable risk at the Union level [1][3]. Additionally, the panel can issue an alert if it suspects a general-purpose AI model meets the conditions to be classified as a model with systemic risk [1][3]. These alerts are intended to support the monitoring activities of the AI Office and may trigger follow-up actions such as investigations [3][4]. Any such alert must be duly reasoned and include the provider's contact information, a description of the facts and reasons for the alert, and any other relevant information [12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9969245791435242,
+      "cited": [
+        "aia/art_90/par_1",
+        "aia/rct_163",
+        "aia/rct_113",
+        "aia/art_90/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.26,
+        "dense": 6.2,
+        "lexical": 7.25,
+        "fuse": 0.1,
+        "rerank": 3619.68,
+        "expand": 71.92,
+        "cosine": 1.84,
+        "generate": 7804.26
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 40.89,
+        "first_passages_ms": 3734.83,
+        "first_token_ms": 9520.28
+      }
+    },
+    {
+      "id": "qa-0038",
+      "lang": "en",
+      "type": "factual",
+      "question": "If our company uses a high-risk AI system to make decisions that significantly impact someone's legal rights or well-being, what information must we provide to them?",
+      "expected": [
+        "aia/art_86/par_1"
+      ],
+      "answer": "If your company is a deployer of a high-risk AI system listed in Annex III (excluding those under point 2) that makes decisions producing legal effects or significantly affecting a person's health, safety, or fundamental rights, the affected person has the right to receive clear and meaningful explanations [3]. These explanations must cover the role the AI system played in the decision-making process and the main elements of the decision taken [3]. Additionally, when making decisions or assisting in decisions related to natural persons, deployers must inform those individuals that they are subject to the use of the high-risk AI system [7]. This information should include the system's intended purpose, the type of decisions it makes, and the person's right to obtain an explanation [1]. Note that Recital 1 states these additional informational details are not binding.",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9840936064720154,
+      "cited": [
+        "aia/art_86/par_1",
+        "aia/art_26/par_11",
+        "aia/rct_93"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.98,
+        "dense": 6.29,
+        "lexical": 27.12,
+        "fuse": 0.1,
+        "rerank": 4298.55,
+        "expand": 1593.75,
+        "cosine": 1.67,
+        "generate": 8847.68
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_26/par_11"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 61.64,
+        "first_passages_ms": 5956.01,
+        "first_token_ms": 11999.77
+      }
+    },
+    {
+      "id": "qa-0042",
+      "lang": "en",
+      "type": "factual",
+      "question": "What happens if a notified body's status is suspended or withdrawn?",
+      "expected": [
+        "aia/art_36/par_5"
+      ],
+      "answer": "If a notified body's designation is suspended, restricted, or withdrawn, the notifying authority must investigate the matter and may take these actions depending on the seriousness of the failure [1]. The notifying authority must inform the Commission and other Member States, and it must also assess how this affects the certificates issued by that body [1][8]. The notified body is required to inform the concerned providers within 10 days of its designation being suspended, restricted, or withdrawn [3]. Regarding certificate validity, if a designation is suspended or restricted, certificates may remain valid if certain conditions are met regarding the notifying authority's confirmation and the capability of the body to monitor them [9]. If a designation is fully withdrawn, certificates may remain valid for nine months if the national competent authority confirms there is no risk to health, safety, or fundamental rights and another notified body assumes responsibility [12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9504110217094421,
+      "cited": [
+        "aia/art_36/par_4",
+        "aia/art_36/par_7",
+        "aia/art_36/par_5",
+        "aia/art_36/par_8/pt_b",
+        "aia/art_36/par_9"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.36,
+        "dense": 6.97,
+        "lexical": 2.78,
+        "fuse": 0.06,
+        "rerank": 2523.33,
+        "expand": 190.47,
+        "cosine": 1.14,
+        "generate": 6521.33
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_36/par_4",
+        "aia/art_36/par_6",
+        "aia/art_36/par_7",
+        "aia/art_36/par_9"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 37.01,
+        "first_passages_ms": 2752.34,
+        "first_token_ms": 6473.17
+      }
+    },
+    {
+      "id": "qa-0044",
+      "lang": "en",
+      "type": "factual",
+      "question": "Can EU countries pass stricter rules to better protect employees when their bosses use AI at work?",
+      "expected": [
+        "aia/art_2/par_11"
+      ],
+      "answer": "Yes, the Regulation does not prevent Member States from introducing laws or administrative provisions that are more favorable to workers regarding the protection of their rights when employers use AI systems [2]. Additionally, Member States may apply collective agreements that are more favorable to workers [2]. This Regulation also does not affect Union law on social policy or national labour law concerning employment, working conditions, and health and safety at work [1] (note that Recital 9 is not binding).",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.709019124507904,
+      "cited": [
+        "aia/art_2/par_11",
+        "aia/rct_9"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.05,
+        "dense": 5.81,
+        "lexical": 16.25,
+        "fuse": 0.09,
+        "rerank": 5189.82,
+        "expand": 0.03,
+        "cosine": 1.55,
+        "generate": 7989.49
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 47.35,
+        "first_passages_ms": 5239.24,
+        "first_token_ms": 11624.32
+      }
+    },
+    {
+      "id": "qa-0048",
+      "lang": "en",
+      "type": "factual",
+      "question": "If a regulatory authority asks for our system's automatic logs, are we required to provide them?",
+      "expected": [
+        "aia/art_21/par_2"
+      ],
+      "answer": "If a competent authority makes a reasoned request, providers must give that authority access to the automatically generated logs of a high-risk AI system, provided the logs are under the provider's control [1]. Additionally, an authorised representative of a provider is empowered to provide a competent authority with access to these logs upon a reasoned request, as long as the logs are under the provider's control [6]. For high-risk AI systems that fall under specific categories, the logging capabilities must, at a minimum, record the period of each use, the reference database used for input data checks, the input data that led to a match, and the identification of the natural persons involved in verifying the results [12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.8221890926361084,
+      "cited": [
+        "aia/art_21/par_2",
+        "aia/art_22/par_3/pt_c",
+        "aia/art_12/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.59,
+        "dense": 6.11,
+        "lexical": 12.69,
+        "fuse": 0.1,
+        "rerank": 4324.54,
+        "expand": 2.25,
+        "cosine": 1.04,
+        "generate": 8149.35
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_22/par_3/pt_c"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 43.59,
+        "first_passages_ms": 4371.76,
+        "first_token_ms": 10075.6
+      }
+    },
+    {
+      "id": "qa-0051",
+      "lang": "en",
+      "type": "factual",
+      "question": "If we are developing a high-risk AI system, do we need to involve an external third-party organization to certify it?",
+      "expected": [
+        "aia/art_43/par_1",
+        "aia/art_43/par_2",
+        "aia/art_43/par_3"
+      ],
+      "answer": "As a general rule, the conformity assessment of high-risk AI systems should be carried out by the provider under their own responsibility [1]. However, an exception to this rule exists for AI systems intended to be used for biometrics [1]. For high-risk AI systems that are safety components of products covered by specific Union harmonisation legislation, the manufacturer may have the option to rely on a conformity assessment that does not involve a third party, provided they apply harmonised standards [2][4]. Note that recitals are not binding [1][4].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9728307723999023,
+      "cited": [
+        "aia/rct_125",
+        "aia/art_43/par_3",
+        "aiomni/rct_20"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 22.64,
+        "dense": 6.03,
+        "lexical": 20.4,
+        "fuse": 0.11,
+        "rerank": 3921.34,
+        "expand": 2389.69,
+        "cosine": 1.45,
+        "generate": 8218.45
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 50.4,
+        "first_passages_ms": 6363.35,
+        "first_token_ms": 12739.36
+      }
+    },
+    {
+      "id": "qa-0060",
+      "lang": "en",
+      "type": "factual",
+      "question": "How should organizations applying to become conformity assessment bodies identify the specific kinds of AI systems they will cover?",
+      "expected": [
+        "aia/anx_XIV/pt_4"
+      ],
+      "answer": "When applying for designation, conformity assessment bodies must use the lists of codes, categories, and corresponding types of AI systems set out in Annex XIV to specify the types of AI systems they are competent to assess [7]. The application must include a description of the types of AI systems for which the body claims competence [4]. This list of codes provides a multi-dimensional typology to ensure that notified bodies are fully competent regarding the systems they assess [3] (note that this recital is not binding). The list includes vertical codes, such as AIP codes for systems covered by product legislation and AIB codes for biometric AI systems, as well as AIH codes for specific underlying technologies [1][3].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9711290597915649,
+      "cited": [
+        "aia/anx_XIV/pt_4",
+        "aia/art_29/par_2",
+        "aiomni/rct_43",
+        "aiomni/rct_43"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.6,
+        "dense": 6.04,
+        "lexical": 19.87,
+        "fuse": 0.09,
+        "rerank": 3964.74,
+        "expand": 2556.77,
+        "cosine": 1.43,
+        "generate": 8525.78
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_29/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 53.78,
+        "first_passages_ms": 6577.13,
+        "first_token_ms": 12725.84
+      }
+    },
+    {
+      "id": "qa-0063",
+      "lang": "en",
+      "type": "factual",
+      "question": "Do we need to use an external organization to check if our high-risk AI system complies with the rules?",
+      "expected": [
+        "aia/art_43/par_1",
+        "aia/art_43/par_2"
+      ],
+      "answer": "As a general rule, the conformity assessment of high-risk AI systems should be carried out by the provider under their own responsibility [1]. However, an exception exists for AI systems intended to be used for biometrics [1]. For certain high-risk AI systems, a third-party conformity assessment may be required [2]. In such cases, the provider may choose any notified body, though specific rules apply if the system is intended for use by law enforcement, immigration, or asylum authorities [3].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9433475732803345,
+      "cited": [
+        "aia/rct_125",
+        "aia/art_75/par_1e",
+        "aia/art_43/par_1"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 22.72,
+        "dense": 7.02,
+        "lexical": 22.97,
+        "fuse": 0.11,
+        "rerank": 3346.3,
+        "expand": 1859.4,
+        "cosine": 1.37,
+        "generate": 7696.73
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_XIV/pt_1"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 54.48,
+        "first_passages_ms": 5262.12,
+        "first_token_ms": 11313.35
+      }
+    },
+    {
+      "id": "qa-0066",
+      "lang": "en",
+      "type": "factual",
+      "question": "What is the main purpose of Regulation (EU) 2019/817?",
+      "expected": [
+        "aia/anx_X/pt_7/pt_a"
+      ],
+      "answer": "The provisions retrieved do not answer this question.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.9744347929954529,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 20.9,
+        "dense": 6.22,
+        "lexical": 6.23,
+        "fuse": 0.11,
+        "rerank": 4615.73,
+        "expand": 0.03,
+        "cosine": 1.44,
+        "generate": 6444.03
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 34.64,
+        "first_passages_ms": 4652.26
+      }
+    },
+    {
+      "id": "qa-0068",
+      "lang": "en",
+      "type": "factual",
+      "question": "What is the purpose of Regulation (EU) 2019/818?",
+      "expected": [
+        "aia/anx_X/pt_7/pt_b"
+      ],
+      "answer": "Regulation (EU) 2019/818 establishes a framework for interoperability between EU information systems in the field of police and judicial cooperation, asylum and migration [1]. It also amends Regulations (EU) 2018/1726, (EU) 2018/1862, and (EU) 2019/816 [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9780517220497131,
+      "cited": [
+        "aia/anx_X/pt_7"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 19.57,
+        "dense": 7.03,
+        "lexical": 7.4,
+        "fuse": 0.1,
+        "rerank": 4627.69,
+        "expand": 0.03,
+        "cosine": 1.16,
+        "generate": 7827.3
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 35.33,
+        "first_passages_ms": 4664.56,
+        "first_token_ms": 11369.69
+      }
+    },
+    {
+      "id": "qa-0070",
+      "lang": "en",
+      "type": "factual",
+      "question": "Does the AI Act cover software used by government agencies to help process asylum or visa applications?",
+      "expected": [
+        "aia/anx_III/pt_7/pt_c"
+      ],
+      "answer": "Yes, the AI Act covers AI systems used by competent public authorities or Union institutions to assist in the examination of applications for asylum, visa, or residence permits [2]. These systems are classified as high-risk, provided their use is permitted under relevant Union or national law [2]. This classification includes the related assessment of the reliability of evidence and the examination of associated complaints regarding the eligibility of the person applying for a status [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9805806875228882,
+      "cited": [
+        "aia/anx_III/pt_7/pt_c"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.27,
+        "dense": 7.15,
+        "lexical": 20.91,
+        "fuse": 0.09,
+        "rerank": 4516.98,
+        "expand": 0.03,
+        "cosine": 1.36,
+        "generate": 7421.65
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_6/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 54.77,
+        "first_passages_ms": 4573.58,
+        "first_token_ms": 10631.37
+      }
+    },
+    {
+      "id": "qa-0074",
+      "lang": "en",
+      "type": "factual",
+      "question": "What is the purpose of Regulation (EU) 2021/1133?",
+      "expected": [
+        "aia/anx_X/pt_2/pt_a"
+      ],
+      "answer": "The purpose of Regulation (EU) 2021/1133 is to amend Regulations (EU) No 603/2013, (EU) 2016/794, (EU) 2018/1862, (EU) 2019/816 and (EU) 2019/818 [1]. It does this to establish the conditions for accessing other EU information systems for the purposes of the Visa Information System [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9952448010444641,
+      "cited": [
+        "aia/anx_X/pt_2"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.45,
+        "dense": 6.22,
+        "lexical": 5.64,
+        "fuse": 0.1,
+        "rerank": 4400.02,
+        "expand": 0.03,
+        "cosine": 1.45,
+        "generate": 8078.85
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 39.54,
+        "first_passages_ms": 4441.43,
+        "first_token_ms": 10885.62
+      }
+    },
+    {
+      "id": "qa-0084",
+      "lang": "en",
+      "type": "factual",
+      "question": "What standards must we follow when choosing and managing the datasets used to train and test our high-risk AI systems?",
+      "expected": [
+        "aia/art_10/par_3",
+        "aia/art_10/par_2"
+      ],
+      "answer": "For high-risk AI systems that use trained models, training, validation, and testing datasets must meet specific quality criteria [9]. These datasets must be relevant, sufficiently representative, and, to the best extent possible, complete and free of errors regarding their intended purpose [10]. They must also possess appropriate statistical properties, including those related to the persons or groups of persons the system is intended for [10]. Data governance and management practices must be appropriate for the system's intended purpose and must specifically address several areas [2, 3, 4, 5, 6, 7, 8, 11]. These practices include assessing data availability and suitability [4], managing data collection and origins [8], performing data-preparation operations like cleaning or labeling [7], and identifying data gaps [2]. Furthermore, practices must include examining possible biases that could affect health, safety, or fundamental rights [11], and implementing measures to detect, prevent, and mitigate those biases [5].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.982557475566864,
+      "cited": [
+        "aia/art_10/par_1",
+        "aia/art_10/par_3",
+        "aia/art_10/par_2/pt_h",
+        "aia/art_10/par_2/pt_a",
+        "aia/art_10/par_2/pt_e",
+        "aia/art_10/par_2/pt_g",
+        "aia/art_10/par_2/pt_d",
+        "aia/art_10/par_2/pt_c",
+        "aia/art_10/par_2/pt_b",
+        "aia/art_10/par_2/pt_f"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.97,
+        "dense": 5.6,
+        "lexical": 19.17,
+        "fuse": 0.08,
+        "rerank": 3565.17,
+        "expand": 0.02,
+        "cosine": 1.37,
+        "generate": 9051.52
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_67",
+        "aia/art_10/par_1",
+        "aia/art_10/par_4"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 52.23,
+        "first_passages_ms": 3619.26,
+        "first_token_ms": 9125.7
+      }
+    },
+    {
+      "id": "qa-0088",
+      "lang": "en",
+      "type": "factual",
+      "question": "Are there any AI systems that are banned because they use deceptive methods to influence people's behavior?",
+      "expected": [
+        "aia/art_5/par_1/pt_a"
+      ],
+      "answer": "Yes, certain AI practices are prohibited if they use deceptive or manipulative techniques to influence behavior. Specifically, it is banned to place on the market, put into service, or use an AI system that employs subliminal techniques beyond a person's consciousness or purposefully manipulative or deceptive techniques [2]. This prohibition applies when these techniques have the objective or effect of materially distorting a person's or group's behavior by impairing their ability to make an informed decision, thereby causing or likely causing significant harm [2]. Such techniques may include using stimuli like audio, image, or video that are beyond human perception [1]. Note that Recital 29 is not binding [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9961755275726318,
+      "cited": [
+        "aia/art_5/par_1/pt_a",
+        "aia/rct_29"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 20.58,
+        "dense": 7.17,
+        "lexical": 15.74,
+        "fuse": 0.11,
+        "rerank": 4465.92,
+        "expand": 0.03,
+        "cosine": 1.26,
+        "generate": 8782.63
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_5/par_1/pt_b",
+        "aia/rct_29"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 45.08,
+        "first_passages_ms": 4512.61,
+        "first_token_ms": 10642.64
+      }
+    },
+    {
+      "id": "qa-0089",
+      "lang": "en",
+      "type": "factual",
+      "question": "How can my company prove that our general-purpose AI model meets the required legal standards?",
+      "expected": [
+        "aia/art_53/par_4"
+      ],
+      "answer": "Providers of general-purpose AI models may rely on codes of practice to demonstrate compliance with certain obligations until a harmonised standard is published [5]. If you comply with European harmonised standards, you are granted a presumption of conformity as long as those standards cover the relevant obligations [5][7][8]. If your company does not follow an approved code of practice or a harmonised standard, you must demonstrate alternative adequate means of compliance for the Commission to assess [5][7]. Additionally, if you do not comply with common specifications, you must justify that your technical solutions meet the requirements or obligations at an at least equivalent level [12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9566342234611511,
+      "cited": [
+        "aia/art_53/par_4",
+        "aia/art_55/par_2",
+        "aia/art_40/par_1",
+        "aia/art_41/par_5"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 20.95,
+        "dense": 5.72,
+        "lexical": 17.11,
+        "fuse": 0.1,
+        "rerank": 3723.76,
+        "expand": 2.17,
+        "cosine": 0.94,
+        "generate": 7985.26
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_117",
+        "aia/art_55/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 45.07,
+        "first_passages_ms": 3772.32,
+        "first_token_ms": 9757.16
+      }
+    },
+    {
+      "id": "qa-0102",
+      "lang": "it",
+      "type": "factual",
+      "question": "Come vengono gestite le informazioni e i documenti che le autorità pubbliche ricevono secondo queste regole?",
+      "expected": [
+        "aia/art_78/par_1"
+      ],
+      "answer": "Le informazioni e la documentazione ottenute dalle autorità pubbliche devono essere trattate in conformità con gli obblighi di riservatezza stabiliti dal regolamento [3][9]. Le autorità devono richiedere solo i dati strettamente necessari per la valutazione del rischio e per l'esercizio dei propri poteri [6]. È inoltre richiesto l'adozione di misure di cibersicurezza adeguate per proteggere la sicurezza e la riservatezza dei dati, che devono essere cancellati non appena non sono più necessari [6]. La gestione deve garantire la tutela di diversi interessi, tra cui i diritti di proprietà intellettuale, i segreti commerciali, gli interessi pubblici e di sicurezza nazionale [7].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.4680611193180084,
+      "cited": [
+        "aia/art_77/par_4",
+        "aia/art_74/par_14",
+        "aia/art_78/par_2",
+        "aia/art_78/par_1"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.17,
+        "dense": 6.08,
+        "lexical": 14.17,
+        "fuse": 0.1,
+        "rerank": 4073.68,
+        "cosine": 1.4,
+        "generate": 8870.56
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_77/par_4",
+        "aia/art_78/par_2",
+        "aia/art_70/par_5"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 46.56,
+        "first_passages_ms": 4121.98,
+        "first_token_ms": 10413.18
+      }
+    },
+    {
+      "id": "qa-0107",
+      "lang": "it",
+      "type": "factual",
+      "question": "Se la nostra azienda decide di implementare le misure di sorveglianza umana suggerite dal fornitore, quali libertà mantiene nella gestione del proprio lavoro?",
+      "expected": [
+        "aia/art_26/par_3"
+      ],
+      "answer": "Se la vostra azienda decide di implementare le misure di sorveglianza umana indicate dal fornitore, mantiene la libertà di organizzare le proprie risorse e le proprie attività per attuarle [1]. Inoltre, l'attuazione di tali misure non pregiudica gli altri obblighi previsti dal diritto dell'Unione o nazionale a cui il deployer è soggetto [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.6361271142959595,
+      "cited": [
+        "aia/art_26/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.9,
+        "dense": 6.85,
+        "lexical": 15.11,
+        "fuse": 0.11,
+        "rerank": 5312.62,
+        "cosine": 1.5,
+        "generate": 7538.18
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 48.17,
+        "first_passages_ms": 5362.72,
+        "first_token_ms": 11556.05
+      }
+    },
+    {
+      "id": "qa-0108",
+      "lang": "it",
+      "type": "factual",
+      "question": "Come viene gestita la collaborazione tra le autorità nel caso in cui i nuovi sistemi di intelligenza artificiale coinvolgano l'uso di dati personali durante le fasi di sperimentazione?",
+      "expected": [
+        "aia/art_57/par_10"
+      ],
+      "answer": "Le autorità nazionali competenti devono garantire che le autorità competenti per la protezione dei dati siano associate al funzionamento dello spazio di sperimentazione normativa per l'IA [1]. Queste autorità devono inoltre partecipare al controllo degli aspetti relativi al trattamento dei dati personali, operando nei limiti dei rispettivi compiti e poteri [1]. Le autorità nazionali competenti, il Garante europeo della protezione dei dati e l'ufficio per l'IA coordinano le loro attività e cooperano nel quadro del comitato [4]. Inoltre, tali soggetti possono sostenere l'istituzione e il funzionamento congiunto degli spazi di sperimentazione e scambiare le migliori pratiche [4].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9811668992042542,
+      "cited": [
+        "aia/art_57/par_10",
+        "aia/art_57/par_14"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.65,
+        "dense": 6.33,
+        "lexical": 24.96,
+        "fuse": 0.11,
+        "rerank": 4994.79,
+        "cosine": 1.46,
+        "generate": 8812.39
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_57/par_14"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 57.34,
+        "first_passages_ms": 5054.12,
+        "first_token_ms": 11724.64
+      }
+    },
+    {
+      "id": "qa-0110",
+      "lang": "it",
+      "type": "factual",
+      "question": "Cosa dobbiamo considerare quando gestiamo i rischi legati a un sistema di intelligenza artificiale ad alto rischio?",
+      "expected": [
+        "aia/art_9/par_2",
+        "aia/art_9/par_9"
+      ],
+      "answer": "Per i sistemi di IA ad alto rischio deve essere istituito, attuato, documentato e mantenuto un sistema di gestione dei rischi [10]. Questo sistema è un processo continuo e iterativo che si svolge durante tutto il ciclo di vita del sistema e richiede aggiornamenti costanti [4]. Nella gestione dei rischi occorre eliminare o ridurre i pericoli identificati tramite un'adeguata progettazione e fabbricazione, oppure attuare misure di attenuazione per i rischi che non possono essere eliminati [1]. Inoltre, è necessario fornire le informazioni richieste e, se opportuno, formare i deployer [1]. Per eliminare o ridurre i rischi, bisogna tenere in considerazione l'esperienza e la formazione del deployer e il contesto in cui il sistema verrà utilizzato [1]. Si considerano solo i rischi che possono essere ragionevolmente attenuati o eliminati attraverso lo sviluppo, la progettazione o la fornitura di informazioni tecniche [6].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9987157583236694,
+      "cited": [
+        "aia/art_9/par_1",
+        "aia/art_9/par_2",
+        "aia/art_9/par_5",
+        "aia/art_9/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 22.13,
+        "dense": 6.06,
+        "lexical": 15.56,
+        "fuse": 0.11,
+        "rerank": 4834.87,
+        "cosine": 1.44,
+        "generate": 9710.56
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_9/par_3",
+        "aia/art_9/par_4",
+        "aia/art_9/par_5",
+        "aia/art_9/par_6",
+        "aia/art_9/par_8"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 45.01,
+        "first_passages_ms": 4881.7,
+        "first_token_ms": 11236.67
+      }
+    },
+    {
+      "id": "qa-0112",
+      "lang": "it",
+      "type": "factual",
+      "question": "Chi si occupa di gestire e controllare gli enti che devono certificare la conformità dei prodotti?",
+      "expected": [
+        "aia/art_28/par_1"
+      ],
+      "answer": "Ogni Stato membro deve designare o istituire almeno un'autorità di notifica, che è responsabile della predisposizione e dell'esecuzione delle procedure per la valutazione, la designazione, la notifica e il monitoraggio degli organismi di valutazione della conformità [3]. Queste autorità di notifica devono essere organizzate in modo che le decisioni sulla notifica di un organismo siano prese da persone diverse da quelle che hanno effettuato la valutazione [11]. Inoltre, qualora un organismo di valutazione della conformità non possa fornire un certificato di accreditamento, deve fornire all'autorità di notifica tutte le prove documentali necessarie per la verifica, il riconoscimento e il monitoraggio periodico della sua conformità [12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.5765419602394104,
+      "cited": [
+        "aia/art_28/par_1",
+        "aia/art_28/par_4",
+        "aia/art_29/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.11,
+        "dense": 6.44,
+        "lexical": 8.28,
+        "fuse": 0.11,
+        "rerank": 3599.33,
+        "cosine": 1.15,
+        "generate": 8913.05
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_28/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 40.13,
+        "first_passages_ms": 3640.97,
+        "first_token_ms": 10357.57
+      }
+    },
+    {
+      "id": "qa-0115",
+      "lang": "it",
+      "type": "factual",
+      "question": "Cosa succede se un fornitore di sistemi di intelligenza artificiale non interviene correttamente per correggere un problema entro i tempi stabiliti?",
+      "expected": [
+        "aia/art_79/par_5"
+      ],
+      "answer": "Se un fornitore di sistemi di IA ad alto rischio ritiene che il proprio sistema non sia conforme, deve adottare immediatamente le misure necessarie per renderlo conforme, ritirarlo, disabilitarlo o richiamarlo [8]. Se il fornitore non rende il sistema conforme entro i termini stabiliti per i sistemi classificati come non ad alto rischio, può essere soggetto a sanzioni pecuniarie [1]. In caso di mancata adozione di misure correttive adeguate entro i periodi prescritti, l'autorità di vigilanza del mercato può adottare misure provvisorie per vietare o limitare la messa a disposizione del sistema, oppure per ritirarlo o richiamarlo dal mercato [4]. Inoltre, se un organismo notificato riscontra che un sistema non soddisfa più i requisiti, può sospendere o ritirare il certificato rilasciato o imporre limitazioni [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.8688268065452576,
+      "cited": [
+        "aia/art_20/par_1",
+        "aia/art_80/par_4",
+        "aia/art_79/par_5",
+        "aia/art_44/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 31.39,
+        "dense": 7.82,
+        "lexical": 23.63,
+        "fuse": 0.11,
+        "rerank": 4506.92,
+        "cosine": 1.35,
+        "generate": 9263.28
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_80/par_6",
+        "aia/art_80/par_4",
+        "aia/art_79/par_2",
+        "aia/art_79/par_9"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 64.51,
+        "first_passages_ms": 4573.16,
+        "first_token_ms": 10900.55
+      }
+    },
+    {
+      "id": "qa-0116",
+      "lang": "it",
+      "type": "factual",
+      "question": "Cosa deve fare un importatore se un'autorità nazionale richiede prove che un sistema di IA ad alto rischio sia a norma?",
+      "expected": [
+        "aia/art_23/par_6"
+      ],
+      "answer": "L'importatore deve fornire all'autorità competente tutte le informazioni e la documentazione necessarie per dimostrare che il sistema di IA ad alto rischio rispetti i requisiti previsti [1]. Tale documentazione deve essere fornita in una lingua che l'autorità nazionale possa comprendere facilmente [1]. Inoltre, l'importatore deve garantire che la documentazione tecnica sia messa a disposizione dell'autorità stessa [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9986749291419983,
+      "cited": [
+        "aia/art_23/par_6"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 28.41,
+        "dense": 6.18,
+        "lexical": 20.94,
+        "fuse": 0.12,
+        "rerank": 4034.09,
+        "cosine": 1.34,
+        "generate": 7366.15
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_23/par_5",
+        "aia/art_23/par_7"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 56.71,
+        "first_passages_ms": 4092.5,
+        "first_token_ms": 10169.62
+      }
+    },
+    {
+      "id": "qa-0117",
+      "lang": "it",
+      "type": "factual",
+      "question": "Come posso ricevere assistenza tecnica o amministrativa per utilizzare la banca dati dell'UE?",
+      "expected": [
+        "aia/art_71/par_6"
+      ],
+      "answer": "La Commissione è la titolare del trattamento della banca dati dell'UE [1]. Essa mette a disposizione dei fornitori, dei potenziali fornitori e dei deployer un adeguato sostegno tecnico e amministrativo [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.8976953029632568,
+      "cited": [
+        "aia/art_71/par_6"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.0,
+        "dense": 5.76,
+        "lexical": 9.96,
+        "fuse": 0.1,
+        "rerank": 5385.84,
+        "cosine": 1.54,
+        "generate": 6892.77
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 40.12,
+        "first_passages_ms": 5428.01,
+        "first_token_ms": 11641.75
+      }
+    },
+    {
+      "id": "qa-0122",
+      "lang": "it",
+      "type": "factual",
+      "question": "Quali sono i compiti principali che un rappresentante autorizzato deve svolgere per conto del nostro fornitore?",
+      "expected": [
+        "aia/art_22/par_3"
+      ],
+      "answer": "Il rappresentante autorizzato è una persona fisica o giuridica stabilita nell'Unione che agisce in base a un mandato scritto per eseguire gli obblighi del regolamento per conto del fornitore [8]. Per i sistemi di IA ad alto rischio, deve verificare la redazione della documentazione tecnica e della dichiarazione di conformità UE [3], oltre a rispettare gli obblighi di registrazione [2]. Deve inoltre conservare per 10 anni i dati di contatto del fornitore, la dichiarazione di conformità e la documentazione tecnica [5]. Il rappresentante funge da interlocutore con le autorità competenti [1] e deve cooperare con esse e fornire tutta la documentazione necessaria per dimostrare la conformità [6][7]. Per i modelli di IA per finalità generali, i compiti includono la verifica della documentazione tecnica, la conservazione dei dati per 10 anni e la cooperazione con l'ufficio per l'IA [4].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9905874133110046,
+      "cited": [
+        "aia/art_3/pt_5",
+        "aia/art_22/par_3/pt_a",
+        "aia/art_22/par_3/pt_e",
+        "aia/art_22/par_3/pt_b",
+        "aia/art_22/par_3",
+        "aia/art_22/par_3/pt_d",
+        "aia/art_22/par_3/pt_c",
+        "aia/art_54/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 21.54,
+        "dense": 6.05,
+        "lexical": 10.53,
+        "fuse": 0.11,
+        "rerank": 3887.75,
+        "cosine": 1.42,
+        "generate": 10040.99
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_54/par_3"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 39.68,
+        "first_passages_ms": 3929.23,
+        "first_token_ms": 10237.33
+      }
+    },
+    {
+      "id": "qa-0124",
+      "lang": "it",
+      "type": "factual",
+      "question": "In caso di decesso di una persona causato da un sistema di IA ad alto rischio, entro quanto tempo dobbiamo segnalare l'incidente?",
+      "expected": [
+        "aia/art_73/par_4"
+      ],
+      "answer": "In caso di decesso di una persona, la segnalazione deve essere trasmessa immediatamente dopo che il fornitore o il deployer ha stabilito, o non appena sospetta, un nesso causale tra il sistema di IA ad alto rischio e l'incidente grave [1]. In ogni caso, tale comunicazione deve avvenire entro 10 giorni dalla data in cui il fornitore o, se applicabile, il deployer è venuto a conoscenza dell'incidente grave [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.999312162399292,
+      "cited": [
+        "aia/art_73/par_4"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.01,
+        "dense": 5.87,
+        "lexical": 20.03,
+        "fuse": 0.12,
+        "rerank": 4472.17,
+        "cosine": 1.51,
+        "generate": 7642.67
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 50.25,
+        "first_passages_ms": 4524.4,
+        "first_token_ms": 10705.85
+      }
+    },
+    {
+      "id": "qa-0128",
+      "lang": "it",
+      "type": "multi_hop",
+      "question": "Possiamo testare i nostri sistemi di intelligenza artificiale ad alto rischio in condizioni reali prima di venderli o metterli in funzione?",
+      "expected": [
+        "aia/art_60/par_2"
+      ],
+      "answer": "Sì, i fornitori o i potenziali fornitori possono effettuare prove di sistemi di IA ad alto rischio in condizioni reali in qualsiasi momento prima della loro immissione sul mercato o della messa in servizio [1]. Queste prove possono essere condotte da soli o in partnership con uno o più deployer [1]. Tuttavia, per poter procedere, devono essere soddisfatte diverse condizioni, tra cui l'elaborazione di un piano di prova da presentare all'autorità di vigilanza del mercato [11]. Inoltre, le prove devono essere effettuate rispettando determinati requisiti, come il consenso informato dei soggetti coinvolti o specifiche procedure di registrazione [5][12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.996292769908905,
+      "cited": [
+        "aia/art_60/par_2",
+        "aia/art_60/par_4/pt_a",
+        "aia/art_60/par_4/pt_c",
+        "aia/art_60/par_4/pt_i"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 22.95,
+        "dense": 6.11,
+        "lexical": 17.54,
+        "fuse": 0.08,
+        "rerank": 5015.57,
+        "cosine": 1.25,
+        "generate": 8837.51
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_I/sec_A",
+        "aia/art_60/par_4",
+        "aia/art_60/par_1"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 48.26,
+        "first_passages_ms": 5065.53,
+        "first_token_ms": 11429.19
+      }
+    },
+    {
+      "id": "qa-0132",
+      "lang": "it",
+      "type": "factual",
+      "question": "Cosa fa l'Ufficio per l'IA per aiutare le aziende a rispettare correttamente le regole?",
+      "expected": [
+        "aia/art_56/par_1"
+      ],
+      "answer": "L'ufficio per l'IA incoraggia e facilita la creazione di codici di buone pratiche a livello dell'Unione [7] e può promuoverne il riesame o l'adeguamento [9]. Per aiutare gli operatori, l'ufficio può fornire modelli standardizzati per i settori interessati [6], sviluppare una piattaforma unica di informazioni di facile uso [6] e organizzare campagne di comunicazione per sensibilizzare sugli obblighi previsti [6]. Inoltre, prima di richiedere l'adozione di misure, l'ufficio può avviare un dialogo strutturato con l'operatore del sistema di IA [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9960545301437378,
+      "cited": [
+        "aia/art_56/par_1",
+        "aia/art_56/par_8",
+        "aia/art_62/par_3",
+        "aia/art_75c/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 27.17,
+        "dense": 5.92,
+        "lexical": 14.8,
+        "fuse": 0.1,
+        "rerank": 4229.25,
+        "cosine": 1.16,
+        "generate": 9118.59
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_62/par_3",
+        "aia/art_56/par_8",
+        "aia/art_27/par_5",
+        "aia/art_95/par_1"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 49.13,
+        "first_passages_ms": 4279.92,
+        "first_token_ms": 11135.95
+      }
+    },
+    {
+      "id": "qa-0133",
+      "lang": "it",
+      "type": "factual",
+      "question": "Cosa succede se le autorità competenti non si oppongono a una misura provvisoria adottata da un altro Stato membro?",
+      "expected": [
+        "aia/art_79/par_8"
+      ],
+      "answer": "Se, entro tre mesi dal ricevimento della notifica, un'autorità di vigilanza del mercato di uno Stato membro o la Commissione non sollevano obiezioni contro una misura provvisoria adottata da un'altra autorità, tale misura è considerata giustificata [1]. Tuttavia, questo termine di tre mesi viene ridotto a soli 30 giorni nel caso in cui la misura riguardi la non conformità ai divieti relativi alle pratiche di IA [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9511421918869019,
+      "cited": [
+        "aia/art_79/par_8"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 22.22,
+        "dense": 7.01,
+        "lexical": 13.0,
+        "fuse": 0.11,
+        "rerank": 4109.86,
+        "cosine": 1.2,
+        "generate": 8469.93
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 43.87,
+        "first_passages_ms": 4155.34,
+        "first_token_ms": 10736.56
+      }
+    },
+    {
+      "id": "qa-0145",
+      "lang": "it",
+      "type": "factual",
+      "question": "Quali informazioni tecniche devo fornire riguardo allo sviluppo di un modello di intelligenza artificiale per uso generale?",
+      "expected": [
+        "aia/anx_XI/sec_1/pt_2"
+      ],
+      "answer": "Per lo sviluppo di un modello di IA per finalità generali, la documentazione tecnica deve includere una descrizione dettagliata degli elementi del modello e del processo di sviluppo [2]. È necessario fornire informazioni sui dati usati per l'addestramento, la prova e la convalida, specificando tipo, provenienza, metodologie di organizzazione e misure per rilevare distorsioni o fonti inadeguate [3]. Devono essere incluse le specifiche di progettazione, le metodologie di addestramento, le scelte progettuali e gli aspetti che il modello è progettato per ottimizzare [8]. Inoltre, occorre indicare le risorse computazionali utilizzate, il tempo di addestramento [9], il consumo energetico noto o stimato [11] e i mezzi tecnici necessari per integrare il modello in altri sistemi [7]. Se il modello presenta un rischio sistemico, sono richieste informazioni aggiuntive su strategie di valutazione, test contraddittori (come il red teaming) e l'architettura del sistema [5].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9971990585327148,
+      "cited": [
+        "aia/anx_XI/sec_1/pt_2",
+        "aia/anx_XI/sec_1/pt_2/pt_c",
+        "aia/anx_XI/sec_1/pt_2/pt_b",
+        "aia/anx_XI/sec_1/pt_2/pt_d",
+        "aia/anx_XI/sec_1/pt_2/pt_e",
+        "aia/anx_XI/sec_1/pt_2/pt_a",
+        "aia/anx_XI/sec_2"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.01,
+        "dense": 7.3,
+        "lexical": 14.2,
+        "fuse": 0.08,
+        "rerank": 4648.6,
+        "cosine": 1.43,
+        "generate": 10070.56
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_XII/pt_2",
+        "aia/anx_XI/sec_1/pt_1",
+        "aia/art_53/par_1/pt_a"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 45.77,
+        "first_passages_ms": 4696.28,
+        "first_token_ms": 11141.16
+      }
+    },
+    {
+      "id": "qa-0148",
+      "lang": "it",
+      "type": "factual",
+      "question": "Cosa deve includere la documentazione riguardo ai cambiamenti apportati al sistema durante il suo utilizzo?",
+      "expected": [
+        "aia/anx_IV/pt_6"
+      ],
+      "answer": "La documentazione tecnica deve includere una descrizione delle modifiche pertinenti apportate dal fornitore al sistema durante il suo ciclo di vita [1]. Per i sistemi di IA ad alto rischio, le istruzioni per l'uso devono contenere informazioni su eventuali modifiche al sistema e alle sue prestazioni che siano state predeterminate dal fornitore al momento della valutazione iniziale della conformità [2]. Inoltre, la documentazione deve includere i log delle prove e le relative relazioni, anche per quanto riguarda le modifiche predeterminate [6].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9780517220497131,
+      "cited": [
+        "aia/anx_IV/pt_6",
+        "aia/art_13/par_3/pt_c",
+        "aia/anx_IV/pt_2/pt_g"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.37,
+        "dense": 6.25,
+        "lexical": 14.14,
+        "fuse": 0.1,
+        "rerank": 4134.78,
+        "cosine": 1.17,
+        "generate": 8073.25
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_IV/pt_2/pt_f"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 46.05,
+        "first_passages_ms": 4182.37,
+        "first_token_ms": 10549.22
+      }
+    },
+    {
+      "id": "qa-0156",
+      "lang": "it",
+      "type": "factual",
+      "question": "Quali sono i criteri che permettono di stabilire se un sistema di intelligenza artificiale non deve essere considerato ad alto rischio?",
+      "expected": [
+        "aia/art_6/par_3"
+      ],
+      "answer": "Un sistema di IA elencato nell'allegato III non è considerato ad alto rischio se non presenta un rischio significativo di danno per la salute, la sicurezza o i diritti fondamentali delle persone fisiche, anche se non influenza materialmente il risultato di un processo decisionale [3]. Questa condizione si applica se il sistema è destinato a eseguire un compito procedurale limitato, a migliorare un'attività umana già completata, a rilevare schemi decisionali senza sostituire la valutazione umana (previa revisione) o a svolgere compiti preparatori [3]. Tuttavia, un sistema dell'allegato III è sempre considerato ad alto rischio se effettua profilazione di persone fisiche [3]. I fornitori devono inoltre indicare le condizioni specifiche su cui si basa la classificazione come non ad alto rischio durante la registrazione del sistema [10].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.996292769908905,
+      "cited": [
+        "aia/art_6/par_3",
+        "aia/anx_VIII/sec_B"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.0,
+        "dense": 5.52,
+        "lexical": 18.04,
+        "fuse": 0.1,
+        "rerank": 4704.88,
+        "cosine": 1.46,
+        "generate": 9194.32
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_6/par_1a"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 48.99,
+        "first_passages_ms": 4755.83,
+        "first_token_ms": 11096.67
+      }
+    },
+    {
+      "id": "qa-0158",
+      "lang": "it",
+      "type": "factual",
+      "question": "Cosa devo preparare per confermare che non ho già inviato la stessa richiesta a un altro ente?",
+      "expected": [
+        "aia/anx_VII/pt_4/pt_b"
+      ],
+      "answer": "Per confermare che la stessa domanda non è stata presentata a nessun altro organismo notificato, devi presentare una dichiarazione scritta [1][2]. Questa dichiarazione deve essere inclusa sia nella domanda relativa al sistema di gestione della qualità [1], sia nella domanda presentata all'organismo notificato di tua scelta per la valutazione della documentazione tecnica [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.314050555229187,
+      "cited": [
+        "aia/anx_VII/pt_3/pt_f",
+        "aia/anx_VII/pt_4/pt_b"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 20.86,
+        "dense": 6.0,
+        "lexical": 4.89,
+        "fuse": 0.11,
+        "rerank": 4327.54,
+        "cosine": 1.49,
+        "generate": 7780.12
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_VII/pt_3/pt_f"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 33.23,
+        "first_passages_ms": 4362.63,
+        "first_token_ms": 10961.64
+      }
+    },
+    {
+      "id": "qa-0159",
+      "lang": "it",
+      "type": "factual",
+      "question": "Quali sono i regolamenti europei che riguardano la riforma del sistema di informazione visti?",
+      "expected": [
+        "aia/anx_X/pt_2"
+      ],
+      "answer": "Il regolamento (UE) 2021/1134 del Parlamento europeo e del Consiglio, del 7 luglio 2021, è finalizzato alla riforma del sistema di informazione visti [1]. Tale regolamento modifica diversi atti, tra cui i regolamenti (CE) n, 767/2008, (UE) n, 2016/399, (UE) 2017/2226, (UE) 2018/1240, (UE) 2018/1860, (UE) 2018/1861, (UE) 2019/817 e (UE) 2019/1896, e abroga le decisioni 2004/512/CE e 2008/633/GAI del Consiglio [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9985895752906799,
+      "cited": [
+        "aia/anx_X/pt_2"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 27.0,
+        "dense": 7.15,
+        "lexical": 14.4,
+        "fuse": 0.12,
+        "rerank": 5912.64,
+        "cosine": 1.37,
+        "generate": 10447.43
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 49.87,
+        "first_passages_ms": 5964.28,
+        "first_token_ms": 13350.38
+      }
+    },
+    {
+      "id": "qa-0161",
+      "lang": "it",
+      "type": "factual",
+      "question": "Quali sono le diverse situazioni possibili riguardo alla presenza di un sistema di intelligenza artificiale sul mercato?",
+      "expected": [
+        "aia/anx_VIII/sec_A/pt_7"
+      ],
+      "answer": "Le autorità di vigilanza del mercato possono autorizzare l'immissione sul mercato di sistemi di IA che non hanno subito una valutazione della conformità per motivi eccezionali di pubblica sicurezza, salute, ambiente o protezione di beni e infrastrutture [1]. In situazioni giustificate, le autorità di contrasto o di protezione civile possono mettere in servizio un sistema ad alto rischio senza tale autorizzazione, richiedendola però successivamente senza indugio [1]. Se un sistema di IA ad alto rischio è conforme ma presenta comunque rischi per la salute, la sicurezza o i diritti fondamentali, l'autorità può chiedere all'operatore di adottare misure per eliminare tali rischi [7]. Qualora l'operatore non adotti misure correttive adeguate, l'autorità di vigilanza può adottare misure provvisorie per vietare la messa a disposizione del sistema, ritirarlo o richiamarlo dal mercato [4]. Inoltre, un distributore, importatore o deployer può essere considerato fornitore se appone il proprio marchio su un sistema esistente, se apporta modifiche sostanziali o se ne modifica la finalità rendendolo ad alto rischio [5].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.8824278712272644,
+      "cited": [
+        "aia/rct_130",
+        "aia/art_82/par_1",
+        "aia/art_79/par_5",
+        "aia/art_25/par_1"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.47,
+        "dense": 6.09,
+        "lexical": 14.92,
+        "fuse": 0.12,
+        "rerank": 5200.49,
+        "cosine": 1.39,
+        "generate": 11226.16
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_VIII/sec_B/pt_8"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 46.17,
+        "first_passages_ms": 5248.45,
+        "first_token_ms": 11920.55
+      }
+    },
+    {
+      "id": "qa-0173",
+      "lang": "it",
+      "type": "factual",
+      "question": "Come possono essere effettuate delle prove in contesti reali per i nostri sistemi di intelligenza artificiale ad alto rischio?",
+      "expected": [
+        "aia/art_60/par_1"
+      ],
+      "answer": "I fornitori o potenziali fornitori di sistemi di IA ad alto rischio possono effettuare prove in condizioni reali, purché rispettino determinati divieti e seguano un piano di prova specifico [2]. Il fornitore deve essere stabilito nell'Unione o nominare un rappresentante legale nell'Unione [12]. È necessario elaborare un piano di prova e presentarlo all'autorità di vigilanza del mercato dello Stato membro interessato [4], la quale deve approvare sia le prove che il piano stesso [7]. Inoltre, le prove devono essere supervisionate da persone qualificate [3], non possono durare più di sei mesi (salvo proroghe motivate) [11] e le previsioni o decisioni del sistema devono poter essere efficacemente ribaltate e ignorate [1]. Infine, i soggetti coinvolti devono dare il proprio consenso informato [5] e le persone appartenenti a gruppi vulnerabili devono essere adeguatamente protette [9].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9974491000175476,
+      "cited": [
+        "aia/art_60/par_1",
+        "aia/art_60/par_4/pt_d",
+        "aia/art_60/par_4/pt_a",
+        "aia/art_60/par_4/pt_b",
+        "aia/art_60/par_4/pt_j",
+        "aia/art_60/par_4/pt_f",
+        "aia/art_60/par_4/pt_k",
+        "aia/art_60/par_4/pt_i",
+        "aia/art_60/par_4/pt_g"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 20.47,
+        "dense": 7.12,
+        "lexical": 17.57,
+        "fuse": 0.08,
+        "rerank": 4483.32,
+        "cosine": 1.28,
+        "generate": 9627.23
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_60/par_4",
+        "aia/art_60a/par_1",
+        "aia/art_60a/par_2",
+        "aia/art_60a/par_6",
+        "aiomni/rct_27",
+        "aia/rct_141"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 46.36,
+        "first_passages_ms": 4531.35,
+        "first_token_ms": 10820.54
+      }
+    },
+    {
+      "id": "qa-0175",
+      "lang": "it",
+      "type": "factual",
+      "question": "Quali sono gli obblighi principali che la nostra azienda deve rispettare se sviluppiamo un sistema di intelligenza artificiale ad alto rischio?",
+      "expected": [
+        "aia/art_16"
+      ],
+      "answer": "In qualità di fornitori di sistemi di IA ad alto rischio, la vostra azienda deve garantire che i sistemi siano conformi ai requisiti previsti dalla sezione 2 [10] e che rispettino i requisiti di accessibilità [8]. È necessario assicurare che il sistema sia sottoposto alla corretta procedura di valutazione della conformità prima di essere immesso sul mercato [4] e che vengano rispettati gli obblighi di registrazione [11]. Inoltre, i sistemi devono essere progettati per garantire una trasparenza sufficiente a permettere ai deployer di interpretare l'output e utilizzarli correttamente [6]. Infine, dovete implementare un sistema di gestione dei rischi volto a eliminare o ridurre i pericoli identificati [12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9740425944328308,
+      "cited": [
+        "aia/art_16/pt_a",
+        "aia/art_16/pt_l",
+        "aia/art_16/pt_f",
+        "aia/art_16/pt_i",
+        "aia/art_13/par_1",
+        "aia/art_9/par_5"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.76,
+        "dense": 6.2,
+        "lexical": 22.55,
+        "fuse": 0.1,
+        "rerank": 3621.97,
+        "cosine": 1.32,
+        "generate": 8959.49
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/rct_66",
+        "aia/art_8/par_1"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 55.77,
+        "first_passages_ms": 3679.45,
+        "first_token_ms": 9756.48
+      }
+    },
+    {
+      "id": "qa-0188",
+      "lang": "en",
+      "type": "unanswerable",
+      "question": "What is the specific deadline or timeframe we have to submit the notification to the market surveillance authority after we finish our assessment?",
+      "expected": [],
+      "answer": "Once the fundamental rights impact assessment for a high-risk AI system has been performed, the deployer must notify the market surveillance authority of the results [7]. The provided passages do not specify a particular deadline or timeframe for when this notification must be submitted after the assessment is finished [NO_ANSWER].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.7279754281044006,
+      "cited": [
+        "aia/art_27/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.97,
+        "dense": 6.0,
+        "lexical": 11.07,
+        "fuse": 0.1,
+        "rerank": 3973.37,
+        "expand": 2127.8,
+        "cosine": 1.37,
+        "generate": 7068.7
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 43.43,
+        "first_passages_ms": 6146.42,
+        "first_token_ms": 12239.16
+      }
+    },
+    {
+      "id": "qa-0189",
+      "lang": "en",
+      "type": "unanswerable",
+      "question": "What is the specific format or file type required for submitting the system version documentation to the authorities?",
+      "expected": [],
+      "answer": "The provisions retrieved do not answer this question.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.04742587357759476,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 21.31,
+        "dense": 7.33,
+        "lexical": 15.13,
+        "fuse": 0.12,
+        "rerank": 4310.97,
+        "expand": 372.72,
+        "cosine": 1.44,
+        "generate": 6348.28
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 45.14,
+        "first_passages_ms": 4730.69
+      }
+    },
+    {
+      "id": "qa-0190",
+      "lang": "en",
+      "type": "unanswerable",
+      "question": "How much is the administrative fee charged by the notified body to assess our quality management system application?",
+      "expected": [],
+      "answer": "The provisions retrieved do not answer this question.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.2436424344778061,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 21.88,
+        "dense": 5.91,
+        "lexical": 14.51,
+        "fuse": 0.1,
+        "rerank": 3748.06,
+        "expand": 1650.88,
+        "cosine": 1.41,
+        "generate": 6399.32
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 43.88,
+        "first_passages_ms": 5444.7
+      }
+    },
+    {
+      "id": "qa-0192",
+      "lang": "en",
+      "type": "unanswerable",
+      "question": "What is the specific format or template we must use to document the changes made to our AI system during its lifecycle?",
+      "expected": [],
+      "answer": "The provisions retrieved do not answer this question.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.7759445905685425,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 21.46,
+        "dense": 7.02,
+        "lexical": 18.5,
+        "fuse": 0.09,
+        "rerank": 3936.05,
+        "expand": 0.02,
+        "cosine": 1.3,
+        "generate": 6205.24
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 48.2,
+        "first_passages_ms": 3986.01
+      }
+    },
+    {
+      "id": "qa-0193",
+      "lang": "en",
+      "type": "unanswerable",
+      "question": "What is the specific minimum number of data points we are required to document for our training datasets?",
+      "expected": [],
+      "answer": "The provisions retrieved do not answer this question.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.025565214455127716,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.66,
+        "dense": 5.84,
+        "lexical": 11.19,
+        "fuse": 0.11,
+        "rerank": 3715.87,
+        "expand": 0.02,
+        "cosine": 1.28,
+        "generate": 5756.74
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 42.02,
+        "first_passages_ms": 3759.63
+      }
+    },
+    {
+      "id": "qa-0199",
+      "lang": "it",
+      "type": "unanswerable",
+      "question": "Quali sono i criteri tecnici specifici che la Commissione utilizzerà per misurare se un modello di IA è effettivamente considerato 'efficiente sotto il profilo energetico'?",
+      "expected": [],
+      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.957912266254425,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.27,
+        "dense": 5.99,
+        "lexical": 24.99,
+        "fuse": 0.11,
+        "rerank": 4871.53,
+        "cosine": 1.3,
+        "generate": 6470.52
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 57.91,
+        "first_passages_ms": 4931.17
+      }
+    },
+    {
+      "id": "qa-0203",
+      "lang": "it",
+      "type": "unanswerable",
+      "question": "Qual è la procedura esatta da seguire per presentare un ricorso formale contro una decisione presa dalle autorità di vigilanza?",
+      "expected": [],
+      "answer": "Qualsiasi persona fisica o giuridica che ritenga che vi sia stata una violazione del regolamento può presentare un reclamo alla pertinente autorità di vigilanza del mercato [1]. Tali reclami vengono presi in considerazione per le attività di vigilanza del mercato e trattati secondo le procedure specifiche stabilite dalle autorità stesse [1]. Qualora un'autorità di vigilanza del mercato adotti una decisione o sollevi un'obiezione, deve indicare i motivi e spiegare come il fornitore o il potenziale fornitore possa contestare tale atto [6]. I considerando non sono vincolanti, ma indicano che il diritto dell'Unione e nazionale prevede già mezzi di ricorso efficaci per le persone i cui diritti sono influenzati negativamente dall'uso dei sistemi di IA [3].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.5779718160629272,
+      "cited": [
+        "aia/art_85",
+        "aia/art_76/par_4",
+        "aia/rct_170"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 21.15,
+        "dense": 7.19,
+        "lexical": 16.38,
+        "fuse": 0.12,
+        "rerank": 4636.23,
+        "cosine": 1.13,
+        "generate": 9128.89
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 46.56,
+        "first_passages_ms": 4684.27,
+        "first_token_ms": 10929.78
+      }
+    },
+    {
+      "id": "qa-0204",
+      "lang": "it",
+      "type": "unanswerable",
+      "question": "Quali sono le sanzioni pecuniarie esatte previste in caso di mancata distinzione tra componenti di sicurezza e componenti di ottimizzazione?",
+      "expected": [],
+      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.11757213622331619,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.15,
+        "dense": 6.41,
+        "lexical": 10.7,
+        "fuse": 0.1,
+        "rerank": 5619.23,
+        "cosine": 1.38,
+        "generate": 6949.1
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 41.54,
+        "first_passages_ms": 5662.56
+      }
+    },
+    {
+      "id": "qa-0205",
+      "lang": "it",
+      "type": "unanswerable",
+      "question": "Qual è la percentuale esatta di sconto che una piccola start-up ha diritto a ricevere sulle tariffe per la valutazione della conformità?",
+      "expected": [],
+      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.34510529041290283,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.36,
+        "dense": 5.73,
+        "lexical": 15.55,
+        "fuse": 0.1,
+        "rerank": 4757.85,
+        "cosine": 1.36,
+        "generate": 6683.57
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 48.34,
+        "first_passages_ms": 4807.92
+      }
+    },
+    {
+      "id": "qa-0207",
+      "lang": "it",
+      "type": "unanswerable",
+      "question": "Qual è la procedura esatta da seguire per presentare formalmente un documento di risposta a una richiesta di un'autorità nazionale?",
+      "expected": [],
+      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.04672495648264885,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.87,
+        "dense": 6.11,
+        "lexical": 18.57,
+        "fuse": 0.12,
+        "rerank": 4226.44,
+        "cosine": 1.28,
+        "generate": 6778.75
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 51.12,
+        "first_passages_ms": 4279.29
+      }
+    },
+    {
+      "id": "qa-0210",
+      "lang": "it",
+      "type": "unanswerable",
+      "question": "Qual è la procedura specifica e i moduli da compilare per comunicare ufficialmente con le autorità competenti in caso di necessità di cooperazione?",
+      "expected": [],
+      "answer": "Le disposizioni recuperate non rispondono a questa domanda.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.6557770371437073,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.16,
+        "dense": 6.06,
+        "lexical": 14.68,
+        "fuse": 0.11,
+        "rerank": 4629.37,
+        "cosine": 1.34,
+        "generate": 6413.05
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 48.41,
+        "first_passages_ms": 4679.56
+      }
+    },
+    {
+      "id": "qa-0214",
+      "lang": "it",
+      "type": "unanswerable",
+      "question": "Qual è la procedura esatta per presentare la documentazione tecnica relativa alla descrizione del modello di IA alle autorità competenti?",
+      "expected": [],
+      "answer": "I fornitori di modelli di IA per finalità generali devono redigere e mantenere aggiornata la documentazione tecnica, che include il processo di addestramento, di prova e i risultati della valutazione [7]. Tale documentazione deve essere tenuta a disposizione affinché possa essere trasmessa, su richiesta, all'ufficio per l'IA e alle autorità nazionali competenti [7]. Per i sistemi di IA ad alto rischio, la documentazione tecnica deve essere redatta prima dell'immissione sul mercato o della messa in servizio e deve fornire alle autorità informazioni chiare e comprensibili per valutare la conformità [2]. Inoltre, il fornitore deve conservare la documentazione tecnica per un periodo che termina 10 anni dopo che il sistema ad alto rischio è stato immesso sul mercato o messo in servizio [10].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9759464263916016,
+      "cited": [
+        "aia/art_53/par_1/pt_a",
+        "aia/art_11/par_1",
+        "aia/art_18/par_1"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.76,
+        "dense": 6.33,
+        "lexical": 26.26,
+        "fuse": 0.1,
+        "rerank": 4383.74,
+        "cosine": 1.35,
+        "generate": 9594.96
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 57.89,
+        "first_passages_ms": 4443.41,
+        "first_token_ms": 11306.09
+      }
+    },
+    {
+      "id": "mh-0014",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If a company is part of a voluntary code of practice for identifying AI-generated content, how does the EU ensure that the code actually meets the legal requirements and is effective?",
+      "expected": [
+        "aia/art_50/par_7",
+        "aia/art_56/par_6"
+      ],
+      "answer": "The Commission encourages and facilitates the creation of codes of practice to help implement obligations regarding the detection, marking, and labelling of artificially generated or manipulated content [1]. To ensure compliance, the Commission assesses whether adhering to these codes is adequate to meet specific transparency obligations [1]. If the Commission decides a code of practice is inadequate, it may adopt an implementing act that specifies common rules for meeting those obligations [1]. Additionally, while not binding, recitals suggest the Commission may use these codes to support practical arrangements for making detection mechanisms accessible and helping the public distinguish AI-generated content [3].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.696784257888794,
+      "cited": [
+        "aia/art_50/par_7",
+        "aia/rct_135"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.7,
+        "dense": 6.02,
+        "lexical": 27.52,
+        "fuse": 0.09,
+        "rerank": 5191.62,
+        "expand": 122.92,
+        "cosine": 1.37,
+        "generate": 8300.82
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 61.98,
+        "first_passages_ms": 5378.29,
+        "first_token_ms": 11646.54
+      }
+    },
+    {
+      "id": "mh-0019",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If a company discovers that its high-risk AI system is no longer compliant with EU regulations, what must it do and what happens to its certificate?",
+      "expected": [
+        "aia/art_20/par_1",
+        "aia/art_20/par_2",
+        "aia/art_44/par_3"
+      ],
+      "answer": "If a provider finds that a high-risk AI system they have placed on the market or put into service is not in conformity with the Regulation, they must immediately take necessary corrective actions to bring the system into compliance, withdraw it, disable it, or recall it as appropriate [2]. They are also required to inform the relevant distributors and, if applicable, the deployers, importers, and authorised representatives [2]. Regarding the certificate, if a notified body finds that an AI system no longer meets requirements, it may suspend or withdraw the certificate or impose restrictions, unless the provider ensures compliance through appropriate corrective action within a deadline set by the notified body [1]. The notified body must provide reasons for its decision, and an appeal procedure against such decisions is available [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9759464263916016,
+      "cited": [
+        "aia/art_20/par_1",
+        "aia/art_44/par_3"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 27.63,
+        "dense": 5.71,
+        "lexical": 28.06,
+        "fuse": 0.1,
+        "rerank": 4278.84,
+        "expand": 198.91,
+        "cosine": 1.49,
+        "generate": 8566.74
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 62.71,
+        "first_passages_ms": 4542.35,
+        "first_token_ms": 10651.88
+      }
+    },
+    {
+      "id": "mh-0020",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If our company develops a high-risk AI system for a toy that is already subject to safety rules requiring a post-market monitoring system, can we use our existing system instead of creating a new one under the AI Act?",
+      "expected": [
+        "aia/art_72/par_4",
+        "aia/anx_I/sec_A"
+      ],
+      "answer": "Yes, if your high-risk AI system is covered by Union harmonisation legislation that already requires a post-market monitoring system and plan, you have a choice [1]. To ensure consistency and avoid extra burdens, you can integrate the necessary elements required by the AI Act into your existing systems and plans, provided this achieves an equivalent level of protection [1]. This flexibility is intended to avoid unnecessary administrative burdens and costs [4] (note that Recital 64 is not binding).",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9161096215248108,
+      "cited": [
+        "aia/art_72/par_4",
+        "aia/rct_64"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 27.72,
+        "dense": 7.19,
+        "lexical": 44.23,
+        "fuse": 0.11,
+        "rerank": 5227.96,
+        "expand": 483.76,
+        "cosine": 1.42,
+        "generate": 8098.89
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_72/par_1"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 81.04,
+        "first_passages_ms": 5794.7,
+        "first_token_ms": 12255.19
+      }
+    },
+    {
+      "id": "mh-0023",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If a European Union agency is using a high-risk AI system and there's a concern about serious risks across multiple countries, who oversees the investigation and how is coordination handled?",
+      "expected": [
+        "aia/art_74/par_9",
+        "aia/art_74/par_11"
+      ],
+      "answer": "Market surveillance authorities and the Commission can propose joint activities, such as joint investigations, to address specific categories of high-risk AI systems that present a serious risk across two or more Member States [1]. These joint activities aim to promote compliance, identify non-compliance, raise awareness, or provide guidance [1]. To support these joint investigations, the AI Office shall provide coordination support [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.974821150302887,
+      "cited": [
+        "aia/art_74/par_11"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 32.93,
+        "dense": 5.96,
+        "lexical": 36.96,
+        "fuse": 0.13,
+        "rerank": 4967.92,
+        "expand": 0.03,
+        "cosine": 1.33,
+        "generate": 7238.31
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 77.31,
+        "first_passages_ms": 5046.98,
+        "first_token_ms": 11067.47
+      }
+    },
+    {
+      "id": "mh-0025",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What must importers do to ensure a high-risk AI system remains compliant during storage or transport, and what is their responsibility if a risk arises after the system is placed on the market?",
+      "expected": [
+        "aia/art_23/par_4",
+        "aia/art_23/par_7"
+      ],
+      "answer": "Importers must ensure that storage or transport conditions do not jeopardize the high-risk AI system's compliance with the requirements set out in Section 2 while the system is under their responsibility [1]. If a high-risk AI system presents a risk, the importer must inform the provider, the authorised representative, and the market surveillance authorities [7]. Additionally, importers are required to cooperate with relevant competent authorities in any actions they take regarding a high-risk AI system they have placed on the market, specifically to reduce and mitigate the risks it poses [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9988664388656616,
+      "cited": [
+        "aia/art_23/par_4",
+        "aia/art_23/par_2",
+        "aia/art_23/par_7"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 27.59,
+        "dense": 5.92,
+        "lexical": 27.75,
+        "fuse": 0.12,
+        "rerank": 3949.32,
+        "expand": 347.81,
+        "cosine": 1.39,
+        "generate": 7776.81
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 62.86,
+        "first_passages_ms": 4361.86,
+        "first_token_ms": 10330.41
+      }
+    },
+    {
+      "id": "mh-0034",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What must a company do to ensure that a high-risk AI system is safe and fits its intended use, especially when some risks cannot be fully removed?",
+      "expected": [
+        "aia/art_9/par_6",
+        "aia/art_9/par_5"
+      ],
+      "answer": "To ensure a high-risk AI system is safe and used as intended, companies must implement a risk management system that is a continuous, iterative process throughout the system's entire lifecycle [4]. This process involves identifying and analyzing known and foreseeable risks to health, safety, or fundamental rights, as well as evaluating risks from potential misuse [4]. When risks cannot be fully eliminated through design and development, companies must implement adequate mitigation and control measures to ensure that the remaining risks are considered acceptable [3]. Additionally, companies must provide the necessary information and, where appropriate, training to those deploying the system [3]. Finally, deployers must take appropriate technical and organizational measures to ensure the system is used according to its accompanying instructions for use [7].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.976669192314148,
+      "cited": [
+        "aia/art_9/par_2",
+        "aia/art_9/par_5",
+        "aia/art_26/par_1"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.44,
+        "dense": 6.06,
+        "lexical": 23.6,
+        "fuse": 0.09,
+        "rerank": 4144.75,
+        "expand": 577.18,
+        "cosine": 1.41,
+        "generate": 8514.17
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 57.29,
+        "first_passages_ms": 4781.1,
+        "first_token_ms": 10728.48
+      }
+    },
+    {
+      "id": "mh-0035",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What must a company do to prove that their high-risk AI system complies with EU regulations, and what information must be included in the document they create?",
+      "expected": [
+        "aia/art_47/par_1",
+        "aia/art_47/par_2"
+      ],
+      "answer": "To prove compliance, providers must draw up technical documentation before the high-risk AI system is placed on the market or put into service [2]. This documentation must be kept up to date and demonstrate that the system complies with the required rules [2]. The documentation must contain at least the elements specified in Annex IV, which includes a copy of the EU declaration of conformity [2][3]. Additionally, providers must implement a quality management system that includes written policies, procedures, and instructions regarding technical specifications, design verification, testing procedures, and record-keeping [6][9][10][11].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9817357659339905,
+      "cited": [
+        "aia/art_11/par_1",
+        "aia/anx_IV/pt_8",
+        "aia/art_17/par_1/pt_e",
+        "aia/art_17/par_1/pt_k",
+        "aia/art_17/par_1/pt_d",
+        "aia/art_17/par_1/pt_b"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.3,
+        "dense": 7.25,
+        "lexical": 23.35,
+        "fuse": 0.12,
+        "rerank": 3648.98,
+        "expand": 2624.8,
+        "cosine": 1.19,
+        "generate": 7790.59
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 58.2,
+        "first_passages_ms": 6333.59,
+        "first_token_ms": 12270.08
+      }
+    },
+    {
+      "id": "mh-0038",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If a small company uses an AI system for financial services, which authority can check its compliance, and under what circumstances can that authority request access to the AI's source code?",
+      "expected": [
+        "aia/art_74/par_6",
+        "aia/art_74/par_13"
+      ],
+      "answer": "For high-risk AI systems used by financial institutions regulated by Union financial services law, the relevant national authority responsible for financial supervision acts as the market surveillance authority [7]. This authority may request access to the source code of a high-risk AI system only upon a reasoned request and when two conditions are met: the access is necessary to assess the system's conformity with specific requirements, and all other testing, auditing, or verification procedures based on provided documentation have been exhausted or proven insufficient [1]. Additionally, providers must grant competent authorities access to automatically generated logs of high-risk AI systems upon a reasoned request, provided the logs are under their control [9].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9241418242454529,
+      "cited": [
+        "aia/art_74/par_6",
+        "aia/art_74/par_13",
+        "aia/art_21/par_2"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.45,
+        "dense": 5.88,
+        "lexical": 26.77,
+        "fuse": 0.11,
+        "rerank": 5286.55,
+        "expand": 85.48,
+        "cosine": 1.3,
+        "generate": 8532.9
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 58.44,
+        "first_passages_ms": 5432.17,
+        "first_token_ms": 11657.81
+      }
+    },
+    {
+      "id": "mh-0055",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If a small company using an AI system suspects that another company is not following EU AI rules, what can it do, and how might the authorities get involved?",
+      "expected": [
+        "aia/art_75a/par_2",
+        "aia/art_85"
+      ],
+      "answer": "The provisions retrieved do not answer this question.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.8807970285415649,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.04,
+        "dense": 6.09,
+        "lexical": 23.0,
+        "fuse": 0.11,
+        "rerank": 4622.72,
+        "expand": 154.63,
+        "cosine": 1.38,
+        "generate": 6411.53
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 53.54,
+        "first_passages_ms": 4832.7
+      }
+    },
+    {
+      "id": "mh-0063",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What information must a company provide to other developers who want to use their general-purpose AI model in their own systems, and what details must be included about how the model was developed and trained?",
+      "expected": [
+        "aia/art_53/par_1/pt_b",
+        "aia/anx_XII/pt_2"
+      ],
+      "answer": "Providers of general-purpose AI models must draw up, keep up-to-date, and make available information and documentation to providers of AI systems who intend to integrate the model into their own systems [8]. This documentation must enable those developers to understand the model's capabilities and limitations and must include at least the elements set out in Annex XII [8]. Specifically, this information must include a general description of the model, such as its intended tasks, acceptable use policies, release date, distribution methods, architecture, number of parameters, input/output modalities, and the license [6]. Regarding development and training, the information must include a description of the model elements and development process, covering the technical means required for integration, the modality and format of inputs and outputs, and information on the data used for training, testing, and validation, including its type, provenance, and curation methodologies [3]. Additionally, the documentation must include details on the computational resources used for training, training time, design specifications, training methodologies, and the key design choices made [4][11].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9591543078422546,
+      "cited": [
+        "aia/art_53/par_1/pt_b",
+        "aia/anx_XII/pt_1",
+        "aia/anx_XII/pt_2",
+        "aia/anx_XI/sec_1/pt_2/pt_d",
+        "aia/anx_XI/sec_1/pt_2/pt_b"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 28.71,
+        "dense": 6.07,
+        "lexical": 29.77,
+        "fuse": 0.09,
+        "rerank": 4793.15,
+        "expand": 0.03,
+        "cosine": 1.27,
+        "generate": 9537.91
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_XII/pt_1"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 65.81,
+        "first_passages_ms": 4860.68,
+        "first_token_ms": 11080.03
+      }
+    },
+    {
+      "id": "mh-0065",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What must a company do if it has not registered its high-risk AI system in the EU database, and what happens to the information after registration?",
+      "expected": [
+        "aia/art_83/par_1/pt_e",
+        "aia/art_71/par_4"
+      ],
+      "answer": "The provisions retrieved do not answer this question.",
+      "abstained": true,
+      "reason": "model",
+      "top_relevance": 0.9835969805717468,
+      "cited": [],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.54,
+        "dense": 6.13,
+        "lexical": 22.06,
+        "fuse": 0.1,
+        "rerank": 3365.62,
+        "expand": 88.88,
+        "cosine": 1.22,
+        "generate": 6234.79
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_71/par_2",
+        "aia/art_71/par_5",
+        "aia/art_49/par_1"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 56.16,
+        "first_passages_ms": 3512.29
+      }
+    },
+    {
+      "id": "mh-0067",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If a product needs a third-party assessment for reasons like radio spectrum use rather than health or safety risks, does it still count as a high-risk AI system under the rules?",
+      "expected": [
+        "aia/art_6/par_1c",
+        "aia/art_6/par_1"
+      ],
+      "answer": "No, such a product does not count toward the high-risk classification. If a product is required to undergo a third-party conformity assessment solely due to risks other than health and safety, such as risks relating to the distribution of radio spectrum or electromagnetic interference that do not affect health and safety, it shall not be considered as fulfilling the condition for being high-risk [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9980121850967407,
+      "cited": [
+        "aia/art_6/par_1c"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.95,
+        "dense": 6.25,
+        "lexical": 29.96,
+        "fuse": 0.11,
+        "rerank": 4488.13,
+        "expand": 2.06,
+        "cosine": 0.86,
+        "generate": 7388.05
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 62.72,
+        "first_passages_ms": 4554.23,
+        "first_token_ms": 10782.7
+      }
+    },
+    {
+      "id": "mh-0068",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What should an importer do if they suspect a high-risk AI system doesn't meet EU law requirements or has fake documentation, especially if it poses a risk to people's safety or rights?",
+      "expected": [
+        "aia/art_23/par_2",
+        "aia/art_79/par_1"
+      ],
+      "answer": "If an importer has sufficient reason to believe a high-risk AI system does not comply with the Regulation, is falsified, or is accompanied by falsified documentation, they must not place the system on the market until it has been brought into conformity [1]. If the high-risk AI system presents a risk to the health or safety of persons, or to their fundamental rights, the importer must inform the provider, the authorised representative, and the market surveillance authorities [1][2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9942697286605835,
+      "cited": [
+        "aia/art_23/par_2",
+        "aia/art_79/par_1"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.84,
+        "dense": 6.32,
+        "lexical": 29.62,
+        "fuse": 0.09,
+        "rerank": 4372.03,
+        "expand": 1884.26,
+        "cosine": 1.51,
+        "generate": 7401.55
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 64.2,
+        "first_passages_ms": 6322.41,
+        "first_token_ms": 12277.42
+      }
+    },
+    {
+      "id": "mh-0069",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If our company is developing an AI system for use in unmanned aircraft, what must we do before testing it in real-world conditions?",
+      "expected": [
+        "aia/art_60a/par_5/pt_a",
+        "aia/anx_I/sec_B"
+      ],
+      "answer": "To test a high-risk AI system in real-world conditions, you must first draw up a real-world testing plan and submit it to the market surveillance authority in the Member State where the testing will occur [4]. This authority must approve both the testing and the plan, though if they do not respond within 30 days, it is considered approved unless national law requires explicit authorization [9]. You must also obtain freely-given informed consent from the subjects of the testing prior to their participation [1]. This consent requires providing clear information regarding the testing's nature, objectives, duration, the subjects' rights to withdraw without detriment, and arrangements for reversing AI decisions [1]. Additionally, you must register the testing with a Union-wide unique single identification number, subject to specific rules depending on the type of high-risk AI system [10]. If you are cooperating with deployers, you must inform them of all relevant aspects of the testing and conclude an agreement specifying your respective roles and responsibilities [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.729519784450531,
+      "cited": [
+        "aia/art_60/par_4/pt_a",
+        "aia/art_60/par_4/pt_b",
+        "aia/art_61/par_1",
+        "aia/art_60/par_4/pt_c",
+        "aia/art_60/par_4/pt_h"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 30.66,
+        "dense": 7.2,
+        "lexical": 26.73,
+        "fuse": 0.11,
+        "rerank": 3585.54,
+        "expand": 2.45,
+        "cosine": 0.98,
+        "generate": 9818.42
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 66.08,
+        "first_passages_ms": 3655.46,
+        "first_token_ms": 9842.16
+      }
+    },
+    {
+      "id": "mh-0076",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What must a company do after reporting a serious incident involving their AI system, and who else needs to be informed?",
+      "expected": [
+        "aia/art_73/par_6",
+        "aia/art_73/par_7"
+      ],
+      "answer": "After reporting a serious incident, the provider must immediately perform necessary investigations regarding the incident and the AI system, which includes conducting a risk assessment and taking corrective action [1]. During these investigations, the provider must cooperate with competent authorities and, if relevant, the concerned notified body [1]. The provider is also prohibited from altering the AI system in a way that might affect the evaluation of the incident's causes before informing the competent authorities of such an action [1]. Regarding who else is informed, deployers who identify a serious incident must immediately inform the provider first, followed by the importer or distributor and the relevant market surveillance authorities [2]. Additionally, if the incident involves a high-risk AI system subject to the AI Office, the report is made to the AI Office, which then transmits the information to the relevant Member State's market surveillance authority [7].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9845753908157349,
+      "cited": [
+        "aia/art_73/par_6",
+        "aia/art_26/par_5",
+        "aia/art_75/par_1a"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.46,
+        "dense": 6.02,
+        "lexical": 18.51,
+        "fuse": 0.1,
+        "rerank": 3597.48,
+        "expand": 339.83,
+        "cosine": 1.52,
+        "generate": 8782.79
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_73/par_11",
+        "aia/art_73/par_8"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 52.23,
+        "first_passages_ms": 3991.58,
+        "first_token_ms": 9944.12
+      }
+    },
+    {
+      "id": "mh-0083",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What kind of expertise and resources must a notified body have to properly assess AI systems and ensure compliance?",
+      "expected": [
+        "aia/art_31/par_2",
+        "aia/art_31/par_11"
+      ],
+      "answer": "Notified bodies must have permanent availability of sufficient administrative, technical, legal, and scientific personnel [1]. These staff members must possess experience and knowledge regarding the relevant types of AI systems, data, data computing, and the requirements set out in Section 2 [1]. Additionally, notified bodies must have sufficient internal competences to effectively evaluate any tasks they conduct through external parties on their behalf [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9609517455101013,
+      "cited": [
+        "aia/art_31/par_11"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.87,
+        "dense": 5.99,
+        "lexical": 17.66,
+        "fuse": 0.09,
+        "rerank": 3699.62,
+        "expand": 1362.43,
+        "cosine": 1.17,
+        "generate": 7452.52
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 50.05,
+        "first_passages_ms": 5113.68,
+        "first_token_ms": 11240.99
+      }
+    },
+    {
+      "id": "mh-0098",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "How long must a company keep the documentation and declaration for a high-risk AI system available to national authorities, and what must be included in the declaration?",
+      "expected": [
+        "aia/art_18/par_1",
+        "aia/art_47"
+      ],
+      "answer": "Providers must keep the technical documentation, quality management system documentation, documentation on approved changes, decisions from notified bodies, and the EU declaration of conformity available to national competent authorities for 10 years after the high-risk AI system has been placed on the market or put into service [1][2]. An authorised representative must also keep the provider's contact details, the EU declaration of conformity, the technical documentation, and any applicable certificate available for this same 10-year period [5]. The EU declaration of conformity must identify the high-risk AI system [1] and state that the system meets the requirements set out in Section 2 [11]. Additionally, the declaration must contain the information specified in Annex V and be translated into a language easily understood by the national competent authorities of the Member States where the system is placed on the market or made available [11].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9956685304641724,
+      "cited": [
+        "aia/art_47/par_1",
+        "aia/art_18/par_1",
+        "aia/art_22/par_3/pt_b",
+        "aia/art_47/par_2"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 28.17,
+        "dense": 5.94,
+        "lexical": 32.26,
+        "fuse": 0.1,
+        "rerank": 4653.4,
+        "expand": 913.37,
+        "cosine": 1.19,
+        "generate": 8975.12
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/anx_V"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 67.82,
+        "first_passages_ms": 5636.18,
+        "first_token_ms": 11900.14
+      }
+    },
+    {
+      "id": "mh-0106",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "How do notified bodies involved in assessing high-risk AI systems work together to ensure consistent evaluations?",
+      "expected": [
+        "aia/art_38/par_2",
+        "aia/art_38/par_1"
+      ],
+      "answer": "The Commission ensures that appropriate coordination and cooperation between notified bodies active in high-risk AI system conformity assessment procedures are established and operated through a sectoral group of notified bodies [1]. Additionally, notified bodies must be independent of the provider of a high-risk AI system, any other operator with an economic interest in the assessed systems, and any competitors of the provider [6].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9732407331466675,
+      "cited": [
+        "aia/art_38/par_1",
+        "aia/art_31/par_4"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 20.9,
+        "dense": 7.12,
+        "lexical": 20.18,
+        "fuse": 0.09,
+        "rerank": 4168.37,
+        "expand": 1369.98,
+        "cosine": 1.45,
+        "generate": 7662.6
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_31/par_12"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 49.45,
+        "first_passages_ms": 5589.66,
+        "first_token_ms": 11986.47
+      }
+    },
+    {
+      "id": "mh-0111",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What happens if a company fails to provide requested information to the AI Office when it has been formally ordered to do so?",
+      "expected": [
+        "aia/art_75c/par_5/pt_b",
+        "aia/art_75c/par_4/pt_b"
+      ],
+      "answer": "If the AI Office adopts a decision to order information, a failure to comply with that decision may result in administrative fines [1]. The AI Office may also adopt a decision to impose periodic penalty payments to compel the operator to comply with the ordered information request [3]. These penalty payments must be effective and proportionate, and they may not exceed 5% of the operator's average daily income or worldwide annual turnover from the preceding financial year per day [3]. Additionally, supplying incorrect, incomplete, or misleading information in response to a request to the AI Office is subject to administrative fines [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.5331544280052185,
+      "cited": [
+        "aia/art_75c/par_4",
+        "aia/art_75c/par_5"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.92,
+        "dense": 5.97,
+        "lexical": 21.14,
+        "fuse": 0.1,
+        "rerank": 4887.42,
+        "expand": 2103.66,
+        "cosine": 1.44,
+        "generate": 8880.42
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_75c/par_6"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 52.35,
+        "first_passages_ms": 7045.27,
+        "first_token_ms": 13760.49
+      }
+    },
+    {
+      "id": "mh-0116",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What information must a company provide when registering a high-risk AI system used in law enforcement, migration, or border control, and how should it be handled in the EU database?",
+      "expected": [
+        "aia/art_49/par_4/pt_a",
+        "aia/anx_VIII"
+      ],
+      "answer": "For high-risk AI systems in the areas of law enforcement, migration, asylum, and border control management, registration must be completed in a secure, non-public section of the EU database [1][6]. This restricted section is only accessible to the Commission and specific national market surveillance authorities [1][6]. The information to be provided includes specific details from Annex VIII (Sections A, B, and C) and Annex IX, though electronic instructions for use are not required for these specific systems [6][9]. Additionally, the database may contain the names and contact details of natural persons authorized to represent the provider or deployer [5]. Note that Recital 131, which suggests the database should be user-friendly and include search functionalities, is not binding [1].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9976769089698792,
+      "cited": [
+        "aia/rct_131",
+        "aia/art_49/par_4",
+        "aia/anx_VIII/sec_A/pt_12",
+        "aia/art_71/par_5"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 27.4,
+        "dense": 6.11,
+        "lexical": 27.21,
+        "fuse": 0.11,
+        "rerank": 4122.96,
+        "expand": 830.4,
+        "cosine": 1.62,
+        "generate": 9082.1
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 61.99,
+        "first_passages_ms": 5017.44,
+        "first_token_ms": 11489.42
+      }
+    },
+    {
+      "id": "mh-0120",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "Can independent experts be consulted by EU authorities to help assess AI systems, and who is responsible for choosing the organizations that provide this support?",
+      "expected": [
+        "aia/art_84/par_2",
+        "aia/art_84/par_1"
+      ],
+      "answer": "Yes, independent experts can be consulted by various EU authorities to assist with different tasks. The Commission may appoint independent experts from a scientific panel to carry out evaluations on its behalf [7]. To assist in monitoring compliance and providing specific expertise, the AI Office may also appoint independent external experts and auditors [10]. Additionally, Union AI testing support structures can provide independent technical or scientific advice when requested by the Board, the Commission, or market surveillance authorities [3]. Regarding the selection of experts for the scientific panel, the Commission selects them based on their scientific or technical expertise in AI, ensuring they are independent from AI providers and can work objectively [4].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.8933094143867493,
+      "cited": [
+        "aia/art_92/par_2",
+        "aia/art_75a/par_7",
+        "aia/art_84/par_2",
+        "aia/art_68/par_2"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.18,
+        "dense": 6.19,
+        "lexical": 22.76,
+        "fuse": 0.12,
+        "rerank": 4593.89,
+        "expand": 0.03,
+        "cosine": 1.28,
+        "generate": 8492.96
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_68/par_1",
+        "aia/art_68/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 55.51,
+        "first_passages_ms": 4651.13,
+        "first_token_ms": 10794.43
+      }
+    },
+    {
+      "id": "mh-0138",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What must a company do to manage risks when developing a high-risk AI system, especially when combining different requirements?",
+      "expected": [
+        "aia/art_9/par_1",
+        "aia/art_9/par_4"
+      ],
+      "answer": "A company must establish, implement, document, and maintain a risk management system for high-risk AI systems [10]. This system must be a continuous, iterative process run throughout the entire lifecycle of the system, involving regular systematic reviews and updates [5]. The process includes identifying and analyzing known and reasonably foreseeable risks to health, safety, or fundamental rights, as well as estimating risks from foreseeable misuse [5]. To manage these risks, companies should aim to eliminate or reduce them through design and development as far as technically feasible, or implement mitigation and control measures for risks that cannot be eliminated [3]. If a provider is already subject to internal risk management requirements under other Union laws, the aspects of this risk management system may be part of, or combined with, those existing procedures [4].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.957912266254425,
+      "cited": [
+        "aia/art_9/par_1",
+        "aia/art_9/par_2",
+        "aia/art_9/par_5",
+        "aia/art_9/par_10"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 24.5,
+        "dense": 7.31,
+        "lexical": 21.04,
+        "fuse": 0.11,
+        "rerank": 3521.59,
+        "expand": 0.02,
+        "cosine": 1.52,
+        "generate": 8468.34
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_9/par_2"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 54.03,
+        "first_passages_ms": 3577.7,
+        "first_token_ms": 9393.69
+      }
+    },
+    {
+      "id": "mh-0141",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "How should national authorities work together when running AI regulatory sandboxes, and what kind of help should they offer to participants?",
+      "expected": [
+        "aia/art_57/par_13",
+        "aia/art_57/par_6"
+      ],
+      "answer": "National competent authorities should coordinate their activities and cooperate within the framework of the Board, and they may support the joint establishment and operation of sandboxes [3]. They should design and implement sandboxes to facilitate cross-border cooperation [9] and may cooperate with other national authorities to ensure consistent practices [4]. Regarding participants, competent authorities must provide guidance on regulatory expectations and how to fulfill the requirements and obligations of the Regulation [12]. They should also provide guidance, supervision, and support to identify risks to health, safety, and fundamental rights [10]. Additionally, upon request, authorities must provide written proof of activities carried out in the sandbox and an exit report detailing results and learning outcomes [12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9896718263626099,
+      "cited": [
+        "aia/art_57/par_14",
+        "aia/art_57/par_13",
+        "aia/art_58/par_4",
+        "aia/art_57/par_7",
+        "aia/art_57/par_6"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 25.31,
+        "dense": 6.37,
+        "lexical": 25.71,
+        "fuse": 0.1,
+        "rerank": 4061.67,
+        "expand": 0.03,
+        "cosine": 1.22,
+        "generate": 8157.14
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_57/par_14",
+        "aia/art_57/par_7"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 59.09,
+        "first_passages_ms": 4122.45,
+        "first_token_ms": 9944.41
+      }
+    },
+    {
+      "id": "mh-0142",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If a high-risk AI system that is part of a medical device causes a serious incident, which incidents must be reported and to whom?",
+      "expected": [
+        "aia/art_73/par_10",
+        "aia/art_3/pt_49/pt_c"
+      ],
+      "answer": "For high-risk AI systems that are safety components of devices or are themselves devices covered by Regulations (EU) 2017/745 and (EU) 2017/746, the notification of serious incidents is limited to those involving the infringement of obligations under Union law intended to protect fundamental rights [2][3]. These incidents must be reported to the national competent authority chosen for that purpose by the Member States where the incident occurred [2].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9893474578857422,
+      "cited": [
+        "aia/art_73/par_10",
+        "aia/art_3/pt_49"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.91,
+        "dense": 6.18,
+        "lexical": 23.15,
+        "fuse": 0.09,
+        "rerank": 3233.66,
+        "expand": 446.12,
+        "cosine": 1.37,
+        "generate": 7313.97
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_73/par_11"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 54.55,
+        "first_passages_ms": 3736.11,
+        "first_token_ms": 9755.47
+      }
+    },
+    {
+      "id": "mh-0144",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "Can a national authority investigate a company's compliance with the AI Act on behalf of the AI Office, and what are the rules for using the information gathered?",
+      "expected": [
+        "aia/art_75a/par_8",
+        "aia/art_75a/par_5"
+      ],
+      "answer": "At the request of the AI Office, a competent market surveillance authority of a Member State may carry out investigations, inspections, or other fact-finding measures in its own territory on behalf and for the account of the AI Office to establish if there has been an infringement [1]. The officials responsible for these measures must exercise their powers in accordance with their national law [1]. Regarding the use of information, information obtained from monitoring actions shall be shared with the relevant competent authorities of the Member States [6].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9916841983795166,
+      "cited": [
+        "aia/art_75a/par_5",
+        "aia/art_75a/par_7"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.59,
+        "dense": 6.02,
+        "lexical": 22.92,
+        "fuse": 0.1,
+        "rerank": 4539.0,
+        "expand": 109.94,
+        "cosine": 1.4,
+        "generate": 8070.97
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 56.82,
+        "first_passages_ms": 4707.56,
+        "first_token_ms": 11241.69
+      }
+    },
+    {
+      "id": "mh-0145",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What must a company ensure before testing an AI system in real-world conditions with people, to make sure participants are properly informed and protected?",
+      "expected": [
+        "aia/art_61/par_1",
+        "aia/art_61/par_2"
+      ],
+      "answer": "To test high-risk AI systems in real-world conditions, companies must obtain freely-given informed consent from subjects prior to their participation [4]. This information must include the nature and objectives of the testing, any possible inconveniences, the expected duration, and the participants' rights to refuse or withdraw at any time without detriment [4]. Participants must also be informed of arrangements for requesting the reversal or disregarding of the AI system's decisions [4]. Additionally, if the testing involves persons belonging to vulnerable groups due to age or disability, they must be appropriately protected [7]. Finally, if the company is cooperating with deployers, those deployers must be informed of all relevant aspects of the testing and provided with instructions for use [6].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9609517455101013,
+      "cited": [
+        "aia/art_61/par_1",
+        "aia/art_60/par_4/pt_g",
+        "aia/art_60/par_4/pt_h"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 23.52,
+        "dense": 6.24,
+        "lexical": 24.75,
+        "fuse": 0.11,
+        "rerank": 3836.73,
+        "expand": 473.43,
+        "cosine": 1.14,
+        "generate": 9012.46
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_60/par_4/pt_i"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 55.74,
+        "first_passages_ms": 4367.47,
+        "first_token_ms": 10837.71
+      }
+    },
+    {
+      "id": "mh-0148",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "What must a notifying authority do if it finds that a notified body is no longer meeting required standards or is not fulfilling its duties?",
+      "expected": [
+        "aia/art_36/par_4",
+        "aia/art_36/par_7"
+      ],
+      "answer": "If a notifying authority has reason to believe a notified body no longer meets requirements or is failing its obligations, it must investigate the matter with utmost diligence without delay [1]. During this process, the authority must inform the notified body of the objections and allow it to present its views [1]. If the authority concludes the body is non-compliant, it shall restrict, suspend, or withdraw the designation depending on the seriousness of the failure [1]. The authority must then immediately inform the Commission and other Member States [1]. Additionally, the authority must assess the impact on issued certificates, submit a report to the Commission and Member States within three months, and require the body to suspend or withdraw any certificates that were unduly issued [9]. Finally, the authority must take steps to ensure the notified body's files are kept and made available to other notifying authorities or market surveillance authorities upon request [10].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.9998601675033569,
+      "cited": [
+        "aia/art_36/par_4",
+        "aia/art_36/par_7",
+        "aia/art_36/par_6"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 27.1,
+        "dense": 7.57,
+        "lexical": 12.13,
+        "fuse": 0.1,
+        "rerank": 3262.2,
+        "expand": 179.44,
+        "cosine": 1.21,
+        "generate": 8848.66
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_36/par_6",
+        "aia/art_36/par_5"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 47.94,
+        "first_passages_ms": 3491.18,
+        "first_token_ms": 9277.05
+      }
+    },
+    {
+      "id": "mh-0152",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "If a person participating in real-world testing of a product withdraws their consent, what rights do they have regarding their personal data and who is responsible if they suffer harm during the testing?",
+      "expected": [
+        "aia/art_60/par_5",
+        "aia/art_60/par_9"
+      ],
+      "answer": "A person participating in real-world testing, or their legally designated representative, may withdraw their informed consent at any time without needing to provide a justification and without suffering any detriment [2]. Upon withdrawing consent, they may request the immediate and permanent deletion of their personal data [2]. Regarding liability, the provider or prospective provider is liable under applicable Union and national liability law for any damage caused during the course of their real-world testing [4].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.8577680587768555,
+      "cited": [
+        "aia/art_60/par_5",
+        "aia/art_60/par_9"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 26.73,
+        "dense": 7.06,
+        "lexical": 16.99,
+        "fuse": 0.1,
+        "rerank": 4413.27,
+        "expand": 350.74,
+        "cosine": 1.28,
+        "generate": 7275.85
+      },
+      "coverage": null,
+      "acceptable": [],
+      "marks_ms": {
+        "first_candidates_ms": 51.99,
+        "first_passages_ms": 4817.77,
+        "first_token_ms": 10762.63
+      }
+    },
+    {
+      "id": "mh-0158",
+      "lang": "en",
+      "type": "multi_hop",
+      "question": "How should a country ensure that the organizations checking product compliance are fair and independent?",
+      "expected": [
+        "aia/art_28/par_1",
+        "aia/art_28/par_3"
+      ],
+      "answer": "Each Member State must establish or designate at least one notifying authority and at least one market surveillance authority [4]. These national competent authorities are required to exercise their powers independently, impartially, and without bias to ensure the objectivity of their tasks [4]. Additionally, notified bodies must remain independent of the provider of a high-risk AI system they are assessing, as well as independent from any other operator with an economic interest in those systems or from the provider's competitors [12].",
+      "abstained": false,
+      "reason": "answered",
+      "top_relevance": 0.21206879615783691,
+      "cited": [
+        "aia/art_70/par_1",
+        "aia/art_31/par_4"
+      ],
+      "retried": false,
+      "timings_ms": {
+        "embed": 22.19,
+        "dense": 6.51,
+        "lexical": 5.94,
+        "fuse": 0.1,
+        "rerank": 4354.15,
+        "expand": 0.02,
+        "cosine": 1.35,
+        "generate": 7734.75
+      },
+      "coverage": null,
+      "acceptable": [
+        "aia/art_28/par_4",
+        "aia/art_28/par_5"
+      ],
+      "marks_ms": {
+        "first_candidates_ms": 35.89,
+        "first_passages_ms": 4391.79,
+        "first_token_ms": 10497.95
+      }
+    }
+  ]
+}
