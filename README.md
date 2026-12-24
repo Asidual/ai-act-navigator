@@ -69,8 +69,7 @@ flowchart TB
   J --> GS[("Frozen test set:<br/>a tuning split and a reporting split")]
   GS --> E["Every retrieval setup and the answer path are run on it<br/>(recall@k, MRR, abstention, citations, latency)"]
   E --> RR["Results report, generated from the committed run files"]
-  RR -.-> CI["CI gate: a pull request fails if quality drops<br/>(baseline from a Linux CI run)"]:::next
-  classDef next stroke-dasharray: 5 5
+  RR --> CI["CI gate: a pull request fails if quality drops<br/>(baseline from a Linux CI run)"]
 ```
 
 Changes are judged by numbers, not by impressions: the test set is fixed before any tuning, choices are tuned on one split and reported on the other, and every result in [eval/results/](eval/results/README.md) comes from a file in the repository. The test set is synthetic (written and judged by models, not reviewed by a person), and every results table says so.
@@ -101,6 +100,27 @@ The table above was measured before cross-reference expansion. On the English it
 
 - **Today:** Python, FastAPI (streaming answers), LangGraph, Postgres + pgvector (embedded, no Docker), local embedding and reranking models (sentence-transformers), local LLMs through Ollama and LiteLLM, React + TypeScript, GitHub Actions. How the pieces fit: [Architecture](#architecture); which models: [Models](#models).
 - **Next:** a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
+
+## Run it
+
+Needs [uv](https://docs.astral.sh/uv/), Node.js and, for the answers, [Ollama](https://ollama.com) with `gemma4:26b` (18 GB). The first index build downloads the embedding model (1.1 GB), the first search the reranker (2.2 GB).
+
+```
+cd backend
+uv sync
+uv run navigator corpus build
+uv run navigator index build --embedder e5-base
+uv run navigator search "Who must carry out a fundamental rights impact assessment?" --lang en
+```
+
+Web UI, in two terminals from the repository root:
+
+```
+cd backend && uv run uvicorn navigator.api.main:app     # API on :8000
+cd frontend && npm install && npm run dev               # UI on http://localhost:5173
+```
+
+Tests: `uv run pytest -q -m "not db"` in `backend/`, `npm test` in `frontend/`. Every tool, model and option is in [docs/SETUP.md](docs/SETUP.md).
 
 ## Architecture
 
@@ -250,7 +270,7 @@ The web UI is built to show the machinery, not only the answers ([docs/DEMO.md](
 - **Assessment:** 60–100 system descriptions with the expected category, role and obligations. Borderline cases are marked as contested.
 - **Ablations:** dense vs hybrid vs hybrid + rerank vs contextual retrieval vs long context; local vs cloud vs routed.
 - **Results:** [eval/results/README.md](eval/results/README.md), generated from the committed run files. A CI gate fails a pull request when recall@5 or MRR on the fast test subset drops by more than 0.02.
-- **Models:** embedder (`multilingual-e5-base` or `bge-m3`) and reranker (`bge-reranker-v2-m3`) are chosen by the benchmark on the `dev` split, on the reference machine (AMD Ryzen AI Max PRO 390, 48 GB RAM, CPU inference). The golden set is frozen; so far only `multilingual-e5-base` has been run, so the choice is still pending. Contextual retrieval (a generated context line per chunk) was measured on `dev` and is not the default: see the notes in the results.
+- **Models:** embedder (`multilingual-e5-base` or `bge-m3`) and reranker (`bge-reranker-v2-m3`) are chosen by the benchmark on the `dev` split, on the reference machine (AMD Ryzen AI Max PRO 390, 48 GB RAM, CPU inference). The golden set is frozen (now version 5, which adds 13 recital questions to `dev`; history in [eval/golden/README.md](eval/golden/README.md)). `multilingual-e5-base` is the embedder in use: `bge-m3` was run on `dev` and not adopted (see [Models](#models)). Contextual retrieval (a generated context line per chunk) was measured on `dev` and is not the default: see the notes in the results.
 
 ## Milestones
 
