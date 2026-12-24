@@ -3,7 +3,7 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-21 (golden v5: 13 recital questions in `dev`; the answer-context candidate fails its recital rule, not adopted) · branch `golden-v5`, merged into `main` locally, not pushed; 623 backend tests incl. 52 db or corpus, 61 frontend
+Last update: 2026-12-24 (golden v5: 13 recital questions in `dev`; the first answer-context candidate fails its recital rule, not adopted; a second one is being measured) · `main` pushed on 2026-12-24, current branch `answer-context-k12`, pushed, not merged; 623 backend tests incl. 52 db or corpus, 61 frontend
 
 ## To review (author) — golden v5, 2026-12-21
 
@@ -17,10 +17,12 @@ Asked by the author ("si, va bene, procedi con il golden v5"); ledger
       **fails** the recital rule fixed before the runs: `rc-0038` loses recital 31, the
       third recital in its list (the candidate still shows Art. 5(1)(c)). Elsewhere 16 items
       gain. Defaults unchanged.
-- [ ] Decision: try another candidate on `dev`? 12 passages without a cap cannot lose an
-      item (its 12 contain the 8), simulated shown recall 0.751 → 0.786 on v4; it needs a
-      retrieval run and three answer runs a side (about 2.5 h). Or drop it and move to
-      the next gaps (`[NO_ANSWER]` inside a sentence; sub-question search).
+- [ ] Second candidate, **started, not finished**: 12 passages without a cap (they contain
+      today's 8, so no item can lose shown recall). Rules fixed before the runs in the addendum
+      of `docs/superpowers/specs/2026-12-21-answer-context-design.md`. Committed so far: the
+      retrieval run (`dev-e5-base-hybrid_rerank-c50-answered-k12.json`) and the answer runs
+      base 1 and 2 and candidate 1. Missing: base run 3, candidate runs 2 and 3, and the
+      verdict of the gate in `eval/results/notes.md`. Until then the defaults do not change.
 - [ ] Calls made alone: 60 candidates instead of 36 (low yield of v1 recital items); 14
       then 13 approved instead of about 20; audit prompts rewritten (the v3 ones were not
       kept); the recital rule implemented as approved although "no item lost" already
@@ -69,7 +71,7 @@ Decisions only the author can take:
       `bge-m3` failed the `dev` gate. The text-search addendum and a reranker change are
       not pursued.
 - [x] Branches `request-traces` and `answer-context`: merged into `main` by fast-forward
-      on 2026-12-21 at the author's request, both deleted; `main` not pushed yet.
+      on 2026-12-21 at the author's request, both deleted; `main` pushed on 2026-12-24.
 - [x] Golden item `tr-mh-0116` (checked 2026-12-20; fixed in golden v5, 2026-12-21): the English and Italian official
       texts of Article 49(4)(a) differ (OJ 2024 and consolidated); `mh-0116` is right for
       English, its translation repeats the English list against the Italian text. Fix in a

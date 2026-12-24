@@ -2,7 +2,10 @@
 
 The web UI of AI Act Navigator: Vite + React + TypeScript, plain CSS, no component library.
 
-Two tabs.
+Three tabs.
+
+**Architecture**: the pipeline as clickable blocks, with live figures from `GET /v1/system`,
+and one provision as it is stored (embedded text, vector, full-text lexemes, cross-references).
 
 **Ask**: a question (English or Italian) gets an answer written by the local model only
 from the retrieved provisions. The answer streams in; every citation is a chip that opens
@@ -50,6 +53,8 @@ The Vite dev server forwards `/v1/*` to the API. Columns with contexts on need t
   parsing, citation splitting, abstention reasons); `src/AskView.tsx`: the Ask tab.
 - `src/logic.ts`: pure helpers (error text, cross-column ranks, timings, formatting, the
   guard that drops stale responses), unit-tested in `src/*.test.ts`.
+- `src/ArchitectureView.tsx`, `src/architecture.ts`, `src/system.ts`: the Architecture tab.
+- `src/LiveProgress.tsx`, `src/TracePanel.tsx`: the live view and the trace under an answer.
 - `src/App.tsx` (tabs), `src/SearchExplorer.tsx`, `src/SearchColumn.tsx`,
   `src/ResultCard.tsx`, `src/styles.css`: the pages.
 
