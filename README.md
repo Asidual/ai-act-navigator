@@ -99,7 +99,7 @@ On the reporting split (`test`, 173 questions in English and Italian: 155 answer
 | Cited provisions that are expected or acceptable (citation precision) | 0.671 | |
 | Time per answer, median, on a laptop CPU/iGPU | 12.9 s (first word after 11.2 s) | |
 
-- **Compared with the first `test` run** (2026-12-04: recall@5 0.840, 125 of 130 answered, 19.0 s): the test set has since gained 25 English questions that join several articles, the hardest kind, which is why recall is lower. Answers are a third faster. On the 130 answerable questions both runs share, the current one refused three more (122 answered against 125).
+- **Compared with the first `test` run** (2026-12-04: recall@5 0.840, 125 of 130 answered, 19.0 s): the test set has since gained 25 English questions that join several articles, the hardest kind (recall@5 0.58). On the 130 questions both runs share, recall is the same (0.840 and 0.837). Answers are a third faster. On those 130 the current run refused three more (122 answered against 125).
 - **Weakest point:** questions that need several articles.
 - **Not measured:** whether each cited passage supports its sentence; "answered" does not mean "answered right".
 

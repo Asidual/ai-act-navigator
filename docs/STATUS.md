@@ -3,7 +3,23 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-24 (golden v5: 13 recital questions in `dev`; the first answer-context candidate fails its recital rule, not adopted; a second one is being measured) · `main` pushed on 2026-12-24, current branch `answer-context-k12`, pushed, not merged; 623 backend tests incl. 52 db or corpus, 61 frontend
+Last update: 2026-12-28 (static showcase on GitHub Pages; the second answer-context candidate fails, the defaults stay at 8 passages; `test` re-run with the current configuration) · branch `showcase`, merged into `main` through a pull request
+
+## To review (author) — showcase, 2026-12-28
+
+Asked by the author: a static showcase from the real UI, MIT licence, published to `main`
+the same day. Design `docs/superpowers/specs/2026-12-28-showcase-design.md`.
+
+- [ ] The showcase: https://asidual.github.io/ai-act-navigator/ (nine recorded sessions, an
+      Architecture tab as recorded, a Results tab from the `test` run files).
+- [ ] `test` with the current configuration (golden v5, 173 questions, `50481c2`): recall@5
+      0.795, 147 of 155 answered, 17 of 18 refused, precision 0.671, p50 12.9 s
+      (`test-e5-base-hybrid_rerank-c50-answered-k8.json`, `test-gemma4-26b-c50-xpin3.json`).
+      On the 130 questions shared with the first run: same recall, three more refusals.
+- [ ] README rewritten: only the AI Act and the Q&A are presented as working.
+- [ ] Still to do, by a person: a 2-minute video; a review of a sample of the golden set.
+- [ ] Call made alone: the confirmation rule on `test` (`context-gate --rule test`), written
+      before the `dev` verdict and not used, since the candidate failed on `dev`.
 
 ## To review (author) — golden v5, 2026-12-21
 
