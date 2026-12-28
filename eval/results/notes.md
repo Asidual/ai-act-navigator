@@ -811,3 +811,31 @@ loss on 15 recital questions; the rule written for this candidate allowed none, 
 applied as written. The defaults stay at 8 passages and no cap; whether to try another
 candidate (12 passages without a cap cannot lose an item, by construction) is the
 author's call. The synthetic golden set and one embedder limit all of the above.
+
+## 12 passages without a cap: the second candidate fails (`dev`, 2026-12-28)
+
+Rules in the addendum of `docs/superpowers/specs/2026-12-21-answer-context-design.md`,
+written before the runs. Golden v5; all six answer runs at `1c617f8`, on the 99 original
+`dev` items (87 answerable, 12 unanswerable).
+
+Retrieval passes (`eval context-gate --rule recitals`): `recall@shown` 0.765 → 0.797
+(+0.032, interval +0.013 to +0.056), 10 items gained, none lost, recitals unchanged at
+0.923. The answers do not (`--rule answers`, means over three runs a side,
+`dev-gemma4-26b-c50-xpin3-orig-v5-run*.json` and `...-k12-orig-v5-run*.json`):
+
+| | 8 passages | 12 passages | Rule |
+|---|---|---|---|
+| Citation recall over all answerable items | 0.768 | 0.788 | +0.020 (**−0.020**, +0.058): the interval must be above 0 |
+| Unanswerable refused | 0.833 | 0.806 | ≥ 0.75 |
+| Answerable answered | 0.973 | 0.973 | ≥ 0.946 |
+| Citation precision | 0.706 | 0.729 | ≥ 0.60 |
+| First token, p50 | 11.0 s | 11.9 s | reported |
+
+**The candidate fails**: the gain is not distinguishable from noise, five questions cite
+more and three cite less, and the first token comes 0.9 s later. More of the right
+provisions in front of the model did not reliably become more of them cited. The defaults
+stay at 8 passages, and the candidate was not run on `test`.
+
+Two of the runs (candidate 2, base 3) were interrupted on 2026-12-21 and 22, the first by a
+model timeout, and resumed on 2026-12-28 from their checkpoints at the same commit and
+settings: 64 of the 99 answers of candidate 2 and 6 of base 3 are from the first session.
