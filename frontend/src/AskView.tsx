@@ -11,6 +11,7 @@ import {
 } from "./ask";
 import { reduceLive, startLive, type LiveState } from "./live";
 import LiveProgress from "./LiveProgress";
+import { SHOWCASE, skipWait } from "./replay";
 import { canSearch, describeError, formatRelevance } from "./logic";
 import { fetchScenarios, fetchSystem, type Scenario } from "./system";
 import TracePanel from "./TracePanel";
@@ -171,40 +172,42 @@ export default function AskView() {
   return (
     <>
       <section className="toolbar">
-        <form className="ask" onSubmit={submit}>
-          <input
-            className="question"
-            type="search"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Ask a question about the AI Act"
-            aria-label="Question"
-            maxLength={1000}
-            autoFocus
-          />
-          <div className="lang" role="radiogroup" aria-label="Language of the provisions and the answer">
-            {(["en", "it"] as const).map((l) => (
-              <button
-                key={l}
-                type="button"
-                role="radio"
-                aria-checked={lang === l}
-                className={lang === l ? "on" : ""}
-                onClick={() => setLang(l)}
-              >
-                {l.toUpperCase()}
-              </button>
-            ))}
-          </div>
-          <button type="submit" className="go" disabled={!canSearch(question)}>
-            Ask
-          </button>
-        </form>
+        {!SHOWCASE && (
+          <form className="ask" onSubmit={submit}>
+            <input
+              className="question"
+              type="search"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              placeholder="Ask a question about the AI Act"
+              aria-label="Question"
+              maxLength={1000}
+              autoFocus
+            />
+            <div className="lang" role="radiogroup" aria-label="Language of the provisions and the answer">
+              {(["en", "it"] as const).map((l) => (
+                <button
+                  key={l}
+                  type="button"
+                  role="radio"
+                  aria-checked={lang === l}
+                  className={lang === l ? "on" : ""}
+                  onClick={() => setLang(l)}
+                >
+                  {l.toUpperCase()}
+                </button>
+              ))}
+            </div>
+            <button type="submit" className="go" disabled={!canSearch(question)}>
+              Ask
+            </button>
+          </form>
+        )}
         {(shownScenarios.length > 0 || faultKeys.length > 0) && (
           <div className="demo-bar">
             {shownScenarios.length > 0 && (
               <div className="scenarios" role="group" aria-label="Demo scenarios">
-                <span className="label">Scenarios</span>
+                <span className="label">{SHOWCASE ? "Questions" : "Scenarios"}</span>
                 {shownScenarios.map((s) => (
                   <button
                     key={s.id}
@@ -222,7 +225,7 @@ export default function AskView() {
                 ))}
               </div>
             )}
-            {faultKeys.length > 0 && (
+            {!SHOWCASE && faultKeys.length > 0 && (
               <div className="faults" role="group" aria-label="Provoke a fault (demo mode)">
                 <span className="label">Provoke</span>
                 {faultKeys.map((key) => (
@@ -256,22 +259,35 @@ export default function AskView() {
                 Answers come only from the text of the AI Act. Every sentence cites the provision it
                 rests on; when the provisions do not answer, the assistant says so.
               </p>
-              <p className="examples">
-                Try:{" "}
-                {EXAMPLES[lang].map((ex) => (
-                  <button
-                    key={ex}
-                    type="button"
-                    className="example"
-                    onClick={() => {
-                      setQuestion(ex);
-                      void run(ex);
-                    }}
-                  >
-                    {ex}
-                  </button>
-                ))}
-              </p>
+              {SHOWCASE && <p>Pick one of the recorded questions above.</p>}
+              {!SHOWCASE && (
+                <p className="examples">
+                  Try:{" "}
+                  {EXAMPLES[lang].map((ex) => (
+                    <button
+                      key={ex}
+                      type="button"
+                      className="example"
+                      onClick={() => {
+                        setQuestion(ex);
+                        void run(ex);
+                      }}
+                    >
+                      {ex}
+                    </button>
+                  ))}
+                </p>
+              )}
+            </div>
+          )}
+          {SHOWCASE && scenario && phase !== "idle" && (
+            <div className="asked">
+              <p>{scenario.question}</p>
+              {busy && (
+                <button type="button" className="skip" onClick={skipWait}>
+                  Skip the wait
+                </button>
+              )}
             </div>
           )}
           {retried && phase !== "done" && (

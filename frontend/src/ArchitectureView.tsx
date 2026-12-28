@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ApiError, type Lang } from "./api";
 import { BLOCKS, type Block, type Lane } from "./architecture";
 import { describeError } from "./logic";
+import { loadRecording, SHOWCASE } from "./replay";
 import { fetchProvision, fetchSystem, type ProvisionView, type SystemFacts } from "./system";
 
 const LANES: { id: Lane; title: string; note: string }[] = [
@@ -29,7 +30,7 @@ export default function ArchitectureView() {
   }, []);
 
   if (error) return <p className="status error">{error}</p>;
-  if (!facts) return <p className="status">Reading the running system…</p>;
+  if (!facts) return <p className="status">{SHOWCASE ? "Loading the recorded system…" : "Reading the running system…"}</p>;
   const block = BLOCKS.find((b) => b.id === open) ?? BLOCKS[0];
 
   return (
@@ -166,6 +167,12 @@ function StoredProvision() {
     return () => controller.abort();
   }, [query]);
 
+  // The showcase has only the recorded provisions to choose from.
+  const [recorded, setRecorded] = useState<string[]>([DEFAULT_PROVISION]);
+  useEffect(() => {
+    if (SHOWCASE) loadRecording().then((r) => setRecorded(r.provisions)).catch(() => undefined);
+  }, []);
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     setQuery({ id: id.trim(), lang });
@@ -175,7 +182,15 @@ function StoredProvision() {
     <section className="stored" aria-label="A provision as stored">
       <form className="stored-form" onSubmit={submit}>
         <h3>A provision as stored</h3>
-        <input value={id} onChange={(e) => setId(e.target.value)} aria-label="Provision id" />
+        {SHOWCASE ? (
+          <select value={id} onChange={(e) => setId(e.target.value)} aria-label="Provision id">
+            {recorded.map((r) => (
+              <option key={r}>{r}</option>
+            ))}
+          </select>
+        ) : (
+          <input value={id} onChange={(e) => setId(e.target.value)} aria-label="Provision id" />
+        )}
         <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language">
           <option value="en">EN</option>
           <option value="it">IT</option>

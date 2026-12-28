@@ -1,0 +1,28 @@
+/* Only the static showcase uses these: the notice, the asked question, the results. */
+.showcase-notice {
+  display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: baseline; justify-content: space-between;
+  margin: 0 0 18px; padding: 11px 16px; border: 1px solid var(--rule); border-radius: var(--r-lg);
+  background: var(--sheet); color: var(--ink-soft);
+}
+.showcase-notice p { margin: 0; flex: 1 1 420px; max-width: 90ch; }
+.showcase-notice strong { color: var(--ink); }
+.showcase-notice a, .page footer a { color: var(--oj); }
+.asked { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: flex-start; justify-content: space-between; margin-bottom: 14px; }
+.asked p { margin: 0; flex: 1 1 320px; font-size: 16px; font-weight: 600; }
+.skip {
+  min-height: 32px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: var(--r);
+  background: var(--sheet-2); cursor: pointer;
+}
+.skip:hover { border-color: var(--oj); }
+.results { max-width: 860px; }
+.results h2 { margin: 0 0 6px; font-size: 18px; }
+.results p { color: var(--ink-soft); }
+.results .muted { color: var(--muted); font-size: 13px; }
+.results code { display: inline-block; margin-right: 12px; overflow-wrap: anywhere; }
+.results table { width: 100%; margin: 16px 0; border-collapse: collapse; background: var(--sheet); }
+.results th, .results td { padding: 10px 14px; border: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.results thead th { color: var(--muted); font-size: 12px; }
+.results tbody th { font-weight: 500; }
+.results td { white-space: nowrap; }
+.results small { display: block; color: var(--muted); font-weight: 400; }
+@media (max-width: 560px) { .results th, .results td { padding: 8px; } }
