@@ -6,8 +6,13 @@ import { defineConfig } from "vitest/config";
 declare const process: { env: Record<string, string | undefined> }; // no @types/node here
 const api = process.env.NAVIGATOR_API ?? "http://127.0.0.1:8000";
 
-export default defineConfig({
+// `--mode showcase`: the static site for GitHub Pages, replaying the files in showcase/.
+// Relative paths, because Pages serves it under /<repository>/.
+export default defineConfig(({ mode }) => ({
   plugins: [react()],
+  ...(mode === "showcase"
+    ? { base: "./", publicDir: "showcase", build: { outDir: "dist-showcase" } }
+    : {}),
   server: { proxy: { "/v1": api, "/health": api } },
   test: { environment: "node" },
-});
+}));

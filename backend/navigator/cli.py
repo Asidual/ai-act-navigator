@@ -4,6 +4,7 @@ import sys
 
 import typer
 
+from navigator import showcase
 from navigator.answer import cli as answer_cli
 from navigator.corpus import cli as corpus_cli
 from navigator.eval import cli as eval_cli
@@ -28,3 +29,4 @@ app.command("search")(retrieval_cli.search)
 app.command("ask")(answer_cli.ask)
 app.add_typer(golden_cli.app, name="golden")
 app.add_typer(eval_cli.app, name="eval")
+app.add_typer(showcase.app, name="showcase")

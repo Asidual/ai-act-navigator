@@ -509,13 +509,14 @@ def context_gate_cmd(
     rule: str = typer.Option(
         "retrieval",
         help="retrieval: recall@shown (runs --as-answered); recitals: the same plus the "
-        "recital questions of golden v5; answers: 3 runs a side.",
+        "recital questions of golden v5; answers: 3 runs a side; test: the confirmation on "
+        "`test`, a retrieval run then an answer run a side.",
     ),
 ):
     """The answer-context gate, fixed before the runs (design 2026-12-21): prints the
     numbers and the verdict."""
     from navigator.eval.answers import AnswerRun
-    from navigator.eval.context_gate import answer_rule, recital_rule, retrieval_rule
+    from navigator.eval.context_gate import answer_rule, recital_rule, retrieval_rule, test_rule
     from navigator.eval.retrieval import EvalRun
     from navigator.golden.schema import load_golden
 
@@ -531,9 +532,18 @@ def context_gate_cmd(
         elif rule == "answers":
             load = [AnswerRun.model_validate_json(p.read_text(encoding="utf-8")) for p in a + b]
             verdict = answer_rule(load[: len(a)], load[len(a) :])
+        elif rule == "test":
+            if len(a) != 2 or len(b) != 2:
+                raise typer.BadParameter("the test rule takes a retrieval and an answer run a side")
+            searches = [EvalRun.model_validate_json(p.read_text(encoding="utf-8"))
+                        for p in (a[0], b[0])]  # fmt: skip
+            answers = [AnswerRun.model_validate_json(p.read_text(encoding="utf-8"))
+                       for p in (a[1], b[1])]  # fmt: skip
+            golden = load_golden(get_settings().eval_dir / "golden" / "qa.jsonl")
+            verdict = test_rule((searches[0], searches[1]), *answers, golden)
         else:
             raise typer.BadParameter(
-                "rule must be retrieval, recitals or answers", param_hint="--rule"
+                "rule must be retrieval, recitals, answers or test", param_hint="--rule"
             )
     except ValueError as exc:
         raise typer.BadParameter(str(exc), param_hint="--b") from exc

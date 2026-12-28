@@ -3,7 +3,23 @@
 Where the project stands, what was measured, and what comes next.
 Update this file whenever a milestone step lands.
 
-Last update: 2026-12-24 (golden v5: 13 recital questions in `dev`; the first answer-context candidate fails its recital rule, not adopted; a second one is being measured) · `main` pushed on 2026-12-24, current branch `answer-context-k12`, pushed, not merged; 623 backend tests incl. 52 db or corpus, 61 frontend
+Last update: 2026-12-28 (static showcase on GitHub Pages; the second answer-context candidate fails, the defaults stay at 8 passages; `test` re-run with the current configuration) · branch `showcase`, merged into `main` through a pull request
+
+## To review (author) — showcase, 2026-12-28
+
+Asked by the author: a static showcase from the real UI, MIT licence, published to `main`
+the same day. Design `docs/superpowers/specs/2026-12-28-showcase-design.md`.
+
+- [ ] The showcase: https://asidual.github.io/ai-act-navigator/ (nine recorded sessions, an
+      Architecture tab as recorded, a Results tab from the `test` run files).
+- [ ] `test` with the current configuration (golden v5, 173 questions, `50481c2`): recall@5
+      0.795, 147 of 155 answered, 17 of 18 refused, precision 0.671, p50 12.9 s
+      (`test-e5-base-hybrid_rerank-c50-answered-k8.json`, `test-gemma4-26b-c50-xpin3.json`).
+      On the 130 questions shared with the first run: same recall, three more refusals.
+- [ ] README rewritten: only the AI Act and the Q&A are presented as working.
+- [ ] Still to do, by a person: a 2-minute video; a review of a sample of the golden set.
+- [ ] Call made alone: the confirmation rule on `test` (`context-gate --rule test`), written
+      before the `dev` verdict and not used, since the candidate failed on `dev`.
 
 ## To review (author) — golden v5, 2026-12-21
 
@@ -17,12 +33,9 @@ Asked by the author ("si, va bene, procedi con il golden v5"); ledger
       **fails** the recital rule fixed before the runs: `rc-0038` loses recital 31, the
       third recital in its list (the candidate still shows Art. 5(1)(c)). Elsewhere 16 items
       gain. Defaults unchanged.
-- [ ] Second candidate, **started, not finished**: 12 passages without a cap (they contain
-      today's 8, so no item can lose shown recall). Rules fixed before the runs in the addendum
-      of `docs/superpowers/specs/2026-12-21-answer-context-design.md`. Committed so far: the
-      retrieval run (`dev-e5-base-hybrid_rerank-c50-answered-k12.json`) and the answer runs
-      base 1 and 2 and candidate 1. Missing: base run 3, candidate runs 2 and 3, and the
-      verdict of the gate in `eval/results/notes.md`. Until then the defaults do not change.
+- [x] Second candidate (12 passages without a cap), closed 2026-12-28: passes the retrieval
+      rule, **fails** the answer rule (citation recall +0.020, interval −0.020 to +0.058).
+      The defaults stay at 8 passages. `eval/results/notes.md`.
 - [ ] Calls made alone: 60 candidates instead of 36 (low yield of v1 recital items); 14
       then 13 approved instead of about 20; audit prompts rewritten (the v3 ones were not
       kept); the recital rule implemented as approved although "no item lost" already

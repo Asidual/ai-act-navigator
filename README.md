@@ -1,25 +1,34 @@
 # AI Act Navigator
 
-An assistant for EU AI and data regulation (AI Act, GDPR, NIS2 and the Italian AI law). It gives cited answers and a guided AI Act assessment, with measured quality, cost and latency. It runs fully local, at zero cost.
+An assistant for the EU AI Act. It answers questions in English and Italian only from the official texts, cites the article and paragraph behind every claim, and says so when the texts do not answer. Quality and latency are measured, and it runs fully local, at zero cost.
 
-> **Status: milestone 1b in progress (December 2026).** AI Act ingestion, hybrid retrieval with reranking, cited answers with a citation check and abstention, a web UI that shows the architecture, traces every answer and explores the search, a synthetic golden set and the eval harness are built; results on the reporting split are below and in [eval/results/](eval/results/README.md). Details in [docs/STATUS.md](docs/STATUS.md).
->
+**[Open the showcase](https://asidual.github.io/ai-act-navigator/)**: the real interface replaying recorded answers, step by step, at the speed they were produced. Nothing to install.
+
 > Informational tool, not legal advice.
 
-## What it will do
+## What it does today
 
-1. **Q&A with citations.** Ask a question such as "Who must carry out a fundamental-rights impact assessment?". The answer comes only from the official texts and cites the exact article, paragraph or annex. In English it follows the cross-references of the best passages, and it says so when the texts do not answer the question.
-2. **Guided AI Act assessment.** Describe an AI system, for example "CV screening with an LLM". The agent asks for the facts it is missing and classifies the system: prohibited, high-risk, transparency obligations or minimal risk, plus the provider or deployer role. It lists the obligations with citations and the date each one applies from. It stops for you to confirm the facts before giving its verdict.
+- **Cited answers.** Ask "Who must carry out a fundamental-rights impact assessment?" and the answer cites the exact article, paragraph or annex. In English it also follows the cross-references of the best passages.
+- **It refuses.** When the retrieved provisions do not answer, it says so instead of guessing; a citation to a passage that was not shown is rejected and the answer rewritten once.
+- **It shows its work.** The web UI draws the steps of every answer while they run, then their times, the model calls and the problems found.
+- **One law:** the AI Act as amended by the Digital Omnibus on AI, with the recitals of both acts.
+
+## What comes next
+
+Not built yet:
+
+- **Guided AI Act assessment.** Describe an AI system, for example "CV screening with an LLM"; the agent asks for the facts it is missing, classifies the system and the role, lists the obligations with citations and dates, and stops for you to confirm the facts before its verdict.
+- **More laws:** GDPR, NIS2 and the Italian AI law (Law 132/2025).
+- Routing between a small and a large model, and the tools over MCP.
 
 ## Why this project
 
 It is built to show, with code and numbers anyone can check:
 
-- an agent with state, clarifying questions and a human approval step (LangGraph);
-- retrieval beyond "chat with your PDF": hybrid search, reranking, citation checks and abstention;
-- evaluation as engineering: fixed test sets, a regression gate in CI, and a writer + blind-judge pipeline that builds the test set;
-- cost and latency per request, and routing between a cheap and a strong model, chosen from measurements;
-- a local deployment that is ready to move to the cloud (tracing with Langfuse comes later, on a machine with Docker).
+- retrieval beyond "chat with your PDF": hybrid search, reranking, cross-references, citation checks and abstention;
+- evaluation as engineering: fixed test sets, rules written before the runs, a regression gate in CI, and results that are reported when they go the wrong way;
+- latency measured per step, and cut without losing quality;
+- an answer flow with state and a retry loop (LangGraph), the groundwork for the assessment agent.
 
 ## How it works
 
@@ -76,30 +85,38 @@ Changes are judged by numbers, not by impressions: the test set is fixed before 
 
 ### Results so far
 
-On the reporting split (`test`, 148 questions in English and Italian; 130 answerable, 18 with no answer in the texts). The test set is synthetic: written and judged by local models, not reviewed by a person; its version 2 was then audited item by item by Claude agents (not a person), which fixed labels, rejected 10 flawed `test` questions and added provisions that also answer a question ([eval/golden/audit-v2.jsonl](eval/golden/audit-v2.jsonl)).
+On the reporting split (`test`, 173 questions in English and Italian: 155 answerable, 18 with no answer in the texts), with the current configuration, 2026-12-28. The test set is synthetic: written and judged by local models and audited item by item by Claude agents, not reviewed by a person ([eval/golden/README.md](eval/golden/README.md)).
 
-| | |
+| | | 95 % interval |
+|---|---|---|
+| Right provision among the first 5 passages (recall@5) | 0.795; English 0.802, Italian 0.786 | 0.73–0.85 |
+| – questions on one article / on several articles | 0.880 / 0.555 | |
+| Right provision among the 8 passages the model reads | 0.820 | 0.76–0.87 |
+| Answerable questions answered | 147 of 155 | 0.90–0.97 |
+| Questions without an answer in the texts, refused | 17 of 18 | 0.74–0.99 |
+| Answers whose citations all point to a passage shown | 100 % | |
+| Expected provisions cited, over all answerable questions | 0.782 | 0.72–0.84 |
+| Cited provisions that are expected or acceptable (citation precision) | 0.671 | |
+| Time per answer, median, on a laptop CPU/iGPU | 12.9 s (first word after 11.2 s) | |
+
+- **Compared with the first `test` run** (2026-12-04: recall@5 0.840, 125 of 130 answered, 19.0 s): the test set has since gained 25 English questions that join several articles, the hardest kind (recall@5 0.58). On the 130 questions both runs share, recall is the same (0.840 and 0.837). Answers are a third faster. On those 130 the current run refused three more (122 answered against 125).
+- **Weakest point:** questions that need several articles.
+- **Not measured:** whether each cited passage supports its sentence; "answered" does not mean "answered right".
+
+What was tried, by rules written before each run, and what came of it ([eval/results/notes.md](eval/results/notes.md)):
+
+| Change | Outcome |
 |---|---|
-| Right provision among the first 5 passages (recall@5) | 0.840 (95 % interval 0.78–0.89); English 0.891, Italian 0.786; multi-hop questions 0.48 |
-| Answerable questions answered | 125 of 130 |
-| Questions without an answer in the texts, refused | 17 of 18 (95 % interval 0.74–0.99) |
-| Citations pointing to a passage actually shown | 100 % |
-| Expected provisions cited (citation recall) | 0.851 |
-| Cited provisions that are among the expected or acceptable ones (citation precision) | 0.673 |
-| Time per answer, median, on a laptop CPU/iGPU | 19 s |
-
-An LLM check of the passages before the answer looked better on the tuning split when it was decided (version 1 labels; even with version 2) and worse on this one (it refused multi-hop questions whose passages each cover only part of the answer), so it is off by default; item by item, neither difference is statistically significant (McNemar p = 1.0 and 0.22). Every number comes from [eval/results/](eval/results/README.md), with the notes on each decision.
-
-**Latency (phase D, 2026-12-17).** The reranker now runs with bfloat16 weights: same model, same 50 candidates, the same quality on `test` (golden set v3: recall@5 0.791 for both, MRR 0.672 → 0.673), rerank p50 10.7 s → 4.3 s. On the `dev` answer runs (86 questions, product settings) the median answer went from 19.0–20.3 s to 12.2 s, the first reranked passages from 11.9–12.5 s to 4.8 s, and the first answer token from 17.5–18.4 s to 10.6 s; the provisional candidates reach the screen in about 0.05 s ([eval/results/notes.md](eval/results/notes.md), phase D). The 19 s in the table above is the older `test` run.
-
-The table above was measured before cross-reference expansion. On the English items of golden set version 3 (also audited by Claude agents, with 54 new multi-hop questions), placing the provisions the top 3 passages refer to right after them took multi-hop recall@5 on `test` from 0.522 to 0.573 (paired 95 % interval +0.008 to +0.105) and lost one factual item of 55, so it is on by default in English. The gain is only on questions built from cross-references; pairs of paragraphs of one article did not move, search takes about 1.3 s longer, and answers have not been re-run with it yet.
-
-**Italian (2026-12-20).** English and Italian `test` questions are different questions, so the gap in the table could be the language or the questions. Every answerable `dev` question was therefore translated into the other language (74 pairs with the same expected provisions; translated by a local model, audited by Claude agents, not a person). With the question held fixed, Italian is not measurably weaker: recall@5 0.694 against 0.714 English, a difference of −0.020 (paired 95 % interval −0.074 to +0.027), and the dense and lexical candidates find as much in Italian as in English. The factual gap on `test` (0.827 against 0.945, different questions) is larger than the `dev` factual interval allows, which points to the Italian `test` questions more than to the language. Where Italian does lose, the reranker ordering the right passage lower counts more (5 provisions) than candidates never found (3), and Italian dense search finds less on multi-hop pairs. Trying another embedder or a text-search change is the author's next decision ([eval/results/notes.md](eval/results/notes.md), Italian diagnosis).
+| Reranker in bfloat16 | Adopted: same recall@5 on `test`, rerank p50 10.7 s → 4.3 s |
+| Following the cross-references of the top 3 passages, in English | Adopted: multi-hop recall@5 on `test` 0.522 → 0.573 (interval of the change +0.008 to +0.105); only questions built from cross-references gain |
+| A generated context line per passage | Not adopted: helps the search by meaning, adds nothing after the rerank |
+| An LLM check of the passages before the answer | Reverted: better on the tuning split, worse on `test` |
+| 12 passages instead of 8, with and without a limit on recitals | Not adopted: the model sees more of the right provisions but does not reliably cite more of them |
+| Another embedder (`bge-m3`) for Italian | Not adopted: no gain on `dev`. With the same questions in both languages, Italian is not measurably weaker (−0.020, interval −0.074 to +0.027) |
 
 ### Built with
 
 - **Today:** Python, FastAPI (streaming answers), LangGraph, Postgres + pgvector (embedded, no Docker), local embedding and reranking models (sentence-transformers), local LLMs through Ollama and LiteLLM, React + TypeScript, GitHub Actions. How the pieces fit: [Architecture](#architecture); which models: [Models](#models).
-- **Next:** a LangGraph agent for the guided assessment, with a human-approval step; tools over MCP; routing between a cheap and a strong model, chosen from measured quality and cost.
 
 ## Run it
 
@@ -259,27 +276,30 @@ The web UI is built to show the machinery, not only the answers ([docs/DEMO.md](
 
 ## Run modes
 
-- **Local:** runs without Docker. Postgres + pgvector is embedded through a Python package, models run in Ollama, and it works offline. A `docker compose` file is provided as an alternative.
-- **Showcase (free):** a static GitHub Pages site with the evaluation report and recorded example sessions, plus a 2-minute video.
-- **Online demo (later, phase 2):** designed but not deployed yet. Phase 1 costs nothing: no paid APIs, no paid hosting.
+- **Local:** the full system, without Docker. Postgres + pgvector is embedded through a Python package, models run in Ollama, and it works offline. A `docker compose` file is provided as an alternative.
+- **Showcase:** a static [GitHub Pages site](https://asidual.github.io/ai-act-navigator/) built from the same web UI (`npm run build:showcase`). It replays answers recorded on the reference machine with `navigator showcase record`, unedited, including the weak ones; it cannot answer new questions ([design](docs/superpowers/specs/2026-12-28-showcase-design.md)).
+- **Online demo:** designed but not deployed. Phase 1 costs nothing: no paid APIs, no paid hosting.
 
-## Evaluation plan
+## Evaluation
 
-- **Q&A:** about 200 questions in Italian and English, including multi-hop and unanswerable ones, with reference answers. Metrics: recall@k, MRR, faithfulness, citation correctness and abstention.
-- **The test set is synthetic.** This is a demo of the mechanism: local models write the questions and answers and a model of another family judges them; no person reviews them. Every results table says so.
-- **Assessment:** 60–100 system descriptions with the expected category, role and obligations. Borderline cases are marked as contested.
-- **Ablations:** dense vs hybrid vs hybrid + rerank vs contextual retrieval vs long context; local vs cloud vs routed.
+- **Q&A:** 173 `test` and 173 `dev` questions in English and Italian, including multi-hop, recital and unanswerable ones (golden set version 5, history in [eval/golden/README.md](eval/golden/README.md)). Metrics: recall@k, MRR, abstention, citation validity, precision and recall, latency.
+- **The test set is synthetic.** Local models write the questions and answers, a model of another family judges them and Claude agents audit them; no person reviews them. Every results table says so.
+- **What is not measured:** whether each cited passage supports its sentence. A model judge was built for it and did not agree enough with the reviewed labels, so its numbers are withheld ([eval/results/notes.md](eval/results/notes.md)).
 - **Results:** [eval/results/README.md](eval/results/README.md), generated from the committed run files. A CI gate fails a pull request when recall@5 or MRR on the fast test subset drops by more than 0.02.
-- **Models:** embedder (`multilingual-e5-base` or `bge-m3`) and reranker (`bge-reranker-v2-m3`) are chosen by the benchmark on the `dev` split, on the reference machine (AMD Ryzen AI Max PRO 390, 48 GB RAM, CPU inference). The golden set is frozen (now version 5, which adds 13 recital questions to `dev`; history in [eval/golden/README.md](eval/golden/README.md)). `multilingual-e5-base` is the embedder in use: `bge-m3` was run on `dev` and not adopted (see [Models](#models)). Contextual retrieval (a generated context line per chunk) was measured on `dev` and is not the default: see the notes in the results.
+- **Later:** a set of system descriptions with the expected category, role and obligations, for the guided assessment.
 
 ## Milestones
 
-- [ ] 1. Ingestion, hybrid retrieval, cited Q&A, golden set, eval harness, CI gate
+- [x] 1. AI Act ingestion, hybrid retrieval, cited Q&A, golden set, eval harness, CI gate, static showcase
 - [ ] 2. Guided assessment with human confirmation, and the assessment test set
 - [ ] 3. Cheap/strong routing with cost and latency per request; MCP tool server
-- [ ] 4. Red-team pass, static showcase on GitHub Pages, deployment configuration for phase 2
-- [ ] 5. Results write-up and a 2-minute demo video
+- [ ] 4. Red-team pass, 2-minute demo video, deployment configuration for phase 2
+- [ ] 5. More laws: GDPR, NIS2, Italian Law 132/2025
 
 ## Design
 
 The full design is in [docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md](docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md).
+
+## Licence
+
+Code: [MIT](LICENSE). The official texts in `corpus/raw/`, and the passages quoted from them, are © European Union and reused under the Commission's reuse policy ([corpus/ATTRIBUTION.md](corpus/ATTRIBUTION.md)); only the Official Journal is authentic. Models keep their own licences ([Models](#models)).

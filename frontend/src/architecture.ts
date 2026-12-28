@@ -100,8 +100,8 @@ export const BLOCKS: Block[] = [
     ],
     limits: [
       {
-        text: "One shared connection for all API requests: fine for a demo, not for concurrent users.",
-        source: "docs/ROADMAP.md, phase F",
+        text: "The API borrows connections from a pool of at most 4, but one local model and a CPU reranker still make concurrent questions queue.",
+        source: "docs/ROADMAP.md, questions this project invites",
       },
     ],
     drill: true,
@@ -181,7 +181,7 @@ export const BLOCKS: Block[] = [
       f.models.answer_model_loaded === null ? "Ollama off" : f.models.answer_model_loaded ? "loaded" : "not loaded",
     ],
     what:
-      "A LangGraph state graph: retrieve → (relevance gate) → (source check) → generate → citation check → finalize. The model writes only from the 8 passages, a [n] citation on every claim, or says the provisions do not answer. Tokens stream to the UI as they are written.",
+      "A LangGraph state graph: retrieve → (relevance gate) → (source check) → generate → citation check → finalize. The model writes only from the passages it is given, a [n] citation on every claim, or says the provisions do not answer. Tokens stream to the UI as they are written.",
     details: (f) => [
       ["Answer model", f.models.answer_model],
       ["Passages given", String(f.settings.passages)],

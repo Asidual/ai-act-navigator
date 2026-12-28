@@ -76,3 +76,23 @@ recall. Written before any run of it; the rules are the ones already in
    citation recall over all answerable up with its interval above 0. Files
    `dev-gemma4-26b-c50-xpin3-orig-v5-run{1,2,3}.json` and `...-xpin3-k12-orig-v5-run{1,2,3}.json`.
 3. Adoption as the default still needs a `test` run with the author's OK.
+
+## Addendum (2026-12-28): the confirmation on `test`
+
+Written and committed before the last `dev` answer run ended and before any `test` run of
+either side. The author asked to close this choice and publish. If the second candidate
+passes the answer rule on `dev`, it runs once on `test` next to a new baseline run (12 and
+8 passages, both `eval retrieval --as-answered` and `eval answers`, golden v5, 173 items):
+`eval context-gate --rule test`.
+
+- The retrieval rule holds on `test`.
+- Citation recall over all answerable items does not fall. The interval is reported, not
+  required: one run a side.
+- At most one more unanswerable question answered, at most two more answerable ones
+  refused, citation precision at 0.60 or more.
+
+If it fails either gate the defaults stay at 8 passages. The baseline run on `test` is made
+in both cases: the published results need the current configuration.
+
+_Outcome (2026-12-28):_ the candidate failed the answer rule on `dev`, so only the baseline
+runs on `test`.

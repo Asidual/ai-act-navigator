@@ -3,7 +3,7 @@ import itertools
 import pytest
 
 from navigator.eval.answers import AnswerItemResult, AnswerRun, answer_metrics
-from navigator.eval.context_gate import answer_rule, recital_rule, retrieval_rule
+from navigator.eval.context_gate import answer_rule, recital_rule, retrieval_rule, test_rule
 from navigator.eval.retrieval import EvalRun, ItemResult
 from navigator.golden.schema import GoldenItem
 
@@ -184,6 +184,50 @@ def test_retrieval_rule_refuses_runs_on_other_items_or_setups():
     verdict = retrieval_rule(base, new, golden(IDS))
     assert verdict["passes"]
     assert verdict["setup"]["b"] == {"passages": 12, "search_max_recitals": 2}
+
+
+# The confirmation on `test`: one run a side, against the baseline run
+
+
+def on_test(**candidate):
+    shown = (
+        retrieval_run(dict.fromkeys(IDS, 0.5), split="test", passages=8),
+        retrieval_run(
+            dict.fromkeys(IDS, candidate.pop("shown", 1.0)), split="test", passages=12, shown_k=12
+        ),
+    )
+    base = answer_run(right=14, split="test", originals=False, passages=8)
+    new = answer_run(**{"split": "test", "originals": False, "passages": 12, **candidate})
+    return test_rule(shown, base, new, golden(IDS))
+
+
+@pytest.mark.parametrize(
+    "candidate",
+    [{"right": 18}, {"right": 14}, {"right": 18, "refused": 3}, {"right": 18, "abstained": 2}],
+)
+def test_a_candidate_confirmed_on_test_passes(candidate):
+    assert on_test(**candidate)["passes"]
+
+
+@pytest.mark.parametrize(
+    "candidate",
+    [
+        {"right": 13},  # cites less
+        {"right": 18, "refused": 2},  # answers two more unanswerable questions
+        {"right": 18, "abstained": 3},  # refuses three more answerable ones
+        {"right": 18, "extra": 2},  # precision below 0.60
+        {"right": 18, "shown": 0.5},  # search does not show more
+    ],
+)
+def test_a_candidate_failing_one_term_on_test_fails(candidate):
+    assert not on_test(**candidate)["passes"]
+
+
+def test_the_test_rule_refuses_dev_and_mixed_setups():
+    with pytest.raises(ValueError, match="test split"):
+        on_test(split="dev")
+    with pytest.raises(ValueError, match="different setups"):
+        on_test(right=18, passages=10)
 
 
 # Golden v5: the candidate on the recital questions (design 2026-12-21-golden-v5)

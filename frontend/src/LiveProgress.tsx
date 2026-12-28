@@ -16,6 +16,7 @@ import {
   type NodeRun,
 } from "./live";
 import { formatMs } from "./trace";
+import { SHOWCASE } from "./replay";
 import "./live.css";
 
 /** A running time, ticking: always in seconds so the digits do not jump between units. */
@@ -50,7 +51,7 @@ export default function LiveProgress({ live }: { live: LiveState }) {
     <section className={running ? "live is-running" : "live is-over"} aria-label="Inside the answer">
       <header className="live-head">
         <h3>
-          Inside the answer <small>LangGraph nodes and the steps inside them{running ? ", live" : ""}</small>
+          Inside the answer <small>LangGraph nodes and the steps inside them{running ? (SHOWCASE ? ", as recorded" : ", live") : ""}</small>
         </h3>
         {running && (
           <span className="live-now">
