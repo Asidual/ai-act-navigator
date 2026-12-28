@@ -22,6 +22,8 @@ REFUSED_MIN = 9 / 12  # unanswerable questions refused, mean over the runs
 ANSWERED_MIN = 70 / 74  # answerable questions answered, mean over the runs
 PRECISION_MIN = 0.60  # citation precision, mean over the runs
 RUNS = 3  # answer runs a side: runs of one configuration differ by 1-3 items
+TEST_REFUSED_DROP = 1  # `test`, one run a side: unanswerable questions it may stop refusing
+TEST_ANSWERED_DROP = 2  # and answerable ones it may stop answering
 EPS = 1e-9  # the shares are compared unrounded: 70 of 74 is exactly ANSWERED_MIN
 
 # What the candidate changes; everything else in the runs' meta must match
@@ -122,6 +124,62 @@ def answer_rule(base: list[AnswerRun], new: list[AnswerRun]) -> dict[str, Any]:
     for side in (base, new):
         if len({run.meta.get("created") for run in side}) < len(side):
             raise ValueError("the runs of a side must be distinct runs, not one file twice")
+    out = _compare_answers(base, new)
+    recall, precision = out["citation_recall_all"], out["citation_precision"]
+    passes = (
+        recall["change"] > 0
+        and recall["ci"][0] > 0
+        and _share(new, "refused_unanswerable") >= REFUSED_MIN - EPS
+        and _share(new, "answered_answerable") >= ANSWERED_MIN - EPS
+        and (precision["b"] or 0.0) >= PRECISION_MIN - EPS
+    )
+    return {**out, "passes": bool(passes)}
+
+
+def test_rule(
+    retrieval: tuple[EvalRun, EvalRun], base: AnswerRun, new: AnswerRun, golden: list[GoldenItem]
+) -> dict[str, Any]:
+    """Confirmation on `test`, one answer run a side, for a candidate that passed on `dev`:
+    the retrieval rule holds on `test`; citation recall over all answerable items does not
+    fall (its interval is reported, not required: one run a side); at most one more
+    unanswerable question is answered and at most two more answerable ones are refused than
+    in the baseline run; citation precision stays at 0.60 or more."""
+    runs = [*retrieval, base, new]
+    if any(run.meta.get("split") != "test" for run in runs):
+        raise ValueError("the test rule takes runs on the test split")
+    if any(run.meta.get("limit") for run in (base, new)):
+        raise ValueError("a --limit run is a smoke check, not a confirmation")
+    shown = retrieval_rule(*retrieval, golden)
+    _same_inputs([run.meta for run in runs])
+    out = _compare_answers([base], [new])
+    if shown["setup"] != out["setup"]:
+        raise ValueError("the retrieval runs and the answer runs have different setups")
+
+    def count(run: AnswerRun, outcome: str) -> int:
+        return sum(answer_outcomes(run.items, run.threshold)[outcome].values())
+
+    drops = {key: count(base, key) - count(new, key)
+             for key in ("refused_unanswerable", "answered_answerable")}  # fmt: skip
+    passes = (
+        shown["passes"]
+        and out["citation_recall_all"]["change"] >= -EPS
+        and drops["refused_unanswerable"] <= TEST_REFUSED_DROP
+        and drops["answered_answerable"] <= TEST_ANSWERED_DROP
+        and (out["citation_precision"]["b"] or 0.0) >= PRECISION_MIN - EPS
+    )
+    return {"retrieval": shown, **out, "drops": drops, "passes": bool(passes)}
+
+
+test_rule.__test__ = False  # a rule, not a pytest test
+
+
+def _share(runs: list[AnswerRun], outcome: str) -> float:
+    return float(np.mean(list(_per_item(runs, outcome).values())))
+
+
+def _compare_answers(base: list[AnswerRun], new: list[AnswerRun]) -> dict[str, Any]:
+    """The numbers of two sides of answer runs, after checking that they are comparable."""
+    runs = base + new
     _same_inputs([run.meta for run in runs])
     for side in (base, new):
         _same_setup([run.meta for run in side], ANSWER_RUN)
@@ -145,23 +203,14 @@ def answer_rule(base: list[AnswerRun], new: list[AnswerRun]) -> dict[str, Any]:
         "lost": sum(y < x for x, y in zip(xs, ys, strict=True)),
         "gained": sum(y > x for x, y in zip(xs, ys, strict=True)),
     }
-    raw = {
-        key: {side: float(np.mean(list(_per_item(runs_, key).values())))
-              for side, runs_ in (("a", base), ("b", new))}
+    shares = {
+        key: {side: round(_share(runs_, key), 4) for side, runs_ in (("a", base), ("b", new))}
         for key in ("refused_unanswerable", "answered_answerable")
-    }  # fmt: skip
-    shares = {key: {side: round(v, 4) for side, v in sides.items()} for key, sides in raw.items()}
+    }
     precision = {side: _mean_metric(runs_, "citation_precision")
                  for side, runs_ in (("a", base), ("b", new))}  # fmt: skip
     first_token = {side: _mean_metric(runs_, "first_token_p50_ms")
                    for side, runs_ in (("a", base), ("b", new))}  # fmt: skip
-    passes = (
-        recall["change"] > 0
-        and recall["ci"][0] > 0
-        and raw["refused_unanswerable"]["b"] >= REFUSED_MIN - EPS
-        and raw["answered_answerable"]["b"] >= ANSWERED_MIN - EPS
-        and (precision["b"] or 0.0) >= PRECISION_MIN - EPS
-    )
     return {
         "runs": {"a": len(base), "b": len(new)},
         "setup": {"a": _setup(base[0].meta), "b": _setup(new[0].meta)},
@@ -169,5 +218,4 @@ def answer_rule(base: list[AnswerRun], new: list[AnswerRun]) -> dict[str, Any]:
         **shares,
         "citation_precision": precision,
         "first_token_p50_ms": first_token,
-        "passes": bool(passes),
     }
