@@ -17,12 +17,9 @@ Asked by the author ("si, va bene, procedi con il golden v5"); ledger
       **fails** the recital rule fixed before the runs: `rc-0038` loses recital 31, the
       third recital in its list (the candidate still shows Art. 5(1)(c)). Elsewhere 16 items
       gain. Defaults unchanged.
-- [ ] Second candidate, **started, not finished**: 12 passages without a cap (they contain
-      today's 8, so no item can lose shown recall). Rules fixed before the runs in the addendum
-      of `docs/superpowers/specs/2026-12-21-answer-context-design.md`. Committed so far: the
-      retrieval run (`dev-e5-base-hybrid_rerank-c50-answered-k12.json`) and the answer runs
-      base 1 and 2 and candidate 1. Missing: base run 3, candidate runs 2 and 3, and the
-      verdict of the gate in `eval/results/notes.md`. Until then the defaults do not change.
+- [x] Second candidate (12 passages without a cap), closed 2026-12-28: passes the retrieval
+      rule, **fails** the answer rule (citation recall +0.020, interval −0.020 to +0.058).
+      The defaults stay at 8 passages. `eval/results/notes.md`.
 - [ ] Calls made alone: 60 candidates instead of 36 (low yield of v1 recital items); 14
       then 13 approved instead of about 20; audit prompts rewritten (the v3 ones were not
       kept); the recital rule implemented as approved although "no item lost" already

@@ -93,3 +93,6 @@ passes the answer rule on `dev`, it runs once on `test` next to a new baseline r
 
 If it fails either gate the defaults stay at 8 passages. The baseline run on `test` is made
 in both cases: the published results need the current configuration.
+
+_Outcome (2026-12-28):_ the candidate failed the answer rule on `dev`, so only the baseline
+runs on `test`.

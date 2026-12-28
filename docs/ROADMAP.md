@@ -98,6 +98,7 @@ no-Docker rules.
 | _Done 2026-12-20:_ 74 translated `dev` pairs (golden v4) traced stage by stage: recall@5 −0.020 (interval includes 0); Italian dense finds less on multi-hop pairs; of 8 lost provisions 5 at the reranker, 3 never candidates. Then, on the author's go-ahead: text-search check, two small causes (question words, verb/noun stems; addendum, not built); `bge-m3` failed the `dev` gate (Italian −0.17 items), `e5-base` stays. Closed by the author on 2026-12-21 | | `eval/results/notes.md`, Italian diagnosis | |
 | _Done 2026-12-21:_ gap analysis of search and answers (`docs/gap-analysis-2026-12-21.md`): the model cites what it is shown; recitals fill 37 % of the passages. 12 passages with at most 2 recitals passed the `dev` gate (citation recall over all answerable 0.732 → 0.787, one more unanswerable answered); not adopted until `dev` has recital questions and `test` is run | | `eval/results/notes.md`, answer context | |
 | _Done 2026-12-21:_ golden v5, 13 recital questions in `dev`: the answer-context candidate loses one of them (the cap of 2 drops recital 31 for `rc-0038`) and fails its rule; defaults stay at 8 passages | | `eval/results/notes.md`, golden v5 | |
+| _Done 2026-12-28:_ second candidate, 12 passages without a cap: shows more of the expected provisions (0.765 → 0.797) but citation recall does not rise reliably (+0.020, interval includes 0); fails, defaults stay at 8 | | `eval/results/notes.md` | |
 | Source check v2: judge the passages as a set, never refuse when several are partly relevant; keep the precision gain (0.517 → 0.558) | The `filter` failure | `dev` v2, confirmed once on `test` v2 | S |
 | Citation of the paragraph, not the point, when a claim rests on the lead-in | Citation correctness | Faithfulness judge | S |
 
@@ -131,6 +132,7 @@ no-Docker rules.
 | _Done 2026-12-18:_ the gate job now also runs without a baseline and uploads its run; the Linux run became `eval/baselines/retrieval_fast.json` and every pull request is compared with it | | `.github/workflows/ci.yml` | |
 | Red-team set (~40 items: injected instructions, forged citations, legal-advice bait, language switching) | Safety | A new item type in `eval answers` | S–M |
 | GitHub Pages showcase and a 2-minute video | Visibility | — | M |
+| _Showcase done 2026-12-28:_ the real UI replaying recorded answers (`docs/superpowers/specs/2026-12-28-showcase-design.md`); the video is still to record | | | |
 | More laws (GDPR, NIS2, Law 132/2025) | Breadth | After phase E | L |
 
 ## 4. Order and why

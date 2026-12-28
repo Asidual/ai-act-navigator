@@ -59,3 +59,11 @@ The Vite dev server forwards `/v1/*` to the API. Columns with contexts on need t
   `src/ResultCard.tsx`, `src/styles.css`: the pages.
 
 `npm test` runs the unit tests; `npm run build` type-checks and builds to `dist/`.
+
+## Static showcase
+
+`npm run build:showcase` builds the same UI for GitHub Pages, into `dist-showcase/`. There is
+no API behind it: `src/replay.ts` answers the `/v1` calls from the files in `showcase/`,
+recorded by `navigator showcase record`, and sends each recorded event at the time it
+arrived. The free question, the fault switches and the search explorer are left out; a
+Results tab (`src/ResultsView.tsx`) shows the numbers of `navigator showcase results`.

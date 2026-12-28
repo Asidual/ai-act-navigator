@@ -10,10 +10,11 @@ Digital Omnibus on AI, later GDPR, NIS2, Italian Law 132/2025). Cited Q&A with a
 a guided AI Act assessment with human confirmation. Quality, cost and latency are measured.
 
 - Design (approved): `docs/superpowers/specs/2026-12-02-ai-regulation-assistant-design.md`
-- Current design: `docs/superpowers/specs/2026-12-21-golden-v5-design.md` (recital questions in
-  `dev`; the answer-context candidate fails its recital rule). Before:
-  `2026-12-21-answer-context-design.md` (12 passages, at most 2 recitals: passed the v4 `dev`
-  gate, not adopted; from `docs/gap-analysis-2026-12-21.md`).
+- Current design: `docs/superpowers/specs/2026-12-28-showcase-design.md` (static showcase on
+  GitHub Pages: the real UI replaying recorded answers). Before:
+  `2026-12-21-golden-v5-design.md` (recital questions in `dev`) and
+  `2026-12-21-answer-context-design.md` (12 passages with or without a recital cap: both
+  candidates failed, the defaults stay at 8; from `docs/gap-analysis-2026-12-21.md`).
   Before: `docs/superpowers/specs/2026-12-20-italian-diagnosis-design.md` (Italian
   diagnosis on translated `dev` pairs; paused at its checkpoint for the author). Interview
   demo: `2026-12-17-demo-transparency-design.md`, run sheet `docs/DEMO.md`. Last plan: `docs/superpowers/plans/2026-12-21-golden-v5.md` (answer context: `2026-12-21-answer-context.md`, Italian diagnosis: `2026-12-20-italian-diagnosis.md`, phase D: `2026-12-11-phase-d-latency.md`, phase C: `2026-12-08-phase-c-english-multi-hop.md`, 1b: `2026-12-03-m1b-cited-answers.md`, 1a: `2026-12-02-m1a-ai-act-retrieval.md`)
@@ -74,14 +75,16 @@ backend/navigator/   Python package (uv project in backend/)
   answer/            cited answers: LangGraph graph, source grader, prompt, citation check, labels, trace log
   golden/            golden-set schema, writer + blind-judge generator, translation, audit, review
   eval/              retrieval and answer metrics, eval runs, report, regression gate, language pairs
+  showcase.py        records sessions and writes the results for the static showcase
   api/               FastAPI app (/v1/search, /v1/ask as Server-Sent Events, /v1/system, /v1/provision)
 backend/tests/       pytest; markers: db (needs Postgres), corpus (needs raw files)
 frontend/            web UI: Vite + React + TypeScript (Architecture, Ask with trace, search explorer)
+  showcase/          recorded sessions and results the static showcase replays (never edited by hand)
 demo/                curated demo scenarios (dev questions and labelled faults)
 corpus/              raw official texts + manifest (committed); processed/ is generated
 eval/                golden set, results, baselines, review (sheets filled in by a person)
 docs/                design, plans, setup, status
-.github/workflows/   CI: lint-test, frontend; retrieval-gate (test fast subset vs eval/baselines/retrieval_fast.json)
+.github/workflows/   pages: publishes the showcase from main; CI: lint-test, frontend; retrieval-gate (test fast subset vs eval/baselines/retrieval_fast.json)
 ```
 
 ## Commands (run from `backend/`)
@@ -120,7 +123,7 @@ uv run navigator eval ts-check --run ../eval/results/X-stages.json   # Italian l
 uv run navigator eval lang-gate --rule dev|adoption [--lang it] --a BASE.json --b NEW.json   # Italian work: dev gate / test rule, fixed in code
 uv run navigator eval compare --a A.json --b B.json --type multi_hop [--pair xref] [--key mrr] [--lang it] [--by-question]  # paired change, 95 % interval (--by-question: a translation goes with its source)
 uv run navigator eval retrieval --split dev --as-answered   # search as the answer path does (expansion per language, ANSWER_PASSAGES, SEARCH_MAX_RECITALS); recall@shown
-uv run navigator eval context-gate --rule retrieval|recitals|answers --a BASE.json [--a ...] --b NEW.json [--b ...]   # answer-context gate (designs 2026-12-21; recitals: golden v5)
+uv run navigator eval context-gate --rule retrieval|recitals|answers|test --a BASE.json [--a ...] --b NEW.json [--b ...]   # answer-context gate (designs 2026-12-21; recitals: golden v5)
 uv sync --extra onnx && uv run navigator index export-reranker  # ONNX reranker keys (~2 min, files in ~/.cache/navigator/models)
 uv run navigator eval rerank-bench --split dev   # every reranker key on the same candidates, ~70 min -> eval/results/rerank-bench/
 uv run navigator eval report              # regenerates eval/results/README.md
@@ -131,13 +134,16 @@ uv run navigator ask "question" --lang en  # cited answer or abstention (Ollama 
 uv run navigator eval answers --split dev [--originals]  # ~23 min on the 86 original items (--originals leaves out the translated pairs) -> eval/results/answers/*.json (--grade off|filter|partial); resumable
 uv run navigator eval tune-gate --run ../eval/results/answers/dev-gemma4-26b-c50.json
 uv run navigator eval gate --run X.json --baseline ../eval/baselines/retrieval_fast.json
+uv run navigator showcase record --machine "..."   # re-record the showcase (API running with DEMO_FAULTS=true)
+uv run navigator showcase results --retrieval ../eval/results/X.json --answers ../eval/results/answers/Y.json  # its Results tab, test runs only
 uv run uvicorn navigator.api.main:app     # API on :8000
 DEMO_FAULTS=true uv run uvicorn navigator.api.main:app   # interview demo: faults allowed (docs/DEMO.md)
 TRACE_LOG=logs/traces.jsonl uv run uvicorn navigator.api.main:app   # one JSON line per /v1/ask answer
 ```
 
 Frontend (run from `frontend/`, API running): `npm install`, `npm run dev` (UI on :5173,
-`/v1` forwarded to :8000), `npm test`, `npm run build` (type-check + build).
+`/v1` forwarded to :8000), `npm test`, `npm run build` (type-check + build),
+`npm run build:showcase` (static showcase -> `dist-showcase/`).
 
 Local models: call them with thinking off (`litellm_complete(..., think=False)`, the default);
 gemma4 otherwise reasons ~1500 tokens per call, is ~4x slower and can return empty answers.
